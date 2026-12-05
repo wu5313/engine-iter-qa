@@ -1,0 +1,73 @@
+{
+ "change_id": "C128-ITER",
+ "criteria_hash": "088cfdcbce5fc0d0a7d699c541150c79b92f28fbe8820863c7c1f7c93e1490f6",
+ "criteria_id": "C128-ITER-eol-hash-policy",
+ "decision": "REFUSE_LITERAL_REFREEZE_IMPLEMENT_FORWARD_NORMALIZATION",
+ "forward_policy": {
+  "grandfathering": "C127 及之前的判据一律视为历史资产，不回改、不补声明。",
+  "rule": "自 C128 起，任何新增判据或新工件若冻结「文本文件的内容哈希」，必须使用 sha256_lf 口径，并在判据中显式声明 \"eol_policy\": \"lf_normalized\"。",
+  "why": "历史债不可修，但可以不再新增同类债。这条是唯一有正收益的动作用。"
+ },
+ "hard_rules": {
+  "no_config_key": "不得新增 config 键。",
+  "no_gate_use": "eol_hash 的双口径比对不得用于门禁放行；门禁只认冻结判据。",
+  "no_historical_constant_change": "不得修改任何既有判据文件中的哈希常量；本变更对 45 个判据文件零写入。",
+  "no_report_rewrite": "不得修改任何历史报告的 criteria_hash 或 decision 字段。",
+  "no_silent_dual_pass": "任何双口径比对结果必须同时输出 raw_bytes 与 lf_normalized 两个值及命中口径，不得只输出布尔。",
+  "no_terminated_chain_rerun": "不重跑 C074—C097 已终止实验链。"
+ },
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+ "honest_boundary": "本变更不减少 CI 的 63 项跳过中的任何一项。它只做两件事：证明这 63 项中的 49 项属已终止链、不值得修；给未来工件一个不会重犯的口径。任何宣称「哈希问题已解决」的表述都属夸大。",
+ "implemented_instead": {
+  "boundary": "只读工具。不提供批量改写冻结常数的能力；双口径比对只作解释与诊断，不作门禁放行依据。",
+  "capabilities": [
+   "sha256_raw(path)：历史口径，用于解释既有冻结值",
+   "sha256_lf(path)：CRLF/CR 归一为 LF 后求哈希，与检出方式无关",
+   "frozen_match(path, expected)：双口径比对并显式返回命中口径（raw_bytes / lf_normalized / none），绝不静默通过",
+   "audit(files)：报告字节形态（bytes / crlf_count / 两口径是否同值）"
+  ],
+  "tool": "eol_hash.py"
+ },
+ "infeasibility_proof": {
+  "chain_of_reasoning": [
+   "判据文件的 criteria_hash 是对其解析后 JSON 的哈希；改动任何一个 file_sha256 常量都会改变 criteria_hash。",
+   "报告内记录的 criteria_hash 是该报告所依据判据内容的密码学指纹（C123 结论）；判据一变，报告即失去可验证性。",
+   "报告只能由「重跑实验」重新生成；而 63 项受影响 CI 断言中有 49 项属 C070—C097 已终止实验链，C094 已定调终止、C121 已裁决不做绿不改判据改断言。",
+   "重跑该链需模型推理数小时至数十小时，且结论已被冻结判据判为 INEFFECTIVE/FAIL——重跑无业务价值。",
+   "因此「改判据常数」与「保留历史报告」二者不可同时成立；项目纪律明确规定历史报告与历史结论不得回改。"
+  ],
+  "claim": "对 20 个含字节哈希常量的历史判据（C125 之前共 43 份）重冻，会使最多 34 份报告记录的 criteria_hash 与实际判据脱钩，而这些报告无法在不重跑实验的前提下重新生成。",
+  "conclusion": "全链重冻在「历史报告不可回改 + 已终止实验不重跑」两条约束下逻辑上不可执行；这不是工作量问题。",
+  "numbers": {
+   "criteria_files_with_byte_hash_frozen": 20,
+   "eol_bound_ci_assertions": 63,
+   "eol_bound_in_live_or_other_modules": 14,
+   "eol_bound_in_terminated_chain_c070_c097": 49,
+   "pre_c125_historical_criteria_files": 43,
+   "reports_recording_criteria_hash": 34
+  }
+ },
+ "locked_at": "2026-12-05T17:20:00+08:00",
+ "not_authorized": {
+  "claim_ci_full_green_after_this_change": true,
+  "refreeze_any_existing_criteria": true,
+  "rerun_terminated_chain": true,
+  "rewrite_any_historical_report": true,
+  "use_dual_match_as_gate": true
+ },
+ "pass_conditions": {
+  "config_dead_keys": 0,
+  "criteria_files_written": 0,
+  "demo_baseline": {
+   "blocked": 4,
+   "exit_code": 2,
+   "findings": 9
+  },
+  "eol_bound_assertions_still_skipped_in_ci": 63,
+  "reports_written": 0
+ },
+ "purpose": "回应「哈希归一化 + 全链重冻」。结论：全链重冻在当前纪律下不可执行，理由可复算；改为给新工件落换行无关口径，并为历史债给出可核验的归属证据。",
+ "schema_version": "1.0",
+ "status": "locked_before_running",
+ "user_request": "3选都做 第三项：哈希归一化 + 全链重冻"
+}

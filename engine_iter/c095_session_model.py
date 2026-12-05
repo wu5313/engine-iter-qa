@@ -23,7 +23,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import token_length_guide as tlg
 import c094_anchor_prompt as c094
-import sentence_rhythm_profile as srp
 import release_gate
 
 DEFAULT_CRITERIA = os.path.join(HERE, "c095_session_model_criteria.json")

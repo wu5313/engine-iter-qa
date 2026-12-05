@@ -17,6 +17,15 @@
  },
  "criteria_hash": "535f06e960a31878438da6f840e0e9e5bfdeb587e37e72a01bbe0ccdea19ee63",
  "criteria_id": "C125-ITER-diagnostic-wiring-honesty",
+ "dead_import_cleanup": {
+  "change_id": "C126-ITER",
+  "criteria_hash": "192ab7c0b45c6f8467d1097c57ada64004a15a148a1a0de7be69eaede1e58ae9",
+  "dead_importers_after": 0,
+  "removed": [
+   "c095_session_model.py: import sentence_rhythm_profile as srp",
+   "c096_sentence_force.py: import sentence_rhythm_profile as srp"
+  ]
+ },
  "generated_at": "2026-12-05T16:47:00+08:00",
  "guard": {
   "invariant": "注册表 wired_to_main_chain 必须与代码真实接线状态一致；代码接线而注册表未标记，或注册表标记已接线而代码无调用点，均判失败。",
@@ -115,23 +124,18 @@
    "wired_to_main_chain": false
   },
   {
-   "dead_importers": [
-    "c095_session_model",
-    "c096_sentence_force"
-   ],
+   "dead_importers": [],
    "file": "sentence_rhythm_profile.py",
    "formal_data_status": "Hy4flash_雨夜来信 formal=present imports=1；其余项目 formal=absent",
    "frozen_decision_ref": "FROZEN.md 第八十九节（C086-ITER）/ 第一百一十八节（C091）",
    "has_main": false,
-   "honest_label": "已实现分档句长节奏诊断库并有 9 项专项测试；被 2 个 c0NN 模块死导入但从未调用，主链内无生产调用点，诊断结论不产出。",
+   "honest_label": "已实现分档句长节奏诊断库并有 9 项专项测试；主链内无生产调用点，诊断结论不产出；死导入已于 C126 清理。接入须新变更号并覆盖 C086 冻结裁决。",
    "import_callers": [
     "c087_xuanhuan_corpus",
     "c088_xuanhuan_dual_corpus",
     "c089_xuanhuan_rhythm",
     "c090_xuanhuan_rhythm",
     "c091_xuanhuan_import",
-    "c095_session_model",
-    "c096_sentence_force",
     "qa_c087",
     "qa_c091",
     "qa_sentence_rhythm_profile"
@@ -161,7 +165,7 @@
     "qa_c091"
    ],
    "self_declared_boundary": "只从 04_台账/sentence_rhythm_by_chapter_type.json 精确读取；<55 句返回 insufficient；只诊断，不改 R1—R15、不进账单、不参与门禁、不因导入自动启用。",
-   "why_not_wired": "被调用方全部是 c087—c091/xuanhuan 实验脚本与 qa 测试，主链内零实际调用；更需指出 c096_sentence_force.py 第 26 行 import sentence_rhythm_profile as srp 后全文 srp 只出现这一次、从未调用（死导入），c095_session_model.py 同。C086「只诊断、不自动启用」为已冻结裁决，且 <55 句门槛对单段样本恒不裁决。",
+   "why_not_wired": "被调用方全部是 c087—c091 玄幻语料实验脚本与 qa 测试，主链内零实际调用。原有的 2 处死导入（c095_session_model、c096_sentence_force 导入后从未调用）已由 C126-ITER 清理。C086「只诊断、不自动启用」为已冻结裁决，且 <55 句门槛对单段样本恒不裁决。",
    "wired_to_main_chain": false
   }
  ],
@@ -177,7 +181,7 @@
  "summary": {
   "claim": "4 个只读库模块已实现、有专项测试，但生产侧零调用点，因此其「软信号 warning」在当前代码下永不产出。",
   "classification": "文档口径与实现口径不一致，属表述夸大，不是行为缺陷。另发现 2 处死导入（c095_session_model、c096_sentence_force 导入 sentence_rhythm_profile 后从未调用），其中 c096 位于主链导入路径上，故「可导入到达」曾被误读为「已接入」。",
-  "dead_imports_not_fixed": "c096_sentence_force.py 的 SHA256 被 session_precision.py 记录为 checker_sha256，c095_session_model 属已终止实验；清理死导入会破坏证据链，须另起变更号，本变更只登记。",
+  "dead_imports_not_fixed": "已由 C126-ITER 清理完毕（2 处死导入全部删除）；本条保留为历史记录，原文所述的「只登记不修」是 C125 当时的决定，不回改。",
   "not_a_capability_gap": "这 4 项不计入「设计功能未达成」；它们的设计定位本身即为旁路只读诊断，达成的是「库与测试可用」，未达成的是「生产可见」。",
   "resolution": "本变更只做口径修正与一致性守卫，不接线、不改行为。"
  },

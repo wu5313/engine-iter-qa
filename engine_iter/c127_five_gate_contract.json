@@ -1,0 +1,111 @@
+{
+ "change_id": "C127-ITER",
+ "criteria_hash": "eb61c00d8ab846b4518ca7b01858f936fcd81745626de77da2b2df2c09ae0409",
+ "criteria_id": "C127-ITER-m14-five-gate-contract",
+ "first_principle": "M14 在方案报告第 2 节被判定为「部分：补关口清单与 HOLD 草稿标记」。HOLD 草稿标记已由 draft_state.py 落地，唯一缺口是「正式关口表」。补表若只写文档等于又一处口径夸大；故本契约的每一条都必须能由 AST 校验到真实存在的函数与真实存在的调用点。",
+ "gates": [
+  {
+   "call_site": "治理层按需调用（非每章）；run_pipeline 通过 governance.check_against_node_protection 在写正文后复核节点保护",
+   "failure_semantics": "T3 默认禁止；层级越权产生 critical",
+   "id": "G1",
+   "impl": [
+    "governance.check_hierarchy",
+    "governance.check_batch"
+   ],
+   "in_main_chain": true,
+   "name": "授权与批次对齐",
+   "question": "这次改动是否被允许？改动落点是否在五层契约内？"
+  },
+  {
+   "call_site": "run_pipeline 写正文前后校验章卡哈希（run_pipeline.py 内 _bf 惰性导入）",
+   "failure_semantics": "哈希不符即提示用 brief_freeze.correct 追加更正记录；更正只追加不覆盖",
+   "id": "G2",
+   "impl": [
+    "brief_freeze.freeze",
+    "brief_freeze.check",
+    "brief_freeze.correct"
+   ],
+   "in_main_chain": true,
+   "name": "章卡定稿冻结",
+   "question": "章卡原文是否被改动过？改动是否有更正记录？"
+  },
+  {
+   "call_site": "run_pipeline.py:488 artifact[\"preflight\"] = sp.run_preflight(...)",
+   "failure_semantics": "prerequisite 未过即停，不跳过继续",
+   "id": "G3",
+   "impl": [
+    "session_precision.run_preflight",
+    "session_precision.verify_prerequisite"
+   ],
+   "in_main_chain": true,
+   "name": "生成前自检",
+   "question": "生成环境是否就绪？参数量与判据是否与冻结值一致？"
+  },
+  {
+   "call_site": "run_pipeline 主链顺序：gate.plan → context_pack → experts → guards(release_gate) → merge(report)",
+   "failure_semantics": "critical → 退出码 2；fail_closed 清单：台账编码错误 / 正文或章卡缺失 / 字数门禁执行失败 / 上下文硬保护段超限",
+   "id": "G4",
+   "impl": [
+    "gate.Gate.route",
+    "experts.build_experts",
+    "release_gate.check",
+    "report.exit_code"
+   ],
+   "in_main_chain": true,
+   "name": "生成后质量门禁",
+   "question": "产物是否满足 R1—R15 与专家 finding？是否必须拦截？"
+  },
+  {
+   "call_site": "run_pipeline.py 惰性导入 rec 产 route_exec_closure_C*.json；draft 章在上下文装配前被过滤；review_queue 记录审批状态流转",
+   "failure_semantics": "计划与实际执行差集非空即 critical；draft 章检索命中被丢弃并显式计数",
+   "id": "G5",
+   "impl": [
+    "route_exec_closure.compare",
+    "draft_state.draft_chapters",
+    "review_queue.transition"
+   ],
+   "in_main_chain": true,
+   "name": "执行闭环与人工复核",
+   "question": "计划激活的专家是否真的都执行了？HOLD 章是否被隔离？人工结论是否有留痕？"
+  }
+ ],
+ "hard_rules": {
+  "call_site_must_exist": "G1—G5 的 implementing module 必须位于 run_pipeline 的直接+传递依赖闭包内；不在闭包内即视为「表上有、链上无」。",
+  "contract_must_be_ast_verifiable": "契约里每条 impl 的 module.function 必须能被 AST 解析到真实存在的函数定义；任一不存在即失败。",
+  "no_behavior_change": "本变更不新增/修改任何函数、不新增 config 键、不改 findings、不改退出码；demo 基线仍为 9 发现 / 4 拦截 / rc=2。",
+  "no_config_key": "不得为关口表新增 config 键；关口表是契约文件，不是运行期开关。",
+  "no_overclaim_on_m14": "M14 的达成度必须写成「五关口已落地 + 角色权限未实现（有理由）」，不得写成「M14 全部达成」。"
+ },
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+ "locked_at": "2026-12-05T17:12:00+08:00",
+ "not_authorized": {
+  "add_config_key": true,
+  "add_rbac_or_role_matrix": true,
+  "change_any_detector_or_gate_behavior": true,
+  "claim_m14_fully_implemented": true
+ },
+ "not_implemented": [
+  {
+   "item": "角色权限（RBAC）",
+   "must_not_claim": "不得在 README/FROZEN/门禁报告里写「五关口含角色权限」或「M14 已完全实现」。",
+   "reason": "本项目门禁口径为「本机单用户 CLI 章节级流水线」，唯一操作者即作者本人；引入角色/权限矩阵没有任何消费方，属零收益复杂度。若要多人协作，须先有真实第二操作者与越权事故，再另起变更号。",
+   "status": "not_implemented"
+  }
+ ],
+ "pass_conditions": {
+  "config_dead_keys": 0,
+  "demo_baseline": {
+   "blocked": 4,
+   "exit_code": 2,
+   "findings": 9
+  },
+  "gates_ast_verified": 5,
+  "gates_in_main_chain": 5
+ },
+ "purpose": "把 M14「五关口」从散落在五个模块里的隐式流程，转成一份可被守卫校验的机器可读契约；不改任何行为。",
+ "schema_version": "1.0",
+ "status": "locked_before_running",
+ "user_authorization": {
+  "basis": "用户原话「3选都做」，第二项为补齐 M14 五关口表。"
+ }
+}

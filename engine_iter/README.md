@@ -59,7 +59,7 @@ python distributional_semantic.py similarity --index dist.json --word-a "站起"
                     ↓
 章生产    run_pipeline.py（调度器）
             ├─ gate.py          门控路由（规则引擎，确定性可审计）
-            ├─ experts.py       11 专家：基线 E1/E2/E4/E5/E11 + 路由 E3/E6/E7/E8/E9/E10
+            ├─ experts.py       11 专家：基线 E1/E2/E4/E5 + 路由 E3/E6/E7/E8/E9/E10/E11
             ├─ ledger.py        8 张台账总线（共享表征 + 剧透锁）
             ├─ llm.py           模型适配层（workbuddy 任务包 / api 兼容端点）
             ├─ report.py        报告合并 → 拦截判定（critical → 退出码 2）
@@ -108,7 +108,7 @@ python run_eval.py --mode check --set eval/eval_char_set.json
 
 | 概念 | 说明 |
 |---|---|
-| 基线专家 | E1/E2/E4/E5/E11 每章必跑，漏检即事故，永不路由化（E11 自 C059 进基线，见 FROZEN 第六十四节） |
+| 基线专家 | E1/E2/E4/E5 每章必跑，漏检即事故，永不路由化。E11 曾于 C059 进基线（FROZEN 第六十四节），**C100 依 30 章实测（E11 = 0/30 章产出 finding）降为按需路由**，保留其第 17 组场景路由规则、非删除；当前 `config.json:baseline_experts=[E1,E2,E4,E5]` 为唯一实况 |
 | 路由专家 | 仅在关键词命中时激活，防止专家膨胀与 token 浪费 |
 | 剧透锁 | 行级可见性 + 字段级 GENERATION_DROP，谜底与私藏字段永不进生成上下文 |
 | 五层辐射 | L0 总案 → L1 圣经 → L2 总纲卷纲 → L3 章卡 → L4 正文；向下合法，向上需门禁 |
@@ -121,7 +121,7 @@ python run_eval.py --mode check --set eval/eval_char_set.json
 
 **分层结构**：通用层（`engine/config.json`）只放跨作品成立的规则；本书专有语汇与题材绑定规则写入项目层 `<项目>/04_台账/project_rules.json`。`init_project.py` 会自动生成项目规则模板。
 
-- `baseline_experts`：每章必跑的基线专家（项目层不可覆盖）；
+- `baseline_experts`：每章必跑的基线专家（项目层不可覆盖）。当前为 `[E1,E2,E4,E5]`；E11 于 C100 降为按需路由（详见 FROZEN 第一百零三节），如需恢复须另起变更号并附配套台账复测证据；
 - `routing_rules`：关键词 → 专家的确定性门控表（项目层追加）；
 - `quality_rules`：禁词（硬禁绝对上限 + 风格词每万字密度，默认 shadow）/ 段落长度（220 告警、355 拦截）/ 伏笔与 CP 窗口 / 状态冲突对（项目层可覆盖白名单键）；其中 `wordcount` 为组织级字数门禁，**项目层不可覆盖**；
 - `context.inject_mode`：`relevant`（默认，出场人物过滤）或 `full`（全量注入）；
@@ -852,3 +852,12 @@ CI 三个 job 失败根因定位与门禁收窄为可移植子集（C124-ITER，
 **本变更不接线，只改口径并把它变成可执行不变量**。第一性理由：①`arc_profile` 与 `economic_feedback` 的正式文件在所有正向基线项目均为 `formal=absent`，接线只能永久输出 `not_available`，是以新失败面换零信息量；②`sentence_rhythm_profile` 的「只诊断、不自动启用」是 C086 已冻结裁决，且其 `<55 句 insufficient` 门槛对单段样本恒不裁决；③`path_resolver` 是工具不是诊断，接入点应是 15 处裸 `urlopen` 与 11 处 criteria 绝对路径，改写会破坏 `criteria_hash` 与脚本 SHA256 冻结链，C103 已定「是否切换由主理人裁决」且至今未裁决。推翻任一条都须独立授权。
 
 **落地**：判据 `c125_diagnostic_wiring_criteria.json`（运行前冻结，`criteria_hash` `c4b7904f…`，文件 SHA256 `f8b60a63…`）；机器可读注册表 `output/gate_confirmation/c125_diagnostic_wiring_status.json` 逐模块记录 `wired_to_main_chain` / `production_callers` / `why_not_wired` / `preconditions_to_wire` / `honest_label`；新增守卫 `qa_c125.py` 15 测，核心不变量是**注册表的接线状态必须与代码真实接线状态一致**——将来若有人接线而未同步注册表与文档，或改了文档而未接线，两者任一都判失败。**不新增 config 键**（给无消费方的诊断加开关会立刻制造死参），demo 基线 9 发现 / 4 拦截 / rc=2 与报告文本、台账、门禁、账单零变化。详见 `FROZEN.md` 第一百二十六节。
+
+
+**三项收尾执行结果（C126 / C127 / C128-ITER，2026-12-05）**：用户指令「3选都做」，即清理 2 处死导入、补 M14 五关口表、哈希归一化与全链重冻，并同时追问 MoE 路由的边际能力与规则是否与当前版本相符。三项结果与一项否决如下。
+
+**C126-ITER 死导入清理**：删除 `c095_session_model.py` 与 `c096_sentence_force.py` 各自的 `import sentence_rhythm_profile as srp`（两处别名在全文范围内出现次数均为 1，即 import 语句本身，从未调用）。删除前核实三份判据（c095/c096/c097）内不含这两个脚本的 SHA256 常量，且 `session_precision.py` 的 `checker_sha256` 由 `_sha256_file()` 运行时计算，故不破坏冻结链。实测 `qa_c095 / qa_c096 / qa_c097 / qa_c123` 全部保持通过。`c087`—`c091` 的真实调用保留。判据 `c126_dead_import_cleanup_criteria.json`（`criteria_hash` `192ab7c0…`），守卫 `qa_c126.py` 10 测。
+
+**C127-ITER M14 五关口契约**：把散落在五个模块的隐式流程转成机器可读契约 `c127_five_gate_contract.json`（`criteria_hash` `eb61c00d…`）：G1 授权与批次对齐（`governance`）、G2 章卡定稿冻结（`brief_freeze`）、G3 生成前自检（`session_precision.run_preflight`）、G4 生成后质量门禁（`gate`/`experts`/`release_gate`/`report.exit_code`）、G5 执行闭环与人工复核（`route_exec_closure`/`draft_state`/`review_queue`）。`qa_c127.py` 11 测用 AST 断言每条 `module.function` 真实存在、且每个实现模块都在 `run_pipeline` 闭包内——杜绝「表上有、链上无」。**未实现项显式标注**：角色权限（RBAC）不实现，理由是门禁口径为本机单用户 CLI、无第二操作者与越权事故，引入权限矩阵零收益；契约内明令不得写成「M14 全部达成」。
+
+**C128-ITER 哈希口径裁决（否决字面意义的全链重冻）**：实测 63 项 CI 换行绑定断言中 **49 项（77.8%）属 C070—C097 已终止实验链**；重冻 20 个含字节哈希常量的历史判据（C125 前共 43 份）会使最多 **34 份报告**记录的 `criteria_hash` 脱钩，而这些报告只能靠重跑实验再生，且该链已被 C094 定调终止、C121 裁决不做绿。故「改常数」与「保留历史报告」不可同时成立——**全链重冻在现有纪律下逻辑上不可执行，不是工作量问题**。替代落地：新增只读工具 `eol_hash.py`（`sha256_raw` 历史口径 / `sha256_lf` 换行无关口径 / `frozen_match` 双口径比对并显式报告命中口径，绝不静默通过），并规定自 C128 起新判据冻结文本内容哈希一律用 `sha256_lf` 并显式声明 `eol_policy=lf_normalized`，历史资产不回改。`qa_c128.py` 14 测。**诚实边界**：本变更不减少任何一项 CI 跳过，宣称「哈希问题已解决」即属夸大。

@@ -58,6 +58,8 @@
 
 **后续更新注（C059）**：上表 E11 与「基线 5 个」为当前实况——`config.json:baseline_experts=[E1,E2,E4,E5,E11]`。原表 C007—C058 期间为 10 个专家、基线 4 个（E1/E2 规则层/E4/E5），E11 仅第 17 组路由；C059 依 C057/C058 原子禁令可证伪失败面证据升基线，不改历史实验结论。基线专家 5 个（E1/E2 规则层/E4/E5/E11）永不路由化；其余 6 个（E3/E6/E7/E8/E9/E10）仅在路由词命中时激活。
 
+**后续更新注（C100）**：上条「当前实况」自 C100 起失效，原文保留不回改。C100-ITER 依 30 个独立章（c087 玄幻正文第 31—60 章）实测每章产出 finding 的独立章数：E11 = **0/30**（唯一零贡献）、E2 = 2/30、E5 = 4/30、E1 = 10/30、E4 = 30/30（demo 台账与玄幻正文不匹配所致噪音，已在报告中标注不得当真实稳定贡献），样本达 `min_chapters_for_downgrade=30`，故按 C099 冻结判据把 E11 从 `baseline_experts` 移除降为按需路由：`[E1,E2,E4,E5,E11]` → `[E1,E2,E4,E5]`，保留其第 17 组场景路由规则（降级非删除）。demo 激活 7→6、发现仍 7 条、rc=2、`route_exec_closure` 闭环一致；`model_baseline` 检出 `changed=['baseline_experts']` 并更新 overall `a702b237…`。**当前唯一实况为 `config.json:baseline_experts=[E1,E2,E4,E5]`**，基线 4 个、路由专家 7 个（E3/E6/E7/E8/E9/E10/E11）。边界：E11 零贡献可能含 demo 空台账缺地点表因素，若配套台账复测有稳定贡献，可另起变更号恢复，不得据零贡献宣称 E11 无用。详见第一百零三节。
+
 **三层职责边界**（规则 / LLM / MoE）：
 
 | 层 | 职责 | 不得越界 |
@@ -2033,3 +2035,41 @@ python config_check.py --quiet                          # 配置键有效性（0
 **验证与边界**：`config_check.py --quiet` 报**配置键 160 个 / 已引用 160 / 疑似死参数 0**，本变更不新增任何 config 键（给无消费方的诊断加开关会立即制造死参，与「config 0 死参」硬约束直接冲突）；demo 基线 9 发现 / 4 拦截 / rc=2 与报告文本、台账、门禁、账单零变化；第一百零六、一百一十、一百一十二、八十九节原文保留不回改。**边界**：本变更不提升任何能力，只有消除一处夸大表述并新增一条同步性不变量；4 个模块在注册表中一律标 `wired_to_main_chain=false`，任何未来接线须同时满足「新变更号 + 用户显式授权 + 同步更新注册表 + 同步更新 README/FROZEN」四条，缺一即违规。「哈希归一化 + 全链重冻」结构性整改仍属后续独立变更号，本轮不触碰任何冻结常数。
 
 **真实 CI 结果（2026-12-05 16:53，commit `7239761`）**：`qa #12` run `47501235605` **结论 `success`**、`CodeQL Advanced #11` run `47501235693` **`success`**。CI 仍只验证可移植子集（engine_iter job 按 C124 允许清单跳过 70 项本机绑定断言），不得据此宣称引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。本变更本机权威回归 **487 passed / 0 failed / 0 skipped**（C124 的 472 + 本轮 15 项守卫），`config_check.py --quiet` 报 160 键 0 死参，demo 基线 9/4/rc=2 三不变。
+
+## 第一百二十七节：死导入清理、M14 五关口契约与哈希口径裁决（C126 / C127 / C128-ITER，2026-12-05）
+
+**依据**：用户原话「3选都做」，对应前一轮列出的三项收尾；同一消息追问「MoE路由模式的边际能力和路由规则符合目前版本吗」。
+
+### 127.1 C126-ITER：死导入清理
+
+**事实**：`sentence_rhythm_profile` 的导入方共 10 个，其中 `c095_session_model.py` 与 `c096_sentence_force.py` 仅 import 而从未调用（别名 `srp` 在全文范围内出现次数为 1，即 import 语句本身），属死导入。其余 8 个（`c087`—`c091`、`qa_c087`、`qa_c091`、`qa_sentence_rhythm_profile`）为真实调用。
+
+**证据链前置核验**：①三份判据 `c095_session_model_criteria.json`、`c096_sentence_force_criteria.json`、`c097_session_precision_criteria.json` 内均无这两个脚本文件的 SHA256 常量（只有报告哈希与判据哈希）；②`session_precision.py` 的 `checker_sha256` 由 `_sha256_file()` 运行时计算，非冻结常数。故删除 import 行不会破坏任何冻结值。
+
+**执行与验证**：删除上述两行；`qa_c095 / qa_c096 / qa_c097 / qa_c123` 全部保持通过（唯 `qa_c125` 的注册表同步断言按预期失败，因注册表尚未同步——这正是 C125 不变量的作用，随后已同步）。判据 `c126_dead_import_cleanup_criteria.json`（`criteria_hash` `192ab7c0b45c6f8467d1097c57ada64004a15a148a1a0de7be69eaede1e58ae9`），守卫 `qa_c126.py` 10 测。
+
+**边界**：不改任何判据/报告/断言；不删任何真实依赖；不把该模块接入主链（C125 裁决继续有效，由 `qa_c125` 第 5 测与 `qa_c126` 第 5 测双重守护）。
+
+### 127.2 C127-ITER：M14 五关口契约
+
+**问题**：M14 此前只有 `governance` 变更门禁 + `review_queue` 审批留痕，方案报告判为「部分：补关口清单」。若只写一份文档清单，等于又添一处口径夸大。
+
+**落地**：`c127_five_gate_contract.json`（`criteria_hash` `eb61c00d8ab846b4518ca7b01858f936fcd81745626de77da2b2df2c09ae0409`）把五关口写成可被 AST 校验的契约——G1 授权与批次对齐（`governance.check_hierarchy` / `check_batch`）、G2 章卡定稿冻结（`brief_freeze.freeze` / `check` / `correct`）、G3 生成前自检（`session_precision.run_preflight` / `verify_prerequisite`，主链调用点 `run_pipeline.py:488`）、G4 生成后质量门禁（`gate.Gate.route` / `experts.build_experts` / `release_gate.check` / `report.exit_code`）、G5 执行闭环与人工复核（`route_exec_closure.compare` / `draft_state.draft_chapters` / `review_queue.transition`）。
+
+**守卫**：`qa_c127.py` 11 测——每条 `module.function` 必须能被 AST 解析到真实定义（含 `Class.method` 形式）；每个实现模块必须位于 `run_pipeline` 直接+传递依赖闭包内，否则判「表上有、链上无」；G4 的调用位次须与 `gate.py` 的 `order`（preflight / gate.plan / context_pack / experts / guards / merge / review_queue / memory_sync / snapshot）一致；HOLD 草稿态物理隔离须真实存在于主链。
+
+**未实现项（显式标注，不得含糊）**：角色权限（RBAC）不实现。理由是门禁口径为本机单用户 CLI 章节级流水线，唯一操作者是作者本人，引入角色/权限矩阵没有消费方；若要多人协作，须先有真实第二操作者与越权事故再另起变更号。契约内明令「不得写成 M14 全部达成」。
+
+**边界**：零行为改动、零 config 键新增（关口表是契约文件不是运行期开关）、demo 9/4/rc=2 不变。
+
+### 127.3 C128-ITER：哈希口径裁决——否决字面意义的「全链重冻」
+
+**实测归属（可复算）**：C124 允许清单中 `eol_byte_repr` 共 **63** 项，其中 **49 项（77.8%）属 C070—C097 已终止实验链**，另 14 项分布在 `qa_uat_evidence_consistency`(4)、`qa_c123`(3)、`qa_mutation_probe`(3)、`qa_reliability_kill_drill`(2)、`qa_c114`(1)、`qa_c122`(1)。
+
+**不可执行的证明链**：①判据的 `criteria_hash` 是对其解析后 JSON 的哈希，改动任一 `file_sha256` 常量即改变 `criteria_hash`；②报告记录的 `criteria_hash` 是该报告所依据判据内容的密码学指纹（C123 结论），判据一变报告即失去可验证性；③报告只能靠重跑实验再生，而 49/63 属已终止链，C094 定调终止、C121 裁决不做绿；④重跑该链需模型推理数小时至数十小时，结论已被冻结判据判为 INEFFECTIVE/FAIL，无业务价值；⑤项目纪律明确规定历史报告与历史结论不得回改。故「重冻常数」与「保留历史报告」互斥——**全链重冻在现有纪律下逻辑上不可执行**。量化后果：C125 前的 43 份判据中 20 份含字节哈希常量，重冻将使最多 34 份记录 `criteria_hash` 的报告脱钩。
+
+**替代落地**：新增只读工具 `eol_hash.py`——`sha256_raw()` 历史口径（用于解释既有冻结值）、`sha256_lf()` 先把 CRLF/CR 归一为 LF 再求哈希、`frozen_match()` 对冻结值做双口径比对并**显式返回命中口径**（`raw_bytes` / `lf_normalized` / `none`）且同时输出两个哈希值，绝不用布尔静默通过；`audit()` 报告文件字节形态。带 `__main__`，可独立调用。
+
+**前瞻规则**：自 C128 起，任何新增判据或新工件若冻结「文本文件的内容哈希」，必须用 `sha256_lf` 口径并在判据中显式声明 `eol_policy=lf_normalized`；C127 及之前一律视为历史资产，不回改、不补声明。这是本轮唯一有正收益的动作用——历史债不可修，但可以不再新增同类债。
+
+**验证与边界**：`qa_c128.py` 14 测——合成 CRLF/LF 孪生样本上验证 `sha256_lf` 同值而 `sha256_raw` 不同、`frozen_match` 三种 `kind` 正确、输出必须含两个哈希值、49/63 与 20/34/43 全部可从允许清单与磁盘复算、工具具 CLI 形态。判据 `c128_eol_hash_policy_criteria.json`（`criteria_hash` `088cfdcbce5fc0d0a7d699c541150c79b92f28fbe8820863c7c1f7c93e1490f6`）。**诚实边界**：本变更**不减少任何一项 CI 跳过**；双口径比对不得用于门禁放行；宣称「哈希问题已解决」即属夸大。

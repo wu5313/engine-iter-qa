@@ -1,0 +1,62 @@
+{
+ "boundaries": {
+  "evidence_chain_verified": "删除前已核实三份判据（c095/c096/c097）内不含这两个脚本文件的 SHA256 常量；session_precision.py 的 checker_sha256 由 _sha256_file() 运行时计算，非冻结常数。实测 qa_c095 / qa_c096 / qa_c097 / qa_c123 / qa_c125 共 54 项中仅 qa_c125 的注册表同步断言失败（预期），终止链断言全部保持通过。",
+  "not_fixed_in_this_change": "不改任何判据、报告、断言与阈值；不清理 c087—c091 中对 sentence_rhythm_profile 的真实调用（那是有效调用）；不把该模块接入主链（C125 裁决不变）。",
+  "why_only_two_lines": "死导入是指「import 后从未调用」。c087—c093/c095/c096 中前五者对 srp 有真实调用，属有效依赖；只有 c095_session_model 与 c096_sentence_force 两处在全文范围内别名出现次数为 1（即 import 语句本身），故只删这两行。"
+ },
+ "change_id": "C126-ITER",
+ "criteria_hash": "192ab7c0b45c6f8467d1097c57ada64004a15a148a1a0de7be69eaede1e58ae9",
+ "criteria_id": "C126-ITER-dead-import-cleanup",
+ "hard_rules": {
+  "no_behavior_change": "只删除未被调用的 import 语句；demo 基线必须仍为 9 发现 / 4 拦截 / rc=2。",
+  "no_criteria_or_report_change": "不修改任何判据文件、不修改任何报告、不改任何断言与阈值。",
+  "no_main_chain_wiring": "本变更不把 sentence_rhythm_profile 接入主链；C125 的「不接线」裁决继续有效，qa_c125 第 5 测继续守护。",
+  "only_dead_imports_removed": "只允许删除实测别名出现次数为 1 的 import 行；不得借机改动任何调用逻辑或删除真实依赖。",
+  "registry_must_be_synced": "sentence_rhythm_profile 的调用关系变更后，C125 注册表必须同步更新，否则 qa_c125 第 4 测失败——本轮即由该不变量发现同步需求。"
+ },
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+ "locked_at": "2026-12-05T17:05:00+08:00",
+ "not_authorized": {
+  "add_main_chain_call_site": true,
+  "change_any_assertion_or_criteria": true,
+  "delete_real_dependency": true,
+  "modify_terminated_chain_reports": true
+ },
+ "pass_conditions": {
+  "config_dead_keys": 0,
+  "dead_importers_after": 0,
+  "demo_baseline": {
+   "blocked": 4,
+   "exit_code": 2,
+   "findings": 9
+  },
+  "local_authoritative_run": {
+   "failed": 0,
+   "skipped": 0
+  },
+  "terminated_chain_tests_still_green": [
+   "qa_c095.py",
+   "qa_c096.py",
+   "qa_c097.py",
+   "qa_c123.py"
+  ]
+ },
+ "removed_lines": [
+  {
+   "alias_occurrences_before": 1,
+   "file": "c095_session_model.py",
+   "line": "import sentence_rhythm_profile as srp"
+  },
+  {
+   "alias_occurrences_before": 1,
+   "file": "c096_sentence_force.py",
+   "line": "import sentence_rhythm_profile as srp"
+  }
+ ],
+ "schema_version": "1.0",
+ "status": "locked_before_running",
+ "target_module": "sentence_rhythm_profile",
+ "user_authorization": {
+  "basis": "用户原话「3选都做」，指执行前一轮列出的三项收尾：M14 五关口表、哈希归一化与全链重冻、清理 2 处死导入。本判据只覆盖第三项。"
+ }
+}
