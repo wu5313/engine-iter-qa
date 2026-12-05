@@ -1,0 +1,86 @@
+{
+  "change_id": "C120-ITER",
+  "date": "2026-12-05",
+  "criteria_file": "c120_uat5_cli_fault_criteria.json",
+  "criteria_hash": "fd6e7892062319ba9dc4763ee03aa3c0578385ef4d00e5ff620230df3d694eed",
+  "verdict": "C120_UAT5_CLI_SIGNOFF_COMPLETED",
+  "author_real_cli_run": {
+    "status": "completed_by_author",
+    "author_reported_exit": 2,
+    "date": "2026-12-05",
+    "run_dir": "C:/Users/wumeng/uat5_run/out",
+    "signoff_table": "uat/UAT_CLI_RUNBOOK.md section 4",
+    "signer": "吴猛",
+    "conclusion": "符合",
+    "checkbox_note": "3 rows checkbox flipped []->[x] by engineering as form markers due to editor limitation; explicitly logged as NOT author hand-filled; author intent rests on signature/date/exit/conclusion",
+    "engineering_objective_verification": {
+      "report": "report_C008.md: 结论=⚠ 检测不完整（1 个专家执行异常 / 激活分母 6，结论不可作为发布依据）",
+      "keywords_present": ["检测不完整", "结论不可作为发布依据", "专家执行异常", "激活分母"],
+      "forbidden_absent": ["✅ 通过", "暂缓发布"],
+      "audit": "uat5_fault_injection_C008.json: real_cli_process=true, injected_expert=E1, failed_experts=[E1]",
+      "closure": "route_exec_closure_C008.json: ok=false, missing=[E1], 执行异常=[E1]",
+      "matches_author_exit": true
+    },
+    "evidence_is_not_signature": true,
+    "engineering_did_not_run_for_author": true
+  },
+  "initial_exit_anomaly": {
+    "first_attempt_exit": 49,
+    "first_attempt_out_empty": true,
+    "cause": "命令未真正执行到流水线（占位符/路径问题）；49 非本流水线合法退出码（仅 0/1/2）",
+    "resolution": "runbook 步骤改为 Git Bash 可直接复制的真实路径版；本人重跑 exit=2",
+    "not_counted_as_uat_result": true
+  },
+  "user_decision": "如实接受 CI failure 与 C119 阻断态；推进 UAT-5 本人实跑 CLI 全链路；DEF-006 维持 pending",
+  "implementation": {
+    "flag": "--uat5-fault-expert EXPERT_CODE",
+    "default_off": true,
+    "injection_point": "run_pipeline._apply_uat5_fault() before _execute_active_experts()",
+    "real_cli_chain": "failed_experts -> route_exec_closure -> incomplete_detail -> exit=2",
+    "fail_closed": "注入目标不在激活集或注册表时 exit=1 并报错，不静默跳过",
+    "audit_artifact": "uat5_fault_injection_C008.json (real_cli_process=true, note_not_signature)",
+    "demo_active_experts": ["E1", "E2", "E4", "E5", "E3", "E7"],
+    "runbook": "uat/UAT_CLI_RUNBOOK.md"
+  },
+  "verification": {
+    "qa_file": "qa_c120_uat5_cli_fault.py",
+    "qa_tests": 10,
+    "qa_passed": 10,
+    "covers": [
+      "判据冻结与哈希",
+      "默认关闭零行为变化",
+      "非激活集/非注册表 fail-closed",
+      "真实子进程注入后 exit=2 与报告四项关键字",
+      "审计工件非签字且无作者姓名",
+      "不写正式台账"
+    ],
+    "config_check": "160 keys, 0 dead",
+    "compileall": "exit 0",
+    "demo_baseline": "4 passed"
+  },
+  "signature_boundary": {
+    "uat5_old_signoff_unchanged": true,
+    "old_path_A": "author reviewed qa_uat_proxy module-level injection; not real CLI",
+    "new_signoff_location": "uat/UAT_CLI_RUNBOOK.md section 4",
+    "new_signoff_filled": true,
+    "new_signoff_fields_filled_by_author": ["实跑日期 2026-12-05", "实测退出码 exit=2", "需求符合性结论 符合", "作者签字 吴猛"],
+    "checkboxes_flipped_by_engineering_form_marker": true,
+    "ai_did_not_run_uat_for_author": true,
+    "ai_did_not_fill_name_date_exit_conclusion": true
+  },
+  "acknowledged_blockers": {
+    "c119": "INPLACE_REFREEZE_CHAIN_BLOCKED (unchanged, not repaired by C120)",
+    "ci_run_id": "47481267774",
+    "ci_conclusion": "failure",
+    "defect_006": "pending_external_ci (not closed)",
+    "regression_baseline": "C119 既存 25 failed / 389 passed; C120 不扩大失败面"
+  },
+  "boundary": {
+    "engine_and_prod1_untouched": true,
+    "config_router_billing_gate_untouched": true,
+    "no_uat_signature_forged": true,
+    "no_ci_run_id_forged": true,
+    "no_model_call": true,
+    "no_formal_ledger_write": true
+  }
+}

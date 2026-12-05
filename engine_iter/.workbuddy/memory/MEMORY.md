@@ -41,6 +41,29 @@
 - 当前状态复评条目由本人签字后，只更新「待本人填写」之类的状态标记（C117），不改姓名/日期原文、不改历史结论、不把项目所有人签字写成独立第三方评审；签字前快照（C116 判据/索引）保留，整体门禁仍受 CI run_id 约束。
 - 历史验收报告中的遗留风险清单是时点快照（如 C101—C103 第五节）；后续复核只能追加章节（C118），不回改原文。闭环判定按当前可复算证据分 CLOSED/PARTIAL/OPEN，用户决策项与外部事实（真实端点、冻结链重冻、独立评审、CI run_id）不得代判或伪造。
 
+## Git/CI 外部事实与 UAT 主体性（C119 归档 / C120 后）
+
+- CI run_id 只认真实 API 结果：仓库根 `D:/MoE-AI`，remote `https://github.com/wu5313/engine-iter-qa.git`，commit `916e983` push 成功；真实 run `47481267774`（#1，push）结论 `failure`（非通过）。push 的是 C119 阻断态 HEAD，故 DEF-006 维持 `pending_external_ci` 不得关闭；不得以「已有 run_id」为由宣称 CI 通过。
+- C119 原地全量重冻 verdict `INPLACE_REFREEZE_CHAIN_BLOCKED` 保留不回改；确定性逆变换非字节级，且全盘无 C119 前 engine_iter 备份，不得声称已恢复到 421 passed。要求「用备份逐文件覆盖恢复」时须先确认备份真实存在，缺备份如实告知、不臆造。
+- UAT-5 补做本人实跑 CLI 全链路（C120）用默认关闭的 opt-in 开关 `--uat5-fault-expert CODE`，只在真实 CLI 进程注入单专家异常验证 `exit=2/检测不完整`；不改 UAT_PLAN 既有 A 路径签字原文、不倒签。新签字表 `uat/UAT_CLI_RUNBOOK.md` 第 4 节必须由作者本人填写姓名/日期/打勾/结论，AI 不代跑、不代填。
+- 新增 opt-in 诊断开关的纪律：默认关闭须做到零行为变化（同一对象/原 findings/退出码/报告/台账/门禁/账单不变）；显式启用须 fail-closed（目标不在激活集即 exit=1，不静默跳过）；审计工件标注 `note_not_signature`，与 UAT 签字分离。
+
+## C077 门禁测量缺陷纠正与参数对比实验纪律（C122 后，强制）
+
+- **不得把「某判据不可满足」的结论建立在错误执行的产物上。** 下结论前必须先验证测量方法是否真的施加了被比较的自变量。C077 的 `identical_rate_delta_min = 0.1` **不是死判据**：真因是 `c077_determinism_gate.py` 不管理 server 生命周期，`runtime_configs.old/new` 的 `server_args_locked` 只写入记录字段 `server_args_sha256`，实际请求全打同一个 8080 进程，故 old/new 必然同文本、delta 恒 0.0。这是测量无效，不是参数无效。（工程侧曾误判为死判据，已在 C122 中自我更正并留痕。）
+- **C122 实测**：真实启停两组 server（old PID 1956 `--jinja`；new PID 15476 `--jinja --no-cache-prompt --parallel 1 --seed 5000`），64 对：old `identical_rate=0.875`、new `1.0`、`delta=0.125 ≥ 0.1`，`api_error_rate=0`、`new_critical=0`，裁决 `PASS_CANDIDATE`。不一致 4/32 全落在 `lt_p25`（`target_chars=11`、`max_tokens=32`）桶。
+- **参数对比实验纪律**：凡"参数 A vs B"实验，必须真实切换被比较的参数并留证（启动命令、PID、就绪探测、终止方式、切换顺序，落 switch log）；只改记录字段不改实参的对比一律视为测量无效，其结论不得作为裁决依据。
+- **C122 不替代 C077 解锁下游**：C122 为独立变更号（`66a126b3…`），下游 12 判据硬编码 C077 的 `criteria_hash=0bec0a20…` 与 `report_sha256=facf2d35…`，故 25 failed 不自动转绿。解锁须新开变更号修复 C077 执行器重跑或同次冻结更新下游 prerequisite，且不得为做绿而改。
+- **判据冻结口径**：新变更号重设门槛时，若实测值满足旧门槛，必须在 QA 中用旧门槛逐项复算（`qa_c122.py` 第 6 测），以证明结论非放宽门槛所得；放宽项若在结果层面未被使用，须显式说明。
+
+## 报告同名覆盖与 prerequisite 校验对象（C123 后，强制）
+
+- **C119 犯过两个错，第二个更致命**：①原地重冻 36 判据不同步下游；②**复用同名 batch_id 重跑 C077，覆盖了原始报告** `ef373aa3…`（不可恢复）。全链仅此一处覆盖，C078—C094 产物完好。任何重跑**严禁复用历史 batch 名**，`--batch` 必须给新值。
+- **下游 `verify_prerequisite` 校验的是「上游报告内记录的 `criteria_hash`」，不是上游判据文件的 hash。** 因此 C119 把 `required_criteria_hash` 改成「新判据 hash」导致 12 项全部错配；反过来，**修正指针即可恢复自洽，无需重跑实验**。判断"要不要重跑"前先确认校验对象。
+- **时间台账可在 `D:/test` 找到**：方案报告 43 个版本快照（v3 12-04 09:17 → v123 12-05 14:15）按时间记录了各变更号当时的 `criteria_hash` 与文件字节 SHA256，可作为"原始状态"的校验基准；用字节 SHA256 在 `file-history` 精确匹配可判定哪些判据原件仍可恢复。
+- **C123 结果**：C077 真实切换重跑得 `PASS_CANDIDATE`（delta 0.125 ≥ 0.1，历史报告保留）；修正 11 份下游指针（`pass_conditions` 零改动）+ qa_c087 路径后缀匹配 → **25 failed/399 passed 变为 0 failed/454 passed**，skip 0，config 160 键零死参。
+- **报告 decision 是过去判据内容的密码学指纹**：任何判据内容变更都使报告与判据脱钩；只有「还原判据」或「重新生成报告」两条路，没有第三条。恢复判据原件只能解决判据侧，不能解决报告侧。
+
 ## 工程纪律（保持不变）
 
 - 零第三方依赖、Python 标准库可跑；`engine/` 与 `engine_PROD1_备份/` 为 PROD-1 冻结基线，所有迭代只在 `D:/MoE-AI/engine_iter`。

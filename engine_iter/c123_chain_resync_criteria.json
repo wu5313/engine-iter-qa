@@ -1,0 +1,123 @@
+{
+ "schema_version": "1.0",
+ "change_id": "C123-ITER",
+ "criteria_id": "C123-ITER-determinism-chain-resync",
+ "status": "locked_before_running",
+ "locked_at": "2026-12-05T14:31:38+08:00",
+ "batch_id": "20261205T144500",
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+ "purpose": "修复 C077 确定性门禁的执行层测量缺陷（真实切换 server 进程），以新批次重跑，并按拓扑序重跑 C078—C097 使整条证据链与各自判据重新自洽。",
+ "time_evidence_locked_before_running": {
+  "source": "D:/test 方案报告 43 个历史版本快照（v3 12-04 09:17 → v123 12-05 14:15）",
+  "finding_1_ledger_stale": "§17 记录的 C077 criteria_hash 自 v29(12-04 19:33) 至 v123(12-05 14:15) 恒为 0dce2777ad4d2810…，从未随 C119 重冻更新，证明原地重冻未同步台账。",
+  "finding_2_report_overwritten": "C077 报告 mtime=2026-12-05T11:01:23 而 batch 仍为 20261204T191559；§17 记录原报告 SHA256=ef373aa3afde0ea2…。C119 以同名 batch 重跑，覆盖了原始报告，该文件永久不可恢复。这是全链唯一的同名覆盖事件。",
+  "finding_3_others_intact": "C076/C078/C079/C080/C082/C083/C092/C093/C094 产物 mtime 全部为 12-04 且 batch 与 mtime 自洽，未被覆盖。",
+  "finding_4_byte_originals": "以 §16—§37 记录的判据文件字节 SHA256 在 file-history 全库匹配，精确命中 5 份原件：C076 979b41d5…、C077 165e4f4e…、C078 7c28a218…、C079 8a34c6a2…、C080 68c5dfea…；C092 d2475a5a…、C093 de5ff7a4… 零命中。",
+  "structural_constraint": "报告内的 criteria_hash 是其生成时判据内容的密码学指纹，且 C077 报告含 finished_at 时间戳：重跑必然改变报告 SHA256，故 C077 一变必须重跑 C078，逐级传导至 C097。恢复判据原件只能解决判据侧，不能解决报告侧，因此整链重跑是唯一自洽解。"
+ },
+ "hard_rules": {
+  "new_batch_only": "所有重跑一律使用新 batch，严禁复用历史 batch 名；C119 正是以同名 batch 覆盖了 C077 原始报告。",
+  "no_historical_overwrite": "历史 batch 的 report/rows/manifest 不得被覆盖、删除或改写。",
+  "pass_conditions_frozen": "12 个判据的 pass_conditions（命中率、误差比、new_critical、完成率、错误率等业务门槛）一律零改动。",
+  "prerequisite_pointer_update": "仅更新证据指针：report_path/report_sha256 指向实际上游产物，required_criteria_hash 指向上游判据当前 hash，required_decision 指向上游报告实际结论。",
+  "honest_conflict": "重跑结论与历史不同时如实登记（历史结论 → 重跑结论），历史报告文件零改动，不回改上游结论。"
+ },
+ "not_authorized": {
+  "relax_pass_conditions": true,
+  "rewrite_historical_reports": true,
+  "reuse_historical_batch_name": true,
+  "delete_or_skip_tests": true,
+  "claim_green_without_rerun": true,
+  "change_main_chain_gate_or_billing": true
+ },
+ "target_chain": [
+  {
+   "seq": 1,
+   "change": "C077-ITER",
+   "script": "c077_determinism_gate.py",
+   "stage": "full",
+   "needs_model": true
+  },
+  {
+   "seq": 2,
+   "change": "C078-ITER",
+   "script": "c078_prompt_ab.py",
+   "needs_model": true
+  },
+  {
+   "seq": 3,
+   "change": "C079-ITER",
+   "script": "c079_bias_ab.py",
+   "needs_model": true
+  },
+  {
+   "seq": 4,
+   "change": "C080-ITER",
+   "script": "c080_critical_scope.py",
+   "needs_model": false
+  },
+  {
+   "seq": 5,
+   "change": "C082-ITER",
+   "script": "c082_paragraph_bias_ab.py",
+   "needs_model": true
+  },
+  {
+   "seq": 6,
+   "change": "C083-ITER",
+   "script": "c083_nanbeige42_3b.py",
+   "needs_model": true
+  },
+  {
+   "seq": 7,
+   "change": "C092-ITER",
+   "script": "c092_human_corpus_ab.py",
+   "needs_model": true
+  },
+  {
+   "seq": 8,
+   "change": "C093-ITER",
+   "script": "c093_profile_schema_fix.py",
+   "needs_model": true
+  },
+  {
+   "seq": 9,
+   "change": "C094-ITER",
+   "script": "c094_anchor_prompt.py",
+   "needs_model": true
+  },
+  {
+   "seq": 10,
+   "change": "C095-ITER",
+   "script": "c095_session_model.py",
+   "needs_model": false
+  },
+  {
+   "seq": 11,
+   "change": "C096-ITER",
+   "script": "c096_sentence_force.py",
+   "needs_model": false
+  },
+  {
+   "seq": 12,
+   "change": "C097-ITER",
+   "script": "session_precision.py",
+   "needs_model": false
+  }
+ ],
+ "stop_conditions": {
+  "on_preflight_fail": "该环节 preflight 未过即停，如实记录，不跳过继续。",
+  "on_c077_not_pass": "C077 若未达 PASS_CANDIDATE，整链停止（下游 prerequisite 依赖该结论），如实记录，不得放宽 delta 门槛。",
+  "on_partial_completion": "未跑完的部分逐项标注 pending_rerun，不得宣称整链已恢复。"
+ },
+ "boundaries": {
+  "no_gate_change": true,
+  "no_billing_change": true,
+  "no_main_chain_change": true,
+  "no_prompt_or_bias_change": true,
+  "no_training_or_finetune": true,
+  "historical_reports_immutable": true,
+  "defect_006_remains_pending_external_ci": true
+ },
+ "criteria_hash": "64684f026da57f4977836c2d67717d1cfc22d6e52b3e2b55aba8cb127f7cd92c"
+}

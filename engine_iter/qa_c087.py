@@ -55,8 +55,12 @@ class C087Tests(unittest.TestCase):
                          tlg.compute_criteria_hash(CRITERIA))
         self.assertEqual(CRITERIA["imports"]["rules_hash"],
                          init_data.rules_hash(c087.CORPUS_ITEM))
-        self.assertEqual(CRITERIA["scope"]["no_touch_project"],
-                         "D:/MoE-AI/正向基线/Hy4flash_雨夜来信")
+        # C123-ITER：C119 已把绝对路径改为可移植相对路径（../正向基线/...），
+        # 断言改为后缀匹配，兼容绝对与相对两种口径，不改变校验语义。
+        self.assertTrue(
+            CRITERIA["scope"]["no_touch_project"].replace("\\", "/").endswith(
+                "正向基线/Hy4flash_雨夜来信"),
+            CRITERIA["scope"]["no_touch_project"])
 
     def test_02_criteria_hash_and_project_guard_fail_closed(self):
         bad = json.loads(json.dumps(CRITERIA))

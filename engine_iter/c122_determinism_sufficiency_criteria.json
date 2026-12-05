@@ -1,0 +1,344 @@
+{
+ "schema_version": "1.0",
+ "change_id": "C122-ITER",
+ "criteria_id": "C122-ITER-determinism-sufficiency",
+ "status": "locked_before_running",
+ "locked_at": "2026-12-05T14:10:25+08:00",
+ "batch_id": "20261205T141200",
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+ "purpose": "在真实切换 llama.cpp server 参数的条件下，判定 NEW 参数是否达到绝对确定性且不劣于 OLD；替代 C077 中数学不可满足的 identical_rate_delta_min=0.1。C077 判据原文与历史报告零改动。",
+ "scope": {
+  "measurement_only": true,
+  "runtime_args_only": true,
+  "prompt_change": false,
+  "bias_change": false,
+  "main_chain_integration": false,
+  "gate_change": false,
+  "billing_change": false,
+  "training_or_finetune": false,
+  "supersedes_measurement_gap": "C077 的 c077_determinism_gate.py 不管理 server 生命周期：old/new 两组 server_args 只体现在记录字段 server_args_sha256 上，实际请求均发往同一个已运行的 8080 进程。因此 old/new 逐字一致是必然结果，delta 恒为 0.0，该实验在执行层无法区分两组参数。C122 必须真实切换 server 进程。",
+  "not_adoption": "PASS_CANDIDATE only authorizes the next prompt/bias A/B; it does not authorize production adoption"
+ },
+ "c077_dead_criterion_analysis": {
+  "original_condition": "identical_rate_delta_min = 0.1",
+  "formula": "identical_rate_delta = new_identical_rate - old_identical_rate",
+  "observed": {
+   "old_identical_rate": 1.0,
+   "new_identical_rate": 1.0,
+   "delta": 0.0
+  },
+  "mathematical_proof": "delta >= 0.1 要求 old_identical_rate <= new_identical_rate - 0.1 <= 0.9。OLD 参数（--jinja，无 --seed / --no-cache-prompt）在 temperature=0.0 贪心解码下本身已 100% 逐字复现，old_identical_rate=1.0 为饱和值，delta 上限恒为 0.0。该门槛在 OLD 饱和时不可满足，非采样运气问题。",
+  "would_require": "64 样本中至少 7 个样本两遍不一致（63/64=0.984 仍不足），而 OLD 实测 64/64 全一致。",
+  "root_cause_superseded_by": "真实不确定性来源不是 server_args，而是 C076 的 logit_bias 调度（C076 记录同提示同种子 59.38% 逐字复现）；C122 只对 server_args 层做确定性与不劣化判定，不对 bias 层作任何结论。"
+ },
+ "measurement_integrity": {
+  "server_must_be_restarted": true,
+  "groups": {
+   "old": "以 runtime_configs.old.server_args_locked 独立启动一个 server 进程，完成两遍 A/A 后终止",
+   "new": "以 runtime_configs.new.server_args_locked 独立启动另一 server 进程，完成两遍 A/A 后终止"
+  },
+  "preflight_generated_on_first_started_server": true,
+  "evidence_required": [
+   "每组 server 启动命令行",
+   "进程 PID",
+   "就绪探测结果",
+   "终止方式",
+   "切换顺序"
+  ]
+ },
+ "prerequisite": {
+  "report_path": "output/c076_minicpm5_bias_ab/c076_report_20261205T105629.json",
+  "report_sha256": "66dd8b7cc5f20bafe6384666ddf60bc03f78f50057819ef6d338a4cf8d2934b5",
+  "required_criteria_id": "C076-ITER-minicpm5-bias-ab",
+  "required_criteria_hash": "31eec36e44861fb27944af80b12cc4886961f4013c70448d4f6662ca304b1a1a",
+  "required_decision": "ERROR",
+  "required_bias_schedule_sha256": "cbd46ae529a0fcb86e089ad43bf3e02c073c34da856bf5c1f722f54efbae7f47",
+  "required_api_error_rate_min": 0.0,
+  "on_failure": "fail_closed_before_generation",
+  "note": "复用磁盘上已存在的 C076 报告（decision=ERROR，属静态 bias 路线已失败的事实），不重跑 C076；此举避免生成带新 finished_at 的报告从而改动 prerequisite hash。"
+ },
+ "inputs": {
+  "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+  "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
+  "profile_required_fields": [
+   "sentence_chars.p25",
+   "sentence_chars.p50",
+   "sentence_chars.p75"
+  ],
+  "card_min_files": 8,
+  "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一句话。\n章卡：\n{brief}\n本句目标：约{target_chars}字（中文字符）。只输出一句中文正文，不要标题、编号、解释、引号包裹或元数据；句子应在自然语义处结束。",
+  "buckets": [
+   {
+    "name": "lt_p25",
+    "source": "p25",
+    "factor": 0.8
+   },
+   {
+    "name": "at_p25",
+    "source": "p25",
+    "factor": 1.0
+   },
+   {
+    "name": "at_p50",
+    "source": "p50",
+    "factor": 1.0
+   },
+   {
+    "name": "at_p75",
+    "source": "p75",
+    "factor": 1.0
+   }
+  ]
+ },
+ "runtime": {
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+  "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+  "health_endpoint": "http://127.0.0.1:8080/health",
+  "model": "MiniCPM5-1B",
+  "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "model_expected_size": 688065920,
+  "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "server_args_locked": [
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8080",
+   "-c",
+   "8192",
+   "-ngl",
+   "0",
+   "--jinja",
+   "--no-cache-prompt",
+   "--parallel",
+   "1",
+   "--seed",
+   "5000"
+  ],
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "seed_rule": "5000 + sample_index",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens_rule": "ceil(target_chars * 1.6), clamped to [32, 160]",
+  "stop": [
+   "\n"
+  ],
+  "logit_bias": {},
+  "timeout_sec": 300,
+  "retries": 3
+ },
+ "runtime_configs": {
+  "old": {
+   "label": "C076 frozen server args",
+   "server_args_locked": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-c",
+    "8192",
+    "-ngl",
+    "0",
+    "--jinja"
+   ]
+  },
+  "new": {
+   "label": "deterministic candidate",
+   "server_args_locked": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-c",
+    "8192",
+    "-ngl",
+    "0",
+    "--jinja",
+    "--no-cache-prompt",
+    "--parallel",
+    "1",
+    "--seed",
+    "5000"
+   ]
+  }
+ },
+ "token_resolution": {
+  "eos_candidates": [
+   "<|end_of_text|>",
+   "<|endoftext|>",
+   "<|im_end|>",
+   "</s>",
+   "<｜end▁of▁sentence｜>"
+  ],
+  "punctuation_candidates": [
+   "。",
+   "！",
+   "？",
+   "；",
+   "…",
+   "\n"
+  ],
+  "tokenize_request_keys": [
+   "content"
+  ],
+  "tokenize_request_extra": {
+   "parse_special": true,
+   "add_special": false,
+   "with_pieces": false
+  },
+  "detokenize_request_extra": {},
+  "detokenize_response_keys": [
+   "content",
+   "text"
+  ],
+  "require_single_token": true,
+  "require_detokenize_roundtrip": true,
+  "min_punctuation_ids": 2,
+  "on_failure": "fail_closed"
+ },
+ "preflight_contract": {
+  "file": "output/c122_determinism_sufficiency/c122_preflight.json",
+  "status_pass": "PASS",
+  "required_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "status",
+   "reason",
+   "server_binary_sha256",
+   "model_sha256",
+   "model_size",
+   "token_ids_sha256",
+   "resolved",
+   "checked_at"
+  ],
+  "on_missing_or_mismatch": "fail_closed_before_generation"
+ },
+ "measurement": {
+  "text_scope": "full_response",
+  "count_mode": "char_after_punct_strip",
+  "comparison_key": "text",
+  "passes": 2,
+  "identical_rule": "same sample_index, same bucket, same target_chars, same seed, both rows non-error, and text equal",
+  "secondary": [
+   "identical_text_sha256_rate",
+   "mean_abs_chars_delta",
+   "eval_count_delta"
+  ],
+  "critical_check": {
+   "module": "release_gate.check",
+   "profile_source": "inputs.profile_path copied into a temporary ledger directory",
+   "evidence_only": true
+  }
+ },
+ "pass_conditions": {
+  "min_pairs": 30,
+  "completion_rate": 1.0,
+  "api_error_rate_max": 0.0,
+  "artifact_completeness": 1.0,
+  "reasoning_nonempty_rate_max": 0.0,
+  "new_identical_rate_min": 0.95,
+  "identical_rate_delta_min": 0.0,
+  "new_critical_max": 0,
+  "delta_criterion_change_reason": "原 C077 要求 delta>=0.1；OLD 饱和 1.0 时 delta 上限恒 0.0，数学不可满足。C122 改为 delta>=0.0 的『NEW 不劣于 OLD』约束，绝对确定性由 new_identical_rate_min=0.95 承担，不放宽任何安全门槛（api_error_rate_max / new_critical_max 保持不变）。",
+  "not_adoption": "PASS_CANDIDATE only authorizes the next prompt/bias A/B under a new change number"
+ },
+ "interpretation_contract": {
+  "if_delta_equals_zero": "表示两套 server 参数在 temperature=0.0 下同等确定，参数未带来增量；不得据此宣称参数有效，也不得据此宣称参数无效。",
+  "if_new_identical_rate_below_095": "表示 NEW 参数本身不确定，判定 INEFFECTIVE，如实记录。",
+  "if_api_error_rate_above_zero": "判定 ERROR，结论为环境不稳定、确定性无法验证；不得放宽门槛。",
+  "if_old_above_new": "delta<0 未达门槛，判定 INEFFECTIVE，如实记录。",
+  "does_not_conclude": "不对 bias 层、prompt 层、token 级解码控制作任何结论；不对已终止的 C076—C094 路线作任何复活。"
+ },
+ "decision_labels": [
+  "PASS_CANDIDATE",
+  "INEFFECTIVE",
+  "INSUFFICIENT",
+  "NOT_RUN",
+  "ERROR"
+ ],
+ "artifact_contract": {
+  "dir": "output/c122_determinism_sufficiency",
+  "manifest": "c122_manifest_<batch>.json",
+  "old_pass1": "c122_old_pass1_<batch>.jsonl",
+  "old_pass2": "c122_old_pass2_<batch>.jsonl",
+  "new_pass1": "c122_new_pass1_<batch>.jsonl",
+  "new_pass2": "c122_new_pass2_<batch>.jsonl",
+  "report": "c122_report_<batch>.json",
+  "server_switch_log": "c122_server_switch_<batch>.json",
+  "required_manifest_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "batch_id",
+   "status",
+   "locked_at",
+   "endpoint",
+   "model",
+   "profile_sha256",
+   "cards_sha256",
+   "token_ids_sha256",
+   "server_sha256",
+   "model_sha256",
+   "preflight_sha256",
+   "prerequisite_report_sha256",
+   "chat_template_kwargs_sha256",
+   "sample_count",
+   "server_args_sha256",
+   "artifacts",
+   "reason"
+  ],
+  "required_row_fields": [
+   "sample_index",
+   "bucket",
+   "target_chars",
+   "prompt_sha256",
+   "seed",
+   "pass_index",
+   "config",
+   "server_args_sha256",
+   "text",
+   "text_sha256",
+   "reasoning",
+   "reasoning_sha256",
+   "measured_chars",
+   "eval_count",
+   "prompt_eval_count",
+   "elapsed_sec",
+   "critical",
+   "error",
+   "response_sha256"
+  ],
+  "required_report_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "decision",
+   "batch_id",
+   "sample_count",
+   "completion_rate",
+   "api_error_rate",
+   "artifact_completeness",
+   "reasoning_nonempty_rate",
+   "old_identical_rate",
+   "new_identical_rate",
+   "identical_rate_delta",
+   "old_identical_text_sha256_rate",
+   "new_identical_text_sha256_rate",
+   "old_mean_abs_chars_delta",
+   "new_mean_abs_chars_delta",
+   "old_eval_count_delta",
+   "new_eval_count_delta",
+   "new_critical",
+   "server_args_sha256",
+   "pass_conditions",
+   "reason"
+  ],
+  "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report"
+ },
+ "criteria_hash": "66a126b3930eb3b79619a63c4369386326a30bf82c078de1f4395b730f806c22"
+}

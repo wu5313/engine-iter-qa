@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C122-ITER-determinism-sufficiency",
+  "criteria_hash": "66a126b3930eb3b79619a63c4369386326a30bf82c078de1f4395b730f806c22",
+  "decision": "PASS_CANDIDATE",
+  "batch_id": "20261205T141200",
+  "sample_count": 64,
+  "completion_rate": 1.0,
+  "api_error_rate": 0.0,
+  "artifact_completeness": 1.0,
+  "reasoning_nonempty_rate": 0.0,
+  "old_identical_rate": 0.875,
+  "new_identical_rate": 1.0,
+  "identical_rate_delta": 0.125,
+  "old_identical_text_sha256_rate": 0.875,
+  "new_identical_text_sha256_rate": 1.0,
+  "old_mean_abs_chars_delta": 0.41,
+  "new_mean_abs_chars_delta": 0.0,
+  "old_eval_count_delta": 0.44,
+  "new_eval_count_delta": 0.0,
+  "new_critical": 0,
+  "server_args_sha256": {
+    "old": "ca0a6afa32be2765a9c75caac92e033999519f6b1ebe84e7745419329ef6c1f7",
+    "new": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545"
+  },
+  "pass_conditions": {
+    "min_pairs": 30,
+    "completion_rate": 1.0,
+    "api_error_rate_max": 0.0,
+    "artifact_completeness": 1.0,
+    "reasoning_nonempty_rate_max": 0.0,
+    "new_identical_rate_min": 0.95,
+    "identical_rate_delta_min": 0.0,
+    "new_critical_max": 0,
+    "delta_criterion_change_reason": "原 C077 要求 delta>=0.1；OLD 饱和 1.0 时 delta 上限恒 0.0，数学不可满足。C122 改为 delta>=0.0 的『NEW 不劣于 OLD』约束，绝对确定性由 new_identical_rate_min=0.95 承担，不放宽任何安全门槛（api_error_rate_max / new_critical_max 保持不变）。",
+    "not_adoption": "PASS_CANDIDATE only authorizes the next prompt/bias A/B under a new change number"
+  },
+  "reason": "确定性门禁全部满足",
+  "finished_at": "2026-12-05T14:13:11+08:00"
+}

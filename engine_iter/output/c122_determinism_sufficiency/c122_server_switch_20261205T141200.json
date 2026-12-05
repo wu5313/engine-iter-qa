@@ -1,0 +1,83 @@
+{
+  "change_id": "C122-ITER",
+  "criteria_id": "C122-ITER-determinism-sufficiency",
+  "criteria_hash": "66a126b3930eb3b79619a63c4369386326a30bf82c078de1f4395b730f806c22",
+  "batch_id": "20261205T141200",
+  "measurement_integrity": {
+    "server_must_be_restarted": true,
+    "groups": {
+      "old": "以 runtime_configs.old.server_args_locked 独立启动一个 server 进程，完成两遍 A/A 后终止",
+      "new": "以 runtime_configs.new.server_args_locked 独立启动另一 server 进程，完成两遍 A/A 后终止"
+    },
+    "preflight_generated_on_first_started_server": true,
+    "evidence_required": [
+      "每组 server 启动命令行",
+      "进程 PID",
+      "就绪探测结果",
+      "终止方式",
+      "切换顺序"
+    ]
+  },
+  "order": [
+    "old_pass1",
+    "old_pass2",
+    "new_pass1",
+    "new_pass2"
+  ],
+  "sessions": [
+    {
+      "config": "old",
+      "label": "C076 frozen server args",
+      "server_args_locked": [
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-ngl",
+        "0",
+        "--jinja"
+      ],
+      "command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja",
+      "pid": 1956,
+      "started_at": "2026-12-05T14:11:07+08:00",
+      "ready": true,
+      "ready_detail": "ready in 1.6s",
+      "log_path": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_server_old.log",
+      "terminated_by": "terminate() old_done",
+      "returncode": 1
+    },
+    {
+      "config": "new",
+      "label": "deterministic candidate",
+      "server_args_locked": [
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-ngl",
+        "0",
+        "--jinja",
+        "--no-cache-prompt",
+        "--parallel",
+        "1",
+        "--seed",
+        "5000"
+      ],
+      "command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja --no-cache-prompt --parallel 1 --seed 5000",
+      "pid": 15476,
+      "started_at": "2026-12-05T14:11:52+08:00",
+      "ready": true,
+      "ready_detail": "ready in 1.6s",
+      "log_path": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_server_new.log",
+      "terminated_by": "terminate() new_done",
+      "returncode": 1
+    }
+  ],
+  "started_at": "2026-12-05T14:11:06+08:00",
+  "note": "C122 真实切换 server 进程；C077 未切换，故 delta 恒 0.0",
+  "finished_at": "2026-12-05T14:13:11+08:00"
+}

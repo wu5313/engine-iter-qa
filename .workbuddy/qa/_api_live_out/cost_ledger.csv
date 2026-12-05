@@ -210,3 +210,5 @@ chapter_no,module,chars_in,chars_out,model,prompt_tokens,completion_tokens,total
 8,api.chat,0,0,mock-model,0,0,0,0.0,0.0,usage_not_reported,api_usage,2026-12-04T13:51:49
 8,api.chat,0,0,mock-model,0,0,0,0.0,0.0,usage_not_reported,api_usage,2026-12-04T13:55:31
 8,api.chat,0,0,mock-model,0,0,0,0.0,0.0,usage_not_reported,api_usage,2026-12-04T13:55:31
+8,api.chat,0,0,mock-model,0,0,0,0.0,0.0,usage_not_reported,api_usage,2026-12-05T13:01:13
+8,api.chat,0,0,mock-model,0,0,0,0.0,0.0,usage_not_reported,api_usage,2026-12-05T13:01:14

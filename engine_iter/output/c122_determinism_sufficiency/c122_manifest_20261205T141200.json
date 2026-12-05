@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C122-ITER-determinism-sufficiency",
+  "criteria_hash": "66a126b3930eb3b79619a63c4369386326a30bf82c078de1f4395b730f806c22",
+  "batch_id": "20261205T141200",
+  "status": "PASS_CANDIDATE",
+  "locked_at": "2026-12-05T14:10:25+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "MiniCPM5-1B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "2666b3f8d410e79f76432b87645802cf81512ed863f53a5a6b1c6c4ed733ffe8",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "preflight_sha256": "c9299c9ae8668a3fc5df3d3d03b01ac0224d781715b58b8c0a2c6643b6adfd96",
+  "prerequisite_report_sha256": "66dd8b7cc5f20bafe6384666ddf60bc03f78f50057819ef6d338a4cf8d2934b5",
+  "chat_template_kwargs_sha256": "0c3212f8dd8b4f87b1f5f66bcd84f146b3a4e156fd4a68e7b0f9aa6a212ee543",
+  "sample_count": 64,
+  "server_args_sha256": {
+    "old": "ca0a6afa32be2765a9c75caac92e033999519f6b1ebe84e7745419329ef6c1f7",
+    "new": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545"
+  },
+  "artifacts": {
+    "old_pass1": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_old_pass1_20261205T141200.jsonl",
+    "old_pass2": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_old_pass2_20261205T141200.jsonl",
+    "new_pass1": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_new_pass1_20261205T141200.jsonl",
+    "new_pass2": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_new_pass2_20261205T141200.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_report_20261205T141200.json",
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/c122_determinism_sufficiency\\c122_manifest_20261205T141200.json"
+  },
+  "reason": "确定性门禁全部满足",
+  "finished_at": "2026-12-05T14:13:11+08:00"
+}

@@ -151,6 +151,42 @@ def _atomic_write_json(fp, obj):
         fp, json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
 
+class UAT5FaultInjectionError(Exception):
+    """C120：UAT-5 真实 CLI 故障注入参数错误（非引擎异常，须 fail-closed）。"""
+
+
+def _apply_uat5_fault(active, experts, fault_code):
+    """C120-ITER：UAT-5 本人实跑 CLI 全链路的显式故障注入开关。
+
+    默认（fault_code=None）时零行为变化。提供时仅让激活集中的指定专家 run()
+    抛出可识别异常，从而走真实 failed_experts→route_exec_closure→incomplete→exit=2
+    链路。注入仅限本次进程、不改变规则/阈值/路由/账单/正式台账。
+    fail-closed：目标专家不在激活集或注册表缺失时显式报错，不得静默跳过。
+    """
+    if fault_code is None:
+        return experts
+    if fault_code not in active:
+        raise UAT5FaultInjectionError(
+            "UAT-5 注入目标 %s 不在本次激活集 %s；注入无效，拒绝静默跳过"
+            % (fault_code, sorted(active)))
+    if fault_code not in experts:
+        raise UAT5FaultInjectionError(
+            "UAT-5 注入目标 %s 不在专家注册表；拒绝用虚构专家注入" % fault_code)
+
+    class _Faulty(object):
+        def __init__(self, inner, code):
+            self._inner = inner
+            self._code = code
+
+        def run(self, ctx):
+            raise RuntimeError(
+                "UAT-5 CLI 故障注入：专家 %s 模拟执行异常（C120 opt-in）" % self._code)
+
+    patched = dict(experts)
+    patched[fault_code] = _Faulty(experts[fault_code], fault_code)
+    return patched
+
+
 def _execute_active_experts(active, experts, ctx, routed, hit_baseline):
     """C101-ITER / P0-1：专家执行的独立回执，成功/失败必须分开记账。
 
@@ -574,6 +610,10 @@ def main():
                     help="C097 显式会话精度工具：只读回放已固化两句样本，产出 "
                          "session_precision_C*.json；默认关闭，样本须与判据锁定哈希一致，"
                          "不调用模型、不回写原稿、不改门禁")
+    ap.add_argument("--uat5-fault-expert", default=None, metavar="EXPERT_CODE",
+                    help="C120 UAT-5 显式故障注入：仅本人实跑验收时使用。使指定专家在"
+                         "真实 CLI 进程内抛出执行异常，验证『检测不完整』判据（exit=2）；"
+                         "默认关闭，不改规则/路由/门禁/账单，不替代本人签字")
     args = ap.parse_args()
     if args.length_budget is not None and args.length_budget <= 0:
         print("错误：--length-budget 必须是正整数目标字符数，实际 %s" % args.length_budget)
@@ -764,12 +804,27 @@ def main():
            "scenes_doc": scenes_doc, "transition_findings": transition_findings,
            "transition_findings_in_report": transition_in_report}
     findings = list(upstream_findings)
+    # C120-ITER / UAT-5：默认关闭；仅本人实跑时按显式开关注入单专家异常。
+    # 目标不在激活集时 fail-closed（非 0、非静默通过），由 argparse 层错误提示。
+    try:
+        experts = _apply_uat5_fault(active, experts, args.uat5_fault_expert)
+    except UAT5FaultInjectionError as ex:
+        print("错误：%s" % ex, file=sys.stderr)
+        sys.exit(1)
     # C101-ITER / P0-1：executed/failed 来自专家执行独立回执，不再提前记账。
     expert_findings, executed_experts, failed_experts = _execute_active_experts(
         active, experts, ctx, routed, hit_baseline)
     findings += expert_findings
     print("[专家] 激活 %d 个，成功 %d 个，失败 %d 个，产生发现 %d 条" % (
         len(active), len(executed_experts), len(failed_experts), len(findings)))
+    # C120-ITER：仅显式注入时写审计工件，证明真实 CLI 进程内注入且非签字。
+    if args.uat5_fault_expert is not None:
+        _atomic_write_json(
+            os.path.join(out_dir, "uat5_fault_injection_C%03d.json" % args.chapter_no),
+            {"change_id": "C120-ITER", "injected_expert": args.uat5_fault_expert,
+             "active_experts": list(active), "failed_experts": list(failed_experts),
+             "real_cli_process": True, "trace_id": _trace.current_trace(),
+             "note_not_signature": "客观工艺证据；UAT 符合性须作者本人在 uat/UAT_CLI_RUNBOOK.md 签字"})
 
     # C098 ④ / C101-ITER P0-1：路由激活→执行闭环差集。声明激活但未成功执行
     # （注册表缺失或 run() 抛异常）都是 MoE 静默失效，必须 critical 拦截。

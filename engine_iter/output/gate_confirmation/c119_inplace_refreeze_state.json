@@ -50,13 +50,35 @@
     "staged_files": 3258,
     "staged_mb": 22.7,
     "large_assets_excluded": true,
-    "not_committed_or_pushed": true,
-    "reason": "缺 Git remote URL，且 C119 回滚未恢复到可信全绿状态"
+    "not_committed_or_pushed": false,
+    "root_commit": "916e98349d3d15141e9c9a47730ee2613aded60b",
+    "remote_url": "https://github.com/wu5313/engine-iter-qa.git",
+    "pushed_branch": "master",
+    "push_result": "success: [new branch] master -> master",
+    "note": "push 的是 C119 阻断态 HEAD（本地 25 failed / 389 passed），非 C118 全绿态；CI 因此 failure，未伪造通过"
+  },
+  "ci_real_run": {
+    "run_id": "47481267774",
+    "run_number": 1,
+    "event": "push",
+    "head_sha": "916e98349d3d15141e9c9a47730ee2613aded60b",
+    "html_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47481267774",
+    "created_at": "2026-12-05T04:56:53Z",
+    "completed_at": "2026-12-05T04:58:06Z",
+    "conclusion": "failure",
+    "jobs": [
+      {"name": "engine_iter QA (C102-ITER)", "conclusion": "failure", "failed_step": "pytest qa_*.py", "root_cause": "本地复现 25 failed / 389 passed，均为 C119 链式 criteria_hash 漂移"},
+      {"name": "smoke", "conclusion": "failure", "failed_step": "pytest .workbuddy/qa -m smoke", "root_cause": "本地复现 3 passed；CI 差异根因待认证日志，匿名 API 403"},
+      {"name": "full", "conclusion": "failure", "failed_step": "pytest .workbuddy/qa", "root_cause": "本地复现 1 failed（D47 既存缺陷 2500!=516）/612 passed/9 skipped，冻结基线同样失败"}
+    ],
+    "log_access": "anonymous jobs/logs API returns 403; run metadata via public API confirmed",
+    "artifact": "output/gate_confirmation/c119_ci_run.json"
   },
   "external_blockers": {
-    "git_remote_url": "missing",
-    "ci_run_id": "missing",
-    "defect_006": "pending_external_ci",
+    "git_remote_url": "https://github.com/wu5313/engine-iter-qa.git",
+    "ci_run_id": "47481267774",
+    "ci_conclusion": "failure",
+    "defect_006": "pending_external_ci（已有真实 run_id 但结论 failure，且代码态为 C119 阻断态，不得关闭）",
     "independent_reviewer": "removed_by_user_decision: 用户明确取消独立第三方评审要求，仅保留项目所有人签字边界",
     "external_http_endpoint": "user chose local-service-only"
   },

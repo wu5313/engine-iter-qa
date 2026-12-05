@@ -1,0 +1,66 @@
+{
+  "change_id": "C120-ITER",
+  "criteria_id": "C120-UAT5-real-cli-fault-injection",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T13:10:00+08:00",
+  "date": "2026-12-05",
+  "supersedes": null,
+  "user_decision": "如实接受 CI failure 与 C119 阻断态；推进 UAT-5 本人实跑 CLI 全链路；DEF-006 维持 pending，不伪造通过",
+  "goal": "为 UAT-5 提供一条真实 CLI 全链路的、默认关闭的专家故障注入开关，使作者本人可实跑并签字；不倒签既有 A 路径签字",
+  "opt_in_switch": {
+    "flag": "--uat5-fault-expert",
+    "metavar": "EXPERT_CODE",
+    "default": null,
+    "default_effect": "未提供时零行为变化：不注入、不改变 findings/exit/报告/台账/门禁/账单",
+    "provided_effect": "仅使指定 CODE 的专家 run() 在真实 CLI 进程内抛出可识别异常，走既有 failed_experts→route_exec_closure→incomplete→exit=2 链路",
+    "scope": "仅 run_pipeline.py 单进程内的一次性注入；不改规则/阈值/路由/config/R1—R15/冻结基线"
+  },
+  "inject_expert_requirement": {
+    "must_be_in_active": true,
+    "not_in_active_behavior": "fail-closed：显式报错 exit=1，不得静默跳过（否则注入无效却看似通过）",
+    "only_one_expert": true,
+    "code_source": "专家代码必须来自本次路由激活集，不得凭空构造专家"
+  },
+  "expected_cli_facts": {
+    "exit_code": 2,
+    "report_contains": [
+      "检测不完整",
+      "结论不可作为发布依据",
+      "专家执行异常",
+      "激活分母"
+    ],
+    "must_not_contain": ["✅ 通过", "暂缓发布"],
+    "audit_artifact": "uat5_fault_injection_C<chapter>.json",
+    "audit_fields": [
+      "change_id",
+      "injected_expert",
+      "active_experts",
+      "real_cli_process",
+      "note_not_signature"
+    ]
+  },
+  "signature_boundary": {
+    "uat5_old_signoff_unchanged": true,
+    "old_path": "A 路径：作者复核 qa_uat_proxy.py 模块级注入证据，不倒签为本人实跑 CLI",
+    "new_signoff": "须在 uat/UAT_CLI_RUNBOOK.md 新增本人实跑签字行，姓名与日期由作者本人填写",
+    "ai_must_not": ["代跑 CLI", "代填姓名日期", "改写 UAT_PLAN 既有 UAT-5 签字行", "宣称已实跑"]
+  },
+  "regression_expectations": {
+    "default_path_unchanged": "不带开关跑 demo，exit/findings/报告与 C118 基线一致",
+    "qa_scope": "新增专项 qa_c120_uat5_cli_fault.py，验证默认关闭零影响、注入后 exit=2 与文案、非激活专家 fail-closed、不污染账单",
+    "no_gate_change": "不修改 quality_gate.json 的门禁判据，不把注入结果写进正式门禁",
+    "ledger_untouched": "注入只写 out 目录审计工件，不写 04_台账 正式台账"
+  },
+  "verdicts": {
+    "pass": "C120_UAT5_CLI_SWITCH_READY",
+    "fail": "C120_UAT5_CLI_SWITCH_BLOCKED"
+  },
+  "boundary": {
+    "engine_and_prod1_untouched": true,
+    "config_router_billing_untouched": true,
+    "no_uat_signature_forged": true,
+    "no_ci_run_id_forged": true,
+    "c119_blocking_state_acknowledged": "C119 阻断态与 CI failure 如实保留，本变更不修复也不掩盖",
+    "no_model_call": true
+  }
+}

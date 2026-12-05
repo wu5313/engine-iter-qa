@@ -4,7 +4,7 @@
     "[ERROR]": 8,
     "[fail-closed]": 8,
     "❌": 9,
-    "错误：": 33
+    "错误：": 36
   },
   "files_with_multiple_prefixes": [
     "naming_tool.py",
@@ -103,6 +103,11 @@
       "prefix": "错误："
     },
     {
+      "count": 2,
+      "file": "c122_determinism_sufficiency.py",
+      "prefix": "错误："
+    },
+    {
       "count": 1,
       "file": "cv_profile_bootstrap.py",
       "prefix": "[fail-closed]"
@@ -193,7 +198,7 @@
       "prefix": "错误："
     },
     {
-      "count": 4,
+      "count": 5,
       "file": "run_pipeline.py",
       "prefix": "错误："
     },

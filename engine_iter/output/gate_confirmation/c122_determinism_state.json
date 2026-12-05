@@ -1,0 +1,107 @@
+{
+ "change_id": "C122-ITER",
+ "criteria_id": "C122-ITER-determinism-sufficiency",
+ "criteria_hash": "66a126b3930eb3b79619a63c4369386326a30bf82c078de1f4395b730f806c22",
+ "batch_id": "20261205T141200",
+ "verdict": "C122_DETERMINISM_SUFFICIENCY_PASS_MEASUREMENT_DEFECT_IS_ROOT_CAUSE",
+ "no_code_change_to_existing_rules": true,
+ "no_criteria_change_to_c077": true,
+ "no_gate_change": true,
+ "no_billing_change": true,
+ "no_main_chain_integration": true,
+
+ "prior_judgement_correction": {
+  "earlier_claim": "C077 的 identical_rate_delta_min=0.1 是数学不可满足的死判据",
+  "corrected_finding": "该判断错误。0.1 门槛本身可达；C077 失败的真实根因是执行层测量缺陷——c077_determinism_gate.py 不管理 server 生命周期，runtime_configs.old/new 的 server_args 只写入记录的 server_args_sha256 字段，实际请求全部发往同一个已运行的 8080 进程。同一进程内两组标记必然产出相同文本，delta 恒为 0.0。",
+  "what_actually_happened": "在 C122 中真实启停两组 server 后，OLD 组 identical_rate=0.875（32 对中 4 对不一致），NEW 组=1.0，delta=0.125 >= 0.1，原门槛被满足。",
+  "self_disclosed": "本条由工程侧主动自我纠正，不改 C077 历史报告与历史结论。"
+ },
+
+ "measurement_result": {
+  "decision": "PASS_CANDIDATE",
+  "sample_count": 64,
+  "completion_rate": 1.0,
+  "api_error_rate": 0.0,
+  "artifact_completeness": 1.0,
+  "reasoning_nonempty_rate": 0.0,
+  "old_identical_rate": 0.875,
+  "new_identical_rate": 1.0,
+  "identical_rate_delta": 0.125,
+  "old_identical_text_sha256_rate": 0.875,
+  "new_identical_text_sha256_rate": 1.0,
+  "old_mean_abs_chars_delta": 0.41,
+  "new_mean_abs_chars_delta": 0.0,
+  "new_critical": 0,
+  "finished_at": "2026-12-05T14:13:11+08:00"
+ },
+
+ "satisfies_original_c077_thresholds": {
+  "new_identical_rate_min_0_95": true,
+  "identical_rate_delta_min_0_1": true,
+  "new_critical_max_0": true,
+  "note": "按原 C077 判据门槛逐项复算仍全部满足，结论不是放宽门槛所得。"
+ },
+
+ "diff_pattern": {
+  "old_group_inconsistent_pairs": 4,
+  "of_pairs": 32,
+  "all_in_bucket": "lt_p25",
+  "target_chars": 11,
+  "max_tokens": 32,
+  "buckets_unaffected": ["at_p25", "at_p50", "at_p75"],
+  "new_group_inconsistent_pairs": 0,
+  "interpretation": "不确定集中出现在 max_tokens 取下限 32 的最短句；NEW 参数（--no-cache-prompt --parallel 1 --seed 5000）消除了该区间的不确定性。"
+ },
+
+ "real_server_switch_evidence": {
+  "sessions": 2,
+  "old_command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja",
+  "new_command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja --no-cache-prompt --parallel 1 --seed 5000",
+  "old_pid": 1956,
+  "new_pid": 15476,
+  "both_ready": true,
+  "switch_log": "output/c122_determinism_sufficiency/c122_server_switch_20261205T141200.json",
+  "order": ["old_pass1", "old_pass2", "new_pass1", "new_pass2"]
+ },
+
+ "prerequisite_handling": {
+  "reused_existing_c076_report": "output/c076_minicpm5_bias_ab/c076_report_20261205T105629.json",
+  "c076_sha256": "66dd8b7cc5f20bafe6384666ddf60bc03f78f50057819ef6d338a4cf8d2934b5",
+  "c076_decision": "ERROR",
+  "c076_not_rerun": true,
+  "reason": "重跑 C076 会生成含新 finished_at 的报告，导致 prerequisite sha256 漂移并使任何后续门禁 fail-closed；故直接复用磁盘已有报告。"
+ },
+
+ "impact_on_downstream": {
+  "downstream_still_failing": true,
+  "count": 25,
+  "reason": "c078/c079/c080/c082/c083/c092/c093/c094 等判据硬编码 C077 的 criteria_hash=0bec0a2042f78727… 与 report_sha256=facf2d355dfe26ae…，C122 是独立新变更号（hash 66a126b3…），不能替代 C077 解锁下游。",
+  "unlocking_requires": [
+   "新开变更号，把 c077_determinism_gate.py 修复为真实切换 server 后重跑 C077，生成 PASS_CANDIDATE 报告；",
+   "或在同一次冻结中把 12 个下游判据的 prerequisite 更新为新的 C077 报告 sha256 与 criteria_hash。",
+   "两者均属判据改动，须运行前冻结并留痕，且不得为做绿而改；须由作者裁决。"
+  ],
+  "c122_does_not_claim_downstream_green": true
+ },
+
+ "boundaries": {
+  "no_bias_conclusion": true,
+  "no_prompt_conclusion": true,
+  "no_token_level_decoding_conclusion": true,
+  "no_revival_of_c076_c094_route": true,
+  "not_production_adoption": "PASS_CANDIDATE 仅授权下一个 prompt/bias A/B，不授权生产接入",
+  "historical_c077_report_unchanged": true,
+  "defect_006_still_pending": true
+ },
+
+ "engineering_self_check": {
+  "criteria_locked_before_running": true,
+  "locked_at": "2026-12-05T14:10:25+08:00",
+  "preflight_pass": true,
+  "qa_tests": 15,
+  "qa_passed": 15,
+  "qa_file": "qa_c122.py",
+  "runner": "c122_determinism_sufficiency.py",
+  "runtime_sec": 125
+ }
+}

@@ -11,7 +11,7 @@
 
 ## 第 4 码 3 的来源（非进程退出码，不得新增为 CLI 契约）
 
-- `qa_c097.py:200` 断言工具产物 `gate.baseline_exit_code == 3`；该值由 `run_pipeline.py:225` 的 `_gate_snapshot(planned_exit)` 写入，是测试夹具注入的**基线快照字段**，不是 `sys.exit(3)`，也不是 report 的返回值。
+- `qa_c097.py:200` 断言工具产物 `gate.baseline_exit_code == 3`；该值由 `run_pipeline.py:261` 的 `_gate_snapshot(planned_exit)` 写入，是测试夹具注入的**基线快照字段**，不是 `sys.exit(3)`，也不是 report 的返回值。
 - `report.exit_code()` 的返回集合只有 0/1/2；CLI 不得把 3 当作新的进程退出码。
 
 ## CLI 观测补充（数值相同、语义需区分）

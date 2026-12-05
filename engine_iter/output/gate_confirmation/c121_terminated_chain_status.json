@@ -1,0 +1,55 @@
+{
+  "change_id": "C121-ITER",
+  "change_name": "已终止实验链 C076—C097 的失败状态如实标注",
+  "date": "2026-12-05",
+  "user_decision": "如实标注，不再修（推荐）",
+  "no_code_or_criteria_change": true,
+  "no_gate_change": true,
+  "no_verdict_rewrite": true,
+
+  "summary": {
+    "failed_count": 25,
+    "passed_count": 389,
+    "failed_files": ["qa_c078.py", "qa_c079.py", "qa_c080.py", "qa_c082.py",
+                     "qa_c083.py", "qa_c087.py", "qa_c092.py", "qa_c093.py",
+                     "qa_c094.py", "qa_c095.py", "qa_c096.py", "qa_c097.py"],
+    "root_cause": "单一前提失真：C077 报告现为 decision=INEFFECTIVE（原 PASS_CANDIDATE），下游 12 个判据硬编码要求 PASS_CANDIDATE，链式 fail-closed 扩散为 25 条失败。",
+    "not_25_independent_bugs": true,
+    "causal_chain": "C077 变结论 → C078/C079/C080/C082/C083/C092/C093/C094 前置校验失败 → C095 卡 C094 → C096 卡 C095 → C097 卡 C096",
+    "c119_contribution": "C119 原地全量重冻一次改动 36 判据 + 6 py 哈希常量 + 14 urlopen 文件，并重跑 C076(ERROR)/C077(PASS_CANDIDATE→INEFFECTIVE)，共同打翻整链前提。"
+  },
+
+  "why_not_fixed": {
+    "route_already_terminated": "C076—C094 为 MiniCPM5-1B 静态 logit_bias 长度控制实验；C094 已定调：路线终止、不开新变更号继续调参、不接入主链/门禁/账单（见 FROZEN.md 第 1636 行）。",
+    "no_business_value": "修复只让账面全绿，不新增生产功能、不提升真实章节质量。",
+    "fix_paths_and_costs": [
+      {"path": "复现 C077", "need": "llama.cpp + MiniCPM5-1B 重跑", "risk": "推理非确定性，不保证复现；复现已终止路线无业务价值"},
+      {"path": "同步判据做绿", "need": "改写下游 required_decision 并重算整链哈希", "risk": "触碰「不得事后改判据迎合结果」红线"},
+      {"path": "回退 C119", "need": "C119 前字节级备份", "risk": "备份不存在；确定性逆变换已实测非字节级，曾恶化到 32 failed"}
+    ]
+  },
+
+  "impact_statement": {
+    "production_main_chain": "healthy（demo 回放 exit=2 正常、报告正常产出；qa_smoke/qa_demo_baseline/qa_contract/qa_security 全部通过）",
+    "runtime_risk": "0（不写正式台账、不调模型、不改账单）",
+    "data_risk": "0（改动仅存在于测试与判据文件，本次不产生任何代码/判据改动）",
+    "business_risk": "0（该路线已定调不采纳）",
+    "only_consequence": "12 个已终止实验的证据链不自洽；整体门禁不得宣称全绿；DEF-006 维持 pending_external_ci"
+  },
+
+  "what_remains_fixable_for_real_value": [
+    {"item": "恢复 C118 全绿态（421 passed）", "requires": "用户提供 C119 前 engine_iter 字节级备份", "value": "中等：恢复可信基线，但仅是账面一致性"},
+    {"item": "CI 转绿（DEF-006 关闭）", "requires": "先恢复可信基线后重新 push 取新 run_id", "value": "高：外部门禁闭环"},
+    {"item": "UAT-5 本人实跑 CLI 全链路", "status": "已完成（C120，exit=2，签字完毕）"},
+    {"item": "其余生产主链能力/调优", "status": "健康，无已知阻断"}
+  ],
+
+  "boundary": {
+    "not_marking_as_pass": true,
+    "not_deleting_failing_tests": true,
+    "not_skipping_or_quarantining": true,
+    "history_verdict_untouched": true,
+    "defect_006_remains_pending": true,
+    "overall_gate": "有条件通过（CI run 47481267774 结论 failure，未解除）"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C077-ITER-llamacpp-determinism-gate",
+  "criteria_hash": "0bec0a2042f78727e0977550246dbc906cca2d7a929198395bb31be24c2475b0",
+  "batch_id": "20261205T144500",
+  "status": "PASS_CANDIDATE",
+  "locked_at": "2026-12-04T19:15:59+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "MiniCPM5-1B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "preflight_sha256": "562a2a749a8b254f8e1134707341d08b392e8328dd5c1268400ade9822ee6a1e",
+  "prerequisite_report_sha256": "66dd8b7cc5f20bafe6384666ddf60bc03f78f50057819ef6d338a4cf8d2934b5",
+  "chat_template_kwargs_sha256": "0c3212f8dd8b4f87b1f5f66bcd84f146b3a4e156fd4a68e7b0f9aa6a212ee543",
+  "sample_count": 64,
+  "server_args_sha256": {
+    "old": "ca0a6afa32be2765a9c75caac92e033999519f6b1ebe84e7745419329ef6c1f7",
+    "new": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545"
+  },
+  "artifacts": {
+    "old_pass1": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_old_pass1_20261205T144500.jsonl",
+    "old_pass2": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_old_pass2_20261205T144500.jsonl",
+    "new_pass1": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_new_pass1_20261205T144500.jsonl",
+    "new_pass2": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_new_pass2_20261205T144500.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_report_20261205T144500.json",
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_manifest_20261205T144500.json"
+  },
+  "reason": "确定性门禁全部满足",
+  "finished_at": "2026-12-05T14:33:46+08:00"
+}

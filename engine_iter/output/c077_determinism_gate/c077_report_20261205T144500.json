@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C077-ITER-llamacpp-determinism-gate",
+  "criteria_hash": "0bec0a2042f78727e0977550246dbc906cca2d7a929198395bb31be24c2475b0",
+  "decision": "PASS_CANDIDATE",
+  "batch_id": "20261205T144500",
+  "sample_count": 64,
+  "completion_rate": 1.0,
+  "api_error_rate": 0.0,
+  "artifact_completeness": 1.0,
+  "reasoning_nonempty_rate": 0.0,
+  "old_identical_rate": 0.875,
+  "new_identical_rate": 1.0,
+  "identical_rate_delta": 0.125,
+  "old_identical_text_sha256_rate": 0.875,
+  "new_identical_text_sha256_rate": 1.0,
+  "old_mean_abs_chars_delta": 0.41,
+  "new_mean_abs_chars_delta": 0.0,
+  "old_eval_count_delta": 0.44,
+  "new_eval_count_delta": 0.0,
+  "new_critical": 0,
+  "server_args_sha256": {
+    "old": "ca0a6afa32be2765a9c75caac92e033999519f6b1ebe84e7745419329ef6c1f7",
+    "new": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545"
+  },
+  "pass_conditions": {
+    "min_pairs": 30,
+    "completion_rate": 1.0,
+    "api_error_rate_max": 0.0,
+    "artifact_completeness": 1.0,
+    "reasoning_nonempty_rate_max": 0.0,
+    "new_identical_rate_min": 0.95,
+    "identical_rate_delta_min": 0.1,
+    "new_critical_max": 0,
+    "not_adoption": "PASS_CANDIDATE only authorizes the next prompt/bias A/B under a new change number"
+  },
+  "reason": "确定性门禁全部满足",
+  "finished_at": "2026-12-05T14:33:46+08:00"
+}

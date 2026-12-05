@@ -1,0 +1,42 @@
+{
+  "run_id": "47481267774",
+  "observed_at": "2026-12-05T04:58:21Z",
+  "source": "GitHub REST API /actions/runs/47481267774",
+  "final": {
+    "id": 47481267774,
+    "name": "qa",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_branch": "master",
+    "head_sha": "916e98349d3d15141e9c9a47730ee2613aded60b",
+    "html_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47481267774",
+    "created_at": "2026-12-05T04:56:53Z",
+    "updated_at": "2026-12-05T04:58:06Z"
+  },
+  "note": "外部事实只读观测；未伪造结论。",
+  "jobs": [
+    {
+      "id": 145552535940,
+      "name": "engine_iter QA (C102-ITER)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47481267774/job/145552535940"
+    },
+    {
+      "id": 145552536061,
+      "name": "smoke",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47481267774/job/145552536061"
+    },
+    {
+      "id": 145552536070,
+      "name": "full",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47481267774/job/145552536070"
+    }
+  ]
+}

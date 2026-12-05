@@ -14,6 +14,8 @@ import io
 import json
 import os
 import re
+import socket
+import subprocess
 import sys
 import time
 import urllib.request
@@ -26,7 +28,8 @@ import safe_url
 
 DEFAULT_CRITERIA = os.path.join(HERE, "c077_determinism_gate_criteria.json")
 STAGES = ("preflight", "new_pass1", "new_pass2", "old_pass1", "old_pass2",
-          "compare")
+          "compare", "full")
+HEALTH_WAIT_SEC = 240
 
 
 class GuideError(Exception):
@@ -473,6 +476,164 @@ def compare(criteria, out_dir="", criteria_path=DEFAULT_CRITERIA):
             "artifacts": manifest["artifacts"]}
 
 
+class ServerSession(object):
+    """C123：真实启停一个 llama-server 进程。
+
+    C077 原实现不管理 server 生命周期，runtime_configs 的两组 server_args 只被写入
+    记录的 server_args_sha256 字段，实际请求全部发往同一个已运行的 8080 进程，
+    导致 old/new 必然同文本、identical_rate_delta 恒为 0.0 —— 属测量无效。
+    本类按配置真实启动 / 等待就绪 / 终止，使两组参数在物理进程上分离。
+    """
+
+    def __init__(self, criteria, config, log_dir):
+        self.criteria = criteria
+        self.config = config
+        rt = criteria["runtime"]
+        cfg = criteria["runtime_configs"][config]
+        self.binary = rt["server_binary"]
+        self.model = rt["model_path"]
+        self.args = list(cfg["server_args_locked"])
+        self.cmd = [self.binary, "-m", self.model] + self.args
+        self.health = rt.get("health_endpoint") or "http://127.0.0.1:8080/health"
+        self.proc = None
+        self.log_fp = os.path.join(log_dir, "c077_server_%s.log" % config)
+        self.record = {
+            "config": config,
+            "label": cfg.get("label", ""),
+            "server_args_locked": self.args,
+            "command": " ".join(self.cmd),
+            "pid": None,
+            "started_at": None,
+            "ready": False,
+            "ready_detail": "",
+            "log_path": self.log_fp,
+            "terminated_by": None,
+            "returncode": None,
+        }
+
+    def start(self):
+        if not _port_free():
+            raise GuideError("端口已被占用，拒绝在未知进程上做参数对比")
+        if not os.path.isfile(self.binary):
+            raise GuideError("缺 llama-server：%s" % self.binary)
+        if not os.path.isfile(self.model):
+            raise GuideError("缺模型：%s" % self.model)
+        os.makedirs(os.path.dirname(self.log_fp) or ".", exist_ok=True)
+        self.record["started_at"] = _now()
+        self._log = io.open(self.log_fp, "wb")
+        self.proc = subprocess.Popen(
+            self.cmd, cwd=HERE, stdout=self._log, stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL)
+        self.record["pid"] = self.proc.pid
+        ok, detail = _wait_health(self.health, HEALTH_WAIT_SEC, self.proc)
+        self.record["ready"] = bool(ok)
+        self.record["ready_detail"] = detail
+        if not ok:
+            self.stop("health_failed")
+            raise GuideError("%s server 未就绪：%s（日志：%s）"
+                             % (self.config, detail, self.log_fp))
+        return self.record
+
+    def stop(self, reason="completed"):
+        if self.proc is None:
+            return
+        if self.proc.poll() is None:
+            try:
+                self.proc.terminate()
+                self.proc.wait(timeout=15)
+                self.record["terminated_by"] = "terminate() %s" % reason
+            except Exception:
+                try:
+                    self.proc.kill()
+                    self.proc.wait(timeout=10)
+                    self.record["terminated_by"] = "kill() %s" % reason
+                except Exception as ex:
+                    self.record["terminated_by"] = "kill_failed %s: %s" % (
+                        reason, ex)
+        self.record["returncode"] = self.proc.returncode
+        try:
+            self._log.close()
+        except Exception:
+            pass
+        t0 = time.time()
+        while time.time() - t0 < 20:
+            if _port_free():
+                break
+            time.sleep(0.5)
+
+
+def _port_free(port=8080):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1.0)
+    try:
+        return s.connect_ex(("127.0.0.1", int(port))) != 0
+    finally:
+        s.close()
+
+
+def _health(url, timeout=3):
+    try:
+        with safe_url.safe_urlopen(urllib.request.Request(url),
+                                   timeout=timeout) as r:
+            raw = r.read().decode("utf-8", "replace")
+        try:
+            obj = json.loads(raw)
+        except ValueError:
+            return False, raw[:200]
+        return str(obj.get("status", "")).lower() == "ok", raw[:200]
+    except Exception as ex:
+        return False, "%s: %s" % (type(ex).__name__, ex)
+
+
+def _wait_health(url, wait_sec=HEALTH_WAIT_SEC, proc=None):
+    t0 = time.time()
+    last = ""
+    while time.time() - t0 < wait_sec:
+        if proc is not None and proc.poll() is not None:
+            return False, "server 提前退出 rc=%s；末次探测：%s" % (
+                proc.returncode, last)
+        ok, last = _health(url)
+        if ok:
+            return True, "ready in %.1fs" % (time.time() - t0)
+        time.sleep(1.0)
+    return False, "健康探测超时 %ds；末次：%s" % (wait_sec, last)
+
+
+def run_full(criteria, out_dir="", max_samples=0,
+             criteria_path=DEFAULT_CRITERIA):
+    """C123：真实切换两组 server，各跑两遍 A/A 后离线 compare。"""
+    out_dir = out_dir or os.path.join(HERE, criteria["artifact_contract"]["dir"])
+    os.makedirs(out_dir, exist_ok=True)
+    batch = criteria["batch_id"]
+    switch_fp = os.path.join(out_dir, "c077_server_switch_%s.json" % batch)
+    switch = {"criteria_id": criteria["criteria_id"],
+              "criteria_hash": criteria["criteria_hash"],
+              "batch_id": batch,
+              "order": ["old_pass1", "old_pass2", "new_pass1", "new_pass2"],
+              "sessions": [], "started_at": _now(),
+              "note": "C123 真实切换 server 进程；C077 原实现未切换，故 delta 恒 0.0"}
+    for config in ("old", "new"):
+        sess = ServerSession(criteria, config, out_dir)
+        sess.start()
+        try:
+            for p in (1, 2):
+                res = run_pass(criteria, config, p, out_dir, max_samples, False,
+                               criteria_path)
+                print("[c077] %s_pass%d status=%s count=%s" % (
+                    config, p, res["status"], res.get("count")))
+                if res["status"] != "MEASURED":
+                    raise GuideError("%s_pass%d 未测量：%s" % (
+                        config, p, res.get("reason")))
+        finally:
+            sess.stop("%s_done" % config)
+            switch["sessions"].append(sess.record)
+    switch["finished_at"] = _now()
+    _atomic_write_json(switch_fp, switch)
+    res = compare(criteria, out_dir, criteria_path)
+    res["switch_log"] = switch_fp
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--criteria", default=DEFAULT_CRITERIA)
@@ -480,8 +641,13 @@ def main():
     ap.add_argument("--stage", choices=STAGES, required=True)
     ap.add_argument("--max-samples", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--batch", default="",
+                    help="C123：覆盖 batch_id 以生成新批次产物，避免覆盖历史报告；"
+                         "判据文件与 criteria_hash 不变")
     args = ap.parse_args()
     criteria = load_criteria(args.criteria)
+    if args.batch:
+        criteria["batch_id"] = args.batch
     try:
         if args.stage == "preflight":
             verify_prerequisite(criteria)
@@ -491,6 +657,8 @@ def main():
             return
         if args.stage == "compare":
             res = compare(criteria, args.out, args.criteria)
+        elif args.stage == "full":
+            res = run_full(criteria, args.out, args.max_samples, args.criteria)
         else:
             config, pass_index = args.stage.split("_pass")
             res = run_pass(criteria, config, int(pass_index), args.out,

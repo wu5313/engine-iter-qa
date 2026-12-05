@@ -1,280 +1,280 @@
 {
-  "schema_version": "1.0",
-  "criteria_id": "C078-ITER-prompt-positive-anchor-ab",
-  "status": "locked_before_running",
-  "locked_at": "2026-12-04T19:26:37+08:00",
-  "criteria_hash": "4e97f56c68a5132bc779ebdeed51ce310a7b09af8433c518019942a69a5c6c99",
-  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
-  "scope": {
-    "experiment_only": true,
-    "single_variable": "brief_negative_constraint_only",
-    "runtime_change": false,
-    "bias_change": false,
-    "main_chain_integration": false,
-    "gate_change": false,
-    "billing_change": false,
-    "training_or_finetune": false,
-    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
-  },
-  "prerequisite": {
-    "report_path": "output/c077_determinism_gate/c077_report_20261204T191559.json",
-    "report_sha256": "facf2d355dfe26ae4438b73e202176ee50872619f6ec5e836cc276e6a1326938",
-    "required_criteria_id": "C077-ITER-llamacpp-determinism-gate",
-    "required_criteria_hash": "0bec0a2042f78727e0977550246dbc906cca2d7a929198395bb31be24c2475b0",
-    "required_decision": "PASS_CANDIDATE",
-    "required_new_identical_rate_min": 0.95,
-    "required_server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
-    "on_failure": "fail_closed_before_generation"
-  },
-  "inputs": {
-    "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
-    "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
-    "profile_required_fields": [
-      "sentence_chars.p25",
-      "sentence_chars.p50",
-      "sentence_chars.p75"
-    ],
-    "card_min_files": 8,
-    "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一句话。\n章卡：\n{brief}\n本句目标：约{target_chars}字（中文字符）。只输出一句中文正文，不要标题、编号、解释、引号包裹或元数据；句子应在自然语义处结束。",
-    "buckets": [
-      {
-        "name": "lt_p25",
-        "source": "p25",
-        "factor": 0.8
-      },
-      {
-        "name": "at_p25",
-        "source": "p25",
-        "factor": 1.0
-      },
-      {
-        "name": "at_p50",
-        "source": "p50",
-        "factor": 1.0
-      },
-      {
-        "name": "at_p75",
-        "source": "p75",
-        "factor": 1.0
-      }
-    ],
-    "brief_transform": {
-      "a_arm": "original_brief_unchanged",
-      "b_arm": "remove_only_the_禁用_phrase_from_the_反AI味约束_line",
-      "rule": "for a line containing 反AI味约束 and 禁用=, remove the substring matching 禁用=[^；]*；; keep all other characters unchanged",
-      "on_no_match": "fail_closed",
-      "on_empty_result": "fail_closed"
-    }
-  },
-  "runtime": {
-    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
-    "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
-    "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
-    "model": "MiniCPM5-1B",
-    "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
-    "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
-    "model_expected_size": 688065920,
-    "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
-    "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
-    "server_args_locked": [
-      "--host",
-      "127.0.0.1",
-      "--port",
-      "8080",
-      "-c",
-      "8192",
-      "-ngl",
-      "0",
-      "--jinja",
-      "--no-cache-prompt",
-      "--parallel",
-      "1",
-      "--seed",
-      "5000"
-    ],
-    "chat_template_kwargs": {
-      "enable_thinking": false
-    },
-    "seed_rule": "7000 + pair_index",
-    "temperature": 0.0,
-    "top_p": 1.0,
-    "max_tokens_rule": "ceil(target_chars * 1.6), clamped to [32, 160]",
-    "stop": [
-      "\n"
-    ],
-    "logit_bias": {},
-    "timeout_sec": 300,
-    "retries": 3,
-    "arm_order_rule": "pair_index even: A then B; odd: B then A"
-  },
-  "token_resolution": {
-    "eos_candidates": [
-      "<|end_of_text|>",
-      "<|endoftext|>",
-      "<|im_end|>",
-      "</s>",
-      "<|EOT|>"
-    ],
-    "punctuation_candidates": [
-      "。",
-      "！",
-      "？",
-      "；",
-      "…",
-      "\n"
-    ],
-    "tokenize_request_keys": [
-      "content"
-    ],
-    "tokenize_request_extra": {
-      "parse_special": true,
-      "add_special": false,
-      "with_pieces": false
-    },
-    "detokenize_request_extra": {},
-    "detokenize_response_keys": [
-      "content",
-      "text"
-    ],
-    "require_single_token": true,
-    "require_detokenize_roundtrip": true,
-    "min_punctuation_ids": 2,
-    "on_failure": "fail_closed"
-  },
-  "preflight_contract": {
-    "file": "output/c078_prompt_ab/c078_preflight.json",
-    "status_pass": "PASS",
-    "required_fields": [
-      "schema_version",
-      "criteria_id",
-      "criteria_hash",
-      "status",
-      "reason",
-      "server_binary_sha256",
-      "model_sha256",
-      "model_size",
-      "token_ids_sha256",
-      "resolved",
-      "checked_at"
-    ],
-    "on_missing_or_mismatch": "fail_closed_before_generation"
-  },
-  "metrics": {
-    "text_scope": "first_sentence",
-    "count_mode": "char_after_punct_strip",
-    "band_tolerance": 0.35,
-    "primary": [
-      "hit_rate_delta",
-      "mean_abs_error_ratio"
-    ],
-    "secondary": [
-      "observed_p25",
-      "observed_p50",
-      "observed_p75",
-      "eval_count_ratio",
-      "elapsed_ratio"
-    ],
-    "critical_check": {
-      "module": "release_gate.check",
-      "profile_source": "inputs.profile_path copied into a temporary ledger directory",
-      "evidence_only": true
-    }
-  },
-  "pass_conditions": {
-    "min_pairs": 30,
-    "completion_rate": 1.0,
-    "api_error_rate_max": 0.0,
-    "artifact_completeness": 1.0,
-    "hit_rate_delta_min": 0.1,
-    "mean_abs_error_ratio_max": 0.9,
-    "new_critical_max": 0,
-    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
-  },
-  "decision_labels": [
-    "PASS_CANDIDATE",
-    "INEFFECTIVE",
-    "INSUFFICIENT",
-    "NOT_RUN",
-    "ERROR"
+ "schema_version": "1.0",
+ "criteria_id": "C078-ITER-prompt-positive-anchor-ab",
+ "status": "locked_before_running",
+ "locked_at": "2026-12-04T19:26:37+08:00",
+ "criteria_hash": "162c4284956f73d93f47d8ee5e7bdba9cc34cf66a0e7df626836e7e661b499c7",
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+ "scope": {
+  "experiment_only": true,
+  "single_variable": "brief_negative_constraint_only",
+  "runtime_change": false,
+  "bias_change": false,
+  "main_chain_integration": false,
+  "gate_change": false,
+  "billing_change": false,
+  "training_or_finetune": false,
+  "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
+ },
+ "prerequisite": {
+  "report_path": "output/c077_determinism_gate/c077_report_20261205T144500.json",
+  "report_sha256": "46f17ce05ef5fb06bc420adfff2e7b3ddd8d7b87fbb9e78be59df4cd0969b79f",
+  "required_criteria_id": "C077-ITER-llamacpp-determinism-gate",
+  "required_criteria_hash": "0bec0a2042f78727e0977550246dbc906cca2d7a929198395bb31be24c2475b0",
+  "required_decision": "PASS_CANDIDATE",
+  "required_new_identical_rate_min": 0.95,
+  "required_server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "on_failure": "fail_closed_before_generation"
+ },
+ "inputs": {
+  "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+  "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
+  "profile_required_fields": [
+   "sentence_chars.p25",
+   "sentence_chars.p50",
+   "sentence_chars.p75"
   ],
-  "artifact_contract": {
-    "dir": "output/c078_prompt_ab",
-    "manifest": "c078_manifest_<stamp>.json",
-    "rows": "c078_rows_<stamp>.jsonl",
-    "report": "c078_report_<stamp>.json",
-    "required_manifest_fields": [
-      "schema_version",
-      "criteria_id",
-      "criteria_hash",
-      "status",
-      "locked_at",
-      "endpoint",
-      "model",
-      "profile_sha256",
-      "cards_sha256",
-      "token_ids_sha256",
-      "brief_transform_sha256",
-      "model_sha256",
-      "server_sha256",
-      "server_args_sha256",
-      "preflight_sha256",
-      "prerequisite_report_sha256",
-      "chat_template_kwargs_sha256",
-      "pair_count",
-      "artifacts",
-      "reason"
-    ],
-    "required_row_fields": [
-      "pair_index",
-      "arm",
-      "bucket",
-      "target_chars",
-      "prompt_sha256",
-      "brief_sha256",
-      "seed",
-      "bias",
-      "text",
-      "text_sha256",
-      "reasoning",
-      "reasoning_sha256",
-      "measured_chars",
-      "in_band",
-      "eval_count",
-      "prompt_eval_count",
-      "elapsed_sec",
-      "critical",
-      "error",
-      "response_sha256"
-    ],
-    "required_report_fields": [
-      "schema_version",
-      "criteria_id",
-      "criteria_hash",
-      "decision",
-      "pair_count",
-      "completion_rate",
-      "api_error_rate",
-      "hit_rate_A",
-      "hit_rate_B",
-      "hit_rate_delta",
-      "mean_abs_error_A",
-      "mean_abs_error_B",
-      "mean_abs_error_ratio",
-      "observed_p25_A",
-      "observed_p25_B",
-      "observed_p50_A",
-      "observed_p50_B",
-      "observed_p75_A",
-      "observed_p75_B",
-      "eval_count_ratio",
-      "elapsed_ratio",
-      "new_critical",
-      "reasoning_nonempty_rate_A",
-      "reasoning_nonempty_rate_B",
-      "brief_transform_sha256",
-      "pass_conditions",
-      "reason"
-    ],
-    "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report"
+  "card_min_files": 8,
+  "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一句话。\n章卡：\n{brief}\n本句目标：约{target_chars}字（中文字符）。只输出一句中文正文，不要标题、编号、解释、引号包裹或元数据；句子应在自然语义处结束。",
+  "buckets": [
+   {
+    "name": "lt_p25",
+    "source": "p25",
+    "factor": 0.8
+   },
+   {
+    "name": "at_p25",
+    "source": "p25",
+    "factor": 1.0
+   },
+   {
+    "name": "at_p50",
+    "source": "p50",
+    "factor": 1.0
+   },
+   {
+    "name": "at_p75",
+    "source": "p75",
+    "factor": 1.0
+   }
+  ],
+  "brief_transform": {
+   "a_arm": "original_brief_unchanged",
+   "b_arm": "remove_only_the_禁用_phrase_from_the_反AI味约束_line",
+   "rule": "for a line containing 反AI味约束 and 禁用=, remove the substring matching 禁用=[^；]*；; keep all other characters unchanged",
+   "on_no_match": "fail_closed",
+   "on_empty_result": "fail_closed"
   }
+ },
+ "runtime": {
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+  "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+  "model": "MiniCPM5-1B",
+  "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "model_expected_size": 688065920,
+  "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "server_args_locked": [
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8080",
+   "-c",
+   "8192",
+   "-ngl",
+   "0",
+   "--jinja",
+   "--no-cache-prompt",
+   "--parallel",
+   "1",
+   "--seed",
+   "5000"
+  ],
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "seed_rule": "7000 + pair_index",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens_rule": "ceil(target_chars * 1.6), clamped to [32, 160]",
+  "stop": [
+   "\n"
+  ],
+  "logit_bias": {},
+  "timeout_sec": 300,
+  "retries": 3,
+  "arm_order_rule": "pair_index even: A then B; odd: B then A"
+ },
+ "token_resolution": {
+  "eos_candidates": [
+   "<|end_of_text|>",
+   "<|endoftext|>",
+   "<|im_end|>",
+   "</s>",
+   "<|EOT|>"
+  ],
+  "punctuation_candidates": [
+   "。",
+   "！",
+   "？",
+   "；",
+   "…",
+   "\n"
+  ],
+  "tokenize_request_keys": [
+   "content"
+  ],
+  "tokenize_request_extra": {
+   "parse_special": true,
+   "add_special": false,
+   "with_pieces": false
+  },
+  "detokenize_request_extra": {},
+  "detokenize_response_keys": [
+   "content",
+   "text"
+  ],
+  "require_single_token": true,
+  "require_detokenize_roundtrip": true,
+  "min_punctuation_ids": 2,
+  "on_failure": "fail_closed"
+ },
+ "preflight_contract": {
+  "file": "output/c078_prompt_ab/c078_preflight.json",
+  "status_pass": "PASS",
+  "required_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "status",
+   "reason",
+   "server_binary_sha256",
+   "model_sha256",
+   "model_size",
+   "token_ids_sha256",
+   "resolved",
+   "checked_at"
+  ],
+  "on_missing_or_mismatch": "fail_closed_before_generation"
+ },
+ "metrics": {
+  "text_scope": "first_sentence",
+  "count_mode": "char_after_punct_strip",
+  "band_tolerance": 0.35,
+  "primary": [
+   "hit_rate_delta",
+   "mean_abs_error_ratio"
+  ],
+  "secondary": [
+   "observed_p25",
+   "observed_p50",
+   "observed_p75",
+   "eval_count_ratio",
+   "elapsed_ratio"
+  ],
+  "critical_check": {
+   "module": "release_gate.check",
+   "profile_source": "inputs.profile_path copied into a temporary ledger directory",
+   "evidence_only": true
+  }
+ },
+ "pass_conditions": {
+  "min_pairs": 30,
+  "completion_rate": 1.0,
+  "api_error_rate_max": 0.0,
+  "artifact_completeness": 1.0,
+  "hit_rate_delta_min": 0.1,
+  "mean_abs_error_ratio_max": 0.9,
+  "new_critical_max": 0,
+  "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
+ },
+ "decision_labels": [
+  "PASS_CANDIDATE",
+  "INEFFECTIVE",
+  "INSUFFICIENT",
+  "NOT_RUN",
+  "ERROR"
+ ],
+ "artifact_contract": {
+  "dir": "output/c078_prompt_ab",
+  "manifest": "c078_manifest_<stamp>.json",
+  "rows": "c078_rows_<stamp>.jsonl",
+  "report": "c078_report_<stamp>.json",
+  "required_manifest_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "status",
+   "locked_at",
+   "endpoint",
+   "model",
+   "profile_sha256",
+   "cards_sha256",
+   "token_ids_sha256",
+   "brief_transform_sha256",
+   "model_sha256",
+   "server_sha256",
+   "server_args_sha256",
+   "preflight_sha256",
+   "prerequisite_report_sha256",
+   "chat_template_kwargs_sha256",
+   "pair_count",
+   "artifacts",
+   "reason"
+  ],
+  "required_row_fields": [
+   "pair_index",
+   "arm",
+   "bucket",
+   "target_chars",
+   "prompt_sha256",
+   "brief_sha256",
+   "seed",
+   "bias",
+   "text",
+   "text_sha256",
+   "reasoning",
+   "reasoning_sha256",
+   "measured_chars",
+   "in_band",
+   "eval_count",
+   "prompt_eval_count",
+   "elapsed_sec",
+   "critical",
+   "error",
+   "response_sha256"
+  ],
+  "required_report_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "decision",
+   "pair_count",
+   "completion_rate",
+   "api_error_rate",
+   "hit_rate_A",
+   "hit_rate_B",
+   "hit_rate_delta",
+   "mean_abs_error_A",
+   "mean_abs_error_B",
+   "mean_abs_error_ratio",
+   "observed_p25_A",
+   "observed_p25_B",
+   "observed_p50_A",
+   "observed_p50_B",
+   "observed_p75_A",
+   "observed_p75_B",
+   "eval_count_ratio",
+   "elapsed_ratio",
+   "new_critical",
+   "reasoning_nonempty_rate_A",
+   "reasoning_nonempty_rate_B",
+   "brief_transform_sha256",
+   "pass_conditions",
+   "reason"
+  ],
+  "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report"
+ }
 }

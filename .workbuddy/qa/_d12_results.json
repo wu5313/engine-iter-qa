@@ -3,11 +3,11 @@
     "bytes": 1330,
     "chars": 466,
     "runs_s": [
-      0.3234,
-      0.2656,
-      0.2598
+      0.3672,
+      0.3368,
+      0.3231
     ],
-    "median_s": 0.2656,
+    "median_s": 0.3368,
     "rc": [
       2,
       2,
@@ -22,14 +22,14 @@
   },
   "D12-2_body_10k": {
     "chars": 10000,
-    "elapsed_s": 0.3318,
+    "elapsed_s": 0.4141,
     "rc": 2,
     "findings": 12,
     "err": null
   },
   "D12-3_body_100k": {
     "chars": 100000,
-    "elapsed_s": 0.3738,
+    "elapsed_s": 0.4638,
     "exceeded_180s": false,
     "rc": 2,
     "findings": 13,
@@ -46,13 +46,13 @@
       "ensemble": 1000,
       "cp": 1000
     },
-    "elapsed_s": 10.3615,
+    "elapsed_s": 11.4187,
     "rc": 2,
     "findings": 1001,
     "err": null
   },
   "D12-5_build_pack": {
-    "elapsed_s": 0.1879,
+    "elapsed_s": 0.2244,
     "sections": 8,
     "pack_text_chars": 28013,
     "sections_sum_chars": 27556,
@@ -61,17 +61,17 @@
     "scaling_100_500_1000": [
       {
         "rows": 100,
-        "elapsed_s": 0.0462,
+        "elapsed_s": 0.0667,
         "pack_text_chars": 28007
       },
       {
         "rows": 500,
-        "elapsed_s": 0.1209,
+        "elapsed_s": 0.1444,
         "pack_text_chars": 28013
       },
       {
         "rows": 1000,
-        "elapsed_s": 0.1827,
+        "elapsed_s": 0.2149,
         "pack_text_chars": 28013
       }
     ]
@@ -109,31 +109,31 @@
   },
   "D12-7_memory": {
     "samples": [
-      193415,
-      240291,
-      284365,
-      328505,
-      372547,
-      416615,
-      461525,
-      506502,
-      552349,
-      597359,
-      642409,
-      687327,
-      732481,
-      777691,
-      388158,
-      424534,
-      461196,
-      497917,
-      534515,
-      571186
+      159562,
+      209668,
+      255043,
+      300907,
+      346277,
+      391354,
+      436273,
+      481023,
+      526761,
+      571811,
+      616738,
+      661665,
+      706696,
+      320134,
+      356615,
+      392825,
+      429182,
+      465853,
+      502342,
+      538831
     ],
-    "first": 193415,
-    "last": 571186,
-    "growth_bytes": 377771,
-    "peak_bytes": 866335
+    "first": 159562,
+    "last": 538831,
+    "growth_bytes": 379269,
+    "peak_bytes": 807336
   },
   "D12-8_interruption_residue": {
     "sweep": [
@@ -151,27 +151,14 @@
       },
       {
         "kill_after_s": 0.25,
-        "out_files": [
-          "cost_ledger.csv",
-          "quality-profile.json",
-          "report_C008.md",
-          "review_queue.csv",
-          "run_manifest.json",
-          "_k8_index\\bm25.json",
-          "_k8_index\\stamp.json",
-          "_k8_index\\vector.json"
-        ],
-        "report_files": [
-          "report_C008.md"
-        ],
+        "out_files": [],
+        "report_files": [],
         "half_reports": []
       },
       {
         "kill_after_s": 0.35,
         "out_files": [
-          "ab_log.csv",
           "cost_ledger.csv",
-          "quality-profile.json",
           "report_C008.md",
           "review_queue.csv",
           "run_manifest.json",
@@ -189,7 +176,6 @@
         "out_files": [
           "ab_log.csv",
           "cost_ledger.csv",
-          "quality-profile.json",
           "report_C008.md",
           "review_queue.csv",
           "run_manifest.json",
@@ -209,31 +195,31 @@
   "D12-9_ledger_load_scaling": {
     "points": [
       {
-        "median_s": 0.00066,
+        "median_s": 0.00082,
         "runs_s": [
-          0.00966,
-          0.00066,
-          0.00058
+          0.00883,
+          0.00082,
+          0.00072
         ],
         "loaded": 100,
         "rows": 100
       },
       {
-        "median_s": 0.00225,
+        "median_s": 0.00259,
         "runs_s": [
-          0.00874,
-          0.00225,
-          0.00187
+          0.00904,
+          0.00259,
+          0.00246
         ],
         "loaded": 500,
         "rows": 500
       },
       {
-        "median_s": 0.005,
+        "median_s": 0.00497,
         "runs_s": [
-          0.01259,
-          0.005,
-          0.0043
+          0.01095,
+          0.00401,
+          0.00497
         ],
         "loaded": 1000,
         "rows": 1000

@@ -1,162 +1,162 @@
 {
-  "schema_version": "1.0",
-  "criteria_id": "C095-ITER-session-model-precision-control",
-  "status": "locked_before_running",
-  "locked_at": "2026-12-05T00:01:00+08:00",
-  "change_id": "C095-ITER",
-  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
-  "scope": {
-    "experiment_only": true,
-    "single_variable": "generator_local_minicpm5_replaced_by_workbuddy_session_model",
-    "change_from_c094": "长度精度控制职责由本地 MiniCPM5-1B 静态 logit_bias 上移到 WorkBuddy 会话模型（平台主生成）",
-    "change_to_generation": "generator_and_control_both_session_model",
-    "target_project": "言情真实语料 token 级长度精度控制·会话模型承接验证",
-    "runtime_change": false,
-    "main_chain_integration": false,
-    "gate_change": false,
-    "billing_change": false,
-    "training_or_finetune": false,
-    "model_training": false,
-    "token_claim": "generation_result_level_precision_not_logits_processor; session model is API model, no per-token logits access",
-    "boundary": "真正 token 级 logits 干预（EOS 阻塞/GLoBo）在 API 模型上不可实现，本轮测的是生成结果级长度/结构精度",
-    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
-    "human_machine_split": "样本正文由 WorkBuddy 会话模型在对话中生成并固化；客观测量由 engine_iter 脚本执行，生成方不参与测量判定"
-  },
-  "prerequisite": {
-    "c094_report_path": "output/c094_anchor_prompt/c094_anchor_report_20261204T235554.json",
-    "c094_report_sha256": "6ccf7f97c6979b45fb2623910fe82e7a7157151408aba160a3409b277179eac6",
-    "required_c094_decision": "INEFFECTIVE",
-    "c094_criteria_hash": "0577088e88e0b8fee2f9ec7998605e24e18da947e1be0161bcec680febbb6e96",
-    "c092h_profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
-    "c092h_profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839",
-    "c092h_excerpts_path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
-    "c092h_excerpts_sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
-    "c094_anchors_path": "output/c094_anchor_prompt/c094_scene_anchors.json",
-    "c094_anchors_sha256": "7322e372459d5fd5f9d367ff1e5121afca0e74f7f8a44c43394f537dc4c4e1ba",
-    "on_failure": "fail_closed_before_measurement"
-  },
-  "inputs": {
-    "samples_path": "output/c095_session_model/s095_samples.jsonl",
-    "samples_count_expected": 16,
-    "buckets": [
-      {
-        "name": "lt_p25",
-        "target_chars": 26,
-        "count": 4
-      },
-      {
-        "name": "at_p25",
-        "target_chars": 29,
-        "count": 4
-      },
-      {
-        "name": "at_p50",
-        "target_chars": 32,
-        "count": 4
-      },
-      {
-        "name": "at_p75",
-        "target_chars": 36,
-        "count": 4
-      }
-    ],
-    "sample_contract": {
-      "required_fields": [
-        "sample_id",
-        "bucket",
-        "target_chars",
-        "anchor_ordinal",
-        "text",
-        "text_sha256"
-      ],
-      "anchor_ordinal_must_be_holdout": true,
-      "no_duplicate_sample_id": true,
-      "text_must_be_single_paragraph": true,
-      "on_violation": "fail_closed_before_measurement"
-    },
-    "excerpt_reference": {
-      "path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
-      "sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
-      "role": "no_copy_reference_only_not_in_prompt",
-      "note": "样本以 C094 场景锚点为上下文生成；原始摘录仅作禁抄参照，不进 prompt"
-    },
-    "profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
-    "profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839"
-  },
-  "measurement": {
-    "judge": "engine_iter_script_only",
-    "generating_model_does_not_judge": true,
-    "char_count_mode": "strip_punct_and_space_single_line",
-    "sentence_count_min": 2,
-    "sentence_count_max": 3,
-    "band_tolerance": 0.2,
-    "no_copy_max_chars": 12,
-    "no_copy_method": "max_common_run on punctuation-stripped text vs source excerpt",
-    "critical_check": {
-      "module": "release_gate.check",
-      "scope": "full_book_profile_all_rules",
-      "profile_source": "inputs.profile_path copied into temporary ledger",
-      "r5_r7_enabled": true
-    },
-    "rhythm_diagnostic": {
-      "module": "sentence_rhythm_profile.evaluate",
-      "status": "diagnostic_only_not_a_pass_gate",
-      "reason": "单样本 2—3 句 << 55 句门槛，evaluate 返回 insufficient；分位/CV 只能参考，不作硬判",
-      "aggregate_note": "可按 bucket 汇总 observed_p25/p50/p75 作趋势诊断，但不作裁决门槛"
-    }
-  },
-  "pass_conditions": {
-    "min_samples": 16,
-    "artifact_completeness": 1.0,
-    "hit_rate_min": 0.75,
-    "sentence_count_ok_rate_min": 0.75,
-    "mean_abs_error_max": 6.0,
-    "excerpt_overlap_max": 12,
-    "new_critical_max": 0,
-    "all_buckets_present": true,
-    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
-    "note": "与 C092H/C094 不同：本轮单臂绝对达标，无 A/B delta；门槛针对会话模型生成结果级精度"
-  },
-  "decision_tree": {
-    "prewritten_before_running": true,
-    "PASS_CANDIDATE": "会话模型在冻结指标下达到绝对精度门槛；仅进入采纳评估，需单独授权与全量回归，不等于接入主链",
-    "INEFFECTIVE": "会话模型未达绝对精度门槛，如实记录哪项未过；不接主链/门禁/账单；本变更号不自动定调全局路线（区别于 C094），是否继续由用户裁决",
-    "NOT_RUN": "前置/样本契约/校验器漂移，如实记录，不得记为通过；修复后重跑本变更号",
-    "ERROR": "同 NOT_RUN",
-    "no_post_hoc_relaxation": "不得事后放宽门槛、改判据、改样本或把 INEFFECTIVE 回填为通过"
-  },
-  "decision_labels": [
-    "PASS_CANDIDATE",
-    "INEFFECTIVE",
-    "NOT_RUN",
-    "ERROR"
+ "schema_version": "1.0",
+ "criteria_id": "C095-ITER-session-model-precision-control",
+ "status": "locked_before_running",
+ "locked_at": "2026-12-05T00:01:00+08:00",
+ "change_id": "C095-ITER",
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+ "scope": {
+  "experiment_only": true,
+  "single_variable": "generator_local_minicpm5_replaced_by_workbuddy_session_model",
+  "change_from_c094": "长度精度控制职责由本地 MiniCPM5-1B 静态 logit_bias 上移到 WorkBuddy 会话模型（平台主生成）",
+  "change_to_generation": "generator_and_control_both_session_model",
+  "target_project": "言情真实语料 token 级长度精度控制·会话模型承接验证",
+  "runtime_change": false,
+  "main_chain_integration": false,
+  "gate_change": false,
+  "billing_change": false,
+  "training_or_finetune": false,
+  "model_training": false,
+  "token_claim": "generation_result_level_precision_not_logits_processor; session model is API model, no per-token logits access",
+  "boundary": "真正 token 级 logits 干预（EOS 阻塞/GLoBo）在 API 模型上不可实现，本轮测的是生成结果级长度/结构精度",
+  "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+  "human_machine_split": "样本正文由 WorkBuddy 会话模型在对话中生成并固化；客观测量由 engine_iter 脚本执行，生成方不参与测量判定"
+ },
+ "prerequisite": {
+  "c094_report_path": "output/c094_anchor_prompt/c094_anchor_report_20261204T235554.json",
+  "c094_report_sha256": "6ccf7f97c6979b45fb2623910fe82e7a7157151408aba160a3409b277179eac6",
+  "required_c094_decision": "INEFFECTIVE",
+  "c094_criteria_hash": "1d6c09b81688e7897ba260d9921bc608263d8385f4116f7738cce4dc33388b9d",
+  "c092h_profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
+  "c092h_profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839",
+  "c092h_excerpts_path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
+  "c092h_excerpts_sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+  "c094_anchors_path": "output/c094_anchor_prompt/c094_scene_anchors.json",
+  "c094_anchors_sha256": "7322e372459d5fd5f9d367ff1e5121afca0e74f7f8a44c43394f537dc4c4e1ba",
+  "on_failure": "fail_closed_before_measurement"
+ },
+ "inputs": {
+  "samples_path": "output/c095_session_model/s095_samples.jsonl",
+  "samples_count_expected": 16,
+  "buckets": [
+   {
+    "name": "lt_p25",
+    "target_chars": 26,
+    "count": 4
+   },
+   {
+    "name": "at_p25",
+    "target_chars": 29,
+    "count": 4
+   },
+   {
+    "name": "at_p50",
+    "target_chars": 32,
+    "count": 4
+   },
+   {
+    "name": "at_p75",
+    "target_chars": 36,
+    "count": 4
+   }
   ],
-  "artifact_contract": {
-    "dir": "output/c095_session_model",
-    "samples": "s095_samples.jsonl",
-    "report": "s095_report.json",
-    "summary": "s095_summary.json",
-    "required_report_fields": [
-      "schema_version",
-      "criteria_id",
-      "criteria_hash",
-      "decision",
-      "sample_count",
-      "hit_rate",
-      "mean_abs_error",
-      "observed_p25",
-      "observed_p50",
-      "observed_p75",
-      "sentence_count_ok_rate",
-      "excerpt_overlap_max",
-      "new_critical",
-      "by_bucket",
-      "rhythm_diagnostic",
-      "pass_conditions",
-      "reason",
-      "finished_at"
-    ],
-    "on_fail": "write report with decision=NOT_RUN or ERROR"
+  "sample_contract": {
+   "required_fields": [
+    "sample_id",
+    "bucket",
+    "target_chars",
+    "anchor_ordinal",
+    "text",
+    "text_sha256"
+   ],
+   "anchor_ordinal_must_be_holdout": true,
+   "no_duplicate_sample_id": true,
+   "text_must_be_single_paragraph": true,
+   "on_violation": "fail_closed_before_measurement"
   },
-  "criteria_hash": "f09e329d139cc8a731a85ceafcd11781ef950efcdbb449e4fc74fbba2c6a9f52"
+  "excerpt_reference": {
+   "path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
+   "sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+   "role": "no_copy_reference_only_not_in_prompt",
+   "note": "样本以 C094 场景锚点为上下文生成；原始摘录仅作禁抄参照，不进 prompt"
+  },
+  "profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
+  "profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839"
+ },
+ "measurement": {
+  "judge": "engine_iter_script_only",
+  "generating_model_does_not_judge": true,
+  "char_count_mode": "strip_punct_and_space_single_line",
+  "sentence_count_min": 2,
+  "sentence_count_max": 3,
+  "band_tolerance": 0.2,
+  "no_copy_max_chars": 12,
+  "no_copy_method": "max_common_run on punctuation-stripped text vs source excerpt",
+  "critical_check": {
+   "module": "release_gate.check",
+   "scope": "full_book_profile_all_rules",
+   "profile_source": "inputs.profile_path copied into temporary ledger",
+   "r5_r7_enabled": true
+  },
+  "rhythm_diagnostic": {
+   "module": "sentence_rhythm_profile.evaluate",
+   "status": "diagnostic_only_not_a_pass_gate",
+   "reason": "单样本 2—3 句 << 55 句门槛，evaluate 返回 insufficient；分位/CV 只能参考，不作硬判",
+   "aggregate_note": "可按 bucket 汇总 observed_p25/p50/p75 作趋势诊断，但不作裁决门槛"
+  }
+ },
+ "pass_conditions": {
+  "min_samples": 16,
+  "artifact_completeness": 1.0,
+  "hit_rate_min": 0.75,
+  "sentence_count_ok_rate_min": 0.75,
+  "mean_abs_error_max": 6.0,
+  "excerpt_overlap_max": 12,
+  "new_critical_max": 0,
+  "all_buckets_present": true,
+  "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+  "note": "与 C092H/C094 不同：本轮单臂绝对达标，无 A/B delta；门槛针对会话模型生成结果级精度"
+ },
+ "decision_tree": {
+  "prewritten_before_running": true,
+  "PASS_CANDIDATE": "会话模型在冻结指标下达到绝对精度门槛；仅进入采纳评估，需单独授权与全量回归，不等于接入主链",
+  "INEFFECTIVE": "会话模型未达绝对精度门槛，如实记录哪项未过；不接主链/门禁/账单；本变更号不自动定调全局路线（区别于 C094），是否继续由用户裁决",
+  "NOT_RUN": "前置/样本契约/校验器漂移，如实记录，不得记为通过；修复后重跑本变更号",
+  "ERROR": "同 NOT_RUN",
+  "no_post_hoc_relaxation": "不得事后放宽门槛、改判据、改样本或把 INEFFECTIVE 回填为通过"
+ },
+ "decision_labels": [
+  "PASS_CANDIDATE",
+  "INEFFECTIVE",
+  "NOT_RUN",
+  "ERROR"
+ ],
+ "artifact_contract": {
+  "dir": "output/c095_session_model",
+  "samples": "s095_samples.jsonl",
+  "report": "s095_report.json",
+  "summary": "s095_summary.json",
+  "required_report_fields": [
+   "schema_version",
+   "criteria_id",
+   "criteria_hash",
+   "decision",
+   "sample_count",
+   "hit_rate",
+   "mean_abs_error",
+   "observed_p25",
+   "observed_p50",
+   "observed_p75",
+   "sentence_count_ok_rate",
+   "excerpt_overlap_max",
+   "new_critical",
+   "by_bucket",
+   "rhythm_diagnostic",
+   "pass_conditions",
+   "reason",
+   "finished_at"
+  ],
+  "on_fail": "write report with decision=NOT_RUN or ERROR"
+ },
+ "criteria_hash": "fbe0f0695348bccb6c7296f1ebd511427919211957b3703583b855e5614bcfe1"
 }

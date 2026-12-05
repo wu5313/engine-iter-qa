@@ -1,0 +1,67 @@
+{
+  "criteria_id": "C077-ITER-llamacpp-determinism-gate",
+  "criteria_hash": "0bec0a2042f78727e0977550246dbc906cca2d7a929198395bb31be24c2475b0",
+  "batch_id": "20261205T144500",
+  "order": [
+    "old_pass1",
+    "old_pass2",
+    "new_pass1",
+    "new_pass2"
+  ],
+  "sessions": [
+    {
+      "config": "old",
+      "label": "C076 frozen server args",
+      "server_args_locked": [
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-ngl",
+        "0",
+        "--jinja"
+      ],
+      "command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja",
+      "pid": 22252,
+      "started_at": "2026-12-05T14:31:45+08:00",
+      "ready": true,
+      "ready_detail": "ready in 1.6s",
+      "log_path": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_server_old.log",
+      "terminated_by": "terminate() old_done",
+      "returncode": 1
+    },
+    {
+      "config": "new",
+      "label": "deterministic candidate",
+      "server_args_locked": [
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-ngl",
+        "0",
+        "--jinja",
+        "--no-cache-prompt",
+        "--parallel",
+        "1",
+        "--seed",
+        "5000"
+      ],
+      "command": "_c071_runtime/llama/bin/llama-server.exe -m _c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 -ngl 0 --jinja --no-cache-prompt --parallel 1 --seed 5000",
+      "pid": 16304,
+      "started_at": "2026-12-05T14:32:32+08:00",
+      "ready": true,
+      "ready_detail": "ready in 1.6s",
+      "log_path": "D:\\MoE-AI\\engine_iter\\output/c077_determinism_gate\\c077_server_new.log",
+      "terminated_by": "terminate() new_done",
+      "returncode": 1
+    }
+  ],
+  "started_at": "2026-12-05T14:31:44+08:00",
+  "note": "C123 真实切换 server 进程；C077 原实现未切换，故 delta 恒 0.0",
+  "finished_at": "2026-12-05T14:33:46+08:00"
+}

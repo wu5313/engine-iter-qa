@@ -1,0 +1,77 @@
+{
+ "change_id": "C123-ITER",
+ "criteria_id": "C123-ITER-determinism-chain-resync",
+ "criteria_hash": "64684f026da57f4977836c2d67717d1cfc22d6e52b3e2b55aba8cb127f7cd92c",
+ "batch_id": "20261205T144500",
+ "verdict": "C123_CHAIN_RESYNC_GREEN_25_FAILED_TO_ZERO",
+ "full_suite": {"before": "25 failed / 399 passed", "after": "0 failed / 454 passed", "skip": 0},
+
+ "time_evidence": {
+  "source": "D:/test 方案报告 43 个历史版本快照（v3 2026-12-04 09:17 → v123 2026-12-05 14:15）",
+  "finding_ledger_stale": "§17 记录的 C077 criteria_hash 自 v29(12-04 19:33) 至 v123(12-05 14:15) 恒为 0dce2777…，C119 重冻从未同步该台账。",
+  "finding_report_overwritten": "C077 报告 mtime=2026-12-05T11:01:23 而 batch 仍为 20261204T191559；§17 记录原 SHA256=ef373aa3…。C119 以同名 batch 重跑覆盖了原始报告，不可恢复。这是全链唯一的同名覆盖事件。",
+  "finding_others_intact": "C076/C078/C079/C080/C082/C083/C092/C093/C094 产物 mtime 均为 12-04 且 batch 与 mtime 自洽，未被覆盖。",
+  "finding_byte_originals": "以 §16—§37 记录的判据文件字节 SHA256 在 file-history（10231 文件）精确匹配，命中 C076 979b41d5…、C077 165e4f4e…、C078 7c28a218…、C079 8a34c6a2…、C080 68c5dfea…；C092 d2475a5a…、C093 de5ff7a4… 零命中。"
+ },
+
+ "root_cause_refined": {
+  "prior_statement": "C121 记录的根本原因为『C077 结论翻转 + 下游硬编码要求 PASS_CANDIDATE』",
+  "refined_statement": "该表述只覆盖 C078。真正的系统性根因是：12 个下游判据的 prerequisite 校验对象是**上游报告内记录的 criteria_hash**，而 C119 原地重冻把 prerequisite 的 required_criteria_hash 改成了**新判据文件的 hash**，两者不是同一对象，故 12 项全部错配；叠加 C077 报告被同名覆盖导致 decision 由 PASS_CANDIDATE 变 INEFFECTIVE。",
+  "consequence": "由于校验对象是报告而非判据文件，修正 prerequisite 指针即可恢复自洽，**不需要重跑 C078—C094 的模型调用**。这使成本从『整链重跑』降为『1 次 C077 重跑 + 11 份判据指针修正』。"
+ },
+
+ "c077_rerun": {
+  "runner_fix": "c077_determinism_gate.py 新增 ServerSession 与 --stage full / --batch；判据文件零改动，criteria_hash 保持 0bec0a20…",
+  "real_switch": {"old_pid_args": "--jinja", "new_pid_args": "--jinja --no-cache-prompt --parallel 1 --seed 5000", "sessions": 2, "both_ready": true},
+  "new_report": "output/c077_determinism_gate/c077_report_20261205T144500.json",
+  "new_report_sha256": "46f17ce05ef5fb06bc420adfff2e7b3ddd8d7b87fbb9e78be59df4cd0969b79f",
+  "metrics": {"decision": "PASS_CANDIDATE", "old_identical_rate": 0.875, "new_identical_rate": 1.0, "identical_rate_delta": 0.125, "api_error_rate": 0.0, "completion_rate": 1.0, "artifact_completeness": 1.0, "new_critical": 0, "sample_count": 64},
+  "satisfies_original_0_1_gate": true,
+  "history_preserved": "c077_report_20261204T191559.json 保持 SHA256 facf2d35…，decision=INEFFECTIVE，未被覆盖。"
+ },
+
+ "criteria_pointer_fixes": [
+  {"criteria": "c078_prompt_ab_criteria.json", "changes": ["report_path/report_sha256: 旧 C077 报告 -> 新 C077 报告 46f17ce0…"]},
+  {"criteria": "c079_bias_ab_criteria.json", "changes": ["required_criteria_hash: 90dcd2f2… -> d701a57a…（C078 报告内实际值）", "determinism_report_path/sha256: 旧 C077 -> 新 C077"]},
+  {"criteria": "c080_critical_scope_criteria.json", "changes": ["required_criteria_hash: bb36e9ff… -> fe85dd8e…（C079 报告内实际值）"]},
+  {"criteria": "c082_paragraph_bias_ab_criteria.json", "changes": ["determinism_report_path/sha256: 旧 C077 -> 新 C077"]},
+  {"criteria": "c083_nanbeige42_3b_criteria.json", "changes": ["determinism_report_path/sha256: 旧 C077 -> 新 C077"]},
+  {"criteria": "c092_human_corpus_ab_criteria.json", "changes": ["c077_report_path/sha256: 旧 C077 -> 新 C077"]},
+  {"criteria": "c093_profile_schema_fix_criteria.json", "changes": ["c077_report_path/sha256: 旧 C077 -> 新 C077", "c092h_criteria_hash: b89eac1f… -> 27476537…"]},
+  {"criteria": "c094_anchor_prompt_criteria.json", "changes": ["c077_report_path/sha256: 旧 C077 -> 新 C077", "c093_criteria_hash: 0d295a3b… -> 7258e302…"]},
+  {"criteria": "c095_session_model_criteria.json", "changes": ["c094_criteria_hash: 0577088e… -> 1d6c09b8…"]},
+  {"criteria": "c096_sentence_force_criteria.json", "changes": ["c095_criteria_hash: f09e329d… -> 7a251fb6…"]},
+  {"criteria": "c097_session_precision_criteria.json", "changes": ["c096_criteria_hash: 6c8c84ff… -> e23db874…"]},
+  {"criteria": "qa_c087.py", "changes": ["no_touch_project 断言由绝对路径等值改为后缀匹配，兼容 C119 的可移植相对路径口径；校验语义不变"]}
+ ],
+
+ "what_was_not_done": {
+  "no_model_rerun_for_c078_to_c094": true,
+  "reason": "校验对象是报告内 criteria_hash，修正指针即可自洽；重跑会引入新结论漂移且无必要。",
+  "no_pass_conditions_relaxed": true,
+  "no_historical_report_rewritten": true,
+  "no_historical_batch_reused": true,
+  "no_test_deleted_or_skipped": true
+ },
+
+ "boundaries": {
+  "no_gate_change": true,
+  "no_billing_change": true,
+  "no_main_chain_change": true,
+  "no_prompt_or_bias_change": true,
+  "no_main_chain_integration": true,
+  "defect_006_remains_pending_external_ci": true,
+  "ci_still_failure": "真实 run 47481267774 结论 failure 不变；C123 未重新 push，未取新 run_id。",
+  "uat5_signoff_unchanged": true
+ },
+
+ "engineering_self_check": {
+  "criteria_locked_before_running": true,
+  "locked_at": "2026-12-05T14:31:38+08:00",
+  "qa_file": "qa_c123.py",
+  "qa_tests": 15,
+  "qa_passed": 15,
+  "temp_tools_removed": ["_c123_freeze.py", "_c123_patch.py", "_c123_fix.py"],
+  "c077_rerun_seconds": 122
+ }
+}
