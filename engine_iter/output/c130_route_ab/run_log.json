@@ -1,0 +1,5745 @@
+{
+  "change_id": "C130-ITER",
+  "criteria_hash": "d55ce01f2c5a2c6c719d0240857d0952590ae2841ee2b801008626be194a3972",
+  "chapters": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "run_order": "each chapter: on then off, ascending",
+  "ledger_before": {
+    "character.csv": "e9e9b79fb34eb3b5116578288c19221982f10ee40429d14d57bce4475f53f300",
+    "cp.csv": "415b8afb4f8a817fc8d044c99365d620158f9e080edf086da8eec3c3eef5a119",
+    "ensemble.csv": "aa710ca4c33ca74c8718e0af869edc375a589315715d78c93371d876525ef3e5",
+    "foreshadow.csv": "369eff35b95aa91aaeb90a162cead1071f5c427b9118ff0f61d58f4e155892bb",
+    "growth.csv": "d8a6d61f1d9aa8fce96c953949cde043d9e712684ccafe2c3d65b2abeccace0a",
+    "naming.csv": "b5e3caf943d3cd56615bf51624491e60962c41ce2a02b24268ed5aeb1cf20eb3",
+    "project.json": "d3eb49443cdae82241a292431d0a02e66fd9719820d0d90bb505928ead474a6f",
+    "state.csv": "0e116e31aef2754f8181c06b27aac3f2bed384f90fc426f0143a84cdfba75a07",
+    "timeline.csv": "a19fe314cab057622fefe30fe9de923ed23c0523b14ae24ba40551142687519f"
+  },
+  "records": [
+    {
+      "chapter": 31,
+      "on": {
+        "chapter": 31,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0031章.md --chapter-no 31 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 24476,
+        "rc": 2,
+        "started_at": "2026-12-05T18:26:37",
+        "elapsed_sec": 30.55,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C031.md",
+        "report_chars": 617,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "db3c231a303b3c015ad5be7804a2182a2ec51a7c",
+          "f5164aaf93e280e20b80558e60cb0f9bb93927bf",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第031章 扔进虎穴",
+            "evidence": "第31章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×3（8.6/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      },
+      "off": {
+        "chapter": 31,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0031章.md --chapter-no 31 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 7784,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:08",
+        "elapsed_sec": 29.79,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C031.md",
+        "report_chars": 617,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "db3c231a303b3c015ad5be7804a2182a2ec51a7c",
+          "f5164aaf93e280e20b80558e60cb0f9bb93927bf",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第031章 扔进虎穴",
+            "evidence": "第31章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×3（8.6/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 31,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      }
+    },
+    {
+      "chapter": 32,
+      "on": {
+        "chapter": 32,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0032章.md --chapter-no 32 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 12008,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:38",
+        "elapsed_sec": 5.16,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C032.md",
+        "report_chars": 917,
+        "rows": 7,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "5b723a74ad2c6eb2b8504c25c9f84d2fb5472bd5",
+          "74541e34fb0b55ab466edb56b72b4e685aff8894",
+          "98ab8e76f34ef18ede33c88f69ac5c0d9945f97b",
+          "f59e259378523d373eb0d4727af87d741e013239",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第032章 弹指红颜老",
+            "evidence": "第32章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×5（13.7/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C032_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C032_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 7,
+            "warning": 2,
+            "critical": 3,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 32,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0032章.md --chapter-no 32 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 20936,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:43",
+        "elapsed_sec": 5.57,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C032.md",
+        "report_chars": 629,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "74541e34fb0b55ab466edb56b72b4e685aff8894",
+          "98ab8e76f34ef18ede33c88f69ac5c0d9945f97b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第032章 弹指红颜老",
+            "evidence": "第32章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×5（13.7/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 32,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      }
+    },
+    {
+      "chapter": 33,
+      "on": {
+        "chapter": 33,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0033章.md --chapter-no 33 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 22768,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:48",
+        "elapsed_sec": 5.83,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C033.md",
+        "report_chars": 638,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "2a137c2a8014f7e5dfe234a6c96a28500b23724b",
+          "6508f9d3c7c91e9a4ea557cdba7b109ac6e6084b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第033章 韶华白首",
+            "evidence": "第33章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C033_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C033_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 3,
+            "warning": 1,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 33,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0033章.md --chapter-no 33 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 23828,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:54",
+        "elapsed_sec": 4.59,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C033.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "2a137c2a8014f7e5dfe234a6c96a28500b23724b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第033章 韶华白首",
+            "evidence": "第33章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 33,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 34,
+      "on": {
+        "chapter": 34,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0034章.md --chapter-no 34 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 15556,
+        "rc": 2,
+        "started_at": "2026-12-05T18:27:59",
+        "elapsed_sec": 5.55,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C034.md",
+        "report_chars": 648,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "1d45711294242aefae53d3f705302f49940f9936",
+          "b91e5d6fab11043e11f5431457e4e5060f96e57e",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第034章 荒之传说",
+            "evidence": "第34章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C034_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C034_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 3,
+            "warning": 1,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 34,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0034章.md --chapter-no 34 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22660,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:04",
+        "elapsed_sec": 5.46,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C034.md",
+        "report_chars": 506,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "b91e5d6fab11043e11f5431457e4e5060f96e57e",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第034章 荒之传说",
+            "evidence": "第34章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 34,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 35,
+      "on": {
+        "chapter": 35,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0035章.md --chapter-no 35 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 15688,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:10",
+        "elapsed_sec": 5.64,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E6']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E6']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C035.md",
+        "report_chars": 1001,
+        "rows": 8,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1616ef8ee908d322b378ee7fb9c10b68e1b3aeb6",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "22888328255b38c231bbc16c626fd3cf468a7b96",
+          "7b12b5f6b4440c0223d1c7617cd88b06dd7ecc74",
+          "a4b25cbb9e342c6d5456a923e26701fa35340e9a",
+          "acf206db0fe594da8d6d3db08edc3953dcf780e4",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 3
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第035章 这样的世界",
+            "evidence": "第35章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：显然×2（7.9/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+            "evidence": "ledger/character.csv"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C035_E6.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C035_E6.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C035_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C035_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 8,
+            "warning": 2,
+            "critical": 3,
+            "info": 3
+          }
+        }
+      },
+      "off": {
+        "chapter": 35,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0035章.md --chapter-no 35 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 19400,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:15",
+        "elapsed_sec": 5.46,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C035.md",
+        "report_chars": 638,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "7b12b5f6b4440c0223d1c7617cd88b06dd7ecc74",
+          "a4b25cbb9e342c6d5456a923e26701fa35340e9a",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第035章 这样的世界",
+            "evidence": "第35章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：显然×2（7.9/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 35,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E6"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 3,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      }
+    },
+    {
+      "chapter": 36,
+      "on": {
+        "chapter": 36,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0036章.md --chapter-no 36 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 20380,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:21",
+        "elapsed_sec": 5.61,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C036.md",
+        "report_chars": 794,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "3599b547d62cacbfbee0c6b88a69189f3eaa1ef8",
+          "6ce673b86e85c12fea9a28c1ed97d896ac267ea5",
+          "70dbed8770ae302e57ae933ba1fa2328051f64b9",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第036章 荒古圣体",
+            "evidence": "第36章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C036_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C036_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C036_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C036_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 3,
+            "warning": 1,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 36,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0036章.md --chapter-no 36 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22960,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:27",
+        "elapsed_sec": 5.49,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C036.md",
+        "report_chars": 506,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "70dbed8770ae302e57ae933ba1fa2328051f64b9",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第036章 荒古圣体",
+            "evidence": "第36章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 36,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 37,
+      "on": {
+        "chapter": 37,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0037章.md --chapter-no 37 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 13360,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:32",
+        "elapsed_sec": 5.36,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C037.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "8b94f7b251cda03a1fbf24e0404fca1f5a55b6f5",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第037章 灵墟洞天",
+            "evidence": "第37章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 37,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0037章.md --chapter-no 37 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 23608,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:37",
+        "elapsed_sec": 5.46,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C037.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "8b94f7b251cda03a1fbf24e0404fca1f5a55b6f5",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第037章 灵墟洞天",
+            "evidence": "第37章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 37,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 38,
+      "on": {
+        "chapter": 38,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0038章.md --chapter-no 38 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 20736,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:43",
+        "elapsed_sec": 5.31,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C038.md",
+        "report_chars": 497,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "259ee88cc43575b9b298091c107a157986410c3b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第038章 什么是修行",
+            "evidence": "第38章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 38,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0038章.md --chapter-no 38 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 8368,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:48",
+        "elapsed_sec": 5.5,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C038.md",
+        "report_chars": 497,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "259ee88cc43575b9b298091c107a157986410c3b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第038章 什么是修行",
+            "evidence": "第38章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 38,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 39,
+      "on": {
+        "chapter": 39,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0039章.md --chapter-no 39 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 23916,
+        "rc": 2,
+        "started_at": "2026-12-05T18:28:54",
+        "elapsed_sec": 5.8,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C039.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "f19612efbfd519fb8411b6bcc044cfeda710ec0b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第039章 生命之轮",
+            "evidence": "第39章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 39,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0039章.md --chapter-no 39 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 24344,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:00",
+        "elapsed_sec": 5.38,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C039.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "f19612efbfd519fb8411b6bcc044cfeda710ec0b",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第039章 生命之轮",
+            "evidence": "第39章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 39,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 3,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 40,
+      "on": {
+        "chapter": 40,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0040章.md --chapter-no 40 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 5944,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:05",
+        "elapsed_sec": 5.63,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C040.md",
+        "report_chars": 616,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "39b9b5670d552f344902b384570580655daf0856",
+          "af163d8b648a8916082ef0d22870685f2f894361",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第040章 道经",
+            "evidence": "第40章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×4（14.3/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      },
+      "off": {
+        "chapter": 40,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0040章.md --chapter-no 40 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 3356,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:11",
+        "elapsed_sec": 5.19,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C040.md",
+        "report_chars": 616,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1661bb8237e641d4ef3af7f00ac6271d0001e594",
+          "39b9b5670d552f344902b384570580655daf0856",
+          "af163d8b648a8916082ef0d22870685f2f894361",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 3,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第040章 道经",
+            "evidence": "第40章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×4（14.3/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E4",
+            "body": "伏笔 F003 距计划回收（第 40 章）≤ 10 章，请置顶进章纲；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 40,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 2,
+            "critical": 3
+          }
+        }
+      }
+    },
+    {
+      "chapter": 41,
+      "on": {
+        "chapter": 41,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0041章.md --chapter-no 41 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 22244,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:16",
+        "elapsed_sec": 5.72,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E6']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E6']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C041.md",
+        "report_chars": 982,
+        "rows": 8,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "2f6b061dc06946e76e1b47ad8442be5b0cdb3fe9",
+          "384ef2878ae68ca3305a61c969232411a24047c2",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "88661035c9fea765525266b2156a219a0e4395d6",
+          "acf206db0fe594da8d6d3db08edc3953dcf780e4",
+          "d6a795d2c5f2ed2666c03a8edf12d12974b57e04",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 3
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第041章 开辟苦海",
+            "evidence": "第41章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×1（4.0/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+            "evidence": "ledger/character.csv"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C041_E6.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C041_E6.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C041_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C041_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 8,
+            "warning": 1,
+            "critical": 4,
+            "info": 3
+          }
+        }
+      },
+      "off": {
+        "chapter": 41,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0041章.md --chapter-no 41 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 17040,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:22",
+        "elapsed_sec": 5.74,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C041.md",
+        "report_chars": 619,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "384ef2878ae68ca3305a61c969232411a24047c2",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d6a795d2c5f2ed2666c03a8edf12d12974b57e04",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第041章 开辟苦海",
+            "evidence": "第41章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×1（4.0/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 41,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E6"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 42,
+      "on": {
+        "chapter": 42,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0042章.md --chapter-no 42 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 20548,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:27",
+        "elapsed_sec": 5.47,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C042.md",
+        "report_chars": 700,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "51ee92584ae2521b73445b4a6a6b0429fad8437d",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "78e972c32e444017133cba27964f4296667bd62c",
+          "79790044658bfdc8f420299c977b540ec1ad07ae",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第042章 倒栽葱",
+            "evidence": "第42章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：连连；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C042_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C042_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 4,
+            "warning": 1,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 42,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0042章.md --chapter-no 42 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 23940,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:33",
+        "elapsed_sec": 5.63,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C042.md",
+        "report_chars": 558,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "51ee92584ae2521b73445b4a6a6b0429fad8437d",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "79790044658bfdc8f420299c977b540ec1ad07ae",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第042章 倒栽葱",
+            "evidence": "第42章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：连连；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 42,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 43,
+      "on": {
+        "chapter": 43,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0043章.md --chapter-no 43 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 1448,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:38",
+        "elapsed_sec": 5.64,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C043.md",
+        "report_chars": 486,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "5af75f23851c99f74d3c973e1c5cce5330291557",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第043章 神纹",
+            "evidence": "第43章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      },
+      "off": {
+        "chapter": 43,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0043章.md --chapter-no 43 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 1588,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:44",
+        "elapsed_sec": 5.77,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C043.md",
+        "report_chars": 486,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "5af75f23851c99f74d3c973e1c5cce5330291557",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第043章 神纹",
+            "evidence": "第43章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 43,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 44,
+      "on": {
+        "chapter": 44,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0044章.md --chapter-no 44 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 24048,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:50",
+        "elapsed_sec": 5.92,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C044.md",
+        "report_chars": 679,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "382cd1a25a7b39a01c6513f850e56f4837ca3e2a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "79790044658bfdc8f420299c977b540ec1ad07ae",
+          "bb836787746309692681ee22ed341c07ff3e35c4",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第044章 仙苗",
+            "evidence": "第44章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×4（10.1/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：连连；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "warning": 2,
+            "critical": 4
+          }
+        }
+      },
+      "off": {
+        "chapter": 44,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0044章.md --chapter-no 44 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22560,
+        "rc": 2,
+        "started_at": "2026-12-05T18:29:56",
+        "elapsed_sec": 5.52,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C044.md",
+        "report_chars": 679,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "382cd1a25a7b39a01c6513f850e56f4837ca3e2a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "79790044658bfdc8f420299c977b540ec1ad07ae",
+          "bb836787746309692681ee22ed341c07ff3e35c4",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 2,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第044章 仙苗",
+            "evidence": "第44章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×4（10.1/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：连连；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 44,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "warning": 2,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 45,
+      "on": {
+        "chapter": 45,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0045章.md --chapter-no 45 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 2944,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:01",
+        "elapsed_sec": 5.46,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C045.md",
+        "report_chars": 631,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "6862e7628690f10ec236e01e2b2c27a441329778",
+          "6a837632d675add2e05613433fda2e29e835bfa5",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第045章 百草液",
+            "evidence": "第45章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E2",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C045_E2.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C045_E2.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "info": 1,
+            "critical": 4
+          }
+        }
+      },
+      "off": {
+        "chapter": 45,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0045章.md --chapter-no 45 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22900,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:07",
+        "elapsed_sec": 5.68,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C045.md",
+        "report_chars": 632,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "6862e7628690f10ec236e01e2b2c27a441329778",
+          "6a837632d675add2e05613433fda2e29e835bfa5",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第045章 百草液",
+            "evidence": "第45章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E2",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C045_E2.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off\\质检任务\\task_C045_E2.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 45,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "info": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 46,
+      "on": {
+        "chapter": 46,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0046章.md --chapter-no 46 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 6516,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:13",
+        "elapsed_sec": 5.18,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C046.md",
+        "report_chars": 908,
+        "rows": 7,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1810be2517cb681438a28aa2dcac1b0b5ddc02cc",
+          "1e2efb532712b87ad18127dd855f56e8218cbdf8",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "7d3fb711b44641e0f8c9e74fc2d59c0220cbd343",
+          "f25d50c410ef591a0d90300a4ba9bcf3f3ff44f6",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第046章 金色的苦海",
+            "evidence": "第46章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×1（4.1/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C046_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C046_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C046_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C046_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 7,
+            "warning": 1,
+            "critical": 4,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 46,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0046章.md --chapter-no 46 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 17552,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:18",
+        "elapsed_sec": 5.63,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C046.md",
+        "report_chars": 620,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "1810be2517cb681438a28aa2dcac1b0b5ddc02cc",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "7d3fb711b44641e0f8c9e74fc2d59c0220cbd343",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第046章 金色的苦海",
+            "evidence": "第46章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：一丝×1（4.1/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 46,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 47,
+      "on": {
+        "chapter": 47,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0047章.md --chapter-no 47 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 24416,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:23",
+        "elapsed_sec": 5.36,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C047.md",
+        "report_chars": 784,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "213647912f1cf5461d9c83884fcc4b9be3dfbe39",
+          "59dcbf5a0b2eddce1b6dcb249859b1fe217c2994",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "80fee45f8d9857da1ba090380e26237a5d262a96",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第047章 艰难",
+            "evidence": "第47章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C047_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C047_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C047_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C047_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 4,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 47,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0047章.md --chapter-no 47 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 19524,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:29",
+        "elapsed_sec": 5.17,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C047.md",
+        "report_chars": 496,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "59dcbf5a0b2eddce1b6dcb249859b1fe217c2994",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第047章 艰难",
+            "evidence": "第47章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 47,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 48,
+      "on": {
+        "chapter": 48,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0048章.md --chapter-no 48 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 24396,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:34",
+        "elapsed_sec": 5.5,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E3', 'E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E3', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C048.md",
+        "report_chars": 788,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "3ce6765fff768fc1a0071472558dd3adc4ac9b36",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "bd1762be68f71af0bdb634cea7d7b9332203248e",
+          "ee6bbdc64dd11c939d08ccb4ea47ad8e442f8117",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第048章 不存于世间的古经",
+            "evidence": "第48章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E3",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C048_E3.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C048_E3.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C048_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C048_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 4,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 48,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0048章.md --chapter-no 48 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 21212,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:40",
+        "elapsed_sec": 5.63,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C048.md",
+        "report_chars": 503,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "ee6bbdc64dd11c939d08ccb4ea47ad8e442f8117",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第048章 不存于世间的古经",
+            "evidence": "第48章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 48,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E3",
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 49,
+      "on": {
+        "chapter": 49,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0049章.md --chapter-no 49 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 22172,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:45",
+        "elapsed_sec": 5.56,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G1"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C049.md",
+        "report_chars": 858,
+        "rows": 7,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "0c53de9f7d43a4ebd2724f6769fa31c5d439ef25",
+          "2c5f8acb72b0548423f17fa2cff2b111c5ba3df6",
+          "46b5c2c63ca88acc08ab09023d2ade23193bdeca",
+          "48c8174ee21f1303acd92d3ded79fac78f63f32a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第049章 良莠不齐",
+            "evidence": "第49章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：李云；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C049_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C049_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C049_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C049_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 7,
+            "critical": 4,
+            "warning": 1,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 49,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0049章.md --chapter-no 49 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 7468,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:51",
+        "elapsed_sec": 5.63,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C049.md",
+        "report_chars": 570,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "2c5f8acb72b0548423f17fa2cff2b111c5ba3df6",
+          "46b5c2c63ca88acc08ab09023d2ade23193bdeca",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第049章 良莠不齐",
+            "evidence": "第49章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：李云；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 49,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G1",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 50,
+      "on": {
+        "chapter": 50,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0050章.md --chapter-no 50 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 3456,
+        "rc": 2,
+        "started_at": "2026-12-05T18:30:56",
+        "elapsed_sec": 5.89,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E10']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C050.md",
+        "report_chars": 634,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "6ca889f87b5bc0982ec1ec5359d35b55cfc8c73b",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d4d8e456e1861fb206f096ca3f53ac377657f012",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第050章 玉蛇兰",
+            "evidence": "第50章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C050_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C050_E10.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 50,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0050章.md --chapter-no 50 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 11892,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:02",
+        "elapsed_sec": 5.4,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C050.md",
+        "report_chars": 488,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d4d8e456e1861fb206f096ca3f53ac377657f012",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第050章 玉蛇兰",
+            "evidence": "第50章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 50,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E10"
+          ],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 51,
+      "on": {
+        "chapter": 51,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0051章.md --chapter-no 51 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 19920,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:08",
+        "elapsed_sec": 5.76,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C051.md",
+        "report_chars": 630,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "4f14f138f08842a24f6f3dd647613b6ea158607c",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "a8fe6b30053ed1059e48ef076ca04fcb754a4067",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第051章 一日三秋",
+            "evidence": "第51章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C051_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C051_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 51,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0051章.md --chapter-no 51 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 24332,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:14",
+        "elapsed_sec": 4.56,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C051.md",
+        "report_chars": 488,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "a8fe6b30053ed1059e48ef076ca04fcb754a4067",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第051章 一日三秋",
+            "evidence": "第51章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 51,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 52,
+      "on": {
+        "chapter": 52,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0052章.md --chapter-no 52 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 19188,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:18",
+        "elapsed_sec": 5.55,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E10']",
+            "gen": "G1"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C052.md",
+        "report_chars": 787,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "2eeb8a94f8eab786b83c4428a269be498a9f0fce",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "924972e2f30c9d888871dd2e773291643618b586",
+          "f8d0110eeb8a75a7602dde40952a951d2a4fc447",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第052章 深不可测",
+            "evidence": "第52章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C052_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C052_E10.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C052_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C052_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 4,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 52,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0052章.md --chapter-no 52 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 12416,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:24",
+        "elapsed_sec": 5.7,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C052.md",
+        "report_chars": 499,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "f8d0110eeb8a75a7602dde40952a951d2a4fc447",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第052章 深不可测",
+            "evidence": "第52章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 52,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E10"
+          ],
+          "would_gen": "G1",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 53,
+      "on": {
+        "chapter": 53,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0053章.md --chapter-no 53 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 13440,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:29",
+        "elapsed_sec": 5.84,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E3']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E3']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C053.md",
+        "report_chars": 766,
+        "rows": 6,
+        "line_fingerprints": [
+          "0823b56ead984b74aec911acccc1f890c8b1db32",
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "09d72f1ade3d82e24599420b147ee44ad85394cf",
+          "7209c0b4eefeba20f34ecf42fa2c3716c1894fe1",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第053章 韩长老",
+            "evidence": "第53章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×4（16.6/万）、一丝×1（4.1/万）（共 2 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "info",
+            "expert": "E3",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C053_E3.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C053_E3.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "warning": 1,
+            "critical": 4,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 53,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0053章.md --chapter-no 53 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 17104,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:35",
+        "elapsed_sec": 5.3,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C053.md",
+        "report_chars": 623,
+        "rows": 5,
+        "line_fingerprints": [
+          "0823b56ead984b74aec911acccc1f890c8b1db32",
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "7209c0b4eefeba20f34ecf42fa2c3716c1894fe1",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第053章 韩长老",
+            "evidence": "第53章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：似乎×4（16.6/万）、一丝×1（4.1/万）（共 2 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 53,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E3"
+          ],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 54,
+      "on": {
+        "chapter": 54,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0054章.md --chapter-no 54 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 13556,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:41",
+        "elapsed_sec": 5.42,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G2"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C054.md",
+        "report_chars": 760,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "5b86ea4897c51054f1537da3f7d2dcb7caefa3a4",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "7e361b10ca16efe55820b4807ecc10292706bb86",
+          "c5e7f8f14d843543ad4f096b41a0cf692c55249c",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第054章 古殿",
+            "evidence": "第54章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×4（11.0/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C054_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C054_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "warning": 1,
+            "critical": 4,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 54,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0054章.md --chapter-no 54 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 23196,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:46",
+        "elapsed_sec": 5.47,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C054.md",
+        "report_chars": 618,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "7e361b10ca16efe55820b4807ecc10292706bb86",
+          "c5e7f8f14d843543ad4f096b41a0cf692c55249c",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第054章 古殿",
+            "evidence": "第54章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×4（11.0/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 54,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G2",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 55,
+      "on": {
+        "chapter": 55,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0055章.md --chapter-no 55 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 23280,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:51",
+        "elapsed_sec": 6.05,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E10']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E10']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C055.md",
+        "report_chars": 635,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "6efe16d5b79431287236ea9f65d9f0ab322f6268",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d2df9b04d76e5c161d8bc6768e372e67c4695f51",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第055章 妖帝坟冢",
+            "evidence": "第55章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E10",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C055_E10.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C055_E10.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 55,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0055章.md --chapter-no 55 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 13304,
+        "rc": 2,
+        "started_at": "2026-12-05T18:31:58",
+        "elapsed_sec": 5.86,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C055.md",
+        "report_chars": 489,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d2df9b04d76e5c161d8bc6768e372e67c4695f51",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第055章 妖帝坟冢",
+            "evidence": "第55章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 55,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E10"
+          ],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 56,
+      "on": {
+        "chapter": 56,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0056章.md --chapter-no 56 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 5752,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:03",
+        "elapsed_sec": 5.14,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7', 'E9']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7', 'E9']",
+            "gen": "G1"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 6,
+            "executed": 6,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C056.md",
+        "report_chars": 859,
+        "rows": 7,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "5e6ffe3d8c1f51f5e237aa154054b6a442e9d32f",
+          "6265ecf11ce72fdc99a577e02c0479b9b4156105",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "7a32b7ad041a2254cb9f7e500bb6793d95d04ed4",
+          "bf72597ea8e6e7059b0366e4597e45c09fa0ca45",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第056章 心动",
+            "evidence": "第56章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E9",
+            "body": "CP CP001 阶段计划已过 16 章仍未推进；关系悬停过久会失去张力，需在卷纲重排",
+            "evidence": "cp.csv 允许下一阶段章"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C056_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C056_E7.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E9",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C056_E9.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C056_E9.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 7,
+            "critical": 4,
+            "info": 2,
+            "warning": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 56,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0056章.md --chapter-no 56 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 17872,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:09",
+        "elapsed_sec": 5.51,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C056.md",
+        "report_chars": 497,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "bf72597ea8e6e7059b0366e4597e45c09fa0ca45",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第056章 心动",
+            "evidence": "第56章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 56,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7",
+            "E9"
+          ],
+          "would_gen": "G1",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 57,
+      "on": {
+        "chapter": 57,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0057章.md --chapter-no 57 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 12868,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:14",
+        "elapsed_sec": 5.55,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G1"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C057.md",
+        "report_chars": 793,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "8831ee3d8f257b3dcdf20ca332faa8b27ef622c6",
+          "d01ce42d7e4e8b28b618d92576384ae22e6a1957",
+          "f72fcd82145ea95da4f5e75ce5ab17881c4a9269",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第057章 一页金书",
+            "evidence": "第57章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E2",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C057_E2.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C057_E2.md"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C057_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C057_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "info": 2,
+            "critical": 4
+          }
+        }
+      },
+      "off": {
+        "chapter": 57,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0057章.md --chapter-no 57 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22992,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:20",
+        "elapsed_sec": 5.6,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C057.md",
+        "report_chars": 652,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "8831ee3d8f257b3dcdf20ca332faa8b27ef622c6",
+          "f72fcd82145ea95da4f5e75ce5ab17881c4a9269",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第057章 一页金书",
+            "evidence": "第57章正文"
+          },
+          {
+            "severity": "info",
+            "expert": "E2",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C057_E2.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off\\质检任务\\task_C057_E2.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 57,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G1",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 3,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "info": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 58,
+      "on": {
+        "chapter": 58,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0058章.md --chapter-no 58 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 23620,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:25",
+        "elapsed_sec": 5.62,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E6']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E6']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C058.md",
+        "report_chars": 833,
+        "rows": 7,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "810a4081ba393861ce2edf1f5899f560ad5c310d",
+          "9965a9d2eebb77a4d078ccbf86b9b73dc226b7be",
+          "acf206db0fe594da8d6d3db08edc3953dcf780e4",
+          "baa2f933ad2d27c4ea6f99dca8c5cc67fb03a95a",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 2
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第058章 金书镇苦海",
+            "evidence": "第58章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×3（10.3/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+            "evidence": "ledger/character.csv"
+          },
+          {
+            "severity": "info",
+            "expert": "E6",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C058_E6.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C058_E6.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 7,
+            "warning": 1,
+            "critical": 4,
+            "info": 2
+          }
+        }
+      },
+      "off": {
+        "chapter": 58,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0058章.md --chapter-no 58 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 20764,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:31",
+        "elapsed_sec": 5.5,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C058.md",
+        "report_chars": 612,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "810a4081ba393861ce2edf1f5899f560ad5c310d",
+          "baa2f933ad2d27c4ea6f99dca8c5cc67fb03a95a",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第058章 金书镇苦海",
+            "evidence": "第58章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E1",
+            "body": "风格词密度超标：瞬间×3（10.3/万）（共 1 词）；阶段 1 为 shadow 观察，不拦截；warn/critical 来自通用配置或项目语料实测（见 project_rules.json）",
+            "evidence": "正文全文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 58,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E6"
+          ],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 1,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "warning": 1,
+            "critical": 4
+          }
+        }
+      }
+    },
+    {
+      "chapter": 59,
+      "on": {
+        "chapter": 59,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0059章.md --chapter-no 59 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 23264,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:36",
+        "elapsed_sec": 5.7,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "['E7']",
+            "active": "['E1', 'E2', 'E4', 'E5', 'E7']",
+            "gen": "G1"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 5,
+            "executed": 5,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C059.md",
+        "report_chars": 711,
+        "rows": 6,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "12468ee4fe6408f2a23aaeae32a90d25d9978797",
+          "39e1c5fce02997a70f9f4bc1a83943d43f031742",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d413dd57f42c60e4135338a2567166fe164e9054",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 1
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第059章 妖帝之心",
+            "evidence": "第59章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：姬家；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          },
+          {
+            "severity": "info",
+            "expert": "E7",
+            "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C059_E7.md 后回填结论",
+            "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C059_E7.md"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 6,
+            "critical": 4,
+            "warning": 1,
+            "info": 1
+          }
+        }
+      },
+      "off": {
+        "chapter": 59,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0059章.md --chapter-no 59 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 24536,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:42",
+        "elapsed_sec": 5.46,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C059.md",
+        "report_chars": 569,
+        "rows": 5,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "39e1c5fce02997a70f9f4bc1a83943d43f031742",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "d413dd57f42c60e4135338a2567166fe164e9054",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 1,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第059章 妖帝之心",
+            "evidence": "第59章正文"
+          },
+          {
+            "severity": "warning",
+            "expert": "E5",
+            "body": "发现 1 个名词表外专名：姬家；请确认并登记入 T11 名词表（AI 不得擅造设定）",
+            "evidence": "正文引号/模式匹配"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 59,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [
+            "E7"
+          ],
+          "would_gen": "G1",
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 2,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 5,
+            "critical": 4,
+            "warning": 1
+          }
+        }
+      }
+    },
+    {
+      "chapter": 60,
+      "on": {
+        "chapter": 60,
+        "arm": "on",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0060章.md --chapter-no 60 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on",
+        "pid": 12124,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:48",
+        "elapsed_sec": 5.56,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/on/report_C060.md",
+        "report_chars": 488,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "924e5b7047b1b706456f2ad86e95b07c85ec4bbd",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第060章 八方云动",
+            "evidence": "第60章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      },
+      "off": {
+        "chapter": 60,
+        "arm": "off",
+        "cmd": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe D:\\MoE-AI\\engine_iter\\run_pipeline.py --chapter output\\c087_xuanhuan_corpus\\chapters\\第0060章.md --chapter-no 60 --ledger-dir demo/ledger --out D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\off --route-off",
+        "pid": 22424,
+        "rc": 2,
+        "started_at": "2026-12-05T18:32:53",
+        "elapsed_sec": 5.21,
+        "stdout_route": [
+          {
+            "baseline": "['E1', 'E2', 'E4', 'E5']",
+            "routed": "[]",
+            "active": "['E1', 'E2', 'E4', 'E5']",
+            "gen": "无"
+          }
+        ],
+        "stdout_experts": [
+          {
+            "active": 4,
+            "executed": 4,
+            "failed": 0
+          }
+        ],
+        "stderr_tail": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）",
+        "report": "output/c130_route_ab/off/report_C060.md",
+        "report_chars": 488,
+        "rows": 4,
+        "line_fingerprints": [
+          "091b9c2682af42fa1604ee4c348898c8e55d436a",
+          "735f8dba15987518ca0b25a75ea1615b6623e2e2",
+          "924e5b7047b1b706456f2ad86e95b07c85ec4bbd",
+          "fb4144330dddd2caa01ac189198828d04a9213af"
+        ],
+        "by_severity": {
+          "critical": 4,
+          "warning": 0,
+          "info": 0
+        },
+        "row_detail": [
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F001 已超期未回收（计划第 12 章回收）；落霞秘境所得半块玉佩来历不明且遇敌发烫",
+            "evidence": "foreshadow.csv 行[F001]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F002 已超期未回收（计划第 5 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F002]"
+          },
+          {
+            "severity": "critical",
+            "expert": "E4",
+            "body": "伏笔 F003 已超期未回收（计划第 40 章回收）；(隐藏伏笔，内容已脱敏)",
+            "evidence": "foreshadow.csv 行[F003]"
+          },
+          {
+            "severity": "critical",
+            "expert": "RG",
+            "body": "[R3] 单句独立成段 1 处；段落仅 1 句且去标点后不足 25 字；示例：第060章 八方云动",
+            "evidence": "第60章正文"
+          }
+        ],
+        "dry_run_marked": true,
+        "route_off_artifact": {
+          "change_id": "C130-ITER",
+          "chapter": 60,
+          "route_off": true,
+          "baseline": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "would_route": [],
+          "would_gen": null,
+          "active": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "hit_log_rule_count": 0,
+          "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+        },
+        "manifest": {
+          "status": "done",
+          "findings": {
+            "total": 4,
+            "critical": 4
+          }
+        }
+      }
+    }
+  ],
+  "ledger_after": {
+    "character.csv": "e9e9b79fb34eb3b5116578288c19221982f10ee40429d14d57bce4475f53f300",
+    "cp.csv": "415b8afb4f8a817fc8d044c99365d620158f9e080edf086da8eec3c3eef5a119",
+    "ensemble.csv": "aa710ca4c33ca74c8718e0af869edc375a589315715d78c93371d876525ef3e5",
+    "foreshadow.csv": "369eff35b95aa91aaeb90a162cead1071f5c427b9118ff0f61d58f4e155892bb",
+    "growth.csv": "d8a6d61f1d9aa8fce96c953949cde043d9e712684ccafe2c3d65b2abeccace0a",
+    "naming.csv": "b5e3caf943d3cd56615bf51624491e60962c41ce2a02b24268ed5aeb1cf20eb3",
+    "project.json": "d3eb49443cdae82241a292431d0a02e66fd9719820d0d90bb505928ead474a6f",
+    "state.csv": "0e116e31aef2754f8181c06b27aac3f2bed384f90fc426f0143a84cdfba75a07",
+    "timeline.csv": "a19fe314cab057622fefe30fe9de923ed23c0523b14ae24ba40551142687519f"
+  }
+}

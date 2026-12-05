@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "chapters": {
+    "31": {
+      "chapter_no": 31,
+      "key": "b1b2bae5a778a79d",
+      "plan_hash": "ce77d247f3ef4bfc",
+      "status": "done",
+      "created_at": "2026-12-05T18:26:37",
+      "updated_at": "2026-12-05T18:27:08",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C031.md"
+      },
+      "findings": {
+        "total": 5,
+        "warning": 2,
+        "critical": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "32": {
+      "chapter_no": 32,
+      "key": "d2bb7e57212a3e3e",
+      "plan_hash": "700d854ab0f6331f",
+      "status": "done",
+      "created_at": "2026-12-05T18:27:38",
+      "updated_at": "2026-12-05T18:27:43",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C032.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 2,
+        "critical": 3,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "33": {
+      "chapter_no": 33,
+      "key": "1d2b240a96a4d924",
+      "plan_hash": "06bad9448ff21e2a",
+      "status": "done",
+      "created_at": "2026-12-05T18:27:49",
+      "updated_at": "2026-12-05T18:27:54",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C033.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 3,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "34": {
+      "chapter_no": 34,
+      "key": "46b1ee3506b8bf21",
+      "plan_hash": "f39e3a2e4b7617e0",
+      "status": "done",
+      "created_at": "2026-12-05T18:27:59",
+      "updated_at": "2026-12-05T18:28:04",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C034.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 3,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "35": {
+      "chapter_no": 35,
+      "key": "621e7c8ed0d775b8",
+      "plan_hash": "1f982684dae6e2ee",
+      "status": "done",
+      "created_at": "2026-12-05T18:28:10",
+      "updated_at": "2026-12-05T18:28:15",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C035.md"
+      },
+      "findings": {
+        "total": 8,
+        "warning": 2,
+        "critical": 3,
+        "info": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "36": {
+      "chapter_no": 36,
+      "key": "8d64ca2536dab45b",
+      "plan_hash": "e4d8380d9ef837c5",
+      "status": "done",
+      "created_at": "2026-12-05T18:28:21",
+      "updated_at": "2026-12-05T18:28:26",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C036.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 3,
+        "warning": 1,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "37": {
+      "chapter_no": 37,
+      "key": "833e248a307e6d7e",
+      "plan_hash": "0fd373d3c3d48e75",
+      "status": "done",
+      "created_at": "2026-12-05T18:28:32",
+      "updated_at": "2026-12-05T18:28:37",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C037.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "38": {
+      "chapter_no": 38,
+      "key": "daf2a104528986f0",
+      "plan_hash": "6321efca5a08cc54",
+      "status": "done",
+      "created_at": "2026-12-05T18:28:43",
+      "updated_at": "2026-12-05T18:28:48",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C038.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "39": {
+      "chapter_no": 39,
+      "key": "e12c7369b9a23e76",
+      "plan_hash": "3e2442c636091aac",
+      "status": "done",
+      "created_at": "2026-12-05T18:28:54",
+      "updated_at": "2026-12-05T18:29:00",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C039.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "40": {
+      "chapter_no": 40,
+      "key": "f9a8cfefa9a41b46",
+      "plan_hash": "02010d76268db203",
+      "status": "done",
+      "created_at": "2026-12-05T18:29:05",
+      "updated_at": "2026-12-05T18:29:11",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C040.md"
+      },
+      "findings": {
+        "total": 5,
+        "warning": 2,
+        "critical": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "41": {
+      "chapter_no": 41,
+      "key": "28972a29da36ea93",
+      "plan_hash": "61105814708d207e",
+      "status": "done",
+      "created_at": "2026-12-05T18:29:16",
+      "updated_at": "2026-12-05T18:29:22",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C041.md"
+      },
+      "findings": {
+        "total": 8,
+        "warning": 1,
+        "critical": 4,
+        "info": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "42": {
+      "chapter_no": 42,
+      "key": "0a8fbb9d641dce1f",
+      "plan_hash": "b6575dc97b9ac00f",
+      "status": "done",
+      "created_at": "2026-12-05T18:29:28",
+      "updated_at": "2026-12-05T18:29:33",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C042.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "43": {
+      "chapter_no": 43,
+      "key": "554a3ad5faf7c0e1",
+      "plan_hash": "bf0df8e7ba9ff02c",
+      "status": "done",
+      "created_at": "2026-12-05T18:29:39",
+      "updated_at": "2026-12-05T18:29:44",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C043.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "44": {
+      "chapter_no": 44,
+      "key": "a262df40781d488c",
+      "plan_hash": "343ad619b7f1bb0a",
+      "status": "done",
+      "created_at": "2026-12-05T18:29:50",
+      "updated_at": "2026-12-05T18:29:56",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C044.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 2,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "45": {
+      "chapter_no": 45,
+      "key": "3bf3fbc0b5176763",
+      "plan_hash": "e2f8c060f94cd33b",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:02",
+      "updated_at": "2026-12-05T18:30:07",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C045.md"
+      },
+      "findings": {
+        "total": 5,
+        "info": 1,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "46": {
+      "chapter_no": 46,
+      "key": "ffe474dcf7f941f9",
+      "plan_hash": "1fea5b6b992518d0",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:13",
+      "updated_at": "2026-12-05T18:30:18",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C046.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 1,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "47": {
+      "chapter_no": 47,
+      "key": "4ca6ff8f148e88c4",
+      "plan_hash": "7fcd47f85cf5c3fe",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:24",
+      "updated_at": "2026-12-05T18:30:29",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C047.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "48": {
+      "chapter_no": 48,
+      "key": "1eb45c6245f30ead",
+      "plan_hash": "6fd19a83bd661847",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:34",
+      "updated_at": "2026-12-05T18:30:39",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C048.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "49": {
+      "chapter_no": 49,
+      "key": "545181af5425591f",
+      "plan_hash": "fef43abfa9473175",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:45",
+      "updated_at": "2026-12-05T18:30:51",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C049.md"
+      },
+      "findings": {
+        "total": 7,
+        "critical": 4,
+        "warning": 1,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "50": {
+      "chapter_no": 50,
+      "key": "2e8bc3b52fc0c0c3",
+      "plan_hash": "9142556c28c7c4fb",
+      "status": "done",
+      "created_at": "2026-12-05T18:30:57",
+      "updated_at": "2026-12-05T18:31:02",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C050.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "51": {
+      "chapter_no": 51,
+      "key": "53d13aadbf472599",
+      "plan_hash": "a920bddb839fb8f3",
+      "status": "done",
+      "created_at": "2026-12-05T18:31:08",
+      "updated_at": "2026-12-05T18:31:13",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C051.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "52": {
+      "chapter_no": 52,
+      "key": "db03fde08d8b1e4c",
+      "plan_hash": "9ee1a21d2d8e82dd",
+      "status": "done",
+      "created_at": "2026-12-05T18:31:18",
+      "updated_at": "2026-12-05T18:31:24",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C052.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "53": {
+      "chapter_no": 53,
+      "key": "7bd4c1738675bf9e",
+      "plan_hash": "afc1f38a39c98ca4",
+      "status": "done",
+      "created_at": "2026-12-05T18:31:30",
+      "updated_at": "2026-12-05T18:31:35",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C053.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 1,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "54": {
+      "chapter_no": 54,
+      "key": "7c77fd97c2333014",
+      "plan_hash": "71887b06218ac2c0",
+      "status": "done",
+      "created_at": "2026-12-05T18:31:41",
+      "updated_at": "2026-12-05T18:31:46",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C054.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 1,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "55": {
+      "chapter_no": 55,
+      "key": "7956d75ea16e848c",
+      "plan_hash": "b7988e08d6870585",
+      "status": "done",
+      "created_at": "2026-12-05T18:31:52",
+      "updated_at": "2026-12-05T18:31:58",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C055.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "56": {
+      "chapter_no": 56,
+      "key": "1462d19e9403edf4",
+      "plan_hash": "455af4341264784b",
+      "status": "done",
+      "created_at": "2026-12-05T18:32:04",
+      "updated_at": "2026-12-05T18:32:09",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C056.md"
+      },
+      "findings": {
+        "total": 7,
+        "critical": 4,
+        "info": 2,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "57": {
+      "chapter_no": 57,
+      "key": "a52ff9e0cf7db71c",
+      "plan_hash": "030324f5c96aeca9",
+      "status": "done",
+      "created_at": "2026-12-05T18:32:14",
+      "updated_at": "2026-12-05T18:32:20",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C057.md"
+      },
+      "findings": {
+        "total": 6,
+        "info": 2,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "58": {
+      "chapter_no": 58,
+      "key": "b89c24a722eed2f8",
+      "plan_hash": "de9d08c389ab9acd",
+      "status": "done",
+      "created_at": "2026-12-05T18:32:26",
+      "updated_at": "2026-12-05T18:32:31",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C058.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 1,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "59": {
+      "chapter_no": 59,
+      "key": "5e7d06d8ff508e7e",
+      "plan_hash": "41fd0287ab50320f",
+      "status": "done",
+      "created_at": "2026-12-05T18:32:37",
+      "updated_at": "2026-12-05T18:32:42",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C059.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "60": {
+      "chapter_no": 60,
+      "key": "4b59ca2203116005",
+      "plan_hash": "7f16150ec2ad04dc",
+      "status": "done",
+      "created_at": "2026-12-05T18:32:48",
+      "updated_at": "2026-12-05T18:32:53",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\report_C060.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    }
+  }
+}

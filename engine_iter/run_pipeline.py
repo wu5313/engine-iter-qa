@@ -614,6 +614,10 @@ def main():
                     help="C120 UAT-5 显式故障注入：仅本人实跑验收时使用。使指定专家在"
                          "真实 CLI 进程内抛出执行异常，验证『检测不完整』判据（exit=2）；"
                          "默认关闭，不改规则/路由/门禁/账单，不替代本人签字")
+    ap.add_argument("--route-off", action="store_true", dest="route_off",
+                    help="C130 路由 ON/OFF 单变量对照的 OFF 臂：压回基线专家集、不产生成"
+                         "指导包，并在输出目录落 route_off_C*.json 记录『本应激活谁』；"
+                         "默认关闭，缺省命令行行为与 C129 完全一致，不改规则与专家逻辑")
     args = ap.parse_args()
     if args.length_budget is not None and args.length_budget <= 0:
         print("错误：--length-budget 必须是正整数目标字符数，实际 %s" % args.length_budget)
@@ -795,6 +799,19 @@ def main():
         gate = Gate(os.path.join(HERE, "config.json"), args.ledger_dir)
         baseline, routed, gen, hit_log, hit_baseline = gate.route(outline, body)
     active = list(dict.fromkeys(baseline + routed))
+    # C130-ITER：路由 ON/OFF 单变量对照的 OFF 臂（opt-in，缺省不进入本分支）。
+    # 只把 routed 压空、gen 置空，routing_rules 与专家逻辑一字不改；hit_log 原样保留
+    # 并落 route_off_C*.json，「本应激活谁」是自变量确被施加的客观证据（C077 教训：
+    # 不证明自变量生效就下结论等于没做实验）。
+    if getattr(args, "route_off", False):
+        _atomic_write_json(
+            os.path.join(out_dir, "route_off_C%03d.json" % args.chapter_no),
+            {"change_id": "C130-ITER", "chapter": args.chapter_no, "route_off": True,
+             "baseline": list(baseline), "would_route": list(routed), "would_gen": gen,
+             "active": list(baseline), "hit_log_rule_count": len(hit_log),
+             "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"})
+        routed, gen = [], None
+        active = list(dict.fromkeys(baseline))
     print("[路由] 基线 %s + 路由 %s → 激活专家 %s | 生成专家 %s" % (
         baseline, routed, active, gen or "无"))
     print("[路由] 命中规则组 %d 个" % len(hit_log))

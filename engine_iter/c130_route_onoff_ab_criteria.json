@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C130-ITER-route-onoff-ab",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T18:35:00+08:00",
+  "change_id": "C130-ITER",
+  "user_request": "做MoE 路由 ON/OFF 单变量对照",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+  "design": {
+    "question": "门控路由这个机制，在本样本上相对「只跑基线专家」到底多检出什么、多花多少代价",
+    "independent_variable": {
+      "name": "门控路由开关",
+      "on": "缺省行为：active = baseline + routed（routed 由 routing_rules 字面命中决定）",
+      "off": "新增 opt-in CLI 开关 --route-off：routed 压为空、gen 置空，active = baseline；routing_rules 与专家逻辑一字不改",
+      "why_cli_not_config": "config 是唯一运行态真相源，改 config 会与 C100 的 baseline 口径脱钩；opt-in CLI 开关缺省不进入分支，满足「默认关闭零行为变化」纪律"
+    },
+    "dependent_variables": {
+      "activation": [
+        "每章 active 专家集合",
+        "每章 routed 集合",
+        "每章 hit_log 命中规则组数",
+        "生成专家 gen"
+      ],
+      "findings": [
+        "total",
+        "critical",
+        "warning",
+        "逐行指纹（专家 + 发现文本归一化）"
+      ],
+      "new_findings_in_on": "只在 ON 臂出现的行（按行指纹做集合差）",
+      "cost": [
+        "每章子进程耗时",
+        "报告字符数",
+        "产物数量（含生成指导包）"
+      ],
+      "machine_readable_sources": [
+        "output/c130_route_ab/<arm>/run_manifest.json → 每章 findings.total/warning/critical",
+        "output/c130_route_ab/<arm>/report_C0NN.md → 行级 级别/专家/发现/证据",
+        "stdout 的 [路由] 与 [专家] 两行 → 激活集与实际执行回执"
+      ]
+    },
+    "controlled_constants": [
+      "同一 30 章正文（第 31—60 章）",
+      "同一 demo/ledger（只读，两臂前后比对哈希）",
+      "同一 config.json（一字不改）",
+      "同一命令行其余参数（--ledger-dir / --chapter-no / --out 仅目录名不同）",
+      "dry-run 无模型调用、无网络（报告头须显示 dry-run：是）"
+    ],
+    "measurement_validity_preconditions": [
+      "C077 的教训：下结论前必须先证明自变量真的被施加。本设计把「OFF 臂 active == baseline 且 routed 为空」「ON 臂至少 1 章 routed 非空」写成硬性有效前提，不满足即判 INVALID 而不是 FAIL/PASS",
+      "两臂各自使用全新输出目录，复用历史 batch / 输出目录名一律禁止（C119 的覆盖事故）",
+      "OFF 臂须在输出目录落 route_off_C0NN.json 作为「本应激活谁」的客观证据"
+    ],
+    "scope_of_inference": "只回答「路由机制在 30 章玄幻样本 + demo 台账上的可测边际」。不外推到专家能力、作品质量、其他题材或其他台账。"
+  },
+  "sample": {
+    "chapter_source": "output/c087_xuanhuan_corpus/chapters/第00NN章.md",
+    "chapter_numbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "chapter_count": 30,
+    "ledger_dir": "demo/ledger",
+    "out_dirs": {
+      "on": "output/c130_route_ab/on",
+      "off": "output/c130_route_ab/off"
+    },
+    "run_order": "逐章交替，每章先 ON 后 OFF，章号升序；实际启动顺序与时间戳逐条写入 run_log.json",
+    "noise_limitation": "demo 台账含言情超期伏笔，与玄幻正文不匹配；E4 会每章报同类 finding，属夹具噪音，必须与真实检出分开计数"
+  },
+  "validity_gates": [
+    {
+      "id": "V1",
+      "rule": "30 章在两臂各有报告且 run_manifest 状态 done",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V2",
+      "rule": "OFF 臂每章 active 恰为 config.baseline_experts（4 个：E1/E2/E4/E5），且 stdout 路由列表为空",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V3",
+      "rule": "OFF 臂每章存在 route_off_C0NN.json，且其 would_route 与同章 ON 臂 routed 一致（证明两臂只差开关）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V4",
+      "rule": "ON 臂至少 1 章 routed 非空（自变量确被施加）；预期约 22 章，实测值如实记录",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V5",
+      "rule": "OFF 独有发现行数 = 0（OFF 是 ON 的子集；出现即为非确定性或状态泄漏，测量无效）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V6",
+      "rule": "demo/ledger 九个文件在两臂运行前后的 sha256 全不变",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V7",
+      "rule": "两臂报告头均为 dry-run：是（无模型调用、无网络、无账单）",
+      "on_fail": "INVALID"
+    }
+  ],
+  "classification_rules": {
+    "placeholder": {
+      "markers": [
+        "语义检查已生成任务包",
+        "规则检查跳过",
+        "无发现",
+        "未登记",
+        "无法判定",
+        "未提供"
+      ],
+      "meaning": "语义层在 workbuddy 模式下只产任务包，未回填前不代表检出能力（C129 裁决）"
+    },
+    "fixture_noise": {
+      "rule": "发现文本含「伏笔 F0」且证据列含 foreshadow.csv",
+      "meaning": "demo 言情台账与玄幻正文错配导致的恒定误报，不计入真实检出"
+    },
+    "needs_review": {
+      "rule": "既非占位也非夹具噪音的 ON 独有行",
+      "meaning": "机械规则无法判定真假，须列为作者待核验清单，不得自动宣称「真问题」"
+    }
+  },
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "gate": "先判 VALIDITY：V1—V7 任一不过则 verdict=INVALID，不得改判为 PASS/FAIL，也不得回头放宽门槛重跑",
+    "branches": [
+      {
+        "verdict": "ROUTING_MARGINAL_ZERO_OBSERVABLE",
+        "when": "needs_review = 0 且 fixture_noise 增量 ≥ 0",
+        "reading": "路由在本样本上没有可测的检出增益，只有成本增量"
+      },
+      {
+        "verdict": "ROUTING_MARGINAL_RULE_LAYER_ONLY",
+        "when": "needs_review > 0 且 ON 独有的 critical 中夹具噪音占比 < 50%",
+        "reading": "路由带来 N 条待核验新发现，须逐条列清单；仍不得宣称质量提升"
+      },
+      {
+        "verdict": "ROUTING_MARGINAL_NEGATIVE",
+        "when": "needs_review = 0 且 ON 独有 critical 全为夹具噪音（占比 = 100%）",
+        "reading": "路由在本样本上只增加噪音与成本"
+      }
+    ],
+    "no_post_hoc_relaxation": "不得事后改阈值、改分类规则或把占位当检出；数字一旦实测即为结论依据"
+  },
+  "cannot_conclude": [
+    "不能宣称「路由提升了作品质量」：语义层 E2/E3/E11 在 workbuddy 模式下只产任务包，未回填即无真实检出（C129）",
+    "不能宣称「某专家有用/无用」：本设计测的是路由机制的边际（ON/OFF 整个激活集之差），不是单专家开关实验",
+    "不能外推到其他题材：默认节拍词表与玄幻正文高度重合，题材偏置会放大命中率",
+    "不能外推到真实台账：demo 台账与正文错配，E4 的增量几乎全是夹具噪音"
+  ],
+  "hard_rules": {
+    "no_config_change": true,
+    "no_routing_rule_change": true,
+    "no_expert_logic_change": true,
+    "no_engine_change": "engine/ 与 engine_PROD1_备份/ 一字不改",
+    "no_overwrite_c100_artifacts": "output/c100_expert_samples/ 与 output/c099_* 只读",
+    "no_reuse_of_historical_out_dir": "两臂输出目录为全新路径，不得复用历史 batch 名或输出目录",
+    "no_model_call_no_network": true,
+    "opt_in_default_zero_change": "--route-off 缺省不进入任何新分支；缺省命令行行为与 C129 完全一致"
+  },
+  "not_authorized": {
+    "change_routing_rules": true,
+    "downgrade_or_delete_experts": true,
+    "claim_quality_improvement": true,
+    "claim_per_expert_capability": true
+  },
+  "criteria_hash": "d55ce01f2c5a2c6c719d0240857d0952590ae2841ee2b801008626be194a3972"
+}

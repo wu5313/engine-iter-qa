@@ -1,0 +1,23 @@
+{
+  "change_id": "C130-ITER",
+  "chapter": 58,
+  "route_off": true,
+  "baseline": [
+    "E1",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "would_route": [
+    "E6"
+  ],
+  "would_gen": null,
+  "active": [
+    "E1",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "hit_log_rule_count": 1,
+  "note_not_production_default": "对照实验用 opt-in 开关；缺省不开时本文件不产生"
+}

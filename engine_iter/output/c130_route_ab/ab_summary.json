@@ -1,0 +1,800 @@
+{
+  "change_id": "C130-ITER",
+  "criteria_hash": "d55ce01f2c5a2c6c719d0240857d0952590ae2841ee2b801008626be194a3972",
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "两臂 30 章均有报告：30 条记录"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "OFF 臂 active==baseline 且 routed 为空；违例章 []"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "OFF 臂 route_off 工件存在且 would_route 与 ON 臂 routed 一致；违例章 []"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "detail": "ON 臂 routed 非空的章数 21/30：[32, 33, 34, 35, 36, 41, 42, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "detail": "OFF 独有行数 0（应为 0，否则测量无效）"
+    },
+    {
+      "id": "V6",
+      "ok": true,
+      "detail": "demo/ledger 九文件哈希两臂前后一致"
+    },
+    {
+      "id": "V7",
+      "ok": true,
+      "detail": "两臂报告头均为 dry-run：是（无模型调用）"
+    }
+  ],
+  "valid": true,
+  "verdict": "ROUTING_MARGINAL_RULE_LAYER_ONLY",
+  "verdict_reading": "路由带来 1 条待核验新发现（其中夹具噪音 0、占位 34），须逐条核验，不得宣称质量提升",
+  "totals": {
+    "on_rows": 171,
+    "off_rows": 136,
+    "on_critical": 110,
+    "off_critical": 110,
+    "on_warning": 25,
+    "off_warning": 24,
+    "on_sec": 192.32999999999996,
+    "off_sec": 187.86,
+    "on_chars": 21432,
+    "off_chars": 16683
+  },
+  "cost": {
+    "elapsed_delta_sec": 4.5,
+    "report_chars_delta": 4749,
+    "findings_delta": 35
+  },
+  "on_only_rows": 35,
+  "off_only_rows": 0,
+  "classified": {
+    "placeholder": {
+      "count": 34,
+      "items": [
+        {
+          "chapter": 32,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C032"
+        },
+        {
+          "chapter": 32,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C032"
+        },
+        {
+          "chapter": 33,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C033_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C033"
+        },
+        {
+          "chapter": 34,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C034_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C034"
+        },
+        {
+          "chapter": 35,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C035_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C035"
+        },
+        {
+          "chapter": 35,
+          "expert": "E6",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C035_E6.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C035"
+        },
+        {
+          "chapter": 35,
+          "expert": "E6",
+          "severity": "info",
+          "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+          "evidence": "ledger/character.csv"
+        },
+        {
+          "chapter": 36,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C036_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C036"
+        },
+        {
+          "chapter": 36,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C036_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C036"
+        },
+        {
+          "chapter": 41,
+          "expert": "E6",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C041_E6.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C041"
+        },
+        {
+          "chapter": 41,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C041_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C041"
+        },
+        {
+          "chapter": 41,
+          "expert": "E6",
+          "severity": "info",
+          "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+          "evidence": "ledger/character.csv"
+        },
+        {
+          "chapter": 42,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C042_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C042"
+        },
+        {
+          "chapter": 46,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C046_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C046"
+        },
+        {
+          "chapter": 46,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C046_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C046"
+        },
+        {
+          "chapter": 47,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C047_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C047"
+        },
+        {
+          "chapter": 47,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C047_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C047"
+        },
+        {
+          "chapter": 48,
+          "expert": "E3",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C048_E3.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C048"
+        },
+        {
+          "chapter": 48,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C048_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C048"
+        },
+        {
+          "chapter": 49,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C049_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C049"
+        },
+        {
+          "chapter": 49,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C049_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C049"
+        },
+        {
+          "chapter": 50,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C050_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C050"
+        },
+        {
+          "chapter": 51,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C051_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C051"
+        },
+        {
+          "chapter": 52,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C052_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C052"
+        },
+        {
+          "chapter": 52,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C052_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C052"
+        },
+        {
+          "chapter": 53,
+          "expert": "E3",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C053_E3.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C053"
+        },
+        {
+          "chapter": 54,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C054_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C054"
+        },
+        {
+          "chapter": 55,
+          "expert": "E10",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C055_E10.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C055"
+        },
+        {
+          "chapter": 56,
+          "expert": "E9",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C056_E9.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C056"
+        },
+        {
+          "chapter": 56,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C056_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C056"
+        },
+        {
+          "chapter": 57,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C057_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C057"
+        },
+        {
+          "chapter": 58,
+          "expert": "E6",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C058_E6.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C058"
+        },
+        {
+          "chapter": 58,
+          "expert": "E6",
+          "severity": "info",
+          "body": "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+          "evidence": "ledger/character.csv"
+        },
+        {
+          "chapter": 59,
+          "expert": "E7",
+          "severity": "info",
+          "body": "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C059_E7.md 后回填结论",
+          "evidence": "D:\\MoE-AI\\engine_iter\\output\\c130_route_ab\\on\\质检任务\\task_C059"
+        }
+      ]
+    },
+    "fixture_noise": {
+      "count": 0,
+      "items": []
+    },
+    "needs_review": {
+      "count": 1,
+      "items": [
+        {
+          "chapter": 56,
+          "expert": "E9",
+          "severity": "warning",
+          "body": "CP CP001 阶段计划已过 16 章仍未推进；关系悬停过久会失去张力，需在卷纲重排",
+          "evidence": "cp.csv 允许下一阶段章"
+        }
+      ]
+    }
+  },
+  "on_only_critical": 0,
+  "on_only_critical_noise_share": 0.0,
+  "per_chapter": [
+    {
+      "chapter": 31,
+      "routed": [],
+      "on_rows": 5,
+      "off_rows": 5,
+      "delta_rows": 0,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 30.55,
+      "off_sec": 29.79
+    },
+    {
+      "chapter": 32,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 7,
+      "off_rows": 5,
+      "delta_rows": 2,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.16,
+      "off_sec": 5.57
+    },
+    {
+      "chapter": 33,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 5,
+      "off_rows": 4,
+      "delta_rows": 1,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.83,
+      "off_sec": 4.59
+    },
+    {
+      "chapter": 34,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 5,
+      "off_rows": 4,
+      "delta_rows": 1,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.55,
+      "off_sec": 5.46
+    },
+    {
+      "chapter": 35,
+      "routed": [
+        "E7",
+        "E6"
+      ],
+      "on_rows": 8,
+      "off_rows": 5,
+      "delta_rows": 3,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 3,
+      "off_only": 0,
+      "on_sec": 5.64,
+      "off_sec": 5.46
+    },
+    {
+      "chapter": 36,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 6,
+      "off_rows": 4,
+      "delta_rows": 2,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.61,
+      "off_sec": 5.49
+    },
+    {
+      "chapter": 37,
+      "routed": [],
+      "on_rows": 4,
+      "off_rows": 4,
+      "delta_rows": 0,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.36,
+      "off_sec": 5.46
+    },
+    {
+      "chapter": 38,
+      "routed": [],
+      "on_rows": 4,
+      "off_rows": 4,
+      "delta_rows": 0,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.31,
+      "off_sec": 5.5
+    },
+    {
+      "chapter": 39,
+      "routed": [],
+      "on_rows": 4,
+      "off_rows": 4,
+      "delta_rows": 0,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.8,
+      "off_sec": 5.38
+    },
+    {
+      "chapter": 40,
+      "routed": [],
+      "on_rows": 5,
+      "off_rows": 5,
+      "delta_rows": 0,
+      "on_critical": 3,
+      "off_critical": 3,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.63,
+      "off_sec": 5.19
+    },
+    {
+      "chapter": 41,
+      "routed": [
+        "E7",
+        "E6"
+      ],
+      "on_rows": 8,
+      "off_rows": 5,
+      "delta_rows": 3,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 3,
+      "off_only": 0,
+      "on_sec": 5.72,
+      "off_sec": 5.74
+    },
+    {
+      "chapter": 42,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 6,
+      "off_rows": 5,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.47,
+      "off_sec": 5.63
+    },
+    {
+      "chapter": 43,
+      "routed": [],
+      "on_rows": 4,
+      "off_rows": 4,
+      "delta_rows": 0,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.64,
+      "off_sec": 5.77
+    },
+    {
+      "chapter": 44,
+      "routed": [],
+      "on_rows": 6,
+      "off_rows": 6,
+      "delta_rows": 0,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.92,
+      "off_sec": 5.52
+    },
+    {
+      "chapter": 45,
+      "routed": [],
+      "on_rows": 5,
+      "off_rows": 5,
+      "delta_rows": 0,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.46,
+      "off_sec": 5.68
+    },
+    {
+      "chapter": 46,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 7,
+      "off_rows": 5,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.18,
+      "off_sec": 5.63
+    },
+    {
+      "chapter": 47,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 6,
+      "off_rows": 4,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.36,
+      "off_sec": 5.17
+    },
+    {
+      "chapter": 48,
+      "routed": [
+        "E3",
+        "E7"
+      ],
+      "on_rows": 6,
+      "off_rows": 4,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.5,
+      "off_sec": 5.63
+    },
+    {
+      "chapter": 49,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 7,
+      "off_rows": 5,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.56,
+      "off_sec": 5.63
+    },
+    {
+      "chapter": 50,
+      "routed": [
+        "E10"
+      ],
+      "on_rows": 5,
+      "off_rows": 4,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.89,
+      "off_sec": 5.4
+    },
+    {
+      "chapter": 51,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 5,
+      "off_rows": 4,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.76,
+      "off_sec": 4.56
+    },
+    {
+      "chapter": 52,
+      "routed": [
+        "E7",
+        "E10"
+      ],
+      "on_rows": 6,
+      "off_rows": 4,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.55,
+      "off_sec": 5.7
+    },
+    {
+      "chapter": 53,
+      "routed": [
+        "E3"
+      ],
+      "on_rows": 6,
+      "off_rows": 5,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.84,
+      "off_sec": 5.3
+    },
+    {
+      "chapter": 54,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 6,
+      "off_rows": 5,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.42,
+      "off_sec": 5.47
+    },
+    {
+      "chapter": 55,
+      "routed": [
+        "E10"
+      ],
+      "on_rows": 5,
+      "off_rows": 4,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 6.05,
+      "off_sec": 5.86
+    },
+    {
+      "chapter": 56,
+      "routed": [
+        "E7",
+        "E9"
+      ],
+      "on_rows": 7,
+      "off_rows": 4,
+      "delta_rows": 3,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 3,
+      "off_only": 0,
+      "on_sec": 5.14,
+      "off_sec": 5.51
+    },
+    {
+      "chapter": 57,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 6,
+      "off_rows": 5,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.55,
+      "off_sec": 5.6
+    },
+    {
+      "chapter": 58,
+      "routed": [
+        "E6"
+      ],
+      "on_rows": 7,
+      "off_rows": 5,
+      "delta_rows": 2,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 2,
+      "off_only": 0,
+      "on_sec": 5.62,
+      "off_sec": 5.5
+    },
+    {
+      "chapter": 59,
+      "routed": [
+        "E7"
+      ],
+      "on_rows": 6,
+      "off_rows": 5,
+      "delta_rows": 1,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 1,
+      "off_only": 0,
+      "on_sec": 5.7,
+      "off_sec": 5.46
+    },
+    {
+      "chapter": 60,
+      "routed": [],
+      "on_rows": 4,
+      "off_rows": 4,
+      "delta_rows": 0,
+      "on_critical": 4,
+      "off_critical": 4,
+      "on_only": 0,
+      "off_only": 0,
+      "on_sec": 5.56,
+      "off_sec": 5.21
+    }
+  ],
+  "routed_chapters": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    41,
+    42,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "cannot_conclude": [
+    "不能宣称「路由提升了作品质量」：语义层 E2/E3/E11 在 workbuddy 模式下只产任务包，未回填即无真实检出（C129）",
+    "不能宣称「某专家有用/无用」：本设计测的是路由机制的边际（ON/OFF 整个激活集之差），不是单专家开关实验",
+    "不能外推到其他题材：默认节拍词表与玄幻正文高度重合，题材偏置会放大命中率",
+    "不能外推到真实台账：demo 台账与正文错配，E4 的增量几乎全是夹具噪音"
+  ],
+  "note": "本裁决只针对「路由机制」在 30 章玄幻样本 + demo 台账上的可测边际；不外推专家能力或作品质量"
+}

@@ -42,7 +42,7 @@
       "required": [
         "--chapter"
       ],
-      "usage_first_line": "usage: run_pipeline.py [-h] --chapter CHAPTER [--outline OUTLINE]\n                       [--chapter-no CHAPTER_NO] [--ledger-dir LEDGER_DIR]\n                       [--out OUT] [--pack-out] [--scenes SCENES]\n                       [--sync-ledger] [--fix] [--length-budget TARGET]\n                       [--session-precision SAMPLES_JSONL]\n                       [--uat5-fault-expert EXPERT_CODE]"
+      "usage_first_line": "usage: run_pipeline.py [-h] --chapter CHAPTER [--outline OUTLINE]\n                       [--chapter-no CHAPTER_NO] [--ledger-dir LEDGER_DIR]\n                       [--out OUT] [--pack-out] [--scenes SCENES]\n                       [--sync-ledger] [--fix] [--length-budget TARGET]\n                       [--session-precision SAMPLES_JSONL]\n                       [--uat5-fault-expert EXPERT_CODE] [--route-off]"
     },
     {
       "cli": "config_check.py",
