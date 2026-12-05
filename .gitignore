@@ -68,3 +68,5 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+engine_iter/output/c130_route_ab/on/_k8_index/
+engine_iter/output/c130_route_ab/off/_k8_index/

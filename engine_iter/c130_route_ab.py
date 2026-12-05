@@ -81,7 +81,9 @@ def parse_report(path):
 
 def fingerprint(row):
     norm = re.sub(r"\s+", " ", "%s|%s|%s" % (row["severity"], row["expert"], row["body"])).strip()
-    return hashlib.sha1(norm.encode("utf-8")).hexdigest()
+    # 仅用于「同章两臂行级去重」的稳定指纹，不承担任何安全语义；显式声明
+    # usedforsecurity=False，既表明意图也让 bandit B324 不再误判（digest 不变）。
+    return hashlib.sha1(norm.encode("utf-8"), usedforsecurity=False).hexdigest()
 
 
 def classify(row):
