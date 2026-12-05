@@ -2518,3 +2518,5 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 **回归**：engine_iter `qa_*.py` **646 passed**；bandit High/Medium **0/0**；内置 QA **612 passed/9 skipped/1 failed**（`test_d47_c043_crosswork` 的 2500≠516，与本变更零因果、CI 已 deselect）；config_check 160 键 / 0 死参；demo 9 发现/4 拦截/rc=2 不变；`qa_c137.py` 13 测 + `qa_c135_closure.py` 13 测。守卫 `qa_c137.py` 13 测；执行器 `c137_closure_defect_fix.py`；报告 `output/c137_closure_defect_fix/fix_report.md`。
 
 **硬边界**：本轮只修「词面与正文语域不匹配」与「配置键无消费」，**不宣称路由边际提升或正文检出增加**——C130 已裁决路由正文级可核验增量 0；命中是必要非充分条件；C136 因缺人工台账搁浅，E4/E6 检出仍不可判定。不改 R1—R15、不改门禁阈值、不改历史判据/报告、不写正文、冻结基线 `engine/` 零改动。
+
+**CI 回填（真实 API 结果）**：提交 `81a7083` 的 `qa` run **`47549992868`** success（full / engine_iter QA (C102-ITER) / smoke 三 job 全绿，pytest、config_check、bandit 各步 success），CodeQL run **`47549992894`** success。run_id 只回填本节与变更登记表，**不进判据、不进工件断言**；CI 绿仅代表可移植子集通过，70 项本机断言在 CI 跳过。
