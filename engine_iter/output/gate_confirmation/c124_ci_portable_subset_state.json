@@ -13,6 +13,16 @@
   "codeql_run_id": "47497419330",
   "codeql_run_number": 6,
   "final_commit": "b761b84",
+  "head_recheck": {
+   "codeql_conclusion": "success",
+   "codeql_run_id": "47497802656",
+   "codeql_run_number": 7,
+   "commit": "5599610",
+   "note": "文档记录提交后 HEAD 复验仍为 success，说明结论不是某一轮的偶然。",
+   "qa_conclusion": "success",
+   "qa_run_id": "47497802752",
+   "qa_run_number": 8
+  },
   "iteration_history": [
    {
     "cause": "workflow 未解析，0 个 job（run 裸标量含冒号）",
