@@ -1,0 +1,58 @@
+{
+  "note_not_signature": "事后诊断，非门禁、非签字；不改变 C133 裁决",
+  "why": "V4 全量比对在 task_C048_E3.md 上 status/条数不一致",
+  "pack": "task_C048_E3.md",
+  "model": "qwen2.5:7b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 512,
+    "top_k": 1,
+    "top_p": 0.0,
+    "min_p": 0.0,
+    "repeat_penalty": 1.1,
+    "repeat_last_n": 64
+  },
+  "runs": [
+    {
+      "i": 0,
+      "elapsed_sec": 18.4,
+      "done_reason": "stop",
+      "eval_count": 174,
+      "format_valid": false,
+      "status": null,
+      "n_findings": 0,
+      "invalid_reason": "item2_empty_evidence:''",
+      "output_sha256": "dc3f70192d9d0d57",
+      "output_full": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情节跳跃，读者难以清晰理解时间线的转换。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"info\",\"title\":\"证据不足\",\"detail\":\"后续情节中未发现明显的时间跳跃或倒叙问题。\",\"evidence\":\"\"}]}"
+    },
+    {
+      "i": 1,
+      "elapsed_sec": 20.26,
+      "done_reason": "stop",
+      "eval_count": 174,
+      "format_valid": false,
+      "status": null,
+      "n_findings": 0,
+      "invalid_reason": "item2_empty_evidence:''",
+      "output_sha256": "dc3f70192d9d0d57",
+      "output_full": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情节跳跃，读者难以清晰理解时间线的转换。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"info\",\"title\":\"证据不足\",\"detail\":\"后续情节中未发现明显的时间跳跃或倒叙问题。\",\"evidence\":\"\"}]}"
+    },
+    {
+      "i": 2,
+      "elapsed_sec": 20.83,
+      "done_reason": "stop",
+      "eval_count": 174,
+      "format_valid": false,
+      "status": null,
+      "n_findings": 0,
+      "invalid_reason": "item2_empty_evidence:''",
+      "output_sha256": "dc3f70192d9d0d57",
+      "output_full": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情节跳跃，读者难以清晰理解时间线的转换。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"info\",\"title\":\"证据不足\",\"detail\":\"后续情节中未发现明显的时间跳跃或倒叙问题。\",\"evidence\":\"\"}]}"
+    }
+  ],
+  "distinct_outputs": 1,
+  "valid_count": 0,
+  "finished_at": "2026-12-05T21:33:52"
+}

@@ -1,0 +1,145 @@
+{
+  "change_id": "C133-ITER",
+  "criteria_hash": "6bcbc306d534dc51fc5b7bfcf0a8bba74b98bf1f621ca931cf68d8d414808aee",
+  "model": "qwen2.5:7b",
+  "pack_count": 33,
+  "arms": [
+    "schema"
+  ],
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "完成 33/33（A 臂；B 臂预注册不跑）"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "api_error=0"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "模型：[{'name': 'qwen2.5:7b', 'size': 4683088190, 'digest': '156bcbf71df68f7a6581fb4ab306ed921b8114d82b6eaeab5c0442785ea9b4c3'}]"
+    },
+    {
+      "id": "V4",
+      "ok": false,
+      "detail": "全量 32/33 一致（status+条数），sha256 30/33"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "detail": "截断率 0.0000"
+    }
+  ],
+  "valid": false,
+  "arm_schema": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 32,
+    "self_consistent": 32,
+    "abstain": 0,
+    "no_finding": 0,
+    "findings": 32,
+    "truncated": 0,
+    "looping": 0,
+    "total_findings": 69,
+    "evidence_hits": 28,
+    "evidence_approx": 37,
+    "elapsed_sum": 1394.4,
+    "eval_sum": 4359,
+    "prompt_sum": 103053,
+    "evidence_source_mix": {
+      "body": 26,
+      "ledger": 2,
+      "instruction": 0,
+      "vacuous": 1,
+      "none": 40
+    },
+    "evidence_kind_mix": {
+      "quoted_body": 26,
+      "quoted_but_wrapped": 14,
+      "none": 25,
+      "placeholder": 1,
+      "vacuous": 1,
+      "quoted_ledger": 2
+    },
+    "loop_periods": [],
+    "format_valid_rate": 0.9697,
+    "self_consistent_rate": 0.9697,
+    "abstain_rate": 0.0,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.0,
+    "looping_rate": 0.0,
+    "evidence_hit_rate": 0.4058,
+    "evidence_body_rate": 0.3768,
+    "evidence_approx_rate": 0.5362,
+    "elapsed_mean_sec": 42.25,
+    "self_consistent_rate_all_packs": 0.9697,
+    "self_consistent_rate_among_valid": 1.0
+  },
+  "constraint_enforced_among_valid": true,
+  "verdict": "INVALID",
+  "verdict_reason_codes": [
+    "evidence_hit_rate<0.80",
+    "abstain_rate 不在 (0,1)"
+  ],
+  "backend": {
+    "size": 4994472344,
+    "size_vram": 4994472344,
+    "vram_ratio": 1.0,
+    "context_length": 8192,
+    "note": "size_vram=0 即纯 CPU 回退"
+  },
+  "sample_gaps": {
+    "outline_empty_packs": 33,
+    "ledger_absent_packs": 0
+  },
+  "determinism": {
+    "checked": 33,
+    "matched_status_n": 32,
+    "matched_sha": 30,
+    "sample": [
+      {
+        "pack": "task_C048_E3.md",
+        "first": "findings",
+        "again": null,
+        "first_n": 3,
+        "again_n": 0
+      }
+    ],
+    "all_consistent": false
+  },
+  "verdict_rule": {
+    "format_valid_rate_min": 0.9,
+    "evidence_hit_rate_min": 0.8,
+    "abstain_rate_range": "(0,1)",
+    "truncated_rate_max": 0.2,
+    "require_constraint_gain": "不适用（本轮只跑 A 臂）"
+  },
+  "cost": {
+    "local_inference": true,
+    "billed_amount": 0,
+    "note": "本地推理无外部计费，不得伪造 usage"
+  },
+  "cannot_conclude": [
+    "不能声称 7B 的判定准确率——本轮无金标准",
+    "不能把本轮与 C062 直接比较或宣称解封——C062 为 8 包旧契约、100% 弃答的终裁；本轮 33 包新契约，样本与装置均不同，须另立判据并满足原有四条方可谈解封",
+    "不能因 7B 结果而推翻或修正 C131/C132 对 1B 的结论——两者独立",
+    "不能外推到其他 7B 模型或其他量化等级——本轮只测 qwen2.5:7b",
+    "不能声称语义层有价值或无价值——须回填后三臂对照",
+    "不能把速度数字当作跨机结论——本机 i7-1165G7 + 16GB + Iris Xe，无独显",
+    "不能声称约束增益——本轮只跑 A 臂，B 臂未跑"
+  ],
+  "predicted_outcome": {
+    "pre_registered": true,
+    "note": "运行前写死预期，与实测不符时必须解释",
+    "expect": [
+      "格式合法率大概率 ≥0.90：qwen2.5 的指令遵循与 JSON 能力显著强于 1B，第一个试探性调用即产出了合法三态信封",
+      "弃答率大概率 >0：与 1B 的「永远 findings」相反；C061（CPU）/C062（GPU）在旧契约下 7B 曾 100% 弃答，但那是 8 包旧 harness，本轮是新契约，不可直接类比",
+      "证据命中率是本轮唯一的真问题：若 7B 引用真实正文，命中率应显著大于 0；若能到 0.80，则越过 1B 那条线",
+      "截断大概率低：7B 输出更短更规整；但 8.81 tok/s 下若某包循环到 512，单次将达 80 秒，需留意 V5"
+    ]
+  }
+}

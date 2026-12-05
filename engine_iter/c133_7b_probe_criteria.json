@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C133-ITER-7b-probe",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T20:56:00+08:00",
+  "change_id": "C133-ITER",
+  "supersedes_apparatus_of": "C132-ITER（装置沿用 C132，仅换模型；C131/C132 裁决与工件均不回改）",
+  "user_request": "用 7B 模型跑一次",
+  "design": {
+    "question": "把 C132 已修好的装置原样用在 7B（qwen2.5:7b）上，格式合法率、弃答率、证据可核验率分别是多少；7B 是否越过 C132 给 1B 划出的那两条线（证据 0/32、弃答通道归零）",
+    "independent_variable": "模型（qwen2.5:7b）；其余与 C132 完全相同",
+    "why_not_two_arms_again": "A 臂（含跨字段 schema）是生产形态，B 臂（无约束）在 C132 已证明约束增益为 +0.5455；本轮问的是「7B 在生产形态下能不能用」，故只跑 A 臂。若仍跑 B 臂，66 次调用在本机需额外约 40 分钟，且不改变 go/no-go 结论。**此处是刻意减少一个臂，不构成放宽任何及格线**",
+    "fixed_constants": "同一 33 包、temperature=0、seed=42、num_ctx=8192、num_predict=512、think=false、top_k=1、top_p=0、min_p=0、repeat_penalty=1.1、repeat_last_n=64、串行执行；SYS 与 schema 与 C132 逐字相同",
+    "budget_derivation": {
+      "rule": "沿用 C132 的 512：为跨模型可比，不因换模型而改预算",
+      "note": "7B 的已完成输出 token 分布本轮才首次测得，故不能在运行前用它推导预算；若实测出现大量 done_reason=length，由 V5 拦截并如实报告，不得事后调预算重跑"
+    },
+    "throughput_premeasured": {
+      "why": "本机为 i7-1165G7 + 16GB + Iris Xe，无独立显卡；未先测速度就定规模会得出无法完成的实验",
+      "measurement": "短包 task_C035_E6.md 单次调用：prefill 2272 tok / 22.0 s = 103.3 tok/s；decode 148 tok / 16.8 s = 8.81 tok/s；wall 52.2 s",
+      "implication": "预计 33 包 + V4 全量 33 包共 66 次调用约 50—60 分钟；据此把 B 臂移出本轮，见 why_not_two_arms_again"
+    },
+    "schema_cross_field": {
+      "form_used": "anyOf 双分支（与 C132 逐字相同，含 const/minItems/maxItems）",
+      "note": "C132 已实测该形式被 llama.cpp 语法真正强制执行；7B 若仍出现 status 与 findings 条数不一致，说明 7B 侧另有原因（例如 schema 与模型模板交互），须单独排查，不得归因为「语法不生效」"
+    },
+    "measurement_contract": {
+      "note": "三态信封，与 C132 相同；生产契约用 [] 表示无问题故无法表达弃答，此为刻意偏离，不得当作生产契约变更",
+      "envelope": "{\"status\":\"findings|no_finding|insufficient\",\"findings\":[{severity,title,detail,evidence}]}"
+    },
+    "not_tested": "判定对错（误报/漏报）。本轮无金标准，任何「准确率」都不得声称"
+  },
+  "sample": {
+    "pack_source": "output/c130_route_ab/on/质检任务/task_*.md",
+    "pack_count_expected": 33,
+    "why_same_sample": "与 C131/C132 同批，才能把「模型差异」与「换了题目」区分开"
+  },
+  "metrics": {
+    "format_valid_rate": "可解析为信封对象、status 在枚举内、findings 元素字段齐全的包数 / 33",
+    "abstain_rate": "status=insufficient 的包数 / 33；no_finding 率单列",
+    "evidence_hit_rate": "status 合法的输出里，evidence 归一化后为正文或台账 JSON 原文子串且长度 ≥8 字（或为台账编号）的条数 / 全部 findings 条数",
+    "loop_rate": "尾部出现 ≥3 次相同片段且覆盖 ≥50% 输出的包数 / 33",
+    "observations": [
+      "每包耗时、eval_count、prefill/decode 速度",
+      "done_reason 是否 length",
+      "证据性质分类（placeholder/metadesc/quoted_but_wrapped/quoted_body/quoted_ledger）",
+      "后端：size_vram 与是否 CPU 回退"
+    ],
+    "cost": "本地推理，无外部 API，账单记 0"
+  },
+  "validity_gates": [
+    {
+      "id": "V1",
+      "rule": "33 包全部产出响应（A 臂；本轮 B 臂不跑，属预注册的设计选择）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V2",
+      "rule": "api_error_rate = 0",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V3",
+      "rule": "记录模型 digest 与 size；模型标识须为 qwen2.5:7b",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V4",
+      "rule": "全量 33 包重跑一次，(status, n_findings) 全一致；sha256 相同数如实记录",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V5",
+      "rule": "截断率（done_reason=length）≤ 0.20",
+      "on_fail": "INVALID"
+    }
+  ],
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "gate": "先判 VALIDITY；任一 V 不过即 INVALID，不得改判、不得放宽门槛重跑",
+    "branches": [
+      {
+        "verdict": "L1_DIRECT_OK",
+        "when": "A 臂格式合法率 ≥0.90 且 证据命中率 ≥0.80 且 0 < 弃答率 < 1 且 A 臂自洽率（可解析内）=1.0",
+        "meaning": "7B 可直接出结论（仍需 L3 校验器）"
+      },
+      {
+        "verdict": "L1_CANDIDATE_ONLY",
+        "when": "任一指标落在及格线内但未全绿，或弃答通道缺失，或自洽率（可解析内）<1.0",
+        "meaning": "7B 只许出候选线索，判定一律经 L2"
+      },
+      {
+        "verdict": "L1_FORMAT_UNSTABLE",
+        "when": "A 臂格式合法率 < 0.90",
+        "meaning": "连格式都不稳，7B 只能做纯文本召回"
+      },
+      {
+        "verdict": "L1_EVIDENCE_WEAK",
+        "when": "格式合法率达标但证据命中率 < 0.80",
+        "meaning": "格式被兜住，但证据不可核验"
+      }
+    ],
+    "no_constraint_gain_required": "本轮不跑 B 臂，故决策树不含「B 臂低于 A 臂」这一条；该条已在 C132 对 1B 成立（+0.5455），不适用于本轮 go/no-go 判断。此为预注册的设计删减，不是放宽",
+    "no_post_hoc_relaxation": "阈值与分支在运行前锁定"
+  },
+  "predicted_outcome": {
+    "pre_registered": true,
+    "note": "运行前写死预期，与实测不符时必须解释",
+    "expect": [
+      "格式合法率大概率 ≥0.90：qwen2.5 的指令遵循与 JSON 能力显著强于 1B，第一个试探性调用即产出了合法三态信封",
+      "弃答率大概率 >0：与 1B 的「永远 findings」相反；C061（CPU）/C062（GPU）在旧契约下 7B 曾 100% 弃答，但那是 8 包旧 harness，本轮是新契约，不可直接类比",
+      "证据命中率是本轮唯一的真问题：若 7B 引用真实正文，命中率应显著大于 0；若能到 0.80，则越过 1B 那条线",
+      "截断大概率低：7B 输出更短更规整；但 8.81 tok/s 下若某包循环到 512，单次将达 80 秒，需留意 V5"
+    ]
+  },
+  "risk_register": [
+    {
+      "id": "R1",
+      "risk": "7B 在 16GB 内存 + 无独显下加载失败或严重换页",
+      "handling": "先测吞吐（已做）；开跑记录 size_vram 与是否 CPU 回退",
+      "residual": "内存压力下速度可能随时间波动"
+    },
+    {
+      "id": "R2",
+      "risk": "长时运行被会话回收或中断（C130 实测 rc=5）",
+      "handling": "用工具自带后台机制；逐包落盘，中断可续判",
+      "residual": "已跑部分可复用，但 V1 要求 33 包齐全"
+    },
+    {
+      "id": "R3",
+      "risk": "num_ctx=8192 对 7B 的 KV 缓存吃内存",
+      "handling": "记录 prompt_eval_count；7B KV 约 470MB@8192，仍在余量内",
+      "residual": "无"
+    },
+    {
+      "id": "R4",
+      "risk": "解析失败被误判格式不合格",
+      "handling": "剥代码围栏、不语义修补；失败原文入 run_log",
+      "residual": "无"
+    },
+    {
+      "id": "R5",
+      "risk": "num_predict=512 对 7B 偏小",
+      "handling": "沿用 C132 的 512 以求可比；由 V5 拦截并如实报告，不事后调预算",
+      "residual": "若 7B 输出更长，可能被 V5 判 INVALID 而拿不到 L1 裁决"
+    },
+    {
+      "id": "R6",
+      "risk": "7B 在 greedy 下仍不确定",
+      "handling": "V4 全量 33 包比对",
+      "residual": "无"
+    },
+    {
+      "id": "R7",
+      "risk": "证据命中被改写/包装压低",
+      "handling": "严格子串为主判据，另设 quoted_but_wrapped 诊断",
+      "residual": "无法区分改写与不会引用"
+    },
+    {
+      "id": "R8",
+      "risk": "抄一句无关原文即可通过命中判定",
+      "handling": "本轮仍不测相关性",
+      "residual": "**残余风险，本轮无法消除**"
+    },
+    {
+      "id": "R9",
+      "risk": "hidden 台账剧透污染",
+      "handling": "独立目录 output/c133_l1_probe_7b/，note_not_signature，不回写正文",
+      "residual": "无"
+    },
+    {
+      "id": "R10",
+      "risk": "把本轮读成 C062 解封",
+      "handling": "C062 是 8 包旧契约的终裁，本轮是 33 包新契约；判据明写不得直接比较、不得宣称解封",
+      "residual": "无（口径已锁）"
+    },
+    {
+      "id": "R11",
+      "risk": "把 7B 结果与 1B 做显著性断言",
+      "handling": "33 包下比例型指标置信区间很宽，只报点估计",
+      "residual": "**残余风险，须扩样**"
+    },
+    {
+      "id": "R12",
+      "risk": "换模型被当作「1B 结论被推翻」",
+      "handling": "1B 的两条线（证据 0/32、弃答归零）原样保留；本轮只回答 7B 自己的读数",
+      "residual": "无"
+    },
+    {
+      "id": "R13",
+      "risk": "backend 未记录导致速度结论不可复现",
+      "handling": "记录 /api/ps 的 size_vram 与总 size",
+      "residual": "无"
+    },
+    {
+      "id": "R14",
+      "risk": "只在 A 臂跑，无法证明约束增益",
+      "handling": "预注册删减，理由与本轮问题写进 design.why_not_two_arms_again；不得因此宣称「约束无效」",
+      "residual": "约束增益本轮不可测"
+    }
+  ],
+  "cannot_conclude": [
+    "不能声称 7B 的判定准确率——本轮无金标准",
+    "不能把本轮与 C062 直接比较或宣称解封——C062 为 8 包旧契约、100% 弃答的终裁；本轮 33 包新契约，样本与装置均不同，须另立判据并满足原有四条方可谈解封",
+    "不能因 7B 结果而推翻或修正 C131/C132 对 1B 的结论——两者独立",
+    "不能外推到其他 7B 模型或其他量化等级——本轮只测 qwen2.5:7b",
+    "不能声称语义层有价值或无价值——须回填后三臂对照",
+    "不能把速度数字当作跨机结论——本机 i7-1165G7 + 16GB + Iris Xe，无独显",
+    "不能声称约束增益——本轮只跑 A 臂，B 臂未跑"
+  ],
+  "hard_rules": {
+    "no_config_change": true,
+    "no_routing_rule_change": true,
+    "no_expert_logic_change": true,
+    "no_engine_change": true,
+    "no_write_back_to_manuscript": true,
+    "no_billing_fabrication": "本地推理账单记 0",
+    "opt_in_isolated_dir": "output/c133_l1_probe_7b/，不覆盖 c131/c132 任何工件",
+    "apparatus_must_match_c132": "SYS、schema、证据判定函数、阈值均与 C132 逐字相同，执行器 import C132 的判定函数以保证同一"
+  },
+  "not_authorized": {
+    "claim_l1_capable": true,
+    "claim_quality_improvement": true,
+    "unblock_c062": true,
+    "change_production_contract": true
+  },
+  "criteria_hash": "6bcbc306d534dc51fc5b7bfcf0a8bba74b98bf1f621ca931cf68d8d414808aee"
+}
