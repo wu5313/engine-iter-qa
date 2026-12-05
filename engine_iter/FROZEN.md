@@ -2282,3 +2282,11 @@ grammar 的增益是真实的（+18.2 pp 格式合法），但两臂同时卡在
 ### 130.8 风险处置
 
 20 项风险逐项落位：**命中并造成实质影响** R5（`num_predict` 截断）、R6（非确定性）、R7（改写压低命中）；**命中但被装置拦住** R16 变体（空 findings 误读，靠"自洽"第二判据抓出）；**未命中** R1/R2/R3/R4/R8/R9/R10/R11/R12/R13/R14/R19/R20；**仍为残余** R8（相关性——命中只证可定位不证相关）、R15（33 包置信区间极宽）。新增 R21（V4 抽样门漏检）、R22（findings 剔除致不可审计）只记报告与缺陷登记，**不回填冻结判据**——判据一改报告即脱钩。
+
+### 130.9 CI 真实结果（2026-12-05）
+
+`deae334` 的 `qa` run **`47517229214`**：三个 job 全 **success** —— `full`（job `145665396192`）、`smoke`（job `145665396456`）、`engine_iter QA (C102-ITER)`（job `145665396524`），无任何失败 step；`CodeQL Advanced` run **`47517229114`** **success**。本机全量 **563 passed / 0 failed**、config **160 键 0 死参**。
+
+首轮即绿，与 C130 形成对照：C130 本轮因 `hashlib.sha1` 被判 `B324` 让 `bandit SAST` 步骤失败过一次。C131 在提交前按 CI 同参预跑 bandit，先命中 `B310`（裸 `urlopen`，同为 medium）改为 `safe_url.safe_urlopen`、medium 归零后才推。**纪律固化：新工具提交前必须本机按 CI 同参跑一遍 bandit，`B324`→`usedforsecurity=False`、`B310`→`safe_url.safe_urlopen`。**
+
+run_id 只回填到本节与变更登记表，**不进判据、不进工件断言**——判据与工件是测量记录，回填 CI 状态会让指纹与断言互相追逐。
