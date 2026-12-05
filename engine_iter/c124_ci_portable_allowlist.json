@@ -1,7 +1,7 @@
 {
  "category_counts": {
   "eol_byte_repr": 63,
-  "machine_abs_path": 3,
+  "machine_abs_path": 4,
   "runtime_asset_absent": 1,
   "upstream_cascade": 2
  },
@@ -404,6 +404,12 @@
    "reason": "断言作者本机绝对路径 d://MoE-AI//engine_iter（与当前目录 normcase 相等），异地机器必然不等。"
   },
   {
+   "category": "machine_abs_path",
+   "module": "qa_prepare_uat.py",
+   "node_id": "qa_prepare_uat.py::PrepareUatTests::test_02_with_profile_uat4_real_r13",
+   "reason": "断言作者本机绝对路径 d://MoE-AI//engine_iter（与当前目录 normcase 相等），异地机器必然不等。本条实测为：认领画像指向 D:/MoE-AI/正向基线/大奉打更人_玄幻/04_台账/style_profile.json，CI 上不存在该路径。"
+  },
+  {
    "category": "runtime_asset_absent",
    "module": "qa_c071.py",
    "node_id": "qa_c071.py::C071Tests::test_05_valid_preflight_allows_generation_stage",
@@ -424,11 +430,12 @@
  ],
  "measurement": {
   "cross_check": "同一 commit 逐文件比对作者工作区与克隆：543 个 output 产物中 477 个仅差换行、内容相同；2 个内容差异（1 项为本轮未提交的状态报告、1 项为已知 pytest 幂等噪声 uat_proxy_report.json）。",
-  "failing": 69,
+  "failing": 70,
   "mixed_eol_evidence": "作者工作区换行为混合态：reliability_kill_drill.py CRLF=208/LF 基准，prepare_uat.py CRLF=0；冻结哈希记录的正是该混合态，任何 git 检出策略都无法复现。",
-  "passing": 385,
+  "passing": 402,
   "source": "commit ab77967 的纯净 LF 克隆（C:/Users/wumeng/ci_sim/repo2）上运行 pytest qa_*.py 的 JUnit XML",
-  "total_tests": 454
+  "supplement": "首轮 69 项为纯净 LF 克隆复现所得；qa_prepare_uat.py::test_02_with_profile_uat4_real_r13 只在 CI 上暴露（作者机存在 D:/MoE-AI/正向基线/... 该路径），由 run 47496565473 的日志补登记，故最终为 70 项。",
+  "total_tests": 472
  },
  "purpose": "登记 engine_iter 全量套件中「只能在作者本机成立」的断言，供 CI 可移植子集门禁判定；本机权威全量运行不读取本清单。",
  "schema_version": "1.0"

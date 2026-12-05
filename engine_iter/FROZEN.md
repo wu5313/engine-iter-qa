@@ -1990,7 +1990,7 @@ python config_check.py --quiet                          # 配置键有效性（0
 | `smoke` | `pytest .workbuddy/qa -q -m smoke` | `ModuleNotFoundError: No module named 'ledger'/'gate'/'llm'/'report'`；`Interrupted: 12 errors during collection` | `.workbuddy/qa/_common.py` 的 `ENGINE` 缺省值为作者本机绝对路径 `r"D:\MoE-AI\engine"`，异地机器无此目录，12 个模块收集期即导入失败 | 本机绝对路径绑定 |
 | `full` | `pytest .workbuddy/qa -q` | 同上 12 个 collection errors | 同 smoke；修好路径后仍有 7 项依赖 `.gitignore` 刻意排除的资产（`方法论/` 报告、c087—c090 玄幻语料产物） | 路径绑定 + 仓库排除资产 |
 
-**engine_iter 残余 69 项的分类（纯净 LF 克隆 `C:/Users/wumeng/ci_sim/repo2` 复现：69 failed / 385 passed）**：`eol_byte_repr` 63、`machine_abs_path` 3、`runtime_asset_absent` 1、`upstream_cascade` 2。**无一例由引擎行为导致**。
+**engine_iter 残余 70 项的分类（纯净 LF 克隆 `C:/Users/wumeng/ci_sim/repo2` 复现：69 failed / 385 passed）**：`eol_byte_repr` 63、`machine_abs_path` 3、`runtime_asset_absent` 1、`upstream_cascade` 2。**无一例由引擎行为导致**。
 
 **决定性证据**：`c077_report_20261204T191559.json` 在仓库 blob 中为 LF/1364 字节/`sha256=7ac36a2250ab33d3…`，在作者工作区为 CRLF/1403 字节/`sha256=facf2d355dfe26ae…`，而 `qa_c123` 冻结常数是后者——**本机重新克隆该仓库，这条断言也永远不成立**。作者工作区换行为混合态（`reliability_kill_drill.py` CRLF=208、`uat_evidence_consistency.py` CRLF=329、`report.py` CRLF=156，而 `prepare_uat.py` CRLF=0、c114/c115 判据 CRLF=0），git 只有单一 eol 策略，无法同时匹配全部冻结哈希——这是「内容哈希建在工作区字节表示上」的判据设计缺陷。逐文件比对：543 个 output 产物中 477 个仅差换行、内容相同，2 个为内容差异（1 项未提交状态报告、1 项已知 pytest 幂等噪声）。
 
@@ -1998,11 +1998,11 @@ python config_check.py --quiet                          # 配置键有效性（0
 
 1. **CI 脚本缺陷**：`qa.yml` 的 engine_iter pytest step 改用 `shell: bash`，恢复 glob 展开。
 2. **路径绑定**：`smoke`/`full` 注入 `QA_ENGINE=${{ github.workspace }}\engine`；该缺省值本就支持环境变量覆盖，**测试文件零改动**。
-3. **可移植子集**：新增 `engine_iter/conftest.py`（仅当 `CI_PORTABLE_SUBSET=1` 生效，不设变量时立即返回、零行为变化）与 `c124_ci_portable_allowlist.json`（69 条逐条登记 `category` + `reason`，哈希冻结在判据里）；`.workbuddy/qa` 一个字节未改，其 9 项用逐条 `--deselect` 显式排除并打印说明。
+3. **可移植子集**：新增 `engine_iter/conftest.py`（仅当 `CI_PORTABLE_SUBSET=1` 生效，不设变量时立即返回、零行为变化）与 `c124_ci_portable_allowlist.json`（70 条逐条登记 `category` + `reason`，哈希冻结在判据里）；`.workbuddy/qa` 一个字节未改，其 10 项用逐条 `--deselect` 显式排除并打印说明。
 4. **换行兜底**：新增 `.gitattributes` 固定 `* text=auto eol=lf`，让任意机器检出与对象库字节一致，消掉「检出策略」这一变量。
-5. **判据**：运行前冻结 `c124_ci_portable_subset_criteria.json`（`criteria_hash` `a248c634…`，`batch_id` 20261205T155200），明写本轮跳过授权仅限「CI + 清单内 69 项 + 可移植性理由」，且 `not_authorized` 明确禁止为变绿扩充清单、禁止宣称引擎经 CI 验证。
+5. **判据**：运行前冻结 `c124_ci_portable_subset_criteria.json`（`criteria_hash` `a248c634…`，`batch_id` 20261205T155200），明写本轮跳过授权仅限「CI + 清单内 70 项 + 可移植性理由」，且 `not_authorized` 明确禁止为变绿扩充清单、禁止宣称引擎经 CI 验证。
 
-**结果**：本机权威全量 `pytest qa_*.py` = **472 passed / 0 failed / 0 skipped**（C124 前 454 + 新增 18 项自检）；CI 等价态（`CI_PORTABLE_SUBSET=1`，纯净 LF 克隆）= **403 passed / 69 skipped / 0 failed**；基线 `smoke` 3 passed、`full` 604 passed / 9 deselected / 0 failed；`bandit -ll` 0 high/0 medium；`config_check` 160 键 0 死参。新增 `qa_c124.py` 18/18 与 `output/gate_confirmation/c124_ci_portable_subset_state.json`（verdict `C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED`）。
+**结果**：本机权威全量 `pytest qa_*.py` = **472 passed / 0 failed / 0 skipped**（C124 前 454 + 新增 18 项自检）；CI 等价态（`CI_PORTABLE_SUBSET=1`，纯净 LF 克隆）= **402 passed / 70 skipped / 0 failed**；基线 `smoke` 3 passed、`full` 603 passed / 10 deselected / 0 failed；`bandit -ll` 0 high/0 medium；`config_check` 160 键 0 死参。新增 `qa_c124.py` 18/18 与 `output/gate_confirmation/c124_ci_portable_subset_state.json`（verdict `C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED`）。
 
 **踩到的坑（已修正，登记以免重犯）**：`--deselect` 的 nodeid 以 rootdir 为基准——`.workbuddy/qa` 自带 `pytest.ini`，rootdir 即该目录，故须写 `test_xxx.py::Class::test` 短形式；带 `.workbuddy/qa/` 前缀会**静默不生效**（首轮实测 7 项照旧失败）。
 

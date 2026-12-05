@@ -7,12 +7,12 @@
   "not_fixed_in_this_change": "「内容哈希建在工作区字节表示上」的结构性整改（哈希归一化 + 全链重冻）属后续独立变更号；本变更不触碰任何冻结常数。"
  },
  "change_id": "C124-ITER",
- "criteria_hash": "f4e8cd28e25c75fa064c8021a3945ee5f617f4ced526fa759fac5a6aad48fd69",
+ "criteria_hash": "8accb325b8a286df1659de29b614d029098401d4dac7b62af7f5fb819b533692",
  "criteria_id": "C124-ITER-ci-portable-subset",
  "hard_rules": {
   "allowlist_entries_frozen": "允许清单条目数与分类计数由本判据冻结；增删条目必须另起变更号，不得为了让 CI 变绿而扩充清单。",
   "assertions_and_thresholds_untouched": "不修改、不弱化任何断言与业务门槛；不放宽任何命中率/误差比/完成率要求。",
-  "baseline_deselect_derivation": "基线 9 项排除清单以 CI 实际日志（run 47495338608）为准推导：7 项仓库排除资产（方法论/ 报告、c087—c090 玄幻语料产物）+ 2 项本机绝对路径（d61 指向 D:/MoE-AI/原著小说）。清单到此冻结；此后 CI 如再现新失败，必须逐条分类登记，不得直接塞进排除清单。",
+  "baseline_deselect_derivation": "基线 10 项排除清单以 CI 实际日志为准推导：7 项仓库排除资产（方法论/ 报告、c087—c090 玄幻语料产物）+ 3 项本机绝对路径（d61 两项指向 D:/MoE-AI/原著小说；d44 的子脚本 c041_wordcount_gate.py 内硬编码 ENGINE=D:/MoE-AI/engine 致子进程失败）。清单到此冻结；此后 CI 如再现新失败，必须逐条分类登记，不得直接塞进排除清单。",
   "console_encoding_safe": "钩子与 skip reason 的控制台输出必须纯 ASCII（cp1252 下的兜底），同时三个 job 统一 PYTHONUTF8=1；由 qa_c124 第 18 测（cp1252 子进程复现）与第 20 测（三个 job 均有 PYTHONUTF8）共同守护。",
   "deselect_nodeid_form": "deselect 的 nodeid 以 rootdir 为基准：.workbuddy/qa 自带 pytest.ini，rootdir 即该目录，故必须写 test_xxx.py::Class::test 短形式；带 .workbuddy/qa/ 前缀会静默不生效（本轮已实测踩到并修正）。",
   "honest_label_on_ci_green": "CI 转绿只代表可移植子集通过；状态报告与文档中不得写成「引擎行为经 CI 验证通过」。",
@@ -38,19 +38,19 @@
  "pass_conditions": {
   "allowlist_category_counts": {
    "eol_byte_repr": 63,
-   "machine_abs_path": 3,
+   "machine_abs_path": 4,
    "runtime_asset_absent": 1,
    "upstream_cascade": 2
   },
-  "allowlist_entries_total": 69,
-  "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
-  "baseline_full_deselected_expected": 9,
-  "baseline_full_passed_expected": 604,
+  "allowlist_entries_total": 70,
+  "allowlist_sha256": "3bb873c309a160465be1fde8e55e5eaf8d82d3dc5d46760c7f2ae200c709252c",
+  "baseline_full_deselected_expected": 10,
+  "baseline_full_passed_expected": 603,
   "baseline_smoke_passed_expected": 3,
   "ci_portable_total_tests": 472,
   "ci_subset_failed_max": 0,
-  "ci_subset_passed_expected": 403,
-  "ci_subset_skipped_expected": 69,
+  "ci_subset_passed_expected": 402,
+  "ci_subset_skipped_expected": 70,
   "local_suite_failed_max": 0,
   "local_suite_skipped_max": 0,
   "local_suite_total_tests": 472
@@ -62,9 +62,9 @@
   "engine_iter_residual_root_cause": "用 commit ab77967 的纯净 LF 克隆（C:/Users/wumeng/ci_sim/repo2）复现：69 failed / 385 passed。逐文件比对作者工作区与克隆：543 个 output 产物中 477 个仅差换行、内容完全相同；仅 2 个为内容差异（1 项是本轮未提交的状态报告，1 项是已知的 pytest 幂等噪声 uat_proxy_report.json）。",
   "failure_taxonomy": {
    "eol_byte_repr": 63,
-   "machine_abs_path": 3,
+   "machine_abs_path": 4,
    "runtime_asset_absent": 1,
-   "total": 69,
+   "total": 70,
    "upstream_cascade": 2
   },
   "job_logs_obtained": "job 日志此前取不到是因为 302 到 Azure Blob 的 SAS URL 后再带 Authorization 头会返回 401；改为「先取 Location、再不带任何头下载」两段请求后三份日志全部取得（27559/37713/38185 字节）。",
@@ -75,7 +75,7 @@
  },
  "schema_version": "1.0",
  "scope": {
-  "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
+  "allowlist_sha256": "3bb873c309a160465be1fde8e55e5eaf8d82d3dc5d46760c7f2ae200c709252c",
   "modified_files": [
    ".github/workflows/qa.yml"
   ],

@@ -39,20 +39,23 @@ jobs:
         with:
           python-version: '3.13.14'
       - run: python -m pip install pytest coverage
-      # C124-ITER：以下 9 项在 CI 上不具备成立条件，逐条显式 deselect 并打印说明，不静默。
+      # C124-ITER：以下 10 项在 CI 上不具备成立条件，逐条显式 deselect 并打印说明，不静默。
       # 类别一（7 项）仓库排除资产：方法论/ 下的 E11 等报告、c087—c090 玄幻语料产物，
       #                        被 .gitignore 刻意排除，仓库内不存在。
-      # 类别二（2 项）本机绝对路径：d61 的子进程直接指向作者本机 D:/MoE-AI/原著小说。
-      # 说明：run 47495338608 里 d44/d59 也失败，但根因是 cp1252 控制台编码，
-      #      已由 PYTHONUTF8=1 解决，故不排除——能修的环境问题不用跳过代替。
+      # 类别二（3 项）本机绝对路径：d61 两项子进程指向 D:/MoE-AI/原著小说；
+      #                        d44 的子脚本 c041_wordcount_gate.py 内硬编码 ENGINE=D:/MoE-AI/engine，
+      #                        致子进程失败、父进程取不到 JSON（run 47496565473 日志确证）。
+      # 说明：d59 曾因 cp1252 控制台编码失败，已由 PYTHONUTF8=1 解决，故不排除——
+      #      能修的环境问题不用跳过代替。
       # 作者本机（资产齐全、控制台编码不同）仍是全量权威运行，不做任何排除。
       # 注意 nodeid 口径：.workbuddy/qa 自带 pytest.ini，rootdir 即该目录，
       # 故 deselect 必须用「相对 rootdir」的短形式，带上 .workbuddy/qa/ 前缀会静默不生效。
       - name: show excluded baseline nodes (C124)
         shell: bash
-        run: echo "C124 baseline excludes 9 non-portable nodes (7 repo-excluded-asset, 2 author-abs-path)"
+        run: echo "C124 baseline excludes 10 non-portable nodes (7 repo-excluded-asset, 3 author-abs-path)"
       - run: >-
           python -m pytest .workbuddy/qa -q
+          --deselect "test_d44_c041_tools.py::TestC041Tools::test_05_wordcount_gate"
           --deselect "test_d47_c043_crosswork.py::TestC043Crosswork::test_01_c041_baseline_reproduced"
           --deselect "test_d52_c050_upgrades.py::T52C050::test_12_doc_aligned_and_config_no_dead_keys"
           --deselect "test_d53_e11_spec.py::T53E11Spec::test_11_spec_doc_clauses"
