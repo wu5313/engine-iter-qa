@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C078-ITER-prompt-positive-anchor-ab",
+  "criteria_hash": "d701a57abf3bda250a5a650d5ed7cb2a5386576049b575ac9b42e6d4fd5f3ad4",
+  "status": "INEFFECTIVE",
+  "locked_at": "2026-12-04T19:26:37+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "MiniCPM5-1B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c",
+  "brief_transform_sha256": "73b6a466c7e1728074712ffc18499deafab51a9dbce3a6ee377010bd7f981de4",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "preflight_sha256": "4b1658267757aa8fe30d827554745799ebdc3cb9f1df8f7a2323718eb02d59d2",
+  "prerequisite_report_sha256": "ef373aa3afde0ea2de409d162353456e682d17f8c692750ae93a41fc24fc94af",
+  "chat_template_kwargs_sha256": "0c3212f8dd8b4f87b1f5f66bcd84f146b3a4e156fd4a68e7b0f9aa6a212ee543",
+  "pair_count": 32,
+  "artifacts": {
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/c078_prompt_ab\\c078_manifest_20261204T193029.json",
+    "rows": "D:\\MoE-AI\\engine_iter\\output/c078_prompt_ab\\c078_rows_20261204T193029.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/c078_prompt_ab\\c078_report_20261204T193029.json"
+  },
+  "reason": "锁定判据未全部满足",
+  "started_at": "2026-12-04T19:30:29+08:00",
+  "finished_at": "2026-12-04T19:31:37+08:00"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C070-ITER-token-length-guide",
+  "criteria_hash": "b600bb588dbf11a62bd15f4d2c1f3d177d0668782da7b144c3c94a9519ad7b0c",
+  "status": "NOT_RUN",
+  "locked_at": "2026-12-04T14:02:25+08:00",
+  "endpoint": "http://127.0.0.1:11434/v1/completions",
+  "model": "qwen2.5:7b",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "",
+  "pair_count": 32,
+  "max_pairs": 0,
+  "artifacts": {
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/token_length_guide\\token_length_guide_manifest_20261204T140728.json",
+    "rows": "D:\\MoE-AI\\engine_iter\\output/token_length_guide\\token_length_guide_rows_20261204T140728.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/token_length_guide\\token_length_guide_report_20261204T140728.json"
+  },
+  "reason": "GuideError: EOS token 无法唯一解析；拒绝静态 logit_bias 实验",
+  "started_at": "2026-12-04T14:07:28+08:00"
+}

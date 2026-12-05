@@ -1,0 +1,41 @@
+{
+  "required_dimensions": ["流程·度量·代码审查", "性能·可靠性", "安全测试", "系统·验收级", "测试保障级"],
+  "excluded_dimensions": ["单元·组件级", "集成·接口级", "兼容性·体验", "真实用户 UAT", "无障碍", "云外 SLO/演练/CI"],
+  "findings": [
+  {
+    "dimension": "流程·度量·代码审查",
+    "member": "何序",
+    "verdict": "有条件通过",
+    "severity": "一般",
+    "evidence": "_pip_check.txt 与 _tool_versions.json 固化 semgrep 1.187.0 的 5 处 pin 冲突（mcp/otel-api/otel-sdk/otel-http/wcmatch）；_semgrep_functional_probe.txt 证明核心扫描、导入与 JSON 输出正常；未测遥测导出/MCP 运行时/长稳引擎。"
+  },
+  {
+    "dimension": "性能·可靠性",
+    "member": "骆骋",
+    "verdict": "有条件通过",
+    "severity": "一般",
+    "evidence": "_memory_longrun.json 210 轮：隔离诊断 engine 净增 85,171 B、后半程 18,730 B，未见无界泄漏；_concurrency_wide.json 60 次混合并发 0 错误、8→16 并发无竞态、0 残留；但缺生产 SLO 与火焰图/链路追踪，仅本地基线。"
+  },
+  {
+    "dimension": "安全测试",
+    "member": "关屿",
+    "verdict": "待核实",
+    "severity": "一般",
+    "evidence": "_spoiler_deep_nesting.json：深度 1–6 命中、7+ 不命中，2000 层无溢出、7 类无误报；但 e2e depth=7 时含 hidden 任务包无横幅、spoiler_files=0。当前调用路径深度 2–3 不可达，属设计内静默漏报残余风险。"
+  },
+  {
+    "dimension": "系统·验收级",
+    "member": "白樾",
+    "verdict": "有条件通过",
+    "severity": "一般",
+    "evidence": "_six_chapter_rc.json：合成替代六章 21/21 契约通过（清样 rc=0、critical rc=2、异常 rc=1）；原 113—118 原著语料已删除，无法验证原语料 rc 全 0 的历史声明。"
+  },
+  {
+    "dimension": "测试保障级",
+    "member": "闻朔",
+    "verdict": "有条件通过",
+    "severity": "一般",
+    "evidence": "_relevant_ratio_synthetic.json：20/50/100 人合成语料削减比 67.8%/77.8%/81.4%，50% 出场时 46.4%，与 47% 声明吻合但非生产语料；_exploratory_charter.md 与 _exploratory_findings.md：27 组探索无 Traceback，发现负数 --chapter-no 一般级问题。"
+  }
+  ]
+}

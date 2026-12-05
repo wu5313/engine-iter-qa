@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C080-ITER-critical-scope-diagnosis",
+  "criteria_hash": "2ce8c9607540b15cf39787bdaf1ecc1ffa75a21418621f6f6bd7f34ff0b6b99b",
+  "decision": "SCOPE_DIAGNOSTIC_PASS",
+  "diagnosis": "C079 的 R3/R5/R7 critical 是否由单句测试任务与全书画像区间口径冲突结构性产生",
+  "row_count": 64,
+  "c079_decision": "INEFFECTIVE",
+  "hit_rate_delta": 0.1875,
+  "mean_abs_error_ratio": 0.5817,
+  "full_book_critical_A": 44,
+  "full_book_critical_B": 54,
+  "full_book_new_critical": 10,
+  "single_sentence_critical_A": 0,
+  "single_sentence_critical_B": 0,
+  "single_sentence_new_critical": 0,
+  "excluded_total": 98,
+  "excluded_prefixes": [
+    "R3",
+    "R5",
+    "R7"
+  ],
+  "scope_sha256": "ce9b91560a224baed275bcc6384c6672d8640d4a508c9cce8c9aed3c8d9d6db7",
+  "source_hashes": {
+    "release_gate": "df0fee1b746a4964bd455afef028ff376919d9491e297dff026adb4d436e2a91",
+    "style_profile": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406"
+  },
+  "pass_rule": "single_sentence_structural.new_critical == 0 且 C079 hit_rate_delta >= 0.10 且 C079 mean_abs_error_ratio <= 0.90 且前置哈希/口径来源哈希全部一致",
+  "reason": "单句结构口径 critical 差为 0 且 C079 长度主指标达标",
+  "finished_at": "2026-12-04T19:48:56+08:00"
+}

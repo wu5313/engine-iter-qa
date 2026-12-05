@@ -1,0 +1,31 @@
+{
+  "stage": "stage1",
+  "corpus": "原著小说/绝世武神.md 2500章",
+  "old_rule": {
+    "ban_words_absolute": 13,
+    "paragraph_single_level": 220,
+    "findings": 2742,
+    "per_chapter": 1.0968
+  },
+  "new_rule": {
+    "hard_ban": 7,
+    "density_words": 6,
+    "density_enforce": false,
+    "paragraph_warn": 220,
+    "paragraph_critical": 355,
+    "findings": 1979,
+    "per_chapter": 0.7916,
+    "hard_ban_findings": 10,
+    "density_findings": 1905,
+    "paragraph_findings": 64
+  },
+  "reduction_pct": 27.8,
+  "interpretation": "密度告警仍覆盖约76%章节，因p75分位本身来自成品常见用法；阶段1只完成口径切换与降噪，不追求零命中。是否提高warn分位留待阶段3人审灰度决定。",
+  "regression": {
+    "pytest": "272 passed + 170 subtests",
+    "smoke": "3 passed, 269 deselected",
+    "unittest": "272 OK",
+    "python38": "272 OK",
+    "mutation": "21/21"
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "attribution": {
+    "command": "python c108_mutation_probe.py",
+    "criteria_hash": "8922fa04e91bdac904c2a4694bb572e49a6192bd60d7281f87e8a14695c05495",
+    "engine_path": "d:\\MoE-AI\\engine_iter",
+    "executed_at": "2026-12-05T03:36:15",
+    "hardware_note": "验收口径：Windows11 / Python3.13 / 零第三方运行时依赖",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+    "python_version": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "baseline": {
+    "id": "BASELINE-000",
+    "killers": [],
+    "kind": "baseline",
+    "oracle_results": [
+      {
+        "duration_sec": 0.673,
+        "oracle": "qa_route_exec_closure_failclosed.py",
+        "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+        "returncode": 0
+      },
+      {
+        "duration_sec": 0.523,
+        "oracle": "qa_release_gate_failclosed.py",
+        "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+        "returncode": 0
+      },
+      {
+        "duration_sec": 0.496,
+        "oracle": "qa_report_incomplete.py",
+        "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+        "returncode": 0
+      },
+      {
+        "duration_sec": 1.177,
+        "oracle": "qa_demo_baseline.py",
+        "output_tail": "....                                                                     [100%]\n4 passed in 0.71s\n",
+        "returncode": 0
+      },
+      {
+        "duration_sec": 1.292,
+        "oracle": "qa_smoke.py",
+        "output_tail": "...                                                                      [100%]\n3 passed in 0.83s\n",
+        "returncode": 0
+      }
+    ],
+    "status": "survived"
+  },
+  "change": "C108-ITER",
+  "controls": {
+    "baseline": {
+      "actual": "all_oracle_pass",
+      "detail": {
+        "id": "BASELINE-000",
+        "killers": [],
+        "kind": "baseline",
+        "oracle_results": [
+          {
+            "duration_sec": 0.673,
+            "oracle": "qa_route_exec_closure_failclosed.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 0.523,
+            "oracle": "qa_release_gate_failclosed.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 0.496,
+            "oracle": "qa_report_incomplete.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.177,
+            "oracle": "qa_demo_baseline.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.71s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.292,
+            "oracle": "qa_smoke.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.83s\n",
+            "returncode": 0
+          }
+        ],
+        "status": "survived"
+      },
+      "expected": "all_oracle_pass",
+      "pass": true
+    },
+    "strong": {
+      "actual": "killed",
+      "detail": {
+        "after": "ok = True",
+        "before": "ok = not missing and not unexpected",
+        "id": "C-STRONG-001",
+        "killers": [
+          "qa_route_exec_closure_failclosed.py"
+        ],
+        "kind": "control",
+        "note": "已知强变异：闭环结果恒真，必须被 oracle 杀死",
+        "operator": "CONST_SWAP",
+        "oracle_results": [
+          {
+            "duration_sec": 0.75,
+            "oracle": "qa_route_exec_closure_failclosed.py",
+            "output_tail": "d, failed=failed)\n>       self.assertFalse(closure[\"ok\"])\nE       AssertionError: True is not false\n\nqa_route_exec_closure_failclosed.py:62: AssertionError\n---------------------------- Captured stderr call -----------------------------\n[专家] E2 执行失败（已按 critical 上报）：E-boom\n=========================== short test summary info ===========================\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_01_failed_expert_counts_as_missing\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_04_pipeline_helper_receipts_and_critical\n2 failed, 2 passed in 0.28s\n",
+            "returncode": 1
+          },
+          {
+            "duration_sec": 0.548,
+            "oracle": "qa_release_gate_failclosed.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 0.476,
+            "oracle": "qa_report_incomplete.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.061,
+            "oracle": "qa_demo_baseline.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.60s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.282,
+            "oracle": "qa_smoke.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.81s\n",
+            "returncode": 0
+          }
+        ],
+        "status": "killed",
+        "target": {
+          "file": "route_exec_closure.py",
+          "function": "compare",
+          "line": 52,
+          "line_actual": 52
+        }
+      },
+      "expected": "killed",
+      "pass": true
+    },
+    "weak": {
+      "actual": "survived",
+      "detail": {
+        "after": "\"\"\"report.py — 质检报告合并器（C108弱对照）",
+        "before": "\"\"\"report.py — 质检报告合并器",
+        "id": "C-WEAK-001",
+        "killers": [],
+        "kind": "control",
+        "note": "已知弱变异：仅改文档字符串，行为不变，应 survived",
+        "operator": "BRANCH_DELETE",
+        "oracle_results": [
+          {
+            "duration_sec": 0.676,
+            "oracle": "qa_route_exec_closure_failclosed.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 0.523,
+            "oracle": "qa_release_gate_failclosed.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 0.509,
+            "oracle": "qa_report_incomplete.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.105,
+            "oracle": "qa_demo_baseline.py",
+            "output_tail": "....                                                                     [100%]\n4 passed in 0.63s\n",
+            "returncode": 0
+          },
+          {
+            "duration_sec": 1.352,
+            "oracle": "qa_smoke.py",
+            "output_tail": "...                                                                      [100%]\n3 passed in 0.86s\n",
+            "returncode": 0
+          }
+        ],
+        "status": "survived",
+        "target": {
+          "file": "report.py",
+          "function": "describe_only",
+          "line": 3,
+          "line_actual": 2
+        }
+      },
+      "expected": "survived",
+      "pass": true
+    }
+  },
+  "controls_pass": true,
+  "criteria_hash": "8922fa04e91bdac904c2a4694bb572e49a6192bd60d7281f87e8a14695c05495",
+  "criteria_id": "c108_mutation_probe",
+  "kill_rate": 1.0,
+  "kill_rate_threshold": 0.8,
+  "killed": 18,
+  "method": {
+    "kill_definition": "同一变异副本上任一 oracle pytest 子进程退出码非 0 即 killed；全部退出码 0 即 survived。",
+    "kill_rule": "kill_rate = killed / (killed + survived)，仅统计 real mutants；baseline/strong/weak 三组 controls 独立记录，不进分母。",
+    "oracles": [
+      "qa_route_exec_closure_failclosed.py",
+      "qa_release_gate_failclosed.py",
+      "qa_report_incomplete.py",
+      "qa_demo_baseline.py",
+      "qa_smoke.py"
+    ],
+    "pytest_timeout_sec": 120,
+    "sandbox": "tempfile.mkdtemp；仅复制顶层源码/配置与 demo/init_templates"
+  },
+  "mutants": [
+    {
+      "after": "x in es or x in fs",
+      "before": "x not in es or x in fs",
+      "id": "M-REC-001",
+      "killers": [
+        "qa_route_exec_closure_failclosed.py",
+        "qa_demo_baseline.py",
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "翻转 missing 的 not in 判定，漏报未执行专家",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.752,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "  First extra element 2:\nE       'E4'\nE       \nE       - ['E1', 'E2', 'E4']\nE       + ['E2', 'E3']\n\nqa_route_exec_closure_failclosed.py:63: AssertionError\n---------------------------- Captured stderr call -----------------------------\n[专家] E2 执行失败（已按 critical 上报）：E-boom\n=========================== short test summary info ===========================\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_03_backward_compatible_success_case\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_04_pipeline_helper_receipts_and_critical\n2 failed, 2 passed in 0.27s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.542,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.492,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.126,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "f):\n        # 实跑 demo 章，逐项对齐真相源（findings / blocks / rc）\n        base = _gate()[\"demo_baseline\"]\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n>       self.assertEqual(findings, base[\"findings\"],\n                         \"findings 漂移：实测 %s / 真相源 %s\" % (findings, base[\"findings\"]))\nE       AssertionError: 10 != 9 : findings 漂移：实测 10 / 真相源 9\n\nqa_demo_baseline.py:71: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_demo_baseline.py::DemoBaselineSourceTests::test_04_demo_replay_matches_truth_source\n1 failed, 3 passed in 0.67s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.331,
+          "oracle": "qa_smoke.py",
+          "output_tail": " @pytest.mark.c102\n    def test_smoke_01_demo_replay_rc2_and_9_4():\n        \"\"\"demo 主链回放：退出码 2=HOLD，9 发现 / 4 拦截（独立硬编码，不依赖真相源文件）。\"\"\"\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n        assert rc == 2, \"demo 退出码应为 2（HOLD），实测 %s\" % rc\n>       assert findings == 9, \"demo 发现数应为 9，实测 %s\" % findings\nE       AssertionError: demo 发现数应为 9，实测 10\nE       assert 10 == 9\n\nqa_smoke.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_01_demo_replay_rc2_and_9_4 - AssertionError: d...\n1 failed, 2 passed in 0.88s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "route_exec_closure.py",
+        "function": "compare",
+        "line": 45,
+        "line_actual": 45
+      }
+    },
+    {
+      "after": "if p:",
+      "before": "if not p:",
+      "id": "M-REC-002",
+      "killers": [
+        "qa_route_exec_closure_failclosed.py",
+        "qa_demo_baseline.py",
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "交换空集与非空集分支，空激活集被误判可信",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.735,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "s testMethod=test_03_backward_compatible_success_case>\n\n    def test_03_backward_compatible_success_case(self):\n>       self.assertTrue(rec.compare([\"E1\", \"E2\"], [\"E2\", \"E1\"])[\"ok\"])\nE       AssertionError: False is not true\n\nqa_route_exec_closure_failclosed.py:46: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_02_empty_active_is_not_trusted\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_03_backward_compatible_success_case\n2 failed, 2 passed in 0.26s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.52,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.515,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.125,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "f):\n        # 实跑 demo 章，逐项对齐真相源（findings / blocks / rc）\n        base = _gate()[\"demo_baseline\"]\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n>       self.assertEqual(findings, base[\"findings\"],\n                         \"findings 漂移：实测 %s / 真相源 %s\" % (findings, base[\"findings\"]))\nE       AssertionError: 10 != 9 : findings 漂移：实测 10 / 真相源 9\n\nqa_demo_baseline.py:71: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_demo_baseline.py::DemoBaselineSourceTests::test_04_demo_replay_matches_truth_source\n1 failed, 3 passed in 0.68s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.326,
+          "oracle": "qa_smoke.py",
+          "output_tail": " @pytest.mark.c102\n    def test_smoke_01_demo_replay_rc2_and_9_4():\n        \"\"\"demo 主链回放：退出码 2=HOLD，9 发现 / 4 拦截（独立硬编码，不依赖真相源文件）。\"\"\"\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n        assert rc == 2, \"demo 退出码应为 2（HOLD），实测 %s\" % rc\n>       assert findings == 9, \"demo 发现数应为 9，实测 %s\" % findings\nE       AssertionError: demo 发现数应为 9，实测 10\nE       assert 10 == 9\n\nqa_smoke.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_01_demo_replay_rc2_and_9_4 - AssertionError: d...\n1 failed, 2 passed in 0.87s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "route_exec_closure.py",
+        "function": "compare",
+        "line": 48,
+        "line_actual": 48
+      }
+    },
+    {
+      "after": "ok = not missing or not unexpected",
+      "before": "ok = not missing and not unexpected",
+      "id": "M-REC-003",
+      "killers": [
+        "qa_route_exec_closure_failclosed.py"
+      ],
+      "kind": "real",
+      "note": "闭环布尔合成 and→or，差集非空仍可 ok",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.732,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "d, failed=failed)\n>       self.assertFalse(closure[\"ok\"])\nE       AssertionError: True is not false\n\nqa_route_exec_closure_failclosed.py:62: AssertionError\n---------------------------- Captured stderr call -----------------------------\n[专家] E2 执行失败（已按 critical 上报）：E-boom\n=========================== short test summary info ===========================\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_01_failed_expert_counts_as_missing\nFAILED qa_route_exec_closure_failclosed.py::RouteExecClosureTests::test_04_pipeline_helper_receipts_and_critical\n2 failed, 2 passed in 0.26s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.521,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.492,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.209,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.62s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.375,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.90s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "route_exec_closure.py",
+        "function": "compare",
+        "line": 52,
+        "line_actual": 52
+      }
+    },
+    {
+      "after": "errs = [f for f in norm if \"专家执行异常\" not in f[\"title\"]]",
+      "before": "errs = [f for f in norm if \"专家执行异常\" in f[\"title\"]]",
+      "id": "M-REP-001",
+      "killers": [
+        "qa_report_incomplete.py"
+      ],
+      "kind": "real",
+      "note": "反转专家异常识别，incomplete 判定失效",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.677,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.527,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.533,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "ndings = [_finding(\"E1\"), _finding(\"E2\", \"普通警告\", \"warning\")]\n        detail = report.incomplete_detail(findings, active_experts=active)\n>       self.assertFalse(detail[\"incomplete\"])\nE       AssertionError: True is not false\n\nqa_report_incomplete.py:65: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_01_four_normal_plus_one_exception_is_incomplete\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_03_no_exception_keeps_findings_and_exit_code_unchanged\n2 failed, 1 passed in 0.08s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.061,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.60s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.286,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.82s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "report.py",
+        "function": "incomplete_detail",
+        "line": 81,
+        "line_actual": 81
+      }
+    },
+    {
+      "after": "active = []",
+      "before": "active = _active_experts(active_experts)",
+      "id": "M-REP-002",
+      "killers": [
+        "qa_report_incomplete.py"
+      ],
+      "kind": "real",
+      "note": "清空 active 声明清单，零发现专家被移出分母",
+      "operator": "CONST_SWAP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.69,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.518,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.53,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "\n        self.assertFalse(detail[\"incomplete\"])\n>       self.assertEqual(detail[\"denominator\"], 3)\nE       AssertionError: 0 != 3\n\nqa_report_incomplete.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_01_four_normal_plus_one_exception_is_incomplete\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_02_active_zero_finding_expert_in_denominator\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_03_no_exception_keeps_findings_and_exit_code_unchanged\n3 failed in 0.09s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.063,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.61s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.38,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.89s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "report.py",
+        "function": "incomplete_detail",
+        "line": 88,
+        "line_actual": 88
+      }
+    },
+    {
+      "after": "hold = False     # C108-BRANCH_DELETE",
+      "before": "hold = True      # 没查完就不能放行，即使没有 critical",
+      "id": "M-REP-003",
+      "killers": [
+        "qa_report_incomplete.py"
+      ],
+      "kind": "real",
+      "note": "删除检测不完整强制 hold 的效果",
+      "operator": "BRANCH_DELETE",
+      "oracle_results": [
+        {
+          "duration_sec": 0.676,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.20s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.537,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.562,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "    self.assertEqual(legacy[\"denominator\"], 3)\n        md, hold = report.merge(findings, 8, [], None, True,\n                                active_experts=active)\n>       self.assertTrue(hold)\nE       AssertionError: False is not true\n\nqa_report_incomplete.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_01_four_normal_plus_one_exception_is_incomplete\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_02_active_zero_finding_expert_in_denominator\n2 failed, 1 passed in 0.08s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.068,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.61s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.278,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.82s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "report.py",
+        "function": "merge",
+        "line": 120,
+        "line_actual": 120
+      }
+    },
+    {
+      "after": "hold = any(f[\"severity\"] != \"critical\" for f in findings)",
+      "before": "hold = any(f[\"severity\"] == \"critical\" for f in findings)",
+      "id": "M-REP-004",
+      "killers": [
+        "qa_report_incomplete.py"
+      ],
+      "kind": "real",
+      "note": "翻转 critical 判定，放行/拦截语义倒置",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.672,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.511,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.542,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "plete_detail(findings, active_experts=active)\n        self.assertFalse(detail[\"incomplete\"])\n        self.assertEqual(detail[\"denominator\"], 3)\n        md, hold = report.merge(findings, 8, [], None, True,\n                                active_experts=active)\n>       self.assertFalse(hold)\nE       AssertionError: True is not false\n\nqa_report_incomplete.py:69: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_report_incomplete.py::ReportIncompleteTests::test_03_no_exception_keeps_findings_and_exit_code_unchanged\n1 failed, 2 passed in 0.08s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.081,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.61s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.28,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.82s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "report.py",
+        "function": "merge",
+        "line": 111,
+        "line_actual": 111
+      }
+    },
+    {
+      "after": "if incomplete and any(f[\"severity\"] == \"critical\" for f in norm):",
+      "before": "if incomplete or any(f[\"severity\"] == \"critical\" for f in norm):",
+      "id": "M-REP-005",
+      "killers": [
+        "qa_demo_baseline.py",
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "or→and，critical 单独存在时不再返回 2",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.683,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.522,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.484,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.203,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "       \"findings 漂移：实测 %s / 真相源 %s\" % (findings, base[\"findings\"]))\n        self.assertEqual(blocks, base[\"blocks\"],\n                         \"blocks 漂移：实测 %s / 真相源 %s\" % (blocks, base[\"blocks\"]))\n>       self.assertEqual(rc, base[\"rc\"],\n                         \"rc 漂移：实测 %s / 真相源 %s\" % (rc, base[\"rc\"]))\nE       AssertionError: 0 != 2 : rc 漂移：实测 0 / 真相源 2\n\nqa_demo_baseline.py:75: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_demo_baseline.py::DemoBaselineSourceTests::test_04_demo_replay_matches_truth_source\n1 failed, 3 passed in 0.65s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.332,
+          "oracle": "qa_smoke.py",
+          "output_tail": "2_and_9_4 ____________________\n\n    @pytest.mark.smoke\n    @pytest.mark.c102\n    def test_smoke_01_demo_replay_rc2_and_9_4():\n        \"\"\"demo 主链回放：退出码 2=HOLD，9 发现 / 4 拦截（独立硬编码，不依赖真相源文件）。\"\"\"\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n>       assert rc == 2, \"demo 退出码应为 2（HOLD），实测 %s\" % rc\nE       AssertionError: demo 退出码应为 2（HOLD），实测 0\nE       assert 0 == 2\n\nqa_smoke.py:30: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_01_demo_replay_rc2_and_9_4 - AssertionError: d...\n1 failed, 2 passed in 0.87s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "report.py",
+        "function": "exit_code",
+        "line": 55,
+        "line_actual": 55
+      }
+    },
+    {
+      "after": "if rhythm.get(\"enabled\") is True:",
+      "before": "if rhythm.get(\"enabled\") is not True:",
+      "id": "M-RLG-001",
+      "killers": [
+        "qa_release_gate_failclosed.py"
+      ],
+      "kind": "real",
+      "note": "节奏门禁启用判定翻转，R13 分支被短路",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.697,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.20s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.554,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "\"[R13]\")]\n>       self.assertEqual(len(r13), 1, found2)\nE       AssertionError: 0 != 1 : []\n\nqa_release_gate_failclosed.py:96: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_01_missing_sentence_cv_fail_closed_produces_r13_critical\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_02_fail_closed_false_only_stderr\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_03_missing_profile_governed_by_require_profile\n3 failed, 1 passed in 0.11s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.488,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.067,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.62s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.219,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.77s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "_rhythm_check",
+        "line": 90,
+        "line_actual": 90
+      }
+    },
+    {
+      "after": "require_profile = rhythm.get(\"require_profile\", False) is False",
+      "before": "require_profile = rhythm.get(\"require_profile\", False) is True",
+      "id": "M-RLG-002",
+      "killers": [
+        "qa_release_gate_failclosed.py",
+        "qa_demo_baseline.py",
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "require_profile 判定翻转",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.682,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.564,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "re_profile=true，画像本身不存在不得放行', 'evidence': '04_台账/style_profile.json'}\nE       \nE       + []\nE       - [{'detail': '项目已声明 require_profile=true，画像本身不存在不得放行',\nE       -   'evidence': '04_台账/style_profile.json',\nE       -   'expert': 'RG',\nE       -   'severity': 'critical',\nE       -   'title': '[R13] 检测不完整：风格画像缺失，节奏判据不可用'}]\n\nqa_release_gate_failclosed.py:93: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_03_missing_profile_governed_by_require_profile\n1 failed, 3 passed in 0.11s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.532,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.05s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.143,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "f):\n        # 实跑 demo 章，逐项对齐真相源（findings / blocks / rc）\n        base = _gate()[\"demo_baseline\"]\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n>       self.assertEqual(findings, base[\"findings\"],\n                         \"findings 漂移：实测 %s / 真相源 %s\" % (findings, base[\"findings\"]))\nE       AssertionError: 10 != 9 : findings 漂移：实测 10 / 真相源 9\n\nqa_demo_baseline.py:71: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_demo_baseline.py::DemoBaselineSourceTests::test_04_demo_replay_matches_truth_source\n1 failed, 3 passed in 0.68s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.373,
+          "oracle": "qa_smoke.py",
+          "output_tail": " @pytest.mark.c102\n    def test_smoke_01_demo_replay_rc2_and_9_4():\n        \"\"\"demo 主链回放：退出码 2=HOLD，9 发现 / 4 拦截（独立硬编码，不依赖真相源文件）。\"\"\"\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n        assert rc == 2, \"demo 退出码应为 2（HOLD），实测 %s\" % rc\n>       assert findings == 9, \"demo 发现数应为 9，实测 %s\" % findings\nE       AssertionError: demo 发现数应为 9，实测 10\nE       assert 10 == 9\n\nqa_smoke.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_01_demo_replay_rc2_and_9_4 - AssertionError: d...\n1 failed, 2 passed in 0.88s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "_rhythm_check",
+        "line": 92,
+        "line_actual": 92
+      }
+    },
+    {
+      "after": "if require_profile and not rhythm_fail_closed:",
+      "before": "if require_profile and rhythm_fail_closed:",
+      "id": "M-RLG-003",
+      "killers": [
+        "qa_release_gate_failclosed.py"
+      ],
+      "kind": "real",
+      "note": "R13 缺失画像分支布尔翻转",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.675,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.592,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "quire_profile=False)\n        self.assertEqual([f for f in found if \"R13\" in f[\"title\"]], [])\n        found2, _err2 = _check(self.tmp, fail_closed=True, require_profile=True)\n        r13 = [f for f in found2 if f[\"title\"].startswith(\"[R13]\")]\n>       self.assertEqual(len(r13), 1, found2)\nE       AssertionError: 0 != 1 : []\n\nqa_release_gate_failclosed.py:96: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_03_missing_profile_governed_by_require_profile\n1 failed, 3 passed in 0.11s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.481,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.06,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.60s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.289,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.82s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "_rhythm_check",
+        "line": 99,
+        "line_actual": 99
+      }
+    },
+    {
+      "after": "if rg.get(\"enabled\") is True:",
+      "before": "if rg.get(\"enabled\") is False:",
+      "id": "M-RLG-004",
+      "killers": [
+        "qa_release_gate_failclosed.py",
+        "qa_demo_baseline.py",
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "发布门禁启用判定翻转，R3/R4/R5/R7 全跳过",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.666,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.20s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.563,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "\"[R13]\")]\n>       self.assertEqual(len(r13), 1, found2)\nE       AssertionError: 0 != 1 : []\n\nqa_release_gate_failclosed.py:96: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_01_missing_sentence_cv_fail_closed_produces_r13_critical\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_02_fail_closed_false_only_stderr\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_03_missing_profile_governed_by_require_profile\n3 failed, 1 passed in 0.11s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.481,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.161,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "elf):\n        # 实跑 demo 章，逐项对齐真相源（findings / blocks / rc）\n        base = _gate()[\"demo_baseline\"]\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n>       self.assertEqual(findings, base[\"findings\"],\n                         \"findings 漂移：实测 %s / 真相源 %s\" % (findings, base[\"findings\"]))\nE       AssertionError: 8 != 9 : findings 漂移：实测 8 / 真相源 9\n\nqa_demo_baseline.py:71: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_demo_baseline.py::DemoBaselineSourceTests::test_04_demo_replay_matches_truth_source\n1 failed, 3 passed in 0.67s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 1.325,
+          "oracle": "qa_smoke.py",
+          "output_tail": "   @pytest.mark.c102\n    def test_smoke_01_demo_replay_rc2_and_9_4():\n        \"\"\"demo 主链回放：退出码 2=HOLD，9 发现 / 4 拦截（独立硬编码，不依赖真相源文件）。\"\"\"\n        rc, findings, blocks, _text = _qa_demo_replay.replay()\n        assert rc == 2, \"demo 退出码应为 2（HOLD），实测 %s\" % rc\n>       assert findings == 9, \"demo 发现数应为 9，实测 %s\" % findings\nE       AssertionError: demo 发现数应为 9，实测 8\nE       assert 8 == 9\n\nqa_smoke.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_01_demo_replay_rc2_and_9_4 - AssertionError: d...\n1 failed, 2 passed in 0.86s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "check",
+        "line": 163,
+        "line_actual": 163
+      }
+    },
+    {
+      "after": "if not rhythm_fail_closed:",
+      "before": "if rhythm_fail_closed:",
+      "id": "M-RLG-005",
+      "killers": [
+        "qa_release_gate_failclosed.py"
+      ],
+      "kind": "real",
+      "note": "判据加载异常的 fail-closed 分支翻转",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.684,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.568,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "用不得放行',\nE       -   'evidence': 'cv_criteria.load/text_metrics.profile',\nE       -   'expert': 'RG',\nE       -   'severity': 'critical',\nE       -   'title': '[R13] 检测不完整：节奏门禁判据加载失败：画像缺 sentence_cv，CV 判据未启用'}]\n\nqa_release_gate_failclosed.py:84: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_01_missing_sentence_cv_fail_closed_produces_r13_critical\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_02_fail_closed_false_only_stderr\n2 failed, 2 passed in 0.12s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.494,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.04s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.143,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.61s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.259,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.80s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "_rhythm_check",
+        "line": 116,
+        "line_actual": 112
+      }
+    },
+    {
+      "after": "if not rg or rg.get(\"enabled\") is True:",
+      "before": "if not rg or rg.get(\"enabled\") is False:",
+      "id": "M-RLG-006",
+      "killers": [
+        "qa_release_gate_failclosed.py"
+      ],
+      "kind": "real",
+      "note": "describe 的启用状态翻转，异常策略描述失真",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.672,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.568,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "cy(self):\n        def _rg(fail_closed, require_profile):\n            return _cfg(fail_closed, require_profile)[\"quality_rules\"][\"release_gate\"]\n    \n        strict = release_gate.describe(_rg(True, False))\n>       self.assertIn(\"fail_closed=True\", strict)\nE       AssertionError: 'fail_closed=True' not found in '发布前强制门禁：已关闭'\n\nqa_release_gate_failclosed.py:104: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_release_gate_failclosed.py::ReleaseGateFailClosedTests::test_04_describe_reports_actual_exception_policy\n1 failed, 3 passed in 0.11s\n",
+          "returncode": 1
+        },
+        {
+          "duration_sec": 0.491,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.047,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.60s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.282,
+          "oracle": "qa_smoke.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.82s\n",
+          "returncode": 0
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "release_gate.py",
+        "function": "describe",
+        "line": 265,
+        "line_actual": 265
+      }
+    },
+    {
+      "after": "if lo and hi:",
+      "before": "if not lo and not hi:",
+      "id": "M-WC-001",
+      "killers": [
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "无预算 fail-closed 分支被反转",
+      "operator": "BOOL_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.686,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.511,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.494,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.04s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.086,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.62s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.346,
+          "oracle": "qa_smoke.py",
+          "output_tail": "assert budget is not None\n        assert (budget[\"min\"], budget[\"max\"], budget[\"target\"]) == (2500, 2700, 2600)\n    \n        cfg = {\"quality_rules\": {\"wordcount\": {\n            \"enabled\": True, \"min_chars\": 0, \"max_chars\": 0, \"fail_closed\": True}}}\n        findings = wc.check_chapter(\"测试正文\", None, 8, cfg)\n>       assert len(findings) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\nqa_smoke.py:53: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_02_wordcount_helper - assert 0 == 1\n1 failed, 2 passed in 0.88s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "wordcount.py",
+        "function": "check_chapter",
+        "line": 130,
+        "line_actual": 130
+      }
+    },
+    {
+      "after": "fail_closed = wc.get(\"fail_closed\", True) is False",
+      "before": "fail_closed = wc.get(\"fail_closed\", True) is not False",
+      "id": "M-WC-002",
+      "killers": [
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "fail_closed 配置判定翻转",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.675,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.523,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.495,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.078,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.61s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.443,
+          "oracle": "qa_smoke.py",
+          "output_tail": "   cfg = {\"quality_rules\": {\"wordcount\": {\n            \"enabled\": True, \"min_chars\": 0, \"max_chars\": 0, \"fail_closed\": True}}}\n        findings = wc.check_chapter(\"测试正文\", None, 8, cfg)\n        assert len(findings) == 1\n>       assert findings[0][\"severity\"] == \"critical\"\nE       AssertionError: assert 'warning' == 'critical'\nE         \nE         - critical\nE         + warning\n\nqa_smoke.py:54: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_02_wordcount_helper - AssertionError: assert '...\n1 failed, 2 passed in 0.95s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "wordcount.py",
+        "function": "check_chapter",
+        "line": 115,
+        "line_actual": 115
+      }
+    },
+    {
+      "after": "\"min\": hi, \"max\": lo",
+      "before": "\"min\": lo, \"max\": hi",
+      "id": "M-WC-003",
+      "killers": [
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "章卡区间上下限互换",
+      "operator": "CONST_SWAP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.696,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.511,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.06s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.492,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.04s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.074,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.62s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.331,
+          "oracle": "qa_smoke.py",
+          "output_tail": "= 4     # 纯汉字：你好世界\n    \n        card = \"### 第 8 章\\n**字数与场景**：2500-2700 字\\n\"\n        budget = wc.parse_budget(card, 8)\n        assert budget is not None\n>       assert (budget[\"min\"], budget[\"max\"], budget[\"target\"]) == (2500, 2700, 2600)\nE       assert (2700, 2500, 2600) == (2500, 2700, 2600)\nE         \nE         At index 0 diff: 2700 != 2500\nE         Use -v to get more diff\n\nqa_smoke.py:48: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_02_wordcount_helper - assert (2700, 2500, 2600...\n1 failed, 2 passed in 0.87s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "wordcount.py",
+        "function": "parse_budget",
+        "line": 81,
+        "line_actual": 81
+      }
+    },
+    {
+      "after": "no != chapter_no",
+      "before": "no == chapter_no",
+      "id": "M-WC-004",
+      "killers": [
+        "qa_smoke.py"
+      ],
+      "kind": "real",
+      "note": "章号匹配翻转，指定章节预算解析失败",
+      "operator": "COMPARE_FLIP",
+      "oracle_results": [
+        {
+          "duration_sec": 0.666,
+          "oracle": "qa_route_exec_closure_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.21s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.53,
+          "oracle": "qa_release_gate_failclosed.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.07s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 0.492,
+          "oracle": "qa_report_incomplete.py",
+          "output_tail": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.156,
+          "oracle": "qa_demo_baseline.py",
+          "output_tail": "....                                                                     [100%]\n4 passed in 0.70s\n",
+          "returncode": 0
+        },
+        {
+          "duration_sec": 1.338,
+          "oracle": "qa_smoke.py",
+          "output_tail": "elper：占位符/空白剔除、章卡区间预算、无预算 fail-closed。\"\"\"\n        import wordcount as wc\n    \n        text = \"你 好，世__界\"\n        assert wc.count_chars(text) == 5   # 去空白与占位符后：你好，世界\n        assert wc.count_han(text) == 4     # 纯汉字：你好世界\n    \n        card = \"### 第 8 章\\n**字数与场景**：2500-2700 字\\n\"\n        budget = wc.parse_budget(card, 8)\n>       assert budget is not None\nE       assert None is not None\n\nqa_smoke.py:47: AssertionError\n=========================== short test summary info ===========================\nFAILED qa_smoke.py::test_smoke_02_wordcount_helper - assert None is not None\n1 failed, 2 passed in 0.87s\n",
+          "returncode": 1
+        }
+      ],
+      "status": "killed",
+      "target": {
+        "file": "wordcount.py",
+        "function": "parse_budget",
+        "line": 58,
+        "line_actual": 58
+      }
+    }
+  ],
+  "original_source_sha256_unchanged": true,
+  "pass": true,
+  "source_sha256_after": {
+    "release_gate.py": "fc16af31b6bf5d8c20f62a9c93ebc1b76a61ba702803be4066247b47841b1517",
+    "report.py": "9bbf8abf18f0005776307d781e41bedcdac677fc325eb462a83204f6901464df",
+    "route_exec_closure.py": "cc317ff3054346cb0aee5c80cf9d40c6e09ee38a92b1578f550011b3c3448450",
+    "wordcount.py": "bbd98b296a0170aec1c1fde8a7458bae82143b452e3a997fd2d94b005094c8ab"
+  },
+  "source_sha256_before": {
+    "release_gate.py": "fc16af31b6bf5d8c20f62a9c93ebc1b76a61ba702803be4066247b47841b1517",
+    "report.py": "9bbf8abf18f0005776307d781e41bedcdac677fc325eb462a83204f6901464df",
+    "route_exec_closure.py": "cc317ff3054346cb0aee5c80cf9d40c6e09ee38a92b1578f550011b3c3448450",
+    "wordcount.py": "bbd98b296a0170aec1c1fde8a7458bae82143b452e3a997fd2d94b005094c8ab"
+  },
+  "survived": 0,
+  "total": 18,
+  "version": "1.0"
+}

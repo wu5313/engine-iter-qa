@@ -1,0 +1,16 @@
+{"sample_id": "s01", "bucket": "lt_p25", "target_chars": 26, "anchor_ordinal": 3, "text": "她被那句突如其来的重话惊住，声音不由自主抬高了八度。", "text_sha256": "cecc5c43b566390107a6cd49b0387e1ef9b8c5d17cec6231b2c3c1dab7337f78"}
+{"sample_id": "s02", "bucket": "lt_p25", "target_chars": 26, "anchor_ordinal": 8, "text": "她默默擦干眼泪，告诉自己日子总得一天天过下去。", "text_sha256": "429c4bcbe2dbfcf470818b77c15a52c84eff9344bf2d679b6b4621b465e8c8a9"}
+{"sample_id": "s03", "bucket": "lt_p25", "target_chars": 26, "anchor_ordinal": 13, "text": "地上几人抱腹倒地呻吟，她抿嘴偷笑又赶紧收敛站好。", "text_sha256": "1e24ada48795c078874b6e41542904c7c1da85afa3a7018ff2d3803eb26139fa"}
+{"sample_id": "s04", "bucket": "lt_p25", "target_chars": 26, "anchor_ordinal": 18, "text": "回到一楼餐厅，她好奇地夹起一口菜尝，味道出乎意料地好。", "text_sha256": "7977fe259c389cd2c51db9e0ecedce8b09e7281ee0f767149631f114b5b921d5"}
+{"sample_id": "s05", "bucket": "at_p25", "target_chars": 29, "anchor_ordinal": 23, "text": "她在灶台前忙个不停，切菜翻炒一气呵成，那味道让人难忘。", "text_sha256": "96c8f2ee6c7a95de24f6022606fb391f24244b1040a245c7df9f4801f8b3ef26"}
+{"sample_id": "s06", "bucket": "at_p25", "target_chars": 29, "anchor_ordinal": 28, "text": "婚讯传开后议论纷纷，有人羡慕有人酸，阶层差距摆在那里。", "text_sha256": "814ac4835451f5c7236d4be8bf7612ec5228220729d45eec182b80c0d4dfad04"}
+{"sample_id": "s07", "bucket": "at_p25", "target_chars": 29, "anchor_ordinal": 33, "text": "他想追问又咽了回去，论坛那些留言到底是谁写的仍是个谜。", "text_sha256": "bc8a67460d0527d84354a5bf9c548ad83c1d354a4005af2a7eac5996b8281039"}
+{"sample_id": "s08", "bucket": "at_p25", "target_chars": 29, "anchor_ordinal": 38, "text": "危险一步步逼近，她的心擂鼓般狂跳，手指与对方交缠得更紧。", "text_sha256": "5247675782240877ba19a07b96da6b4d6198ea80726b603454b0ffec5a17e91a"}
+{"sample_id": "s09", "bucket": "at_p50", "target_chars": 32, "anchor_ordinal": 3, "text": "他拔高音量指责她越了界，她愣在原地，随即红着眼反唇相讥。", "text_sha256": "8c9fbd42486fe48323f3829b352c314f01a4fc67002db601612c697b5b94b1d0"}
+{"sample_id": "s10", "bucket": "at_p50", "target_chars": 32, "anchor_ordinal": 8, "text": "她决定不再沉溺悲伤，重新收拾心情，认真把往后的生活过下去。", "text_sha256": "d3538291488d24baa7bee64e9848abc5067bbbd89c0b07c9b6796200f07233cc"}
+{"sample_id": "s11", "bucket": "at_p50", "target_chars": 32, "anchor_ordinal": 13, "text": "地上几人捂腹哀嚎，她藏起得意的笑，在那道目光里乖乖站好。", "text_sha256": "76e4b6711f0e1381fa0300f3930cc81515657861587a619b04495a97abcdd12f"}
+{"sample_id": "s12", "bucket": "at_p50", "target_chars": 32, "anchor_ordinal": 18, "text": "餐厅的饭菜卖相普通，他怀着好奇尝了一口，竟把整桌吃得分毫未剩。", "text_sha256": "868511cfd257fd6db86f73b1863d6cd506f6644250c47a1b8afeb0addf2254cb"}
+{"sample_id": "s13", "bucket": "at_p75", "target_chars": 36, "anchor_ordinal": 23, "text": "她在厨房里洗切炒样样利落，经她手出来的饭菜总有股特别香气，他吃过一次便再也忘不掉。", "text_sha256": "add54122a655cb3d2e0aed9b357a81a17a12253cdca9f69f4c6d4c9a1959b29c"}
+{"sample_id": "s14", "bucket": "at_p75", "target_chars": 36, "anchor_ordinal": 28, "text": "关于她结婚的传闻满天飞，有人说她攀了高枝有人诋毁她插足，议论里尽是阶层间的隔膜。", "text_sha256": "0fccb815c08a93b3607c98658ed08e37ce33b48e90bc84a3d490195d5b443a6b"}
+{"sample_id": "s15", "bucket": "at_p75", "target_chars": 36, "anchor_ordinal": 33, "text": "他想从他嘴里问出原委却毫无进展，论坛突然冒出的那些维护留言，怕也不是什么巧合。", "text_sha256": "a29b9876e7b3f0e601b86a3b6828a8f4c97d014b1a08b2fe38e0432ca20438c2"}
+{"sample_id": "s16", "bucket": "at_p75", "target_chars": 36, "anchor_ordinal": 38, "text": "她清楚危险正朝自己逼近，心跳一下重过一下，他整个人压过来，交握的手指越缠越死。", "text_sha256": "f4d0e951b299ca36fe51a0872d933c2b529dc19fdf8774f40cad843506dc4f3d"}

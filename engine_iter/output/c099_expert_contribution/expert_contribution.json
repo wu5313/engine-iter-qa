@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "change": "C099-ITER",
+  "mode": "read_only_per_chapter_finding_count",
+  "criteria_hash": "5c077ee757a961169a54463086d5e08d7ca7f4cdff89fdb9e7f08bdb8d1efaf9",
+  "data_source": "report_C*.md 表格「专家」列；诊断副本按章号去重",
+  "unit": "chapter_count_with_finding（产生过≥1条 finding 的独立章数）",
+  "independent_chapters": 3,
+  "chapters": [
+    1,
+    2,
+    8
+  ],
+  "min_chapters_for_downgrade": 30,
+  "sample_sufficient": false,
+  "baseline_experts": [
+    "E1",
+    "E2",
+    "E4",
+    "E5",
+    "E11"
+  ],
+  "experts": [
+    {
+      "code": "E1",
+      "is_baseline": true,
+      "chapter_count_with_finding": 1,
+      "chapters": [
+        8
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E2",
+      "is_baseline": true,
+      "chapter_count_with_finding": 3,
+      "chapters": [
+        1,
+        2,
+        8
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E4",
+      "is_baseline": true,
+      "chapter_count_with_finding": 1,
+      "chapters": [
+        8
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E5",
+      "is_baseline": true,
+      "chapter_count_with_finding": 0,
+      "chapters": [],
+      "status": "zero_in_sample"
+    },
+    {
+      "code": "E11",
+      "is_baseline": true,
+      "chapter_count_with_finding": 0,
+      "chapters": [],
+      "status": "zero_in_sample"
+    }
+  ],
+  "downgrade_candidates": [],
+  "decision": "fail_closed_keep_config_insufficient_sample",
+  "config_changed": false,
+  "note": "仅 3 章独立产物（ch1/ch2/ch8）；ch1/ch2 与 ch8 的专家集合差异大，疑似不同时期配置，不得据小样本断定长期零贡献",
+  "per_report": [
+    {
+      "file": "output\\diagnose_iter_fix\\report_C008.md",
+      "chapter": 8,
+      "experts": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "finding_rows": 8
+    },
+    {
+      "file": "output\\diagnose_wb_20261203\\report_C008.md",
+      "chapter": 8,
+      "experts": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "finding_rows": 8
+    },
+    {
+      "file": "output\\report_C001.md",
+      "chapter": 1,
+      "experts": [
+        "E10",
+        "E2",
+        "E7",
+        "E8"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\report_C002.md",
+      "chapter": 2,
+      "experts": [
+        "E2",
+        "E8"
+      ],
+      "finding_rows": 3
+    },
+    {
+      "file": "output\\report_C008.md",
+      "chapter": 8,
+      "experts": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "finding_rows": 8
+    }
+  ],
+  "recommendation": "fail_closed_keep_config：样本不足则只产出候选清单与报告，不改 config.baseline_experts/routing_rules"
+}

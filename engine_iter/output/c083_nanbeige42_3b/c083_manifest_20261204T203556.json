@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C083-ITER-nanbeige42-3b-paragraph-bias-ab",
+  "criteria_hash": "1fdaf75360564f9509f71a7d90f37c43caff08b94ea210373b44dc111c74a43b",
+  "status": "INEFFECTIVE",
+  "locked_at": "2026-12-04T20:13:29+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "Nanbeige4.2-3B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "290162f3c2f6c6554b3086bac6f3214f611e45be59001fb2d7d7ff892f448b0c",
+  "reference_sha256": "8c07f4d3584b9321123be68b1da1aba144a572af3edfbbfa55ac8bfbeeff0fdc",
+  "bias_schedule_sha256": "e2040ecdf3eb2af84caec8d0b29b7e9edec15face1bc4694b77dea1b43f56e39",
+  "model_sha256": "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "preflight_sha256": "61952f5e70f9b6a7a36f0993991dfa7b516a191da829d04bc284e4a374a9ba81",
+  "prerequisite_hashes": {
+    "c080": "4a30d4b45ae3d7eeb937c25699453703400bcdb820900caeb9e649df3a6e4b7e",
+    "c079": "d9c4ed5cc5094788e8aa5b639fcbde10c7fecab7329140a30726d856efb8b412",
+    "c077": "ef373aa3afde0ea2de409d162353456e682d17f8c692750ae93a41fc24fc94af",
+    "reference": "8c07f4d3584b9321123be68b1da1aba144a572af3edfbbfa55ac8bfbeeff0fdc",
+    "source": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c"
+  },
+  "chat_template_kwargs_sha256": "0c3212f8dd8b4f87b1f5f66bcd84f146b3a4e156fd4a68e7b0f9aa6a212ee543",
+  "pair_count": 32,
+  "max_pairs": 0,
+  "artifacts": {
+    "manifest": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_manifest_20261204T203556.json",
+    "rows": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_rows_20261204T203556.jsonl",
+    "report": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_report_20261204T203556.json"
+  },
+  "reason": "锁定判据未全部满足：A 2—3 句达标率不足；B 2—3 句达标率不足；hit_rate_delta 未达门槛；mean_abs_error_ratio 未达门槛",
+  "started_at": "2026-12-04T20:35:56+08:00",
+  "finished_at": "2026-12-04T20:52:47+08:00"
+}

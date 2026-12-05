@@ -1,0 +1,4 @@
+chapter_no,module,chars_in,chars_out,model,prompt_tokens,completion_tokens,total_tokens,credits,cost_estimate,elapsed_sec,status,note,timestamp
+8,moe_scheduler.start,664,0,,0,0,0,0,0.0,0.0,new,,2026-12-03T19:50:41
+8,workbuddy.task,0,0,workbuddy,832,0,832,1,0.05,0.0,proxy,proxy_workbuddy;currency=CNY;credits=1;input=task_C008_E3.md;sha=ac7eb0232d58;expert=E3,2026-12-03T19:50:41
+8,workbuddy.task,0,0,workbuddy,880,0,880,1,0.05,0.0,proxy,proxy_workbuddy;currency=CNY;credits=1;input=task_C008_E7.md;sha=7c31d3b40f7b;expert=E7,2026-12-03T19:50:41

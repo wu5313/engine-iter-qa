@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C083-ITER-nanbeige42-3b-paragraph-bias-ab",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-04T20:13:29+08:00",
+  "criteria_hash": "6a86c99f75605bbea32022bc926df4308a1ae4eaaf3d67adb8d2431a467f65db",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+  "scope": {
+    "experiment_only": true,
+    "single_variable": "model_only_vs_C082",
+    "prompt_change_from_c079": "single_sentence_to_two_or_three_sentence_paragraph",
+    "runtime_change": false,
+    "main_chain_integration": false,
+    "gate_change": false,
+    "billing_change": false,
+    "training_or_finetune": false,
+    "token_claim": "static_request_level_logit_bias_not_per_token_processor",
+    "critical_scope": "full_book_profile_all_rules",
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "prompt_change_from_c082": "none",
+    "bias_change": false,
+    "target_change": false,
+    "no_training_or_finetune": true
+  },
+  "prerequisite": {
+    "c080_report_path": "output/c080_critical_scope/c080_report_20261204T194856.json",
+    "c080_report_sha256": "4a30d4b45ae3d7eeb937c25699453703400bcdb820900caeb9e649df3a6e4b7e",
+    "required_c080_decision": "SCOPE_DIAGNOSTIC_PASS",
+    "c079_report_path": "output/c079_bias_ab/c079_report_20261204T194149.json",
+    "c079_report_sha256": "d9c4ed5cc5094788e8aa5b639fcbde10c7fecab7329140a30726d856efb8b412",
+    "determinism_report_path": "output/c077_determinism_gate/c077_report_20261204T191559.json",
+    "determinism_report_sha256": "ef373aa3afde0ea2de409d162353456e682d17f8c692750ae93a41fc24fc94af",
+    "required_server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+    "reference_path": "../正向基线/Hy4flash_雨夜来信/04_台账/webnovel_reference.json",
+    "reference_sha256": "8c07f4d3584b9321123be68b1da1aba144a572af3edfbbfa55ac8bfbeeff0fdc",
+    "reference_source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+    "on_failure": "fail_closed_before_generation",
+    "c082_report_path": "output/c082_paragraph_bias_ab/c082_report_20261204T200506.json",
+    "c082_report_sha256": "fce28b9f5da93af47252ea958d755d5b82ee8f1b90cec81f92d381ebfe43dce5",
+    "required_c082_decision": "INEFFECTIVE"
+  },
+  "inputs": {
+    "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+    "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+    "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
+    "card_min_files": 8,
+    "brief_source": "original_brief_unchanged_from_C078_a_arm",
+    "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一小段正文，必须写成 2—3 句的一段话。\n章卡：\n{brief}\n本段目标：约{target_chars}字（中文字符）。只输出一段中文正文，不要标题、编号、解释、引号包裹或元数据；不要换行；段落应在自然语义处结束。",
+    "buckets": [
+      {
+        "name": "lt_p25",
+        "source": "webnovel_reference.metrics.paragraph_p50",
+        "rule": "round(p50 * 0.9)",
+        "target_chars": 28
+      },
+      {
+        "name": "at_p25",
+        "source": "webnovel_reference.metrics.paragraph_p50",
+        "percentile": 0.25,
+        "target_chars": 29
+      },
+      {
+        "name": "at_p50",
+        "source": "webnovel_reference.metrics.paragraph_p50",
+        "percentile": 0.5,
+        "target_chars": 31
+      },
+      {
+        "name": "at_p75",
+        "source": "webnovel_reference.metrics.paragraph_p50",
+        "percentile": 0.75,
+        "target_chars": 35
+      }
+    ],
+    "reference_stats": {
+      "genre": "言情",
+      "corpus": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+      "chapters": 603,
+      "sentence_p50": 20,
+      "paragraph_p25": 29,
+      "paragraph_p50": 31,
+      "paragraph_p75": 35,
+      "note": "来自 C081-ITER 按锁定 rules_hash 导入的 webnovel_reference.json；只提供目标分布与代理百分位，不改 R13/R14/R15"
+    }
+  },
+  "runtime": {
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+    "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+    "model": "Nanbeige4.2-3B",
+    "model_path": "_c083_runtime/models/Nanbeige_Nanbeige4.2-3B-Q4_K_M.gguf",
+    "model_sha256": "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24",
+    "model_expected_size": 2684023968,
+    "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+    "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+    "server_args_locked": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8080",
+      "-c",
+      "8192",
+      "-ngl",
+      "0",
+      "--jinja",
+      "--no-cache-prompt",
+      "--parallel",
+      "1",
+      "--seed",
+      "5000"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed_rule": "8000 + pair_index",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens_rule": "ceil(target_chars * 2.2), clamped to [48, 160]",
+    "stop": [
+      "\n"
+    ],
+    "logit_bias": {},
+    "timeout_sec": 300,
+    "retries": 3,
+    "arm_order_rule": "pair_index even: A then B; odd: B then A"
+  },
+  "token_resolution": {
+    "eos_candidates": [
+      "<|end_of_text|>",
+      "<|endoftext|>",
+      "<|im_end|>",
+      "</s>",
+      "<|EOT|>"
+    ],
+    "punctuation_candidates": [
+      "。",
+      "！",
+      "？",
+      "；",
+      "…",
+      "\n"
+    ],
+    "tokenize_request_keys": [
+      "content"
+    ],
+    "tokenize_request_extra": {
+      "parse_special": true,
+      "add_special": false,
+      "with_pieces": false
+    },
+    "detokenize_request_extra": {},
+    "detokenize_response_keys": [
+      "content",
+      "text"
+    ],
+    "require_single_token": true,
+    "require_detokenize_roundtrip": true,
+    "min_punctuation_ids": 2,
+    "on_failure": "fail_closed",
+    "detokenize_normalize": {
+      "strip": true
+    }
+  },
+  "preflight_contract": {
+    "file": "output/c083_nanbeige42_3b/c083_preflight.json",
+    "status_pass": "PASS",
+    "required_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "reason",
+      "server_binary_sha256",
+      "model_sha256",
+      "model_size",
+      "token_ids_sha256",
+      "resolved",
+      "checked_at"
+    ],
+    "on_missing_or_mismatch": "fail_closed_before_generation"
+  },
+  "bias_contract": {
+    "eos_token_source": "preflight.resolved.eos_candidates[0].id",
+    "punctuation_token_source": "preflight.resolved.punctuation[*].id",
+    "a_arm_bias": {},
+    "b_arm_bias": "bias_schedule[bucket] applied to the above token ids",
+    "value_range": [
+      -100,
+      100
+    ],
+    "frozen_schedule": {
+      "lt_p25": {
+        "eos": 4,
+        "punct": 3
+      },
+      "at_p25": {
+        "eos": 3,
+        "punct": 2
+      },
+      "at_p50": {
+        "eos": 0,
+        "punct": 0
+      },
+      "at_p75": {
+        "eos": -1,
+        "punct": -1
+      }
+    },
+    "source": "C079 reduced table, unchanged",
+    "on_missing_schedule": "fail_closed"
+  },
+  "bias_schedule": {
+    "lt_p25": {
+      "eos": 4,
+      "punct": 3
+    },
+    "at_p25": {
+      "eos": 3,
+      "punct": 2
+    },
+    "at_p50": {
+      "eos": 0,
+      "punct": 0
+    },
+    "at_p75": {
+      "eos": -1,
+      "punct": -1
+    }
+  },
+  "metrics": {
+    "text_scope": "first_paragraph",
+    "count_mode": "char_after_punct_strip",
+    "band_tolerance": 0.2,
+    "sentence_count_min": 2,
+    "sentence_count_max": 3,
+    "primary": [
+      "hit_rate_delta",
+      "mean_abs_error_ratio"
+    ],
+    "secondary": [
+      "observed_p25",
+      "observed_p50",
+      "observed_p75",
+      "eval_count_ratio",
+      "elapsed_ratio",
+      "sentence_count_ok_rate",
+      "new_critical"
+    ],
+    "critical_check": {
+      "module": "release_gate.check",
+      "scope": "full_book_profile_all_rules",
+      "profile_source": "inputs.profile_path copied into a temporary ledger directory",
+      "reference_data_role": "targets_and_proxy_only_not_gate"
+    }
+  },
+  "pass_conditions": {
+    "min_pairs": 30,
+    "completion_rate": 1.0,
+    "api_error_rate_max": 0.0,
+    "artifact_completeness": 1.0,
+    "reasoning_nonempty_rate_max": 0.0,
+    "sentence_count_ok_rate_min": 1.0,
+    "hit_rate_delta_min": 0.1,
+    "mean_abs_error_ratio_max": 0.9,
+    "new_critical_max": 0,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
+  },
+  "decision_labels": [
+    "PASS_CANDIDATE",
+    "INEFFECTIVE",
+    "INSUFFICIENT",
+    "NOT_RUN",
+    "ERROR",
+    "GATE_FAIL"
+  ],
+  "artifact_contract": {
+    "dir": "output/c083_nanbeige42_3b",
+    "manifest": "c083_manifest_<stamp>.json",
+    "rows": "c083_rows_<stamp>.jsonl",
+    "report": "c083_report_<stamp>.json",
+    "required_manifest_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "locked_at",
+      "endpoint",
+      "model",
+      "profile_sha256",
+      "cards_sha256",
+      "token_ids_sha256",
+      "reference_sha256",
+      "bias_schedule_sha256",
+      "model_sha256",
+      "server_sha256",
+      "server_args_sha256",
+      "preflight_sha256",
+      "prerequisite_hashes",
+      "chat_template_kwargs_sha256",
+      "pair_count",
+      "artifacts",
+      "reason"
+    ],
+    "required_row_fields": [
+      "pair_index",
+      "arm",
+      "bucket",
+      "target_chars",
+      "prompt_sha256",
+      "seed",
+      "bias",
+      "token_ids",
+      "text",
+      "text_sha256",
+      "reasoning",
+      "reasoning_sha256",
+      "measured_chars",
+      "sentence_count",
+      "in_band",
+      "eval_count",
+      "prompt_eval_count",
+      "elapsed_sec",
+      "critical",
+      "error",
+      "response_sha256",
+      "normalized_text"
+    ],
+    "required_report_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "decision",
+      "pair_count",
+      "completion_rate",
+      "api_error_rate",
+      "hit_rate_A",
+      "hit_rate_B",
+      "hit_rate_delta",
+      "mean_abs_error_A",
+      "mean_abs_error_B",
+      "mean_abs_error_ratio",
+      "observed_p25_A",
+      "observed_p25_B",
+      "observed_p50_A",
+      "observed_p50_B",
+      "observed_p75_A",
+      "observed_p75_B",
+      "eval_count_ratio",
+      "elapsed_ratio",
+      "sentence_count_ok_rate_A",
+      "sentence_count_ok_rate_B",
+      "new_critical",
+      "reasoning_nonempty_rate_A",
+      "reasoning_nonempty_rate_B",
+      "bias_schedule_sha256",
+      "pass_conditions",
+      "reason"
+    ],
+    "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report",
+    "summary": "c083_summary_<stamp>.json",
+    "required_summary_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "gate_sha256",
+      "gate_decision",
+      "ab_decision",
+      "ab_report_sha256",
+      "model_sha256",
+      "server_args_sha256",
+      "reason",
+      "finished_at"
+    ]
+  },
+  "runtime_gate_contract": {
+    "file": "output/c083_nanbeige42_3b/c083_gate_<stamp>.json",
+    "probe_source": "first_8_cards_sorted_by_filename",
+    "probe_target_chars": 31,
+    "probe_max_tokens": 96,
+    "probe_seed_base": 9000,
+    "determinism_pairs": 8,
+    "determinism_seed_base": 9200,
+    "min_content_nonempty_rate": 1.0,
+    "max_reasoning_nonempty_rate": 0.0,
+    "min_identical_rate": 0.95,
+    "on_failure": "fail_closed_before_ab",
+    "max_think_tag_nonempty_rate": 0.0
+  },
+  "text_cleanup": {
+    "strip_empty_think_tags": true,
+    "on_nonempty_think_tag": "fail_closed",
+    "note": "Nanbeige no-think 仍可能输出空 <think></think> 壳；正文测量前剥离空壳，非空思考块直接判错"
+  }
+}

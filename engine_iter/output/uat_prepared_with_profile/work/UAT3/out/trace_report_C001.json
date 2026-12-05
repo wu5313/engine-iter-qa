@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "change": "C107-ITER",
+  "trace_id": "c107-C001-db38c4144015",
+  "chapter": 1,
+  "report": "report_C001.md",
+  "report_path": "D:\\MoE-AI\\engine_iter\\output/uat_prepared_with_profile\\work\\UAT3\\out\\report_C001.md",
+  "findings": 4,
+  "blocks": 3
+}

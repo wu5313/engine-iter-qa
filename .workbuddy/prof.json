@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "root": "D:\\Workbuddy\\写作库\\engine",
+  "profiled_at": "2026-12-01T12:49:14Z",
+  "project_name": "engine",
+  "project_type": "未知（需核实）",
+  "readme_file": "README.md",
+  "readme_summary": " 事前控制  preflight.py / governance.py  → 五层契约 / 批次对齐 / 变更门禁 ↓ 章生产    run_pipeline.py（调度器） ├─ gate.py          门控路由（规则引擎，确定性可审计） ├─ experts.py       10 专家：基线 E1/E2/E4 + 路由 E3/E5/E6/E7/E8/E9/E10 ├─ ledger.py        8 张台账总线（共享表征 + 剧透锁） ├─ llm.py           模型适配层（workbuddy 任务包 / api 兼容端点） ├─ report.py     ",
+  "manifests": [],
+  "key_documents": [],
+  "ci_systems": [],
+  "entry_points": [],
+  "docker_files": [],
+  "test_dirs": [],
+  "has_bdd_features": false,
+  "has_notebooks": false,
+  "top_level_layout": [
+    "FROZEN.md",
+    "README.md",
+    "alias_miner.py",
+    "config.json",
+    "config_check.py",
+    "context_pack.py",
+    "demo/",
+    "entity_linker.py",
+    "eval/",
+    "experts.py",
+    "gate.py",
+    "generation.py",
+    "governance.py",
+    "graph_plan.py",
+    "id_registry.py",
+    "init_project.py",
+    "ledger.py",
+    "ledger_dengxia/",
+    "ledger_sync.py",
+    "llm.py",
+    "migrate_ids.py",
+    "naming_tool.py",
+    "outline_slice.py",
+    "planner.py",
+    "preflight.py"
+  ],
+  "goal_hints": [],
+  "test_type_matrix": {
+    "summary": {
+      "total": 20,
+      "present": 0,
+      "not_found": 18,
+      "unverified": 2
+    },
+    "types": [
+      {
+        "type": "单元测试",
+        "category": "功能层次",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "集成测试",
+        "category": "功能层次",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "契约测试",
+        "category": "功能层次",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "系统/端到端",
+        "category": "功能层次",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "验收 UAT",
+        "category": "功能层次",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "冒烟测试",
+        "category": "功能保障",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "回归测试",
+        "category": "功能保障",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "接口 API 测试",
+        "category": "功能保障",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "探索性测试",
+        "category": "功能保障",
+        "status": "unverified",
+        "evidence": []
+      },
+      {
+        "type": "性能测试",
+        "category": "非功能",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "安全测试",
+        "category": "非功能",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "兼容性测试",
+        "category": "非功能",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "可用性测试",
+        "category": "非功能",
+        "status": "unverified",
+        "evidence": []
+      },
+      {
+        "type": "无障碍测试",
+        "category": "非功能",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "可靠性测试",
+        "category": "非功能",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "测试覆盖率",
+        "category": "度量与流程",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "变异测试",
+        "category": "度量与流程",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "QA 流程",
+        "category": "度量与流程",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "质量指标",
+        "category": "度量与流程",
+        "status": "not_found",
+        "evidence": []
+      },
+      {
+        "type": "代码审查与整洁度",
+        "category": "度量与流程",
+        "status": "not_found",
+        "evidence": []
+      }
+    ],
+    "note": "not_found 仅代表本次只读扫描未发现对应资产，不等于项目没有做该类测试；涉及「是否真的测过」须结合执行结果与人工确认，不得据 not_found 直接判定「未做」。"
+  },
+  "missing_key_files": [
+    "依赖清单（package.json / pyproject.toml / requirements.txt 等均未找到）",
+    "测试目录（tests/ features/ 等均未找到——这是「未找到」而非「不存在」，需人工确认命名规则）",
+    "CI 配置（.github/workflows / .gitlab-ci.yml 等均未找到）",
+    "质量相关文档（CONTRIBUTING / TESTING / SECURITY 等均未找到）"
+  ],
+  "to_verify": [
+    "技术栈信号不足，项目类型需人工确认",
+    "缺失关键信息：依赖清单（package.json / pyproject.toml / requirements.txt 等均未找到）",
+    "缺失关键信息：测试目录（tests/ features/ 等均未找到——这是「未找到」而非「不存在」，需人工确认命名规则）",
+    "缺失关键信息：CI 配置（.github/workflows / .gitlab-ci.yml 等均未找到）",
+    "缺失关键信息：质量相关文档（CONTRIBUTING / TESTING / SECURITY 等均未找到）"
+  ],
+  "notes": [
+    "本画像为只读推断结果，涉及「项目意图」的判断须与用户确认后再作为测试依据"
+  ]
+}

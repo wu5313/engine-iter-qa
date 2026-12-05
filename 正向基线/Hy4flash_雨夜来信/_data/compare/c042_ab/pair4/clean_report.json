@@ -1,0 +1,83 @@
+{
+  "control": {
+    "before_rules": [
+      "R3",
+      "R4"
+    ],
+    "after_rules": [],
+    "sentence_changes": [],
+    "paragraph_changes": [
+      {
+        "type": "R4_merge",
+        "before": 2,
+        "after": 0
+      },
+      {
+        "type": "R3_merge",
+        "index": 13,
+        "target": 14
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 0,
+        "paragraph_changes": 2,
+        "critical": [],
+        "s50": 21.0
+      }
+    ],
+    "han_before": 1223,
+    "han_after": 1223,
+    "chars_before": 1421,
+    "chars_after": 1421,
+    "clean_ok": true
+  },
+  "experiment": {
+    "before_rules": [
+      "R3",
+      "R4"
+    ],
+    "after_rules": [],
+    "sentence_changes": [],
+    "paragraph_changes": [
+      {
+        "type": "R4_merge",
+        "before": 3,
+        "after": 0
+      },
+      {
+        "type": "R3_merge",
+        "index": 15,
+        "target": 16
+      },
+      {
+        "type": "R7_split",
+        "index": 0,
+        "from": 183,
+        "to": [
+          51,
+          36,
+          50,
+          46
+        ]
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 0,
+        "paragraph_changes": 3,
+        "critical": [],
+        "s50": 17.0
+      }
+    ],
+    "han_before": 1217,
+    "han_after": 1217,
+    "chars_before": 1414,
+    "chars_after": 1414,
+    "clean_ok": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C093-ITER-human-corpus-minicpm5-schema-fix",
+  "criteria_hash": "7258e302ee22266996cb61f47b9b8b34643e655244fac3ac05d5c9e7c46ccb15",
+  "gate_sha256": "aa9a1b6910756fa5cd87a35f630a75534139943aeb9932037eda6ce5b0eff21b",
+  "gate_decision": "PASS",
+  "ab_decision": "INEFFECTIVE",
+  "ab_report_sha256": "e265b3c379965e3bbff39d43e464fd3993413256a7a6d64a726a2cadacb63b5e",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "reason": "锁定判据未全部满足：A 2—3 句达标率不足；A 真实摘录连续重合 95 字超限；B 2—3 句达标率不足；B 真实摘录连续重合 95 字超限；new_critical 超门槛；hit_rate_delta 未达门槛；mean_abs_error_ratio 未达门槛",
+  "finished_at": "2026-12-04T23:43:57+08:00"
+}

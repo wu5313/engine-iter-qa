@@ -1,0 +1,209 @@
+{
+  "metrics": {
+    "tasks": 8,
+    "valid_json": 8,
+    "valid_rate": 1.0,
+    "findings": 8,
+    "findings_per_task": 1.0,
+    "evidence_hits": 0,
+    "evidence_total": 0,
+    "evidence_rate": 0.0
+  },
+  "checks": {
+    "json_valid": true,
+    "evidence": false,
+    "finding_density": true,
+    "no_empty": true,
+    "batch_latency": true
+  },
+  "passed": false,
+  "rows": [
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C001_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 72.2,
+      "prompt_tokens": 1673,
+      "completion_tokens": 61,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C001_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C002_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 56.8,
+      "prompt_tokens": 1655,
+      "completion_tokens": 59,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C002_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C003_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 59.7,
+      "prompt_tokens": 1742,
+      "completion_tokens": 61,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C003_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C004_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 57.1,
+      "prompt_tokens": 1692,
+      "completion_tokens": 56,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C004_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C005_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 58.1,
+      "prompt_tokens": 1706,
+      "completion_tokens": 67,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C005_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C006_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 62.8,
+      "prompt_tokens": 1687,
+      "completion_tokens": 56,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C006_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C007_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 58.9,
+      "prompt_tokens": 1621,
+      "completion_tokens": 64,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C007_AF.cpucontrol"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C008_AF.cpucontrol.result.md",
+      "status": "valid",
+      "elapsed_sec": 60.6,
+      "prompt_tokens": 1697,
+      "completion_tokens": 64,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释（over-explain）": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C008_AF.cpucontrol"
+    }
+  ],
+  "elapsed_sec": 486.51,
+  "sec_per_task": 60.81,
+  "verdict": "FAIL 本地无能力，不接入"
+}

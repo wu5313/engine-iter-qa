@@ -1,0 +1,30 @@
+{
+  "sentence_chars": {
+    "p25": 11.0,
+    "p50": 19.5,
+    "p75": 30.0,
+    "_note": "R5 门禁目标。C046 按 engine/release_gate 同口径从《大奉打更人》912 章逐章实测：句长 p50 中位数 19.5，p25/p75 中位数 11.0/30.0。R5 区间 [12.68,26.33]（容差 35%）。注意本项目风格显著短于言情项目（其 p50=26 为人为设定），不可用言情数值。"
+  },
+  "paragraph_chars": {
+    "p50": 24.0,
+    "_note": "R7 门禁目标。C046 按 engine/release_gate 同口径从《大奉打更人》912 章逐章实测段长 p50 中位数 24.0；R7 区间 [15.60,32.40]。来源同上，单部作品标定。"
+  },
+  "sentence_cv": {
+    "p05": 0.55,
+    "p25": 0.6,
+    "p50": 0.63,
+    "p75": 0.67,
+    "p95": 0.75,
+    "_note": "自动生成：来源《大奉打更人》912 章逐章实测（题材=玄幻，口径 engine/text_metrics，见 C043 审计）。**单部作品标定，非题材通用画像；题材泛化未验证**；如需题材常量须多部作品重新标定。由 engine/cv_criteria.py 读取作为本项目 A/B 判据，不进入 C030 冻结门禁。",
+    "_source": {
+      "label": "大奉打更人",
+      "genre": "玄幻",
+      "chapters_used": 912,
+      "audit_source": "C:\\Users\\wumeng\\Desktop\\大奉打更人.txt",
+      "read_only_audit": true,
+      "builder": "engine/cv_profile_bootstrap.py"
+    }
+  },
+  "source": "auto_bootstrap_from_audit + measured_gate_targets",
+  "_note": "本项目目标风格语料为《大奉打更人》912 章。sentence_cv 由 cv_profile_bootstrap 自动生成（A/B 判据）；sentence_chars/paragraph_chars 为 C046 按 release_gate 同口径实测的 C030 门禁目标。两部玄幻语料 CV p50 相差 0.14（绝世武神 0.77 / 大奉 0.63），证明 CV 是作品级变量，本项目必须用自身画像，禁止套用其他作品数值。"
+}

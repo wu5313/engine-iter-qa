@@ -1,0 +1,12 @@
+{
+  "meta": {"version": "A/1.2", "desc": "人物工程化回归题库（C007）：随 character/growth/ensemble/cp 四表滚动更新，台账变更后必须跑 --mode check"},
+  "cases": [
+    {"id": "CH001", "type": "character", "question": "叶尘的行为底层逻辑是什么？", "ledger": "character", "match_field": "姓名", "match_value": "叶尘", "answer_field": "行为底层逻辑", "answer": "恩怨必偿但不滥杀"},
+    {"id": "CH002", "type": "character", "question": "叶尘的禁忌行为有哪些？", "ledger": "character", "match_field": "姓名", "match_value": "叶尘", "answer_field": "禁忌行为", "answer": "滥杀无辜/背弃师门"},
+    {"id": "CH003", "type": "character", "question": "叶孤鸿的反差标签是什么？", "ledger": "character", "match_field": "姓名", "match_value": "叶孤鸿", "answer_field": "反差标签", "answer": "重诺"},
+    {"id": "GR001", "type": "growth", "question": "叶尘属于哪条成长线？", "ledger": "growth", "match_field": "角色", "match_value": "叶尘", "answer_field": "成长类型", "answer": "核心成长线"},
+    {"id": "GR002", "type": "growth", "question": "叶尘成长线的触发章是第几章？", "ledger": "growth", "match_field": "角色", "match_value": "叶尘", "answer_field": "触发章", "answer": "3"},
+    {"id": "EN001", "type": "ensemble", "question": "柳三在群像中占据什么功能席位？", "ledger": "ensemble", "match_field": "角色", "match_value": "柳三", "answer_field": "功能席位", "answer": "情报补给"},
+    {"id": "CP001", "type": "cp", "question": "CP001 的天然冲突是什么？", "ledger": "cp", "match_field": "关系编号", "match_value": "CP001", "answer_field": "天然冲突", "answer": "正道守护vs魔道追缉"}
+  ]
+}

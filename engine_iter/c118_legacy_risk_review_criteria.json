@@ -1,0 +1,157 @@
+{
+  "change_id": "C118-ITER",
+  "title": "C101-C103 遗留风险当前状态复核与新增脚本增量审查",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "supersedes_state_of": "修复验收报告_C101_C102_C103_20261205.md 第五节时点快照（不回改原文）",
+  "scope": "只对八项遗留风险做证据化复核并追加当前状态章节；对 C110 后新增的 3 个非 qa_* 顶层脚本做增量静态审查；不调用模型/网络，不改生产代码/config/门禁/判据，不伪造 CI run_id",
+  "first_principles": [
+    "历史验收报告是 C101-C103 时间点事实，只能追加复核，不能回改成当前状态",
+    "闭环判定只认当前可复算证据，不认旧文档中的过期措辞",
+    "用户决策项与需要外部事实的项必须保留条件边界，不得替用户决定",
+    "CI 无真实 Git remote 与 run_id 时只能 pending_external_ci，整体门禁不升级"
+  ],
+  "source_report": ".workbuddy/audit_reports/修复验收报告_C101_C102_C103_20261205.md",
+  "source_section": "五、遗留风险与下一步（如实标注）",
+  "items": [
+    {
+      "id": 1,
+      "name": "UAT 未执行",
+      "status": "PARTIAL",
+      "evidence": [
+        "uat/UAT_PLAN.md",
+        "output/uat_evidence/uat_evidence_report_v2.json",
+        "uat/候选画像认领清单.md"
+      ],
+      "fact": "UAT-1—UAT-5 已由吴猛本人签字，C113 证据一致性 37/37；UAT-5 为作者选择的 A 路径，非本人实跑 CLI 全链路",
+      "remaining_action": "若要求本人实跑 CLI 全链路，另起变更号补做；否则维持 A 路径边界"
+    },
+    {
+      "id": 2,
+      "name": "性能无基线",
+      "status": "CLOSED",
+      "evidence": [
+        "output/perf_baseline/perf_baseline.json",
+        "qa_perf_baseline.py",
+        "output/gate_confirmation/c114_gate_readjudication.json"
+      ],
+      "fact": "C104 已建 engine_iter 归因性能基线；C114 用户确认限定为本机单用户 CLI 章节级流水线",
+      "remaining_action": "无；高并发服务或跨机复现超出当前确认口径"
+    },
+    {
+      "id": 3,
+      "name": "变异未实测",
+      "status": "CLOSED",
+      "evidence": [
+        "output/mutation/mutation_report.json",
+        "qa_mutation_probe.py",
+        "c108_mutation_probe_criteria.json"
+      ],
+      "fact": "C108 零依赖微型变异探针已实现，kill_rate=1.0，18 killed / 0 survived，原源码零改动",
+      "remaining_action": "无；扩大变异算子覆盖须另起变更号"
+    },
+    {
+      "id": 4,
+      "name": "真实 HTTP 端点",
+      "status": "PARTIAL",
+      "evidence": [
+        "qa_api_contract.py",
+        "safe_url.py",
+        "config.json",
+        "c071_token_length_guide_criteria.json"
+      ],
+      "fact": "C104 已用真实本地 HTTP 服务覆盖 6 类响应 × 3 端点；生产 config max_retries=3，实验判据 retries=0 未改",
+      "remaining_action": "外部真实服务联调需用户提供 endpoint；重试参数统一须重冻实验判据"
+    },
+    {
+      "id": 5,
+      "name": "CI job 需实跑",
+      "status": "OPEN",
+      "evidence": [
+        "DEFECT_LOG.md#DEF-006",
+        ".github/workflows/qa.yml",
+        "git rev-parse / remote -v 本机检查结果"
+      ],
+      "fact": "D:/MoE-AI 与 D:/MoE-AI/engine_iter 均非 Git 仓库，无 remote；DEF-006 保持 pending_external_ci",
+      "remaining_action": "用户提供 remote 或完成 push → 获取真实 run_id → 回填 DEF-006 与变更登记表 → 门禁复评"
+    },
+    {
+      "id": 6,
+      "name": "冻结链遗留",
+      "status": "OPEN",
+      "evidence": [
+        "CODE_REVIEW_LOG.md#R-01",
+        "CODE_REVIEW_LOG.md#R-02",
+        "safe_url.py",
+        "path_resolver.py",
+        "REVIEW_LOG.md#R-012"
+      ],
+      "fact": "C103 为保护冻结哈希未原地改裸 urlopen 与 criteria 绝对路径；C110 复审记 minor；C116 S-8 按边界保留",
+      "remaining_action": "另起重冻变更号，接入 safe_url/path_resolver，重算 criteria_hash 并同步消费者；不得原地改"
+    },
+    {
+      "id": 7,
+      "name": "约 140 个实验脚本",
+      "status": "PARTIAL",
+      "evidence": [
+        "CODE_REVIEW_LOG.md",
+        "prepare_uat.py",
+        "reliability_kill_drill.py",
+        "uat_evidence_consistency.py"
+      ],
+      "fact": "C110 已逐行审查原基线 128 个非 qa_* 顶层脚本；当前非 qa_* 顶层脚本为 131 个，新增 3 个未在 C110 快照内",
+      "remaining_action": "追加 C118 增量审查章节；如按当前全量口径复核，再纳入 9 个新增 qa_* 脚本"
+    },
+    {
+      "id": 8,
+      "name": "测试计划/评审/缺陷记录",
+      "status": "CLOSED",
+      "evidence": [
+        "TEST_PLAN.md",
+        "REVIEW_LOG.md",
+        "DEFECT_LOG.md",
+        "output/gate_confirmation/c117_r012_signature_state.json"
+      ],
+      "fact": "C110 补建三件套；C115/C117 后 12 条评审签字行全部由吴猛本人签名，无空白",
+      "remaining_action": "若要求独立第三方评审，另请独立人签字；项目所有人签字不等同独立评审"
+    }
+  ],
+  "incremental_review": {
+    "base_reviewed_nonqa": 128,
+    "current_nonqa": 131,
+    "new_files": [
+      "prepare_uat.py",
+      "reliability_kill_drill.py",
+      "uat_evidence_consistency.py"
+    ],
+    "expected_result": "APPEND_ONLY_INC_REVIEW",
+    "must_not_modify_reviewed_files": true
+  },
+  "git_state": {
+    "D:/MoE-AI": "not_a_git_repository",
+    "D:/MoE-AI/engine_iter": "not_a_git_repository",
+    "ci_run_id_available": false,
+    "defect_006_state": "pending_external_ci"
+  },
+  "must_not_change": [
+    "修复验收报告_C101_C102_C103_20261205.md 第五节 8 条原文",
+    "CODE_REVIEW_LOG.md C110 原始 128 条清单与 R-01—R-11 结论",
+    "被审查的 3 个脚本源码",
+    "config.json、任何 criteria_hash、R1—R15、路由、账单、冻结基线"
+  ],
+  "qa_expectations": {
+    "report_append_section": true,
+    "original_section_five_lines": 8,
+    "code_review_append_section": true,
+    "incremental_files_all_present": true,
+    "full_regression_pass": true,
+    "skip_count": 0,
+    "stderr_empty": true,
+    "frozen_baseline_common_diff": 0
+  },
+  "decision": {
+    "pass_verdict": "LEGACY_RISKS_REVIEWED_CI_PENDING",
+    "fail_verdict": "LEGACY_RISK_REVIEW_INCONSISTENT",
+    "meaning": "通过只表示八项已按证据复核且增量审查已落盘；不代表 CI 已实跑、实验判据已重冻或第三方评审已完成"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "experiment": "C061 CPU-only 控制变量复测：同8包/同模型qwen2.5:7b/同脚本/只换后端",
+  "baseline": "核显 8 包：证据命中 6/8=75%，JSON 8/8，25.3s/包（C031）",
+  "criteria": {
+    "evidence_rate_min": 0.8,
+    "json_valid_min": 0.9,
+    "empty_result": "forbidden",
+    "finding_per_task_min": 0.5,
+    "batch_sec_per_task_max": 120
+  },
+  "decision": {
+    "PASS": "CPU 证据命中>=80% 且 JSON>=90% → 具备备份通道能力，执行接入",
+    "FAIL": "CPU 证据命中<80% → 本地无能力，不接入，保留 WorkBuddy 默认"
+  },
+  "scope": "只判备份通道能力；默认通道95%门槛不在本次验证范围",
+  "no_posthoc_change": true
+}

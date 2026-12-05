@@ -1,0 +1,48 @@
+=== 深度边界（dict/list/mixed × 1/3/6/7/8/10）===
+  dict  d=1  result=True  match_design=True exp=True
+  dict  d=3  result=True  match_design=True exp=True
+  dict  d=6  result=True  match_design=True exp=True
+  dict  d=7  result=True  match_design=True exp=True
+  dict  d=8  result=True  match_design=True exp=True
+  dict  d=10 result=True  match_design=True exp=True
+  list  d=1  result=True  match_design=True exp=True
+  list  d=3  result=True  match_design=True exp=True
+  list  d=6  result=True  match_design=True exp=True
+  list  d=7  result=True  match_design=True exp=True
+  list  d=8  result=True  match_design=True exp=True
+  list  d=10 result=True  match_design=True exp=True
+  mixed d=1  result=True  match_design=True exp=True
+  mixed d=3  result=True  match_design=True exp=True
+  mixed d=6  result=True  match_design=True exp=True
+  mixed d=7  result=True  match_design=True exp=True
+  mixed d=8  result=True  match_design=True exp=True
+  mixed d=10 result=True  match_design=True exp=True
+=== 递归溢出 ===
+  d=100   result=True  err=None no_overflow=True
+  d=2000  result=True  err=None no_overflow=True
+=== 误判 ===
+  全 known                  result=False false_positive=False
+  meta 值                   result=False false_positive=False
+  近似值 hiddenness           result=False false_positive=False
+  布尔值                      result=False false_positive=False
+  列表值                      result=False false_positive=False
+  字符串注释含 hidden            result=False false_positive=False
+  普通业务数据                   result=False false_positive=False
+=== 键/值匹配精度（浅层）===
+  中文键 可见性                    result=True
+  英文键 visibility             result=True
+  大小写混合键 Visibility          result=True
+  键带尾空格 可见性                  result=True
+  结构化值 [hidden]              result=False
+  值带空格 HIDDEN                result=True
+=== 漏判 ===
+  英文键深层(7)                       d=7 result=True  missed=False
+  浅层明确 hidden + 深层 hidden        d=7 result=True  missed=False
+=== 字段级泄漏 ===
+  DROP_FIELDS 终点状态（整行 known，无 hidden 标记）   result=False
+  深层(7) hidden + 字段级私藏同现                   result=True
+=== 端到端任务包横幅 ===
+  d=3  banner=True  spoiler_files=1
+  d=7  banner=True  spoiler_files=1
+=== 汇总 === {'total_checks': 30, 'passed': 30, 'failed': 0, 'all_pass': True, 'failed_checks': []}
+结果已写入: D:\Workbuddy\写作库\.workbuddy\qa\_spoiler_deep_nesting.json

@@ -1,0 +1,75 @@
+{
+  "change_id": "C114-ITER",
+  "verdict": "FOUR_DIMENSIONS_CONFIRMED_PENDING_SIGNATURE",
+  "ok": true,
+  "criteria_sha256": "43ccc2adae16e06bad22d6a81789ccca7fb61cb9eaa8c132fac703e70f421ed8",
+  "kill_performed": true,
+  "counts": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "criteria_hash",
+      "ok": true,
+      "detail": "expected=43ccc2adae16e06bad22d6a81789ccca7fb61cb9eaa8c132fac703e70f421ed8 actual=43ccc2adae16e06bad22d6a81789ccca7fb61cb9eaa8c132fac703e70f421ed8"
+    },
+    {
+      "name": "criteria_status_locked",
+      "ok": true,
+      "detail": "locked_before_running"
+    },
+    {
+      "name": "user_decision_kill",
+      "ok": true,
+      "detail": "现在补做 kill 演练"
+    },
+    {
+      "name": "perf_evidence_hash",
+      "ok": true,
+      "detail": "b6a3836129b9d5f44074e0aeee2c6d82f11d1d5120ab8e52463d3103bdb73a5a"
+    },
+    {
+      "name": "child_alive_before_kill",
+      "ok": true,
+      "detail": "poll=None"
+    },
+    {
+      "name": "child_exit_nonzero",
+      "ok": true,
+      "detail": "returncode=1"
+    },
+    {
+      "name": "no_final_report_after_kill",
+      "ok": true,
+      "detail": "counts=None stdout_tail="
+    },
+    {
+      "name": "ledger_unchanged_after_kill",
+      "ok": true,
+      "detail": "before=9 after=9 equal=True"
+    },
+    {
+      "name": "no_lock_or_tmp_residue",
+      "ok": true,
+      "detail": "leftovers=[]"
+    },
+    {
+      "name": "rerun_demo_baseline",
+      "ok": true,
+      "detail": "rc=2 counts=(9, 4) expected={'exit': 2, 'findings': 9, 'blocks': 4}"
+    },
+    {
+      "name": "rerun_report_conclusion",
+      "ok": true,
+      "detail": "text_tail=ll_ezqauu72\\out\\质检任务\\task_C008_E3.md |\n| 🔵 信息 | E7 | 语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C008_E7.md 后回填结论 | C:\\Users\\wumeng\\AppData\\Local\\Temp\\c114_kill_drill_ezqauu72\\out\\质检任务\\task_C008_E7.md |\n"
+    }
+  ],
+  "boundary": {
+    "temporary_workspace_only": true,
+    "does_not_change_gate": true,
+    "local_model_calls": 0,
+    "network_calls": 0
+  }
+}

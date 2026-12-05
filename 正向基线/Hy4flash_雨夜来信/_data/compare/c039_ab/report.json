@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "strong": 0.5,
+    "partial": 0.2,
+    "human_iqr_target": 23.0
+  },
+  "arms": {
+    "control": {
+      "metrics": {
+        "n_sent": 71,
+        "p25": 11.5,
+        "p50": 17.0,
+        "p75": 27.0,
+        "iqr": 15.5,
+        "cv": 0.607,
+        "chars": 1691
+      },
+      "rules": [
+        "R3",
+        "R7",
+        "字数超标：1691 字（上限 1600，超 91）"
+      ]
+    },
+    "rhythm": {
+      "metrics": {
+        "n_sent": 70,
+        "p25": 8.0,
+        "p50": 16.0,
+        "p75": 25.0,
+        "iqr": 17.0,
+        "cv": 0.63,
+        "chars": 1471
+      },
+      "rules": [
+        "R3",
+        "R5"
+      ]
+    }
+  },
+  "gain": 0.0968,
+  "new_rules": [
+    "R5"
+  ],
+  "verdict": "INVALID_新增违规"
+}

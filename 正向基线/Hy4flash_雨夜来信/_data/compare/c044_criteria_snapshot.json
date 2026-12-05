@@ -1,0 +1,154 @@
+{
+  "purpose": "供 C045 及后续节奏 A/B 使用；历史 c041/c042 报告不追溯修改",
+  "criteria": {
+    "pairs": 6,
+    "need_pairs": 4,
+    "char_range": [
+      1400,
+      1600
+    ],
+    "char_basis": "wordcount.count_chars（去空白、含标点）",
+    "primary": "CV 靠近项目画像目标带，不监控 CV 单调上升",
+    "new_rules_allowed": 0,
+    "diagnostic_only": [
+      "IQR",
+      "P50",
+      "P75"
+    ],
+    "source": "style_profile.sentence_cv",
+    "profile_source": "target_only + measured_quantiles",
+    "cv_target": 0.66,
+    "cv_band": [
+      0.61,
+      0.7
+    ],
+    "cv_safe": [
+      0.55,
+      0.78
+    ],
+    "cv_gain_min": 0.04,
+    "p25_band": [
+      12.0,
+      16.0
+    ],
+    "note": "C041 用豪门宠婚 516 章逐章按 engine/text_metrics 口径实测标定。CV 是离散度，目标为靠近 0.66 且不越出 [0.55,0.78]，不是越高越好；仅作诊断与 A/B 主判据，不进入 C030 冻结门禁。"
+  },
+  "sensitivity": {
+    "c041_ab": {
+      "old_gain_min": 0.02,
+      "new_gain_min": 0.04,
+      "old_good": 1,
+      "new_good": 1,
+      "need_pairs": 4,
+      "old_verdict": "INEFFECTIVE",
+      "new_verdict": "INEFFECTIVE",
+      "changed_pairs": [],
+      "rows": [
+        {
+          "pair": 1,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": -0.148,
+          "changed": false
+        },
+        {
+          "pair": 2,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": 0.072,
+          "changed": false
+        },
+        {
+          "pair": 3,
+          "old_ok": true,
+          "new_ok": true,
+          "gain": 0.04,
+          "changed": false
+        },
+        {
+          "pair": 4,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": -0.206,
+          "changed": false
+        },
+        {
+          "pair": 5,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": 0.048,
+          "changed": false
+        },
+        {
+          "pair": 6,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": -0.008,
+          "changed": false
+        }
+      ]
+    },
+    "c042_ab": {
+      "old_gain_min": 0.02,
+      "new_gain_min": 0.04,
+      "old_good": 3,
+      "new_good": 2,
+      "need_pairs": 4,
+      "old_verdict": "INEFFECTIVE",
+      "new_verdict": "INEFFECTIVE",
+      "changed_pairs": [
+        {
+          "pair": 5,
+          "old_ok": true,
+          "new_ok": false,
+          "gain": 0.033,
+          "changed": true
+        }
+      ],
+      "rows": [
+        {
+          "pair": 1,
+          "old_ok": true,
+          "new_ok": true,
+          "gain": 0.106,
+          "changed": false
+        },
+        {
+          "pair": 2,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": 0.0,
+          "changed": false
+        },
+        {
+          "pair": 3,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": 0.01,
+          "changed": false
+        },
+        {
+          "pair": 4,
+          "old_ok": false,
+          "new_ok": false,
+          "gain": 0.003,
+          "changed": false
+        },
+        {
+          "pair": 5,
+          "old_ok": true,
+          "new_ok": false,
+          "gain": 0.033,
+          "changed": true
+        },
+        {
+          "pair": 6,
+          "old_ok": true,
+          "new_ok": true,
+          "gain": 0.165,
+          "changed": false
+        }
+      ]
+    }
+  }
+}

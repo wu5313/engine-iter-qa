@@ -1,0 +1,34 @@
+{
+  "required_dimensions": ["安全修复", "性能门槛", "流程文档", "回归验证"],
+  "excluded_dimensions": ["探索性测试真实性", "生产 SLO", "外部模型端点", "UAT/WCAG"],
+  "findings": [
+    {
+      "dimension": "安全修复",
+      "member": "关屿",
+      "verdict": "通过",
+      "severity": "无",
+      "evidence": "engine/llm.py:30-69 改为显式栈迭代、SPOILER_KEYS 规范化匹配、MAX_SPOILER_NODES=100000 fail-closed；test_d04a 与 test_d05 test_27 同步；_impl_spoiler_e2e.json d=7/10/2000 命中且横幅存在"
+    },
+    {
+      "dimension": "性能门槛",
+      "member": "骆骋",
+      "verdict": "通过",
+      "severity": "无",
+      "evidence": "_perf_gate.json + _perf_gate.py + _perf_gate_result.json：8/8 通过，scope=local_baseline_not_production_slo，字段缺失标待核实、scope 伪装被拒"
+    },
+    {
+      "dimension": "流程文档",
+      "member": "何序",
+      "verdict": "通过",
+      "severity": "无",
+      "evidence": "FROZEN.md:192/280/375/360 四处注记已落地；六章合成替代、47% 口径、semgrep pin 边界、has_spoiler 新契约均可追溯；acceptance/hard_gates/阈值未变"
+    },
+    {
+      "dimension": "回归验证",
+      "member": "终检",
+      "verdict": "通过",
+      "severity": "无",
+      "evidence": "pytest 228 passed/165 subtests；unittest 235 OK；compileall 0 错误；bandit 0 问题；semgrep 0 findings；_perf_gate 8/8；_spoiler_deep_nesting 30/30；F1/F2 闭环，无新回归"
+    }
+  ]
+}

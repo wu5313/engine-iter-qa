@@ -1,0 +1,86 @@
+{
+  "variant": "hy4_template",
+  "template_checker": {
+    "full_compliance": 8,
+    "avg_compliance": 1.0,
+    "rule_pass_count": {
+      "R1": 8,
+      "R2": 8,
+      "R3": 8,
+      "R4": 8,
+      "R5": 8,
+      "R6": 8,
+      "R7": 8,
+      "R8": 8,
+      "R9": 8,
+      "R10": 8,
+      "R11": 8,
+      "R12": 8
+    }
+  },
+  "engine_gate": {
+    "pass": 8,
+    "rows": [
+      {
+        "chapter": 1,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 4,
+        "blocked": 0
+      },
+      {
+        "chapter": 2,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 3,
+        "blocked": 0
+      },
+      {
+        "chapter": 3,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 4,
+        "blocked": 0
+      },
+      {
+        "chapter": 4,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 4,
+        "blocked": 0
+      },
+      {
+        "chapter": 5,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 4,
+        "blocked": 0
+      },
+      {
+        "chapter": 6,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 7,
+        "blocked": 0
+      },
+      {
+        "chapter": 7,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 10,
+        "blocked": 0
+      },
+      {
+        "chapter": 8,
+        "ok": true,
+        "verdict": "✅",
+        "findings": 6,
+        "blocked": 0
+      }
+    ]
+  },
+  "decision": {
+    "tier": "默认通道",
+    "note": "双口径全通过，可进入语义回填门禁"
+  }
+}

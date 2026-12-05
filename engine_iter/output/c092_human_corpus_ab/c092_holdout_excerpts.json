@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "C092-human-holdout-excerpts",
+  "source": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+  "source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+  "source_encoding": "gb18030",
+  "split_rule": "chapter_ordinal % 5 == 3 is holdout; calibration chapters never used as prompts",
+  "selection_rule": "first qualifying paragraph per holdout chapter in ordinal order; cleaned_chars 60..140; whitespace normalized",
+  "excerpts": [
+    {
+      "index": 1,
+      "chapter_ordinal": 3,
+      "chapter_title": "第3章 么么哒是我养的狗",
+      "paragraph_index": 11,
+      "cleaned_chars": 62,
+      "sha256": "0d9fd85ed12b6d8710e1abfe6f51e09d4daba3bd43e861406c38fe111651d509",
+      "text": "“不行！你怎么可以当真！”安小落被他的话给吓到了，不由自主的伸长脖子声音加大分贝道，“丫的，你占了姑奶奶的便宜还卖乖，提起裤子有多远滚多远去吧！”"
+    },
+    {
+      "index": 2,
+      "chapter_ordinal": 8,
+      "chapter_title": "第8章 我来收服务费",
+      "paragraph_index": 16,
+      "cleaned_chars": 72,
+      "sha256": "9bf3ca419e8ef905f9e7b620bd772d2645dee03f2452bd930a9024e0938e5cda",
+      "text": "自己的第一次被毁了，安小落想方设法的让自己从悲痛中走出来，不管怎么样生活不还是要继续下去的么？太阳第二天不是依然照常升起么？谁让自己犯贱喝醉了找什么“鸭”呢？"
+    },
+    {
+      "index": 3,
+      "chapter_ordinal": 13,
+      "chapter_title": "第13章 我来取嫖资",
+      "paragraph_index": 1,
+      "cleaned_chars": 66,
+      "sha256": "1e86c0584c15ecbb81af3acac865e72b304d0c600443fc5472c541b880cf3d21",
+      "text": "地上横七竖八的蜷缩在地上爬不起来的几个男人个个捂着肚子发出惨痛的哀嚎声，她忍不住露出了一抹得意，却在某人犀利的眸子来临之前乖乖的立正站好。"
+    },
+    {
+      "index": 4,
+      "chapter_ordinal": 18,
+      "chapter_title": "第18章 安小落，love you",
+      "paragraph_index": 16,
+      "cleaned_chars": 67,
+      "sha256": "5beb0aedffc266ba452d4f1abd47556f549df9d5d1465293550753670d90db07",
+      "text": "回到一楼餐厅，看着餐桌上摆放着三菜一汤，卖相看上去不是很好，不过他怀着好奇心里尝了一口，没想到这瞬间勾起他的味蕾，不一会就将桌上的饭菜都吃的光光。"
+    },
+    {
+      "index": 5,
+      "chapter_ordinal": 23,
+      "chapter_title": "第23章 陪我吃饭",
+      "paragraph_index": 8,
+      "cleaned_chars": 68,
+      "sha256": "7053acab2b6e5622a8bbfe50e254ff7b22f4009f6317c9dec5b74d35c83c5b9a",
+      "text": "娇小的身躯在厨房里不停地洗菜、切菜、炒菜忙的不亦乐乎，经她手做出来的饭菜有着与众不同的味道，他只吃过一次就永远记住了那个味道了，甚至恋上了这个味道。"
+    },
+    {
+      "index": 6,
+      "chapter_ordinal": 28,
+      "chapter_title": "第28章 被结婚",
+      "paragraph_index": 0,
+      "cleaned_chars": 97,
+      "sha256": "c51cfb96e5dd50bd7d0cc60dba3dea0c1fc5c8c9122c0eca0a27f0f73feedc7f",
+      "text": "对于她结婚的八卦新闻可谓是众说纷纭，有人说她傍上了大款、有人说她做了小三、还有人竟然把她的“丈夫”浑身上下都评析了个遍，说他身上穿的是阿玛尼定制款，开的是法拉利限量版，总而言之，像他们这样的小平民是可望而不可即的。"
+    },
+    {
+      "index": 7,
+      "chapter_ordinal": 33,
+      "chapter_title": "第33章 她的事，少管",
+      "paragraph_index": 3,
+      "cleaned_chars": 74,
+      "sha256": "f665b772fd7f248031570b49a39c5c3caa2def42748b6b817a8fdd07fdafc5cf",
+      "text": "看来想要从他口中得出事情解决的经过是不可能的了，本来想顺便问问学校论坛上突然跳出来那么多帮她的留言还有那个“小呆子老公”的账号是不是他的杰作的，看来是无望了。"
+    },
+    {
+      "index": 8,
+      "chapter_ordinal": 38,
+      "chapter_title": "第38章 取悦我，是我对我最好的道歉",
+      "paragraph_index": 0,
+      "cleaned_chars": 66,
+      "sha256": "8fd48340dd4851f456de8bc9a947f98b1f1b28aa848d3d41b7b41dfbc3c65118",
+      "text": "她明显的感到危险不断的朝自己逼近，心脏一下两下“噗通、噗通……”的就恨不得要跳出来，眼看着男人整个身体离她越来越近越来越近，缠在一起的手指也越缠越紧。"
+    }
+  ],
+  "_note": "人类已完结言情小说正文原句，仅作为续写上下文；不得复述。"
+}

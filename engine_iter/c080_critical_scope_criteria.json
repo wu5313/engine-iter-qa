@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C080-ITER-critical-scope-diagnosis",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-04T19:46:31+08:00",
+  "criteria_hash": "bc8c5e7e7a5469a02e0058f33a25a6bb466c479a997dfa2f4e18b80caeaf9e57",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+  "scope": {
+    "evidence_only": true,
+    "main_chain_integration": false,
+    "gate_change": false,
+    "billing_change": false,
+    "model_calls": 0,
+    "prompt_change": false,
+    "runtime_change": false,
+    "modifies_c079_artifacts": false,
+    "regenerate_text": false,
+    "diagnosis_question": "C079 的 R3/R5/R7 critical 是否由单句测试任务与全书画像区间口径冲突结构性产生",
+    "not_adoption": "SCOPE_DIAGNOSTIC_PASS only confirms a measurement-scope conflict; it does not modify C079, relax a gate, or authorize production adoption"
+  },
+  "prerequisite": {
+    "report_path": "output/c079_bias_ab/c079_report_20261204T194149.json",
+    "report_sha256": "d9c4ed5cc5094788e8aa5b639fcbde10c7fecab7329140a30726d856efb8b412",
+    "rows_path": "output/c079_bias_ab/c079_rows_20261204T194149.jsonl",
+    "rows_sha256": "d941ab4c15814b28bb3527af056c327b3ab14ce4069d5a16ab213d0fefb88761",
+    "required_criteria_id": "C079-ITER-reduced-bias-ab",
+    "required_criteria_hash": "bb36e9ff0aed8708662e595f84c5bb2c2c79fbf31c90e6ba28bda6215d4439ff",
+    "required_decision": "INEFFECTIVE",
+    "required_completion_rate_min": 1.0,
+    "required_api_error_rate_max": 0.0,
+    "required_pair_count_min": 32,
+    "on_failure": "fail_closed_before_re_evaluation"
+  },
+  "scope_sources": {
+    "release_gate_path": "release_gate.py",
+    "release_gate_sha256": "fc16af31b6bf5d8c20f62a9c93ebc1b76a61ba702803be4066247b47841b1517",
+    "style_profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+    "style_profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+    "c079_metrics_text_scope": "first_sentence",
+    "c079_prompt_requires": "只输出一句中文正文",
+    "c079_target_chars": [
+      11,
+      14,
+      26,
+      40
+    ],
+    "full_book_intervals": {
+      "R3_single_sentence_min_chars": 25,
+      "R5_sentence_p50": 26,
+      "R5_tolerance": 0.35,
+      "R5_interval": [
+        16.9,
+        35.1
+      ],
+      "R7_paragraph_p50": 42,
+      "R7_tolerance": 0.35,
+      "R7_interval": [
+        27.3,
+        56.7
+      ]
+    }
+  },
+  "critical_scopes": {
+    "full_book_profile": {
+      "description": "沿用 C079 原口径：release_gate.check 读取全书 style_profile.json，R3/R5/R7 均计入 critical",
+      "exclude_prefixes": [],
+      "include_all_others": true,
+      "source_of_truth": "C079 rows[].critical"
+    },
+    "single_sentence_structural": {
+      "description": "单句测试结构口径：仅从 critical 证据中排除任务结构决定的 R3/R5/R7；长度合规仍由 C079 primary metrics 单独计量，不因此放宽门禁",
+      "exclude_prefixes": [
+        "R3",
+        "R5",
+        "R7"
+      ],
+      "include_all_others": true,
+      "source_of_truth": "C079 rows[].critical filtered by exclude_prefixes",
+      "rule_rationale": {
+        "R3": "任务强制只输出一句；目标 11/14/26 均低于 release_gate single_sentence_min_chars=25，短目标桶结构性触发",
+        "R5": "句长中位数对齐全书 p50=26±35%（16.9—35.1）；任务按 11/14/26/40 分桶目标生成，不等于全书分布",
+        "R7": "段长中位数对齐全书 p50=42±35%（27.3—56.7）；单句段落长度不可能代表段级分布"
+      },
+      "excluded_rules_are_evidence_only": true,
+      "length_metrics_unchanged": true
+    }
+  },
+  "diagnosis": {
+    "reuse_rows": true,
+    "recompute_model": false,
+    "comparison": [
+      "new_critical_full_book",
+      "new_critical_single_sentence"
+    ],
+    "primary_metrics_from_c079": [
+      "hit_rate_delta",
+      "mean_abs_error_ratio"
+    ],
+    "diagnostic_labels": [
+      "SCOPE_DIAGNOSTIC_PASS",
+      "SCOPE_DIAGNOSTIC_FAIL",
+      "NOT_RUN",
+      "ERROR"
+    ],
+    "pass_rule": "single_sentence_structural.new_critical == 0 且 C079 hit_rate_delta >= 0.10 且 C079 mean_abs_error_ratio <= 0.90 且前置哈希/口径来源哈希全部一致",
+    "fail_rule": "任一前置哈希、口径来源哈希、行文件哈希、判据哈希漂移，或 structural.new_critical > 0，或 C079 长度主指标未达门槛",
+    "output_is_supplementary": true,
+    "must_not_modify_c079": true
+  },
+  "artifact_contract": {
+    "dir": "output/c080_critical_scope",
+    "manifest": "c080_manifest_<stamp>.json",
+    "rows": "c080_rows_<stamp>.jsonl",
+    "report": "c080_report_<stamp>.json",
+    "required_manifest_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "locked_at",
+      "c079_report_sha256",
+      "c079_rows_sha256",
+      "source_hashes",
+      "scope_sha256",
+      "row_count",
+      "artifacts",
+      "reason"
+    ],
+    "required_row_fields": [
+      "pair_index",
+      "arm",
+      "bucket",
+      "target_chars",
+      "c079_critical",
+      "full_book_critical",
+      "single_sentence_critical",
+      "excluded_prefixes",
+      "excluded_count",
+      "text_sha256",
+      "measured_chars",
+      "in_band"
+    ],
+    "required_report_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "diagnosis",
+      "row_count",
+      "c079_decision",
+      "hit_rate_delta",
+      "mean_abs_error_ratio",
+      "full_book_critical_A",
+      "full_book_critical_B",
+      "full_book_new_critical",
+      "single_sentence_critical_A",
+      "single_sentence_critical_B",
+      "single_sentence_new_critical",
+      "excluded_total",
+      "excluded_prefixes",
+      "scope_sha256",
+      "source_hashes",
+      "pass_rule",
+      "reason"
+    ],
+    "on_fail": "write manifest with status=NOT_RUN or ERROR and empty rows/report"
+  }
+}

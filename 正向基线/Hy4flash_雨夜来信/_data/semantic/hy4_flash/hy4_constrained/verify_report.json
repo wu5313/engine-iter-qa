@@ -1,0 +1,310 @@
+{
+  "model": "Hy4 flash（当前 WorkBuddy 会话模型）",
+  "variant": "hy4_constrained",
+  "task_total": 28,
+  "json_valid_rate": 1.0,
+  "contract_valid_rate": 1.0,
+  "evidence_hit_rate": 1.0,
+  "findings_per_task": 1.464,
+  "empty_task_rate": 0.0714,
+  "by_expert": {
+    "AF": {
+      "tasks": 8,
+      "findings": 23,
+      "hits": 23
+    },
+    "E10": {
+      "tasks": 5,
+      "findings": 3,
+      "hits": 3
+    },
+    "E6": {
+      "tasks": 4,
+      "findings": 4,
+      "hits": 4
+    },
+    "E8": {
+      "tasks": 6,
+      "findings": 6,
+      "hits": 6
+    },
+    "E7": {
+      "tasks": 4,
+      "findings": 4,
+      "hits": 4
+    },
+    "E9": {
+      "tasks": 1,
+      "findings": 1,
+      "hits": 1
+    }
+  },
+  "by_dimension": {
+    "over-explain": 3,
+    "time-complexity": 2,
+    "hook": 7,
+    "prose": 3,
+    "tidy-single-track": 2,
+    "motivation": 2,
+    "pacing": 2,
+    "moral-ambiguity": 2
+  },
+  "by_severity": {
+    "warning": 14,
+    "info": 27
+  },
+  "rows": [
+    {
+      "task": "task_C001_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C001_E10.md",
+      "expert": "E10",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C001_E6.md",
+      "expert": "E6",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C001_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C002_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C002_E10.md",
+      "expert": "E10",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 0,
+      "evidence_hits": 0,
+      "errors": []
+    },
+    {
+      "task": "task_C002_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C003_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 2,
+      "evidence_hits": 2,
+      "errors": []
+    },
+    {
+      "task": "task_C003_E10.md",
+      "expert": "E10",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 0,
+      "evidence_hits": 0,
+      "errors": []
+    },
+    {
+      "task": "task_C004_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C004_E7.md",
+      "expert": "E7",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C004_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C005_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C005_E7.md",
+      "expert": "E7",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C005_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C006_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C006_E10.md",
+      "expert": "E10",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C006_E6.md",
+      "expert": "E6",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C006_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C007_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C007_E10.md",
+      "expert": "E10",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C007_E6.md",
+      "expert": "E6",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C007_E7.md",
+      "expert": "E7",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C007_E8.md",
+      "expert": "E8",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C008_AF.md",
+      "expert": "AF",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 3,
+      "evidence_hits": 3,
+      "errors": []
+    },
+    {
+      "task": "task_C008_E6.md",
+      "expert": "E6",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C008_E7.md",
+      "expert": "E7",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    },
+    {
+      "task": "task_C008_E9.md",
+      "expert": "E9",
+      "json_valid": true,
+      "contract_valid": true,
+      "findings": 1,
+      "evidence_hits": 1,
+      "errors": []
+    }
+  ]
+}

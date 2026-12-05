@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "change": "C101-ITER",
+  "chapter": 1,
+  "trace_id": "c107-C001-56a0d1e59d8b",
+  "ok": true,
+  "planned": [
+    "E1",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "executed": [
+    "E1",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "failed": [],
+  "missing": [],
+  "unexpected": [],
+  "reason": "闭环一致：4 个声明专家全部执行"
+}

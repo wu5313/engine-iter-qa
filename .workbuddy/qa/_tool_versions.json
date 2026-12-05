@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-12-01T15:32:16.084329+00:00",
+  "offline": true,
+  "python": {
+    "version": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "installed_versions": {
+    "semgrep": "1.187.0",
+    "mcp": "1.30.0",
+    "wcmatch": "11.2",
+    "bracex": "3.2.4",
+    "opentelemetry-api": "1.45.2",
+    "opentelemetry-sdk": "1.45.2",
+    "opentelemetry-proto": "1.45.2",
+    "opentelemetry-exporter-otlp-proto-common": "1.45.2",
+    "opentelemetry-exporter-otlp-proto-http": "1.45.2",
+    "opentelemetry-semantic-conventions": "0.66b2",
+    "opentelemetry-instrumentation": "0.66b2",
+    "opentelemetry-instrumentation-requests": "0.66b2",
+    "opentelemetry-instrumentation-threading": "0.66b2",
+    "opentelemetry-util-http": "0.66b2",
+    "opentelemetry-exporter-http-transport": "0.66b2",
+    "opentelemetry-exporter-otlp-common": "0.66b2"
+  },
+  "semgrep": {
+    "installed_version": "1.187.0",
+    "declared_requirements_focus": [
+      {
+        "requirement": "mcp==1.29.0",
+        "package": "mcp",
+        "semgrep_specifier": "==1.29.0",
+        "installed_version": "1.30.0",
+        "satisfied": false,
+        "detail": "mismatch"
+      },
+      {
+        "requirement": "opentelemetry-api~=1.37.0",
+        "package": "opentelemetry-api",
+        "semgrep_specifier": "~=1.37.0",
+        "installed_version": "1.45.2",
+        "satisfied": false,
+        "detail": "mismatch"
+      },
+      {
+        "requirement": "opentelemetry-sdk~=1.37.0",
+        "package": "opentelemetry-sdk",
+        "semgrep_specifier": "~=1.37.0",
+        "installed_version": "1.45.2",
+        "satisfied": false,
+        "detail": "mismatch"
+      },
+      {
+        "requirement": "opentelemetry-exporter-otlp-proto-http~=1.37.0",
+        "package": "opentelemetry-exporter-otlp-proto-http",
+        "semgrep_specifier": "~=1.37.0",
+        "installed_version": "1.45.2",
+        "satisfied": false,
+        "detail": "mismatch"
+      },
+      {
+        "requirement": "wcmatch~=8.3",
+        "package": "wcmatch",
+        "semgrep_specifier": "~=8.3",
+        "installed_version": "11.2",
+        "satisfied": false,
+        "detail": "mismatch"
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "requirement": "mcp==1.29.0",
+      "package": "mcp",
+      "semgrep_specifier": "==1.29.0",
+      "installed_version": "1.30.0",
+      "satisfied": false,
+      "detail": "mismatch"
+    },
+    {
+      "requirement": "opentelemetry-api~=1.37.0",
+      "package": "opentelemetry-api",
+      "semgrep_specifier": "~=1.37.0",
+      "installed_version": "1.45.2",
+      "satisfied": false,
+      "detail": "mismatch"
+    },
+    {
+      "requirement": "opentelemetry-sdk~=1.37.0",
+      "package": "opentelemetry-sdk",
+      "semgrep_specifier": "~=1.37.0",
+      "installed_version": "1.45.2",
+      "satisfied": false,
+      "detail": "mismatch"
+    },
+    {
+      "requirement": "opentelemetry-exporter-otlp-proto-http~=1.37.0",
+      "package": "opentelemetry-exporter-otlp-proto-http",
+      "semgrep_specifier": "~=1.37.0",
+      "installed_version": "1.45.2",
+      "satisfied": false,
+      "detail": "mismatch"
+    },
+    {
+      "requirement": "wcmatch~=8.3",
+      "package": "wcmatch",
+      "semgrep_specifier": "~=8.3",
+      "installed_version": "11.2",
+      "satisfied": false,
+      "detail": "mismatch"
+    }
+  ],
+  "conflict_count": 5
+}

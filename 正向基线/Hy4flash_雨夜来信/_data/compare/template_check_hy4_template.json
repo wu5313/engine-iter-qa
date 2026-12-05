@@ -1,0 +1,764 @@
+{
+  "template": "_data/compare/frozen_generation_template.md",
+  "variant": "hy4_template",
+  "model": "Hy4 flash 300K（按用户所述，运行时未独立校验）",
+  "chapters": 8,
+  "full_compliance_chapters": 8,
+  "avg_compliance": 1.0,
+  "rule_pass_count": {
+    "R1": 8,
+    "R2": 8,
+    "R3": 8,
+    "R4": 8,
+    "R5": 8,
+    "R6": 8,
+    "R7": 8,
+    "R8": 8,
+    "R9": 8,
+    "R10": 8,
+    "R11": 8,
+    "R12": 8
+  },
+  "rows": [
+    {
+      "chapter": 1,
+      "chars": 1432,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1432,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "旧信",
+            "邮戳",
+            "钟楼"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 17.0,
+          "expect": "16.9—35.1",
+          "dialogue_per_paragraph": 0.938,
+          "exception": false
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 37.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "传来一声轻响，像有人把什么放在了地上。\n明晚别让第二滴血落在钟楼前，你敢来吗？她把手机屏幕关掉，抬头看向雨里的钟楼方向。",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 32,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "秦岚"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 2,
+      "chars": 1525,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1525,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "旧报纸",
+            "剪痕",
+            "停工"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 19.0,
+          "expect": "16.9—35.1",
+          "dialogue_per_paragraph": 0.818,
+          "exception": false
+        },
+        "R6": {
+          "ok": true,
+          "actual": 9.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 40.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "下半截被剪口带走，留在纸上的部分刚好够让人认出轮廓。\n秦岚把灯管按亮，光稳下来。被剪掉的那段旁边，留着半个手写的名字……",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 33,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "陈放",
+            "秦岚"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 3,
+      "chars": 1575,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1575,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "邮戳",
+            "第三行",
+            "脚手架"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 18.0,
+          "expect": "15.0—35.1",
+          "dialogue_per_paragraph": 1.065,
+          "exception": true
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 42.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "的，谁还能写出第三行？”\n林屿看着照片，雨水从工棚檐口落成一条线。他说自己从未写过那封信，却竟然准确背出了信里的第三行。",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 31,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "林屿"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 4,
+      "chars": 1543,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1543,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "图纸",
+            "承重墙",
+            "消防通道"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 20.0,
+          "expect": "16.9—35.1",
+          "dialogue_per_paragraph": 0.871,
+          "exception": false
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 44.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "拿过去，先侧耳听了三秒，脸色慢慢沉下来，手指在钥匙柄上收紧。\n消防通道的门从外面锁上了，楼里却传来第二个人上楼的脚步声！",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 31,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "林屿"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 5,
+      "chars": 1439,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1439,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "暴雨",
+            "暗道",
+            "报纸"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 21.0,
+          "expect": "16.9—35.1",
+          "dialogue_per_paragraph": 0.667,
+          "exception": false
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 44.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "袋里取出，塑封上没有水，也没有灰。她把日期念了一遍，暴雨声在那一刻像退远了。暗道尽头站着的人，为什么会拿着一年后的报纸？",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 30,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "林屿",
+            "维修工"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 6,
+      "chars": 1587,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1587,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "急诊走廊",
+            "纸条",
+            "母亲"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 17.0,
+          "expect": "15.0—35.1",
+          "dialogue_per_paragraph": 1.062,
+          "exception": true
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 42.5,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "知遥看着那张空椅子，椅背上的布套还留着一道压痕，像有人刚刚坐过。等她输完液醒来，椅背上只剩一张写着“问你母亲”的纸条……",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 32,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "林屿",
+            "周妍"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 7,
+      "chars": 1600,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1600,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "咖啡馆",
+            "信箱",
+            "第二封信"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 16.5,
+          "expect": "15.0—35.1",
+          "dialogue_per_paragraph": 1.176,
+          "exception": true
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 38.5,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "得更低，手指在门把上停了一下。“那就让他知道，你不是一个人来。”\n门外的信箱忽然响了一声，像是有人正在把第二封信塞进去！",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 34,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "周妍"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    },
+    {
+      "chapter": 8,
+      "chars": 1569,
+      "rules": {
+        "R1": {
+          "ok": true,
+          "actual": 1569,
+          "expect": "1400—1600"
+        },
+        "R2": {
+          "ok": true,
+          "actual": [
+            "钟楼顶",
+            "回信",
+            "邮戳"
+          ],
+          "missing": []
+        },
+        "R3": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R4": {
+          "ok": true,
+          "actual": 0,
+          "samples": []
+        },
+        "R5": {
+          "ok": true,
+          "actual": 18.0,
+          "expect": "16.9—35.1",
+          "dialogue_per_paragraph": 0.875,
+          "exception": false
+        },
+        "R6": {
+          "ok": true,
+          "actual": 8.0,
+          "expect": "5.85—12.15"
+        },
+        "R7": {
+          "ok": true,
+          "actual": 45.0,
+          "expect": "27.3—56.7"
+        },
+        "R8": {
+          "ok": true,
+          "actual": {}
+        },
+        "R9": {
+          "ok": true,
+          "actual": []
+        },
+        "R10": {
+          "ok": true,
+          "actual": "箱扣上停了停。钟楼修复还没完成，钟摆也不会自己走完最后一格，但有些信已经送达。她把回信放进钟楼顶端，终于知道自己该等谁。",
+          "kind": "",
+          "signals": [
+            "。"
+          ]
+        },
+        "R11": {
+          "ok": true,
+          "actual": 32,
+          "expect": "28—42"
+        },
+        "R12": {
+          "ok": true,
+          "actual": [
+            "沈知遥",
+            "林屿",
+            "周妍"
+          ],
+          "missing": []
+        }
+      },
+      "passed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "failed": [],
+      "compliance": 1.0
+    }
+  ]
+}

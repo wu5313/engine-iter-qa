@@ -1,0 +1,59 @@
+{
+  "change_id": "C116-ITER",
+  "title": "R-001 历史不通过结论的当前状态复评",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "scope": "新增 REVIEW_LOG R-012 与当前状态索引；不改 R-001 历史结论、不改用户签字、不改门禁生产代码",
+  "first_principles": [
+    "历史评审结论是时间点事实，不得因后续修复而回改成通过",
+    "当前状态应由新增复评条目与证据索引表达，形成历史—当前双层可追溯",
+    "复评必须逐项覆盖 B-1/B-2/S-1—S-8，不得笼统写已修复",
+    "未外部实跑的 CI、死配置 API 热备、冻结脚本裸 urlopen 等必须保留为残余边界",
+    "新增复评签字栏必须留空，由真实人本人后续填写"
+  ],
+  "must_not_change": {
+    "REVIEW_LOG.md": [
+      "R-001 结论保持不通过",
+      "R-001—R-011 用户签字原文不变"
+    ]
+  },
+  "new_review_record": {
+    "id": "R-012",
+    "title": "R-001 历史问题当前处置复评",
+    "signature_fields_blank": true,
+    "must_contain_items": ["B-1", "B-2", "S-1", "S-2", "S-3", "S-4", "S-5", "S-6", "S-7", "S-8"]
+  },
+  "current_status": {
+    "B-1": "已关闭（C101：独立执行回执、failed 并入 missing、空集 ok=False）",
+    "B-2": "限定关闭（C101 模块级注入 + C114 真实进程 kill；完整 restore_log 恢复矩阵未做）",
+    "S-1": "已关闭（C101：fail_closed 判据异常产 R13 critical）",
+    "S-2": "已关闭（C101：分母取 active 声明清单，单专家异常即 incomplete）",
+    "S-3": "工程侧已关闭，外部 CI 待实跑（C102 指 engine_iter；DEF-006 pending_external_ci）",
+    "S-4": "已关闭（C102/C110：quality_gate + .coveragerc，84% 生产口径）",
+    "S-5": "部分关闭（skipTest 归零；历史 qa 仍共用 compute_criteria_hash，由 C108 变异探针与独立哈希复核兜底）",
+    "S-6": "已关闭（C102：demo 基线单一真相源 9/4/rc=2）",
+    "S-7": "未功能修复，按边界保留（C098 标注 API 热备死配置；窄异常风险仍存在）",
+    "S-8": "主体已关闭（C103/C110：safe_url + bandit CI High0/Medium0；冻结脚本裸 urlopen 有意保留待重冻）"
+  },
+  "evidence_index": {
+    "path": "output/gate_confirmation/c116_r001_current_state.json",
+    "must_contain": [
+      "r001_original_verdict",
+      "current_status",
+      "remaining_boundaries",
+      "overall_current_gate"
+    ]
+  },
+  "remaining_boundaries": [
+    "CI push 外部实跑未完成，D:/MoE-AI 非 Git 仓库，不得伪造 run_id",
+    "S-7 API 热备在 workbuddy 模式下为死配置，不接入主链",
+    "S-5 自证哈希属方法学残余，不是当前门禁阻断",
+    "冻结实验脚本的裸 urlopen 与判据绝对路径为保护历史哈希有意保留",
+    "R-012 为新增复评，签字栏留空，不能倒签为用户已签"
+  ],
+  "decision": {
+    "pass_verdict": "R001_REEVALUATION_INDEXED",
+    "fail_verdict": "R001_REEVALUATION_INCONSISTENT",
+    "meaning": "通过只表示历史结论与当前处置双层索引建立；整体门禁仍因 CI 缺失为有条件通过"
+  }
+}

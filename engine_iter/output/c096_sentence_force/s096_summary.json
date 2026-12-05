@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C096-ITER-session-model-sentence-force",
+  "criteria_hash": "e23db874a77580cb25baf54b9678f0a39f00675cf2157ea6c6e32e28aba9feb8",
+  "ab_decision": "PASS_CANDIDATE",
+  "report_sha256": "85939ad2045ed705f5f9b56786ad2a6e162856f8057a4c61fc534e6938cfc2ab",
+  "samples_sha256": "068431b9c1e52dadaa309202d8a6398d15949a9e23fbead93cf501ffc71e8f6e",
+  "reason": "会话模型生成结果级精度达到冻结门槛（仅采纳评估，非接入授权）",
+  "finished_at": "2026-12-05T00:13:44+08:00"
+}

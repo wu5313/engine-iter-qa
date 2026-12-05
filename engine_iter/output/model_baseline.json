@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "sections": {
+    "model_tiers": "b49a77a371273f25",
+    "experts": "36947c781a1ec865",
+    "quality_rules": "47611d988e397765",
+    "routing_rules": "2a16b204df7c847e",
+    "baseline_experts": "550f79adcdf027a7",
+    "context": "984cb165156af8dd",
+    "hybrid_retrieval": "8fb5b621dce8af20",
+    "semantic_vector": "a9cda35951d1c62e",
+    "temporal_kg": "a21ef74641827ba5",
+    "moe_scheduler": "6c40f6a3129c70f3"
+  },
+  "overall": "169132c5648aa653",
+  "name": "C100-baseline",
+  "note": "C100：E11 降为按需路由（30章0贡献），baseline 5→4；C101-ITER：config rhythm_gate 注释口径同步（无阈值/规则变更）",
+  "config_path": "D:\\MoE-AI\\engine_iter\\config.json",
+  "created_at": "2026-12-05T01:18:47"
+}

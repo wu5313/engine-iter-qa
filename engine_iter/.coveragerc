@@ -1,0 +1,26 @@
+; E4 核心模块覆盖率口径（coverage.rc 等效配置，coverage.py 默认读取本文件）
+; 目标：报告只统计 7 个核心生产模块，排除 qa 自身与实验/冻结脚本。
+[run]
+branch = False
+omit =
+    qa_*.py
+    _qa_*.py
+    c0*.py
+    _freeze_c*.py
+    _install_*.py
+    gen_c*.py
+    run_c*.py
+    exploratory/*
+    uat/*
+    contracts/*
+
+[report]
+include =
+    config_check.py
+    context_pack.py
+    moe_scheduler.py
+    release_gate.py
+    report.py
+    run_pipeline.py
+    wordcount.py
+show_missing = True

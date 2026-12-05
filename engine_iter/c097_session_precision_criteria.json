@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C097-ITER-main-chain-session-precision",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T00:22:24+08:00",
+  "change_id": "C097-ITER",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+  "scope": {
+    "change_from_c096": "C096 PASS_CANDIDATE 仅采纳评估；C097 是用户明确授权的独立工具模式主链接入",
+    "integration_form": "standalone_explicit_cli_tool",
+    "change_to_generation": "none; read-only replay of already-generated samples",
+    "target_project": "言情真实语料·会话模型生成结果级长度/结构精度（主链显式工具）",
+    "main_chain_integration": true,
+    "enabled_by": "explicit_cli_only: --session-precision <samples.jsonl>",
+    "default_off": true,
+    "gate_change": false,
+    "billing_change": false,
+    "no_rewrite_formal_body": true,
+    "runtime_change": false,
+    "local_model_calls": 0,
+    "generator": "none",
+    "model_training": false,
+    "training_or_finetune": false,
+    "token_claim": "generation_result_level_precision_not_logits_processor",
+    "judge_separation": "生成方不参与判定；engine_iter 脚本独立测量",
+    "tool_role": "post_conclusion_diagnostic; write independent artifact only",
+    "frozen_baseline_untouched": "engine/ 与 PROD1 备份不改"
+  },
+  "prerequisite": {
+    "c096_report_path": "output/c096_sentence_force/s096_report.json",
+    "c096_report_sha256": "85939ad2045ed705f5f9b56786ad2a6e162856f8057a4c61fc534e6938cfc2ab",
+    "required_c096_decision": "PASS_CANDIDATE",
+    "c096_criteria_hash": "6c8c84ff79d688825e7fbe91b8d535b14431d7479bbcb7891273c7222dca387b",
+    "c096_samples_path": "output/c096_sentence_force/s096_samples.jsonl",
+    "c096_samples_sha256": "068431b9c1e52dadaa309202d8a6398d15949a9e23fbead93cf501ffc71e8f6e",
+    "on_failure": "fail_closed_before_measurement"
+  },
+  "inputs": {
+    "samples_path": "output/c096_sentence_force/s096_samples.jsonl",
+    "samples_count_expected": 16,
+    "buckets": [
+      {
+        "name": "lt_p25",
+        "target_chars": 26,
+        "count": 4
+      },
+      {
+        "name": "at_p25",
+        "target_chars": 29,
+        "count": 4
+      },
+      {
+        "name": "at_p50",
+        "target_chars": 32,
+        "count": 4
+      },
+      {
+        "name": "at_p75",
+        "target_chars": 36,
+        "count": 4
+      }
+    ],
+    "sample_contract": {
+      "required_fields": [
+        "sample_id",
+        "bucket",
+        "target_chars",
+        "anchor_ordinal",
+        "sentences",
+        "text",
+        "text_sha256"
+      ],
+      "sentences_exact_count": 2,
+      "sentence_structure": {
+        "each_sentence_nonempty": true,
+        "each_sentence_ends_with_terminal_punct": true,
+        "each_sentence_has_no_internal_terminal_punct": true,
+        "terminal_punctuation": [
+          "。",
+          "！",
+          "？"
+        ],
+        "joined_text_equals_sentences_concat": true,
+        "joined_sentence_count_equals_2": true
+      },
+      "anchor_ordinal_must_be_holdout": true,
+      "no_duplicate_sample_id": true,
+      "on_violation": "fail_closed_before_measurement"
+    },
+    "excerpt_reference": {
+      "path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
+      "sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+      "role": "no_copy_reference_only_not_in_prompt"
+    },
+    "profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
+    "profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839"
+  },
+  "measurement": {
+    "judge": "engine_iter_script_only",
+    "generating_model_does_not_judge": true,
+    "structural_force_is_the_single_variable": true,
+    "char_count_mode": "strip_punct_and_space_joined_text",
+    "sentence_count_min": 2,
+    "sentence_count_max": 3,
+    "band_tolerance": 0.2,
+    "no_copy_max_chars": 12,
+    "no_copy_method": "max_common_run on punctuation-stripped joined text vs source excerpt",
+    "critical_check": {
+      "module": "release_gate.check",
+      "scope": "full_book_profile_all_rules",
+      "profile_source": "inputs.profile_path copied into temporary ledger",
+      "r5_r7_enabled": true
+    },
+    "rhythm_diagnostic": {
+      "status": "diagnostic_only_not_a_pass_gate",
+      "reason": "单样本 2 句 << 55 句门槛，sentence_rhythm_profile.evaluate 返回 insufficient"
+    }
+  },
+  "pass_conditions": {
+    "min_samples": 16,
+    "artifact_completeness": 1.0,
+    "sentence_structure_ok_rate_min": 1.0,
+    "hit_rate_min": 0.75,
+    "sentence_count_ok_rate_min": 1.0,
+    "mean_abs_error_max": 6.0,
+    "excerpt_overlap_max": 12,
+    "new_critical_max": 0,
+    "all_buckets_present": true,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "note": "C097 主链接入：判定阈值沿用 C096 冻结值，本工具只回放只读样本、产独立工件；gate_change=false / no_rewrite_formal_body=true，不改变 findings/报告/退出码",
+    "gate_change": false,
+    "no_rewrite_formal_body": false
+  },
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "PASS_CANDIDATE": "只读回放达到 C096 冻结门槛；工件记为 PASS_CANDIDATE（诊断工件，不改门禁）",
+    "INEFFECTIVE": "只读回放未达门槛；如实记录未过项；不接门禁/账单/原稿",
+    "NOT_RUN": "前置/样本契约/判据漂移，fail-closed，工件记为 NOT_RUN，不得记为通过",
+    "ERROR": "同 NOT_RUN",
+    "no_post_hoc_relaxation": "不得事后放宽门槛、改判据、改样本或把 INEFFECTIVE 回填为通过"
+  },
+  "decision_labels": [
+    "PASS_CANDIDATE",
+    "INEFFECTIVE",
+    "NOT_RUN",
+    "ERROR"
+  ],
+  "artifact_contract": {
+    "main_chain_artifact": "output/session_precision_C%03d.json（由 run_pipeline.py --session-precision 产出）",
+    "standalone_report": "output/c097_session_precision/s097_report.json",
+    "enabled_by": "--session-precision <samples.jsonl>",
+    "must_not_change": [
+      "findings",
+      "report_text",
+      "exit_code",
+      "formal_body",
+      "gate_R1_R15"
+    ],
+    "model": {
+      "local_model_calls": 0,
+      "generator": "none"
+    }
+  },
+  "criteria_hash": "276d169fcf59cd30ac9cc0e0269885e7f856b8e082f97add23a270a2f0707a72"
+}

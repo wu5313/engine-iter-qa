@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C073-ITER-nothink-chat-template-diagnosis",
+  "criteria_hash": "98c2157a1c882ad16e88225ccd8d7de25e202b4554a05a4a2e30e0fe2c99e9f2",
+  "status": "NO_THINK_PROMISING",
+  "locked_at": "2026-12-04T18:38:54+08:00",
+  "model": "MiniCPM5-1B",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "preflight_sha256": "cb13a7276f7672edbf1c28942c3df55b334a124691fb7f1407a4e3681b63c658",
+  "probe_count": 8,
+  "stage_count": 7,
+  "artifacts": {
+    "manifest": "d:\\MoE-AI\\engine_iter\\output/c073_nothink_diagnosis\\c073_manifest_20261204T184120.json",
+    "rows": "d:\\MoE-AI\\engine_iter\\output/c073_nothink_diagnosis\\c073_rows_20261204T184120.jsonl",
+    "report": "d:\\MoE-AI\\engine_iter\\output/c073_nothink_diagnosis\\c073_report_20261204T184120.json"
+  },
+  "reason": "no-think 达到冻结改善门槛",
+  "started_at": "2026-12-04T18:41:20+08:00",
+  "finished_at": "2026-12-04T18:41:31+08:00"
+}

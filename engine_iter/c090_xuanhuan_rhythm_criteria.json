@@ -1,0 +1,227 @@
+{
+  "change_id": "C090-ITER",
+  "status": "locked_before_running",
+  "scope": {
+    "genre": "东方玄幻",
+    "target_project": "../正向基线/ZheTian_玄幻基线",
+    "reuse_existing_project": true,
+    "replace_webnovel_reference": true,
+    "no_touch_project": "../正向基线/Hy4flash_雨夜来信",
+    "no_model_call": true,
+    "no_engine_gate_change": true,
+    "no_training_or_finetune": true,
+    "width_rule_unchanged_from_c087": false,
+    "width_rule_genre_specific": true,
+    "supersedes": [
+      "C087-ITER",
+      "C088-ITER",
+      "C089-ITER"
+    ],
+    "rule_reason": "C089 证明 width=0.95 已适配玄幻；CV 绝对下限 0.50 对 atmosphere/normal 过严，双源分档 P05 最低为 0.45，故运行前重冻 0.45，保留分档 CV 目标带"
+  },
+  "sources": [
+    {
+      "book": "遮天",
+      "author": "辰东",
+      "path": "C:/Users/wumeng/Desktop/遮天.txt",
+      "encoding": "gb18030",
+      "size_bytes": 13616467,
+      "sha256": "ba9551c4429d7e7580761e6b426f5e7a43c0833d0d30cee321b27dca2c619f54",
+      "chapter_title_regex": "^第[0-9]+章",
+      "chapter_count_expected": 1819,
+      "sentences_expected_min": 200000,
+      "chapter_file_pattern": "zhetian_第%04d章.md",
+      "drop_patterns": [
+        "（未完待续）",
+        "(未完待续)",
+        "内容简介：",
+        "<img",
+        "<BR>"
+      ]
+    },
+    {
+      "book": "绝世武神",
+      "author": "净无痕",
+      "path": "../原著小说/小说发布/绝世武神.md",
+      "encoding": "utf-8-sig",
+      "size_bytes": 21307289,
+      "sha256": "5918b4615bf95e2499c208dbfef631abe7678aeff1d84c40dba1abfc99f35026",
+      "chapter_title_regex": "^##\\s*第[0-9]+章",
+      "chapter_count_expected": 2500,
+      "sentences_expected_min": 150000,
+      "chapter_file_pattern": "jueshi_第%04d章.md",
+      "drop_patterns": [
+        "（全书完）",
+        "内容简介",
+        "作者：",
+        "来源：",
+        "说明："
+      ]
+    }
+  ],
+  "cleaning": {
+    "strip_html_tags": true,
+    "entity_replacements": {
+      "&nbsp;": " "
+    },
+    "chapter_title_flags": "M",
+    "drop_content_before_first_chapter": true,
+    "sentence_split_regex": "[。！？!?；;…]+",
+    "sentence_length_source": "sentence_rhythm_profile._STRIP"
+  },
+  "sampling": {
+    "min_sentences_per_chapter": 55,
+    "min_chapters_per_tier": 30,
+    "quantile_tolerance": 0.15,
+    "width_factor": 0.95
+  },
+  "classification": {
+    "label_source": "keyword_density_v1_dual",
+    "human_confirmed": false,
+    "density_unit": 100,
+    "tension_quantile": 0.75,
+    "tension_quantile_scope": "all_eligible",
+    "atmosphere_quantile": 0.75,
+    "atmosphere_quantile_scope": "remaining_after_tension",
+    "tension_requires_action_gt_atmosphere": true,
+    "atmosphere_requires_atmosphere_gt_action": true,
+    "priority": [
+      "tension",
+      "atmosphere",
+      "normal"
+    ],
+    "action_terms": [
+      "杀",
+      "斩",
+      "轰",
+      "战",
+      "冲",
+      "撞",
+      "爆",
+      "裂",
+      "血",
+      "剑",
+      "刀",
+      "拳",
+      "掌",
+      "杀意",
+      "杀机",
+      "大战",
+      "厮杀",
+      "出手",
+      "攻击",
+      "防御",
+      "闪避",
+      "咆哮",
+      "怒",
+      "狂暴",
+      "危机",
+      "逃",
+      "追",
+      "死",
+      "陨落",
+      "碾压",
+      "镇压",
+      "破碎",
+      "雷",
+      "火",
+      "光柱",
+      "震动",
+      "砰",
+      "嗡"
+    ],
+    "atmosphere_terms": [
+      "夜",
+      "月",
+      "风",
+      "雨",
+      "雪",
+      "山",
+      "云",
+      "雾",
+      "星空",
+      "苍茫",
+      "寂静",
+      "宁静",
+      "幽",
+      "古",
+      "荒",
+      "望",
+      "眸",
+      "眼中",
+      "心中",
+      "叹息",
+      "沉默",
+      "柔和",
+      "美丽",
+      "苍凉",
+      "孤独",
+      "背影",
+      "远方",
+      "天地",
+      "岁月",
+      "时光",
+      "轻语",
+      "低语",
+      "静静",
+      "缓缓"
+    ]
+  },
+  "statistics": {
+    "sentence_quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "cv_target_quantiles": [
+      0.25,
+      0.75
+    ],
+    "cv_warn_below_p": 0.1,
+    "cv_hard_below_p": 0.05,
+    "round_digits": 2,
+    "pooled_sentences": true,
+    "per_chapter_cv_audit": true,
+    "cv_hard_absolute_floor": 0.45
+  },
+  "imports": {
+    "rules_hash": "a85a24dfa2834f656084c38910b4a0da7197b84ff18e516e370775b433e06668",
+    "webnovel_reference": {
+      "genre": "东方玄幻",
+      "source_name": "webnovel_reference_xuanhuan_c090.json",
+      "replace_existing": true,
+      "verification": {
+        "corpus_chapters": 4319,
+        "precheck_pass": true,
+        "human_authored": true,
+        "source_type": "human_completed",
+        "chapter_files_verified": true,
+        "ai_generated_ratio": 0,
+        "no_self_reference": true
+      }
+    },
+    "sentence_rhythm_by_chapter_type_corpus": {
+      "source_name": "sentence_rhythm_by_chapter_type_corpus_source_c090.json",
+      "verification": {
+        "precheck_pass": true,
+        "user_asserted_real_data": true,
+        "raw_corpus_available": true,
+        "source_type": "human_completed_corpus_recomputed",
+        "human_authored": true,
+        "chapter_files_verified": true,
+        "label_source": "keyword_density_v1_dual",
+        "human_confirmed": false
+      }
+    }
+  },
+  "products": {
+    "out_dir": "output/c090_xuanhuan_rhythm",
+    "chapter_dir": "output/c090_xuanhuan_rhythm/chapters",
+    "cleaned_corpus": "output/c090_xuanhuan_rhythm/cleaned_corpus.txt",
+    "manifest": "output/c090_xuanhuan_rhythm/manifest.json",
+    "report": "output/c090_xuanhuan_rhythm/report.json",
+    "source_webnovel_reference": "output/init_sources/webnovel_reference_xuanhuan_c090.json",
+    "source_rhythm": "output/init_sources/sentence_rhythm_by_chapter_type_corpus_source_c090.json"
+  },
+  "criteria_hash": "24a1cd8294d73db6b8ddbb6d74ea4b044a30c73171f0ea32fdb5df8ee4c6b909"
+}

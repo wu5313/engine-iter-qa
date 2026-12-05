@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "verdict": "有条件通过",
+  "recheck_date": "2026-12-02",
+  "trigger": "其他几项也修复，门禁要怎么样才能通过，请尝试修复通过；原著113-118缺失不纠结",
+  "reason": "B1—B5 与附加条件均已修复并回归；无阻断、无不通过维度。但真实 UAT、外部 CI 实跑回执、生产规模 SLO、trivy 无清单可扫等待核实项仍按裁决规则存在，最多有条件通过，不得伪造无条件通过。",
+  "counts": {
+    "通过": 3,
+    "有条件通过": 5,
+    "不通过": 0,
+    "待核实": 0
+  },
+  "blocking": [],
+  "conditions_for_unconditional_pass": [
+    "补真实用户 UAT 记录（日产能≥2章、L3<10% 判据可判定）",
+    "补 GitHub Actions 外部 CI 实跑回执（smoke/full 两 job，含 Linux 环境）",
+    "生产规模 SLO 提供授权压测与容量结论；否则永远保持待核实",
+    "trivy 需有可识别依赖/容器/K8s 配置；当前 0 Results 不作为无漏洞证明"
+  ],
+  "dimensions": [
+    {"id": "D1", "verdict": "有条件通过", "file": "_recheck2_D1.md"},
+    {"id": "D2", "verdict": "通过", "file": "_recheck2_D2.md", "delta": "_recheck2_D2_delta.md"},
+    {"id": "D3", "verdict": "有条件通过", "file": "_recheck2_D3.md"},
+    {"id": "D4", "verdict": "通过", "file": "_recheck2_D4.md"},
+    {"id": "D5", "verdict": "有条件通过", "file": "_recheck2_D5.md"},
+    {"id": "D6", "verdict": "有条件通过", "file": "_recheck2_D6.md"},
+    {"id": "D7", "verdict": "有条件通过", "file": "_recheck2_D7.md"},
+    {"id": "D8", "verdict": "通过", "file": "_recheck2_D8.md"}
+  ],
+  "fresh_evidence": {
+    "pytest": "272 passed + 170 subtests (_final8_pytest.log)",
+    "smoke": "3 passed, 269 deselected (_final8_smoke.log)",
+    "unittest": "Ran 272 tests OK (_final8_unittest.log)",
+    "python38": "Ran 272 tests OK (_final8_py38.log)",
+    "evidence_note": "D2 口径统一 + 变异覆盖扩展后的最终回归；_recheck2_D*.md 保留各自时点快照数字（261/264），不作为当前依据。",
+    "coverage": "41.9% (_cov_report5.txt)",
+    "mutation": "21/21 single full run, 75-case baseline incl. M19—M21 (_mutation.json / _mutation_extend.log)",
+    "perf_gate": "8/8 (_perf_gate_result.json)",
+    "config_check": "78 keys / 78 referenced / 0 dead",
+    "ast": "55 files / 0 syntax errors",
+    "trivy": "联网执行完成；0 Results 因无清单，不作无漏洞证明"
+  },
+  "excluded_by_user": [
+    "原著 113—118 真实语料缺失：用户明确授权不纠结，改用 demo/临时章卡夹具/六章合成夹具"
+  ],
+  "thresholds_used": {
+    "quality_gate_config": "quality_gate.json A/1.0（product_version=A/1.3）",
+    "verdict_rule": "任一阻断或任一维度不通过 => 不通过；存在待核实 => 最多有条件通过"
+  }
+}

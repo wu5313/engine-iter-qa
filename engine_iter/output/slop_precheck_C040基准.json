@@ -1,0 +1,203 @@
+{
+  "purpose": "slop_profile 语料组合预检；只读，不建画像",
+  "criteria_locked": {
+    "ai_min_chapters": 30,
+    "human_min_chapters": 30,
+    "length_ratio": [
+      0.5,
+      2.0
+    ],
+    "proper_noun_ratio_max": 0.5,
+    "n": 4,
+    "top": 60,
+    "ratio_min": 2.0,
+    "min_ai_per_10k": 1.0,
+    "probe_phrase": "就在这时他缓缓地睁开眼睛",
+    "probe_injections": 6
+  },
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "id": "D1",
+      "name": "题材一致",
+      "pass": true,
+      "detail": "AI=玄幻 人类=玄幻"
+    },
+    {
+      "id": "D2",
+      "name": "样本量",
+      "pass": false,
+      "detail": "AI 6 章 / 人类 3971 章（门槛各 30）"
+    },
+    {
+      "id": "D3",
+      "name": "长度比",
+      "pass": false,
+      "detail": "0.493（允许 [0.5,2.0]，AI章均1672字/人类章均3393字）"
+    },
+    {
+      "id": "D4",
+      "name": "专名占比",
+      "pass": true,
+      "detail": "0.0%（上限 50%，命中 0/60）"
+    },
+    {
+      "id": "D5",
+      "name": "可证伪对照（注入AI侧，与ratio同构）",
+      "pass": false,
+      "detail": "AI侧注入 就在这时他缓缓地睁开眼睛 ×6 后候选含 就在这时：否"
+    }
+  ],
+  "ai_side": [
+    {
+      "name": "大奉",
+      "path": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c040_ab",
+      "type": "directory",
+      "files": 6,
+      "chapters": 6,
+      "chars": 10032
+    }
+  ],
+  "human_side": [
+    {
+      "name": "斗破苍穹",
+      "path": "C:\\Users\\wumeng\\Downloads\\斗破苍穹.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 1471,
+      "chars": 6037631
+    },
+    {
+      "name": "绝世武神",
+      "path": "C:\\Users\\wumeng\\Downloads\\绝世武神.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 2500,
+      "chars": 7435885
+    }
+  ],
+  "candidates_top20": [
+    {
+      "text": "十年前的",
+      "ai_per_10k": 21.65,
+      "human_per_10k": 0.01,
+      "ratio": 2165.0
+    },
+    {
+      "text": "沈知遥把",
+      "ai_per_10k": 17.09,
+      "human_per_10k": 0.0,
+      "ratio": 1709.0
+    },
+    {
+      "text": "她把信纸",
+      "ai_per_10k": 13.67,
+      "human_per_10k": 0.0,
+      "ratio": 1367.0
+    },
+    {
+      "text": "第二滴血",
+      "ai_per_10k": 11.39,
+      "human_per_10k": 0.0,
+      "ratio": 1139.0
+    },
+    {
+      "text": "是十年前",
+      "ai_per_10k": 10.25,
+      "human_per_10k": 0.0,
+      "ratio": 1025.0
+    },
+    {
+      "text": "知遥把信",
+      "ai_per_10k": 9.11,
+      "human_per_10k": 0.0,
+      "ratio": 911.0
+    },
+    {
+      "text": "把信封翻",
+      "ai_per_10k": 9.11,
+      "human_per_10k": 0.0,
+      "ratio": 911.0
+    },
+    {
+      "text": "信封翻过",
+      "ai_per_10k": 7.97,
+      "human_per_10k": 0.0,
+      "ratio": 797.0
+    },
+    {
+      "text": "封翻过来",
+      "ai_per_10k": 7.97,
+      "human_per_10k": 0.0,
+      "ratio": 797.0
+    },
+    {
+      "text": "她把信封",
+      "ai_per_10k": 7.97,
+      "human_per_10k": 0.0,
+      "ratio": 797.0
+    },
+    {
+      "text": "年前的秋",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "一个字一",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "个字一个",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "字一个字",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "明晚别让",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "晚别让第",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "别让第二",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "让第二滴",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "二滴血落",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    },
+    {
+      "text": "滴血落在",
+      "ai_per_10k": 6.84,
+      "human_per_10k": 0.0,
+      "ratio": 684.0
+    }
+  ],
+  "proper_noun_hits": [],
+  "note": "FAIL 表示当前组合会产生假画像风险，禁止据此建生产画像；PASS 仅为准入，仍须按 C064 完整验收流程并换发布号。"
+}

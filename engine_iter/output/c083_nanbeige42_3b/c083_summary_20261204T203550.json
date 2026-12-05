@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C083-ITER-nanbeige42-3b-paragraph-bias-ab",
+  "criteria_hash": "1fdaf75360564f9509f71a7d90f37c43caff08b94ea210373b44dc111c74a43b",
+  "gate_sha256": "a76f68ba8c0351783c2126814300cc3be34bed21256966dd9f23fdff27c1c27a",
+  "gate_decision": "PASS",
+  "gate_metrics": {
+    "probe_count": 8,
+    "content_nonempty_rate": 1.0,
+    "reasoning_nonempty_rate": 0.0,
+    "think_tag_nonempty_rate": 0.0,
+    "determinism_pairs": 8,
+    "identical_rate": 1.0
+  },
+  "ab_decision": "INEFFECTIVE",
+  "ab_report_sha256": "151f34aeda2cbbbc020ec566f6f0004ce87fdd56420c778da35193cedd756f13",
+  "model_sha256": "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "reason": "锁定判据未全部满足：A 2—3 句达标率不足；B 2—3 句达标率不足；hit_rate_delta 未达门槛；mean_abs_error_ratio 未达门槛",
+  "finished_at": "2026-12-04T20:52:47+08:00",
+  "artifacts": {
+    "manifest": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_manifest_20261204T203556.json",
+    "rows": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_rows_20261204T203556.jsonl",
+    "report": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_report_20261204T203556.json",
+    "gate": "D:/MoE-AI/engine_iter/output/c083_nanbeige42_3b/c083_gate_20261204T202844.json",
+    "summary": "d:\\MoE-AI\\engine_iter\\output/c083_nanbeige42_3b\\c083_summary_20261204T203550.json"
+  }
+}

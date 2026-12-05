@@ -1,0 +1,135 @@
+{
+  "control": {
+    "before_rules": [
+      "R4",
+      "R7"
+    ],
+    "after_rules": [],
+    "sentence_changes": [],
+    "paragraph_changes": [
+      {
+        "type": "R4_merge",
+        "before": 4,
+        "after": 0
+      },
+      {
+        "type": "R7_split",
+        "index": 7,
+        "from": 223,
+        "to": [
+          43,
+          37,
+          47,
+          38,
+          58
+        ]
+      },
+      {
+        "type": "R7_split",
+        "index": 1,
+        "from": 165,
+        "to": [
+          40,
+          44,
+          54,
+          27
+        ]
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 0,
+        "paragraph_changes": 3,
+        "critical": [],
+        "s50": 20.0
+      }
+    ],
+    "han_before": 1276,
+    "han_after": 1276,
+    "chars_before": 1469,
+    "chars_after": 1469,
+    "clean_ok": true
+  },
+  "experiment": {
+    "before_rules": [
+      "R3",
+      "R4",
+      "R7"
+    ],
+    "after_rules": [],
+    "sentence_changes": [],
+    "paragraph_changes": [
+      {
+        "type": "R4_merge",
+        "before": 5,
+        "after": 0
+      },
+      {
+        "type": "R3_merge",
+        "index": 6,
+        "target": 7
+      },
+      {
+        "type": "R7_split",
+        "index": 0,
+        "from": 285,
+        "to": [
+          50,
+          54,
+          59,
+          51,
+          71
+        ]
+      },
+      {
+        "type": "R7_split",
+        "index": 9,
+        "from": 223,
+        "to": [
+          46,
+          36,
+          30,
+          53,
+          58
+        ]
+      },
+      {
+        "type": "R7_split",
+        "index": 7,
+        "from": 168,
+        "to": [
+          56,
+          34,
+          78
+        ]
+      },
+      {
+        "type": "R7_split",
+        "index": 10,
+        "from": 147,
+        "to": [
+          52,
+          50,
+          45
+        ]
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 0,
+        "paragraph_changes": 6,
+        "critical": [],
+        "s50": 21.0
+      }
+    ],
+    "han_before": 1277,
+    "han_after": 1277,
+    "chars_before": 1455,
+    "chars_after": 1455,
+    "clean_ok": true
+  }
+}

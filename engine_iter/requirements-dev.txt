@@ -1,0 +1,7 @@
+# 仅开发/测试用，生产运行时零第三方依赖。
+# C102-ITER：以下三个包只在 CI/本地验证阶段安装；engine_iter 生产代码
+# （run_pipeline.py / release_gate.py / llm.py 等）不 import 其中任何一个，
+# 生产部署无需安装本文件，运行时仍为零第三方依赖。
+pytest==9.2.0
+coverage==7.18.0
+bandit==1.9.4

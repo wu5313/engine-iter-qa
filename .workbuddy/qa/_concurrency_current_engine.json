@@ -1,0 +1,165 @@
+{
+  "root": "D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr",
+  "pipeline": {
+    "runs": 20,
+    "wall_s": 6.6559,
+    "throughput_rps": 3.0,
+    "median_s": 2.5178,
+    "p95_s": 2.9239,
+    "max_s": 3.1413,
+    "errors": [
+      {
+        "idx": 0,
+        "rc": 2,
+        "elapsed": 1.9268,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 1,
+        "rc": 2,
+        "elapsed": 1.9274,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 2,
+        "rc": 2,
+        "elapsed": 1.6993,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 3,
+        "rc": 2,
+        "elapsed": 2.7709,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 4,
+        "rc": 2,
+        "elapsed": 2.8568,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 5,
+        "rc": 2,
+        "elapsed": 2.5074,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 6,
+        "rc": 2,
+        "elapsed": 1.7048,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 7,
+        "rc": 2,
+        "elapsed": 2.8237,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 8,
+        "rc": 2,
+        "elapsed": 2.9239,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 9,
+        "rc": 2,
+        "elapsed": 2.2899,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 10,
+        "rc": 2,
+        "elapsed": 2.5573,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 11,
+        "rc": 2,
+        "elapsed": 2.877,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 12,
+        "rc": 2,
+        "elapsed": 2.8456,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 13,
+        "rc": 2,
+        "elapsed": 3.1413,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 14,
+        "rc": 2,
+        "elapsed": 2.5424,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 15,
+        "rc": 2,
+        "elapsed": 2.5178,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 16,
+        "rc": 2,
+        "elapsed": 2.0952,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 17,
+        "rc": 2,
+        "elapsed": 2.0644,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 18,
+        "rc": 2,
+        "elapsed": 1.741,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      },
+      {
+        "idx": 19,
+        "rc": 2,
+        "elapsed": 1.8471,
+        "err": "[风格守卫] 风格指纹未加载，风格检查未启用（style_profile.json）\n[AI味守卫] slop_profile.json 缺失，未启用（不进报告，保基线）\n[发布门禁] 风格画像未加载，R5/R7 未启用（style_profile.json）\n[发布门禁] 节奏门禁判据加载失败：画像缺失：D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_u9hecedr\\04_台账\\style_profile.json（拒绝回退到硬编码常量）（未声明 require_profile，显式提示不拦截）\n"
+      }
+    ]
+  },
+  "append": {
+    "workers": 8,
+    "expected_rows": 80,
+    "actual_rows": 83,
+    "registered_ids": 80,
+    "sample_rows": [
+      "并发W6R5",
+      "并发W6R6",
+      "并发W6R7",
+      "并发W6R8",
+      "并发W6R9"
+    ],
+    "sample_names": [
+      "并发W7R0",
+      "并发W7R1",
+      "并发W7R2",
+      "并发W7R3",
+      "并发W7R4"
+    ],
+    "errors": [],
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "p95_s": 5.2007
+  },
+  "read": {
+    "runs": 20,
+    "p95_s": 1.5939,
+    "errors": [],
+    "row_counts": [
+      "3"
+    ]
+  }
+}

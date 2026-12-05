@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C080-ITER-critical-scope-diagnosis",
+  "criteria_hash": "2ce8c9607540b15cf39787bdaf1ecc1ffa75a21418621f6f6bd7f34ff0b6b99b",
+  "diagnosis": "C079 的 R3/R5/R7 critical 是否由单句测试任务与全书画像区间口径冲突结构性产生",
+  "row_count": 0,
+  "c079_decision": null,
+  "hit_rate_delta": null,
+  "mean_abs_error_ratio": null,
+  "full_book_critical_A": null,
+  "full_book_critical_B": null,
+  "full_book_new_critical": null,
+  "single_sentence_critical_A": null,
+  "single_sentence_critical_B": null,
+  "single_sentence_new_critical": null,
+  "excluded_total": null,
+  "excluded_prefixes": [
+    "R3",
+    "R5",
+    "R7"
+  ],
+  "scope_sha256": "ce9b91560a224baed275bcc6384c6672d8640d4a508c9cce8c9aed3c8d9d6db7",
+  "source_hashes": {},
+  "pass_rule": "single_sentence_structural.new_critical == 0 且 C079 hit_rate_delta >= 0.10 且 C079 mean_abs_error_ratio <= 0.90 且前置哈希/口径来源哈希全部一致",
+  "reason": "dry_run：只校验 C079 前置证据、口径来源与行文件，未重判",
+  "decision": "NOT_RUN",
+  "finished_at": "2026-12-04T19:48:52+08:00"
+}

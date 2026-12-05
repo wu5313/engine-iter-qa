@@ -1,0 +1,104 @@
+{
+  "control": {
+    "before_rules": [
+      "R3",
+      "R5"
+    ],
+    "after_rules": [],
+    "sentence_changes": [
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 12.0
+      },
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 12.0
+      },
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 12.0
+      },
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 12.5
+      },
+      {
+        "type": "merge",
+        "s50_before": 12.5,
+        "s50_after": 13.0
+      }
+    ],
+    "paragraph_changes": [
+      {
+        "type": "R3_merge",
+        "index": 45,
+        "target": 46
+      },
+      {
+        "type": "R3_merge",
+        "index": 57,
+        "target": 56
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 5,
+        "paragraph_changes": 2,
+        "critical": [],
+        "s50": 13.0
+      }
+    ],
+    "han_before": 1403,
+    "han_after": 1403,
+    "chars_before": 1574,
+    "chars_after": 1574,
+    "clean_ok": true
+  },
+  "experiment": {
+    "before_rules": [
+      "R3",
+      "R5"
+    ],
+    "after_rules": [],
+    "sentence_changes": [
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 12.0
+      },
+      {
+        "type": "merge",
+        "s50_before": 12.0,
+        "s50_after": 13.0
+      }
+    ],
+    "paragraph_changes": [
+      {
+        "type": "R3_merge",
+        "index": 43,
+        "target": 42
+      }
+    ],
+    "rounds": 1,
+    "trace": [
+      {
+        "round": 1,
+        "sentence_changes": 2,
+        "paragraph_changes": 1,
+        "critical": [],
+        "s50": 13.0
+      }
+    ],
+    "han_before": 1419,
+    "han_after": 1419,
+    "chars_before": 1599,
+    "chars_after": 1599,
+    "clean_ok": true
+  }
+}

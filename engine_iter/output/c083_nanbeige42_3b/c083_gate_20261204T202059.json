@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C083-ITER-nanbeige42-3b-paragraph-bias-ab",
+  "criteria_hash": "393674fbd1a95b055ce0b2519c3fb17199a6fa8159e14f624cd7f2440b35d6d6",
+  "decision": "PASS",
+  "reason": "no-think 与 A/A 确定性门禁通过",
+  "metrics": {
+    "probe_count": 8,
+    "content_nonempty_rate": 1.0,
+    "reasoning_nonempty_rate": 0.0,
+    "determinism_pairs": 8,
+    "identical_rate": 1.0
+  },
+  "model": "Nanbeige4.2-3B",
+  "model_sha256": "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24",
+  "token_ids_sha256": "290162f3c2f6c6554b3086bac6f3214f611e45be59001fb2d7d7ff892f448b0c",
+  "probes": [
+    {
+      "probe_index": 0,
+      "prompt_sha256": "8c178a64ee6dc8e4b3d6f9008fb71fffe6555c6bf2de90d187cabb7c2ca56189",
+      "text": "<think>\n\n</think>\n\n编辑部深夜，沈知遥指尖捏着那封旧信，邮戳上的钟楼日期与秦岚失踪前最后一条消息严丝合缝；窗外雨骤起，她抬头望向秦岚留下的半张湿透图纸，呼吸骤然滞住——这串数字竟与三年前钟楼停摆的秒针完全重合。",
+      "text_sha256": "a491e8463d40d5aaa254fd81ccf378eb0b88507f28e1508836d8ef1453fae19b",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "2d40e7c7509a1e94f2860a3b97850b86563cfaa2ddea2c2f920ab92174eb4db6"
+    },
+    {
+      "probe_index": 1,
+      "prompt_sha256": "ab03dcbd02ffbf6dc003e333600c4aba2200f8b859721d4028b0f21146947d7b",
+      "text": "<think>\n\n</think>\n\n沈知遥指尖抚过档案室旧报纸的剪痕，陈放盯着停工公告沉默不语，秦岚递来泛黄卷宗时低语：“证据指向你”，她压下疑虑，心跳撞向期待。",
+      "text_sha256": "f91da1605fb6df5b7599440acac84a804cd3d27b66a7710aebf1c70a69068948",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "dba6742d8fd9dca5e0c76540f47d806ec22d2256c6fedc07939a57f87e5ae604"
+    },
+    {
+      "probe_index": 2,
+      "prompt_sha256": "f85caeb8e4804de5767993f0f7b7ec2e318297ec1d2575fd73ae5800bd64ab43",
+      "text": "<think>\n\n</think>\n\n沈知遥盯着钟楼脚手架第三行那个邮戳，林屿的辩解像雾一样散了，她不信，直到脚手架阴影里露出半张被雨水泡胀的旧票根作为证据，情绪骤然反转。",
+      "text_sha256": "dbbacfe6d29539c8a5779b2acfd4d77c252f0c86b9bdcc12a1be574d74f479fc",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "250d8b04294b079c24d9e38c62c3ee12e510e2379fdf17a2d102a8561b584d00"
+    },
+    {
+      "probe_index": 3,
+      "prompt_sha256": "6e3133318ecbb02ad15e5635ed31ef92c3145021ceac66559ca6e39942e25b13",
+      "text": "<think>\n\n</think>\n\n沈知遥指尖划过图纸上承重墙的红线，林屿盯着消防通道标记低声道：“这层楼板撑不住。”窗外雷声压来，她攥紧图纸边缘，汗湿的指节抵住冰冷桌面，两人同时抬头望向钟楼一层——阴影里传来金属扭曲的脆响。",
+      "text_sha256": "304e4d7871b4cead062308da3fe988c1bd5edc2ea762566b63cd17e511250992",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "1e6cf6b394faef973455ecb03c93f6caa56b79c511a62dbc389561e343e5d75e"
+    },
+    {
+      "probe_index": 4,
+      "prompt_sha256": "b40c388a72aaf123bc9b55f3795fc937df57558db072a3a8c2165cfaff5dcf8e",
+      "text": "<think>\n\n</think>\n\n暴雨敲打着钟楼大厅，沈知遥攥紧泛黄的报纸，林屿的呼吸骤然停住；维修工从暗道阴影里探出，指尖划过潮湿砖缝上的血迹，低语：“暗道尽头有监控残片，沈知遥，你逃不掉。”",
+      "text_sha256": "5be011aa95eb1a5baface49bf630c0ccf726cd7beb7001a9b6cca51a174f76e6",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "87266b6ed2d9ba8ee25bd29650f43620aedcaaa76022362730e702d41ef816d7"
+    },
+    {
+      "probe_index": 5,
+      "prompt_sha256": "10e4320f92c0b121f66e6891ffdf951e1b5a06ebf63984cef3c74bdc4085c26b",
+      "text": "<think>\n\n</think>\n\n急诊走廊里沈知遥攥着纸条反复反应，林屿递来病历证据却语气迟疑，周妍盯着母亲留下的字迹，三人沉默中期待答案终于浮出。",
+      "text_sha256": "7f5f03c958abf0e8f9bafa1740fa4a7eb86453d09deca1331a0824aa2b25ab37",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "76f8941942e1e72a9181c3d32d8642ee54741da85908359f8b529c89e1aec30d"
+    },
+    {
+      "probe_index": 6,
+      "prompt_sha256": "a29ef7404108e573532198945ba0f419402156fbcb09e0066de4436c40a6dad7",
+      "text": "<think>\n\n</think>\n\n沈知遥在咖啡馆搅动冷掉的咖啡，指尖触到信箱上未拆的“第二封信”，周妍压低声音说：“你迟到了。”她反应般攥紧信纸，证据是信角那行潦草字迹，而门外的公寓楼道传来急促脚步声，危机在沉默中骤然收紧。",
+      "text_sha256": "97841a44d7d87281f37ce8954f01c801714d607357cc267afddb3a233c17890f",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "8a46740067323f1b8a676baebcbab861eccd21c7f1f3d0a758cb054a246611f4"
+    },
+    {
+      "probe_index": 7,
+      "prompt_sha256": "f3dda3398fb5f6faf2f82dc9ec0da046a59c7ccba7d7ebf8c1516c8dcb9eb6ba",
+      "text": "<think>\n\n</think>\n\n钟楼顶层，沈知遥拆开那封回信，邮戳上的日期像一道无声的和解，林屿默默递来热茶，周妍在窗外轻声说：“我们终于能重新开始。”楼下广场风起，三人并肩走向光里，所有争执都化作尘埃。",
+      "text_sha256": "5c5fbd490641644efe578d12247f08313b9366f3b22b4b1bce8e59758d6c1bd2",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "e0629e0bed8cb8812fe8c7059ddbf8bc49776a761b816e99d4c95ff8b4cc695a"
+    }
+  ],
+  "pairs": [
+    {
+      "pair_index": 0,
+      "prompt_sha256": "8c178a64ee6dc8e4b3d6f9008fb71fffe6555c6bf2de90d187cabb7c2ca56189",
+      "seed": 9200,
+      "text_a": "<think>\n\n</think>\n\n编辑部深夜，沈知遥指尖捏着那封旧信，邮戳上的钟楼日期与秦岚失踪前最后一条消息严丝合缝；窗外雨骤起，她抬头望向秦岚留下的半张湿透图纸，呼吸骤然滞住——这串数字竟与三年前钟楼停摆的秒针完全重合。",
+      "text_b": "<think>\n\n</think>\n\n编辑部深夜，沈知遥指尖捏着那封旧信，邮戳上的钟楼日期与秦岚失踪前最后一条消息严丝合缝；窗外雨骤起，她抬头望向秦岚留下的半张湿透图纸，呼吸骤然滞住——这串数字竟与三年前钟楼停摆的秒针完全重合。",
+      "identical": true,
+      "response_sha256_a": "3dc2d15afc0453364dbebad5e4c82a9bbbfb7b65ead9a368870677fd7f2902da",
+      "response_sha256_b": "2446a0cccc1623b4d10eab28bf13eb8d801f634df537842b78b3114b87607ae2"
+    },
+    {
+      "pair_index": 1,
+      "prompt_sha256": "ab03dcbd02ffbf6dc003e333600c4aba2200f8b859721d4028b0f21146947d7b",
+      "seed": 9201,
+      "text_a": "<think>\n\n</think>\n\n沈知遥指尖抚过档案室旧报纸的剪痕，陈放盯着停工公告沉默不语，秦岚递来泛黄卷宗时低语：“证据指向你”，她压下疑虑，心跳撞向期待。",
+      "text_b": "<think>\n\n</think>\n\n沈知遥指尖抚过档案室旧报纸的剪痕，陈放盯着停工公告沉默不语，秦岚递来泛黄卷宗时低语：“证据指向你”，她压下疑虑，心跳撞向期待。",
+      "identical": true,
+      "response_sha256_a": "c99fbbdfe1595fd5a3d45157ee98f2beda4303c43690b2a3cc53267d245ab5d1",
+      "response_sha256_b": "d7b4f7b363c4cee379e37187c327a7976da7ed1ac0dd8525fb304676fb6f7338"
+    },
+    {
+      "pair_index": 2,
+      "prompt_sha256": "f85caeb8e4804de5767993f0f7b7ec2e318297ec1d2575fd73ae5800bd64ab43",
+      "seed": 9202,
+      "text_a": "<think>\n\n</think>\n\n沈知遥盯着钟楼脚手架第三行那个邮戳，林屿的辩解像雾一样散了，她不信，直到脚手架阴影里露出半张被雨水泡胀的旧票根作为证据，情绪骤然反转。",
+      "text_b": "<think>\n\n</think>\n\n沈知遥盯着钟楼脚手架第三行那个邮戳，林屿的辩解像雾一样散了，她不信，直到脚手架阴影里露出半张被雨水泡胀的旧票根作为证据，情绪骤然反转。",
+      "identical": true,
+      "response_sha256_a": "1a89d3328378cdfe7f5f11c7e7f7fcaa9d87b63a9a5f4e41e3d3f794a795e3a5",
+      "response_sha256_b": "842d130c8b38968d60f76704bcf70f5375a9595cc87541ab89ad53ccc8084ae6"
+    },
+    {
+      "pair_index": 3,
+      "prompt_sha256": "6e3133318ecbb02ad15e5635ed31ef92c3145021ceac66559ca6e39942e25b13",
+      "seed": 9203,
+      "text_a": "<think>\n\n</think>\n\n沈知遥指尖划过图纸上承重墙的红线，林屿盯着消防通道标记低声道：“这层楼板撑不住。”窗外雷声压来，她攥紧图纸边缘，汗湿的指节抵住冰冷桌面，两人同时抬头望向钟楼一层——阴影里传来金属扭曲的脆响。",
+      "text_b": "<think>\n\n</think>\n\n沈知遥指尖划过图纸上承重墙的红线，林屿盯着消防通道标记低声道：“这层楼板撑不住。”窗外雷声压来，她攥紧图纸边缘，汗湿的指节抵住冰冷桌面，两人同时抬头望向钟楼一层——阴影里传来金属扭曲的脆响。",
+      "identical": true,
+      "response_sha256_a": "7a10d18bf8c5cff43bb34249ca2b619f982d381844b2e37f6fdbea02ca6ac8d1",
+      "response_sha256_b": "e0933ba9271a7203d95d72259eaaaed1fd77843b77b3a5236fe5d59b11a1fcae"
+    },
+    {
+      "pair_index": 4,
+      "prompt_sha256": "b40c388a72aaf123bc9b55f3795fc937df57558db072a3a8c2165cfaff5dcf8e",
+      "seed": 9204,
+      "text_a": "<think>\n\n</think>\n\n暴雨敲打着钟楼大厅，沈知遥攥紧泛黄的报纸，林屿的呼吸骤然停住；维修工从暗道阴影里探出，指尖划过潮湿砖缝上的血迹，低语：“暗道尽头有监控残片，沈知遥，你逃不掉。”",
+      "text_b": "<think>\n\n</think>\n\n暴雨敲打着钟楼大厅，沈知遥攥紧泛黄的报纸，林屿的呼吸骤然停住；维修工从暗道阴影里探出，指尖划过潮湿砖缝上的血迹，低语：“暗道尽头有监控残片，沈知遥，你逃不掉。”",
+      "identical": true,
+      "response_sha256_a": "6c58302e1b8c28dfe2d4997038d68ad9db483b765b33a678cde99bda7492ec61",
+      "response_sha256_b": "1579b45e8db1cfcd90c6a6e115b5f9305e79fa0b99536a4dc47e8d6f594b014a"
+    },
+    {
+      "pair_index": 5,
+      "prompt_sha256": "10e4320f92c0b121f66e6891ffdf951e1b5a06ebf63984cef3c74bdc4085c26b",
+      "seed": 9205,
+      "text_a": "<think>\n\n</think>\n\n急诊走廊里沈知遥攥着纸条反复反应，林屿递来病历证据却语气迟疑，周妍盯着母亲留下的字迹，三人沉默中期待答案终于浮出。",
+      "text_b": "<think>\n\n</think>\n\n急诊走廊里沈知遥攥着纸条反复反应，林屿递来病历证据却语气迟疑，周妍盯着母亲留下的字迹，三人沉默中期待答案终于浮出。",
+      "identical": true,
+      "response_sha256_a": "a61f93a510f7ec2354e04e2d1e82e9abc77f8624c45ff16538a76010274421c6",
+      "response_sha256_b": "bcc21556c04897b0c6cb2e7ed4b5ea337d4d9dfc24021c6770e3ebe7b144fd12"
+    },
+    {
+      "pair_index": 6,
+      "prompt_sha256": "a29ef7404108e573532198945ba0f419402156fbcb09e0066de4436c40a6dad7",
+      "seed": 9206,
+      "text_a": "<think>\n\n</think>\n\n沈知遥在咖啡馆搅动冷掉的咖啡，指尖触到信箱上未拆的“第二封信”，周妍压低声音说：“你迟到了。”她反应般攥紧信纸，证据是信角那行潦草字迹，而门外的公寓楼道传来急促脚步声，危机在沉默中骤然收紧。",
+      "text_b": "<think>\n\n</think>\n\n沈知遥在咖啡馆搅动冷掉的咖啡，指尖触到信箱上未拆的“第二封信”，周妍压低声音说：“你迟到了。”她反应般攥紧信纸，证据是信角那行潦草字迹，而门外的公寓楼道传来急促脚步声，危机在沉默中骤然收紧。",
+      "identical": true,
+      "response_sha256_a": "338e49d9e41c3ceed99cab4b4458a4f5480b23989dfaf15de328a0242abb1471",
+      "response_sha256_b": "5b705b780bb24bd4bc2d549d300235672bbeb8df5c3a7b4d28820b9e08138780"
+    },
+    {
+      "pair_index": 7,
+      "prompt_sha256": "f3dda3398fb5f6faf2f82dc9ec0da046a59c7ccba7d7ebf8c1516c8dcb9eb6ba",
+      "seed": 9207,
+      "text_a": "<think>\n\n</think>\n\n钟楼顶层，沈知遥拆开那封回信，邮戳上的日期像一道无声的和解，林屿默默递来热茶，周妍在窗外轻声说：“我们终于能重新开始。”楼下广场风起，三人并肩走向光里，所有争执都化作尘埃。",
+      "text_b": "<think>\n\n</think>\n\n钟楼顶层，沈知遥拆开那封回信，邮戳上的日期像一道无声的和解，林屿默默递来热茶，周妍在窗外轻声说：“我们终于能重新开始。”楼下广场风起，三人并肩走向光里，所有争执都化作尘埃。",
+      "identical": true,
+      "response_sha256_a": "18c68170aad84b7a42585e654f76f90c56c841df2caa77277081c300a08f9e15",
+      "response_sha256_b": "417a99d3c34242541362a601575ac8fc01cf85896d8dda18e34526ced4b92851"
+    }
+  ],
+  "finished_at": "2026-12-04T20:27:03+08:00"
+}

@@ -1,0 +1,19 @@
+{
+  "sentence_cv": {
+    "p05": 0.61,
+    "p25": 0.71,
+    "p50": 0.77,
+    "p75": 0.83,
+    "p95": 0.93,
+    "_note": "自动生成：来源《绝世武神》2500 章逐章实测（题材=玄幻，口径 engine/text_metrics，见 C043 审计）。**单部作品标定，非题材通用画像；题材泛化未验证**；如需题材常量须多部作品重新标定。由 engine/cv_criteria.py 读取作为本项目 A/B 判据，不进入 C030 冻结门禁。",
+    "_source": {
+      "label": "绝世武神",
+      "genre": "玄幻",
+      "chapters_used": 2500,
+      "audit_source": "D:\\Workbuddy\\写作库\\原著小说\\绝世武神.md",
+      "read_only_audit": true,
+      "builder": "engine/cv_profile_bootstrap.py"
+    }
+  },
+  "source": "auto_bootstrap_from_audit"
+}

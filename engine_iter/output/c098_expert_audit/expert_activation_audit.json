@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "change": "C098-ITER",
+  "mode": "static_activation_audit_read_only",
+  "disclaimer": "静态激活审计，非逐章 finding 贡献实测；历史 findings 未保留，不臆断零贡献",
+  "baseline_experts": [
+    "E1",
+    "E2",
+    "E4",
+    "E5",
+    "E11"
+  ],
+  "routing_rule_count": 17,
+  "distinct_experts": 15,
+  "experts": [
+    {
+      "code": "E1",
+      "is_baseline": true,
+      "routed_by_rules": 0,
+      "when_contains_total": 0,
+      "is_gen_expert": false,
+      "signal": "baseline恒执行但无路由命中词；是否冗余须人工看逐章finding"
+    },
+    {
+      "code": "E10",
+      "is_baseline": false,
+      "routed_by_rules": 1,
+      "when_contains_total": 0,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "E11",
+      "is_baseline": true,
+      "routed_by_rules": 1,
+      "when_contains_total": 14,
+      "is_gen_expert": false,
+      "signal": "baseline且有路由增益；保留"
+    },
+    {
+      "code": "E2",
+      "is_baseline": true,
+      "routed_by_rules": 2,
+      "when_contains_total": 9,
+      "is_gen_expert": false,
+      "signal": "baseline且有路由增益；保留"
+    },
+    {
+      "code": "E3",
+      "is_baseline": false,
+      "routed_by_rules": 1,
+      "when_contains_total": 9,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "E4",
+      "is_baseline": true,
+      "routed_by_rules": 3,
+      "when_contains_total": 10,
+      "is_gen_expert": false,
+      "signal": "baseline且有路由增益；保留"
+    },
+    {
+      "code": "E5",
+      "is_baseline": true,
+      "routed_by_rules": 2,
+      "when_contains_total": 10,
+      "is_gen_expert": false,
+      "signal": "baseline且有路由增益；保留"
+    },
+    {
+      "code": "E6",
+      "is_baseline": false,
+      "routed_by_rules": 3,
+      "when_contains_total": 19,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "E7",
+      "is_baseline": false,
+      "routed_by_rules": 3,
+      "when_contains_total": 8,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "E8",
+      "is_baseline": false,
+      "routed_by_rules": 1,
+      "when_contains_total": 0,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "E9",
+      "is_baseline": false,
+      "routed_by_rules": 1,
+      "when_contains_total": 8,
+      "is_gen_expert": false,
+      "signal": "纯路由专家（按需激活）"
+    },
+    {
+      "code": "G1",
+      "is_baseline": false,
+      "routed_by_rules": 0,
+      "when_contains_total": 0,
+      "is_gen_expert": true,
+      "signal": "按需生成专家"
+    },
+    {
+      "code": "G2",
+      "is_baseline": false,
+      "routed_by_rules": 0,
+      "when_contains_total": 0,
+      "is_gen_expert": true,
+      "signal": "按需生成专家"
+    },
+    {
+      "code": "G3",
+      "is_baseline": false,
+      "routed_by_rules": 0,
+      "when_contains_total": 0,
+      "is_gen_expert": true,
+      "signal": "按需生成专家"
+    },
+    {
+      "code": "G4",
+      "is_baseline": false,
+      "routed_by_rules": 0,
+      "when_contains_total": 0,
+      "is_gen_expert": true,
+      "signal": "按需生成专家"
+    }
+  ],
+  "baseline_count": 5,
+  "active_demo_chapter": 7,
+  "sparsity_demo": {
+    "active": 7,
+    "distinct": 15,
+    "ratio": 0.467
+  },
+  "recommendation": "baseline 是否缩减须用户依据逐章 finding 数据决定；本脚本不改配置"
+}

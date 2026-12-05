@@ -1,0 +1,837 @@
+{
+  "task": "E · 合成语料 relevant/full 削减比测算",
+  "disclaimer": "合成语料，不等同生产 47% 声明。仓库无生产语料，本结果不能验证也不能推翻 FROZEN.md:190 的「约 47%」；仅为在显式合成假设下的量级与趋势，需人工核实。",
+  "claim_under_review": {
+    "text": "实测：relevant 较 full 减少约 47% 字符。",
+    "source": "engine/FROZEN.md:190"
+  },
+  "method": {
+    "engine_build": "engine/context_pack.py:167 build_pack()",
+    "fixture": ".workbuddy/qa/_common.py Project/Ledger（同 test_d06_context.py）",
+    "pack_size": "sum(len(s['text']) for s in pack['sections'])（同 test_d06_context.py:37-38）",
+    "token_approx": "汉字=1 token、其余 4 字符=1 token；非真实 tokenizer，仅量级参考"
+  },
+  "assumptions": {
+    "scales_people": [
+      20,
+      50,
+      100
+    ],
+    "cast_size": 3,
+    "cast_rule": "章纲 ⑧ 出场人物 固定为前 3 人；依据 context_pack.py:15 与 demo 3 人卡，模拟「大部分不出场」",
+    "field_scale": {
+      "1": "demo/ledger/character.csv 真实字段值（短卡）",
+      "3": "叙述字段重复 3 次的合成富卡",
+      "6": "叙述字段重复 6 次的合成富卡"
+    },
+    "naming": "每人一条「人物」类名词（relevant 剔除）+ 3 条非人物类",
+    "ensemble": "每人一条群像席位（relevant 非出场降维为 2 字段）",
+    "other_ledgers": "沿用 demo 台账（state/cp/growth/foreshadow/timeline）",
+    "budget_modes": {
+      "uncapped": "抬高所有 BUDGET 与 inject_budget_chars，隔离模式过滤效果（主口径）",
+      "as_configured": "真实 BUDGET 与 inject_budget_chars=80000（含裁剪效果）"
+    }
+  },
+  "results": [
+    {
+      "people": 20,
+      "budget_mode": "uncapped",
+      "full_chars": 14939,
+      "relevant_chars": 4804,
+      "relevant_over_full": 0.3216,
+      "reduction_pct": 67.84,
+      "full_tokens_approx": 7449,
+      "relevant_tokens_approx": 2392,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 6662,
+        "群像席位（T16）": 4442,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 1970,
+        "群像席位（T16）": 1399,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 20,
+      "budget_mode": "as_configured",
+      "full_chars": 14939,
+      "relevant_chars": 4804,
+      "relevant_over_full": 0.3216,
+      "reduction_pct": 67.84,
+      "full_tokens_approx": 7449,
+      "relevant_tokens_approx": 2392,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 6662,
+        "群像席位（T16）": 4442,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 1970,
+        "群像席位（T16）": 1399,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 20,
+      "budget_mode": "uncapped",
+      "full_chars": 17619,
+      "relevant_chars": 5308,
+      "relevant_over_full": 0.3013,
+      "reduction_pct": 69.87,
+      "full_tokens_approx": 9799,
+      "relevant_tokens_approx": 2821,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 8982,
+        "群像席位（T16）": 4802,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 2420,
+        "群像席位（T16）": 1453,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 20,
+      "budget_mode": "as_configured",
+      "full_chars": 17169,
+      "relevant_chars": 5308,
+      "relevant_over_full": 0.3092,
+      "reduction_pct": 69.08,
+      "full_tokens_approx": 9576,
+      "relevant_tokens_approx": 2821,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 8982,
+        "群像席位（T16）": 4352,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 2420,
+        "群像席位（T16）": 1453,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 20,
+      "budget_mode": "uncapped",
+      "full_chars": 21639,
+      "relevant_chars": 6064,
+      "relevant_over_full": 0.2802,
+      "reduction_pct": 71.98,
+      "full_tokens_approx": 13324,
+      "relevant_tokens_approx": 3464,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 12462,
+        "群像席位（T16）": 5342,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 3095,
+        "群像席位（T16）": 1534,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    },
+    {
+      "people": 20,
+      "budget_mode": "as_configured",
+      "full_chars": 17516,
+      "relevant_chars": 6064,
+      "relevant_over_full": 0.3462,
+      "reduction_pct": 65.38,
+      "full_tokens_approx": 10612,
+      "relevant_tokens_approx": 3464,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 2705,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9377,
+        "群像席位（T16）": 4304,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 3095,
+        "群像席位（T16）": 1534,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    },
+    {
+      "people": 50,
+      "budget_mode": "uncapped",
+      "full_chars": 35189,
+      "relevant_chars": 7804,
+      "relevant_over_full": 0.2218,
+      "reduction_pct": 77.82,
+      "full_tokens_approx": 17574,
+      "relevant_tokens_approx": 3862,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 6305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 16652,
+        "群像席位（T16）": 11102,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 3680,
+        "群像席位（T16）": 2689,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 50,
+      "budget_mode": "as_configured",
+      "full_chars": 20863,
+      "relevant_chars": 7804,
+      "relevant_over_full": 0.3741,
+      "reduction_pct": 62.59,
+      "full_tokens_approx": 10326,
+      "relevant_tokens_approx": 3862,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5792,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9690,
+        "群像席位（T16）": 4251,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 3680,
+        "群像席位（T16）": 2689,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 50,
+      "budget_mode": "uncapped",
+      "full_chars": 41889,
+      "relevant_chars": 8488,
+      "relevant_over_full": 0.2026,
+      "reduction_pct": 79.74,
+      "full_tokens_approx": 23449,
+      "relevant_tokens_approx": 4426,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 6305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 22452,
+        "群像席位（T16）": 12002,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 4310,
+        "群像席位（T16）": 2743,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 50,
+      "budget_mode": "as_configured",
+      "full_chars": 21186,
+      "relevant_chars": 8488,
+      "relevant_over_full": 0.4006,
+      "reduction_pct": 59.94,
+      "full_tokens_approx": 11474,
+      "relevant_tokens_approx": 4426,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5792,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9911,
+        "群像席位（T16）": 4353,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 4310,
+        "群像席位（T16）": 2743,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 50,
+      "budget_mode": "uncapped",
+      "full_chars": 51939,
+      "relevant_chars": 9514,
+      "relevant_over_full": 0.1832,
+      "reduction_pct": 81.68,
+      "full_tokens_approx": 32262,
+      "relevant_tokens_approx": 5272,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 6305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 31152,
+        "群像席位（T16）": 13352,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 5255,
+        "群像席位（T16）": 2824,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    },
+    {
+      "people": 50,
+      "budget_mode": "as_configured",
+      "full_chars": 20605,
+      "relevant_chars": 9514,
+      "relevant_over_full": 0.4617,
+      "reduction_pct": 53.83,
+      "full_tokens_approx": 11926,
+      "relevant_tokens_approx": 5272,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5792,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9378,
+        "群像席位（T16）": 4305,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 5255,
+        "群像席位（T16）": 2824,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    },
+    {
+      "people": 100,
+      "budget_mode": "uncapped",
+      "full_chars": 68939,
+      "relevant_chars": 12804,
+      "relevant_over_full": 0.1857,
+      "reduction_pct": 81.43,
+      "full_tokens_approx": 34449,
+      "relevant_tokens_approx": 6312,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 12305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 33302,
+        "群像席位（T16）": 22202,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 6530,
+        "群像席位（T16）": 4839,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 100,
+      "budget_mode": "as_configured",
+      "full_chars": 20864,
+      "relevant_chars": 12362,
+      "relevant_over_full": 0.5925,
+      "reduction_pct": 40.75,
+      "full_tokens_approx": 10326,
+      "relevant_tokens_approx": 6099,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5793,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9690,
+        "群像席位（T16）": 4251,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 6530,
+        "群像席位（T16）": 4397,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 1
+    },
+    {
+      "people": 100,
+      "budget_mode": "uncapped",
+      "full_chars": 82339,
+      "relevant_chars": 13788,
+      "relevant_over_full": 0.1675,
+      "reduction_pct": 83.25,
+      "full_tokens_approx": 46199,
+      "relevant_tokens_approx": 7101,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 12305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 44902,
+        "群像席位（T16）": 24002,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 7460,
+        "群像席位（T16）": 4893,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 100,
+      "budget_mode": "as_configured",
+      "full_chars": 21187,
+      "relevant_chars": 13303,
+      "relevant_over_full": 0.6279,
+      "reduction_pct": 37.21,
+      "full_tokens_approx": 11474,
+      "relevant_tokens_approx": 6867,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5793,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9911,
+        "群像席位（T16）": 4353,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 7460,
+        "群像席位（T16）": 4408,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 3
+    },
+    {
+      "people": 100,
+      "budget_mode": "uncapped",
+      "full_chars": 102439,
+      "relevant_chars": 15264,
+      "relevant_over_full": 0.149,
+      "reduction_pct": 85.1,
+      "full_tokens_approx": 63824,
+      "relevant_tokens_approx": 8284,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 12305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 62302,
+        "群像席位（T16）": 26702,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 8855,
+        "群像席位（T16）": 4974,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    },
+    {
+      "people": 100,
+      "budget_mode": "as_configured",
+      "full_chars": 20606,
+      "relevant_chars": 14693,
+      "relevant_over_full": 0.713,
+      "reduction_pct": 28.7,
+      "full_tokens_approx": 11926,
+      "relevant_tokens_approx": 8008,
+      "full_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 5793,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 9378,
+        "群像席位（T16）": 4305,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "relevant_sections": {
+        "名词表（T11，防漂移，已过滤剧透）": 305,
+        "禁词表（T14 子集）": 121,
+        "状态追踪（T10，已过滤剧透）": 372,
+        "人物卡（T4/T15，已过滤剧透）": 8855,
+        "群像席位（T16）": 4403,
+        "CP关系（T17，已过滤剧透）": 2,
+        "伏笔到期提醒（T8，表层提示/无谜底）": 403,
+        "人物线提醒（T15/T16/T17）": 201,
+        "本章章纲（T6）": 31
+      },
+      "cast_size": 3,
+      "cast_names": [
+        "合成人物001",
+        "合成人物002",
+        "合成人物003"
+      ],
+      "field_scale": 6
+    }
+  ],
+  "trend_by_field_scale_uncapped": {
+    "1": [
+      {
+        "people": 20,
+        "reduction_pct": 67.84,
+        "relevant_over_full": 0.3216
+      },
+      {
+        "people": 50,
+        "reduction_pct": 77.82,
+        "relevant_over_full": 0.2218
+      },
+      {
+        "people": 100,
+        "reduction_pct": 81.43,
+        "relevant_over_full": 0.1857
+      }
+    ],
+    "3": [
+      {
+        "people": 20,
+        "reduction_pct": 69.87,
+        "relevant_over_full": 0.3013
+      },
+      {
+        "people": 50,
+        "reduction_pct": 79.74,
+        "relevant_over_full": 0.2026
+      },
+      {
+        "people": 100,
+        "reduction_pct": 83.25,
+        "relevant_over_full": 0.1675
+      }
+    ],
+    "6": [
+      {
+        "people": 20,
+        "reduction_pct": 71.98,
+        "relevant_over_full": 0.2802
+      },
+      {
+        "people": 50,
+        "reduction_pct": 81.68,
+        "relevant_over_full": 0.1832
+      },
+      {
+        "people": 100,
+        "reduction_pct": 85.1,
+        "relevant_over_full": 0.149
+      }
+    ]
+  },
+  "cast_size_sensitivity_n20": [
+    {
+      "people": 20,
+      "cast_size": 3,
+      "cast_ratio_pct": 15.0,
+      "relevant_over_full": 0.3216,
+      "reduction_pct": 67.84
+    },
+    {
+      "people": 20,
+      "cast_size": 5,
+      "cast_ratio_pct": 25.0,
+      "relevant_over_full": 0.3831,
+      "reduction_pct": 61.69
+    },
+    {
+      "people": 20,
+      "cast_size": 8,
+      "cast_ratio_pct": 40.0,
+      "relevant_over_full": 0.4753,
+      "reduction_pct": 52.47
+    },
+    {
+      "people": 20,
+      "cast_size": 10,
+      "cast_ratio_pct": 50.0,
+      "relevant_over_full": 0.5365,
+      "reduction_pct": 46.35
+    },
+    {
+      "people": 20,
+      "cast_size": 12,
+      "cast_ratio_pct": 60.0,
+      "relevant_over_full": 0.5976,
+      "reduction_pct": 40.24
+    },
+    {
+      "people": 20,
+      "cast_size": 15,
+      "cast_ratio_pct": 75.0,
+      "relevant_over_full": 0.6891,
+      "reduction_pct": 31.09
+    }
+  ],
+  "conclusion": "合成口径下 relevant 削减比随人数上升、随卡长上升；但削减比被「出场人数比例」主导：出场越少削减越大。本合成假设 CAST_SIZE=3/20 属「大部分不出场」极端，削减比 60%~85% 普遍高于 FROZEN 声明的 47%；出场敏感性表显示出场比例提高时削减比下降。具体数值受合成假设主导，不能等同于也不能推翻生产的 47%。生产声明复核属待核实：需生产语料或生产装配日志。"
+}

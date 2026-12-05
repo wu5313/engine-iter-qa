@@ -1,0 +1,218 @@
+{
+  "metrics": {
+    "tasks": 8,
+    "valid_json": 8,
+    "valid_rate": 1.0,
+    "findings": 8,
+    "findings_per_task": 1.0,
+    "evidence_hits": 0,
+    "evidence_total": 0,
+    "evidence_rate": 0.0,
+    "elapsed_sec": 197.61,
+    "sec_per_task": 24.7,
+    "severity": {
+      "info": 8
+    },
+    "titles": {
+      "未发现问题": 8
+    },
+    "abstain_rate": 1.0
+  },
+  "checks": {
+    "json_valid": true,
+    "evidence": false,
+    "finding_density": true,
+    "no_empty": true,
+    "batch_latency": null,
+    "evidence_total_positive": false,
+    "abstain": false
+  },
+  "passed": false,
+  "rows": [
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C001_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 36.8,
+      "prompt_tokens": 1673,
+      "completion_tokens": 62,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C001_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C002_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 21.4,
+      "prompt_tokens": 1655,
+      "completion_tokens": 64,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释（over-explain）": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C002_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C003_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 27.5,
+      "prompt_tokens": 1742,
+      "completion_tokens": 61,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C003_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C004_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 21.4,
+      "prompt_tokens": 1692,
+      "completion_tokens": 59,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C004_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C005_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 24.0,
+      "prompt_tokens": 1706,
+      "completion_tokens": 70,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C005_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C006_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 22.4,
+      "prompt_tokens": 1687,
+      "completion_tokens": 62,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C006_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C007_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 21.7,
+      "prompt_tokens": 1621,
+      "completion_tokens": 61,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C007_AF.gpurecheck"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 0,
+      "evidence_rate": 0.0,
+      "file": "task_C008_AF.gpurecheck.result.md",
+      "status": "valid",
+      "elapsed_sec": 22.4,
+      "prompt_tokens": 1697,
+      "completion_tokens": 60,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C008_AF.gpurecheck"
+    }
+  ],
+  "verdict": "FAIL 不满足，转入项目交付审核"
+}

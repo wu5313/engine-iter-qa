@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "C092-human-calibration-profile",
+  "source": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+  "source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+  "source_encoding": "gb18030",
+  "total_chapters": 603,
+  "calibration_rule": "chapter_ordinal % 5 != 3",
+  "holdout_rule": "chapter_ordinal % 5 == 3",
+  "calibration_chapters": 482,
+  "holdout_chapters": 121,
+  "method": "webnovel_panel.metrics per calibration chapter, then text_metrics.pct on per-chapter medians",
+  "metrics": {
+    "sentence_chars": {
+      "p25": 18.0,
+      "p50": 20.5,
+      "p75": 23.0
+    },
+    "paragraph_chars": {
+      "p25": 29.0,
+      "p50": 32.0,
+      "p75": 36.0
+    }
+  },
+  "_note": "统计标定分块，不是模型训练；不含 holdout 章节；不是 AI 生成项目画像。"
+}

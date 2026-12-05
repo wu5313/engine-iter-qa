@@ -1,0 +1,44 @@
+{
+  "root": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\qa_concurrency_s6wsz3vz",
+  "pipeline": {
+    "runs": 20,
+    "wall_s": 1.3871,
+    "throughput_rps": 14.42,
+    "median_s": 0.5136,
+    "p95_s": 0.6014,
+    "max_s": 0.6351,
+    "errors": []
+  },
+  "append": {
+    "workers": 8,
+    "expected_rows": 80,
+    "actual_rows": 83,
+    "registered_ids": 80,
+    "sample_rows": [
+      "并发W3R5",
+      "并发W3R6",
+      "并发W3R7",
+      "并发W3R8",
+      "并发W3R9"
+    ],
+    "sample_names": [
+      "并发W0R0",
+      "并发W0R1",
+      "并发W0R2",
+      "并发W0R3",
+      "并发W0R4"
+    ],
+    "errors": [],
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "p95_s": 6.4277
+  },
+  "read": {
+    "runs": 20,
+    "p95_s": 0.3403,
+    "errors": [],
+    "row_counts": [
+      "3"
+    ]
+  }
+}

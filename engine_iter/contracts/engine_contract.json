@@ -1,0 +1,302 @@
+{
+  "version": "1.0",
+  "change": "C104-ITER",
+  "description": "C104-ITER 消费者驱动契约：冻结 run_pipeline→release_gate 的 findings 结构、gate.plan 与 moe_scheduler.build_plan 的调度计划结构。仅冻结形状与必填字段，不冻结业务取值。",
+  "hash_policy": "qa_contract.py 固化 schema_sha256 与整文件 sha256（sidecar）；契约变更必须同步更新 change_log、sidecar 与测试常量，否则测试拒绝放行。",
+  "consumers": {
+    "release_gate.findings": {
+      "provider": "release_gate.check",
+      "consumer": "run_pipeline（findings 数组与 gate 快照）",
+      "change": "C104-ITER",
+      "schema": {
+        "type": "array",
+        "required": true,
+        "example": [
+          {
+            "expert": "RG",
+            "severity": "critical",
+            "title": "[R3] 单句独立成段 1 处",
+            "detail": "段落仅 1 句且去标点后不足 25 字",
+            "evidence": "第8章正文"
+          }
+        ],
+        "items": {
+          "type": "object",
+          "required": true,
+          "additional_allowed": true,
+          "fields": {
+            "expert": {
+              "type": "string",
+              "required": true,
+              "example": "RG"
+            },
+            "severity": {
+              "type": "string",
+              "required": true,
+              "example": "critical",
+              "enum": ["critical", "warning"]
+            },
+            "title": {
+              "type": "string",
+              "required": true,
+              "example": "[R3] 单句独立成段 1 处"
+            },
+            "detail": {
+              "type": "string",
+              "required": true,
+              "example": "段落仅 1 句且去标点后不足 25 字"
+            },
+            "evidence": {
+              "type": "string",
+              "required": true,
+              "example": "第8章正文"
+            }
+          }
+        }
+      }
+    },
+    "gate.plan": {
+      "provider": "gate.Gate.plan",
+      "consumer": "moe_scheduler.build_plan",
+      "change": "C104-ITER",
+      "schema": {
+        "type": "object",
+        "required": true,
+        "additional_allowed": true,
+        "example": {
+          "chapter_no": 8,
+          "key": "a1b2c3d4e5f60718",
+          "experts": {"baseline": ["BE"], "routed": ["RE"], "active": ["BE", "RE"], "hit_baseline": []},
+          "generation": {"expert": "", "hit": false},
+          "routing": {"hit_log": [], "rule_count": 0, "hit_baseline": []},
+          "inputs": {"outline_chars": 12, "body_chars": 34, "ledger_dir": "04_台账"},
+          "order": ["preflight", "gate.plan", "context_pack"],
+          "downgrade": ["retrieval", "soft_guard"],
+          "fail_closed": ["正文或章卡缺失"]
+        },
+        "fields": {
+          "chapter_no": {
+            "type": "integer",
+            "required": true,
+            "example": 8
+          },
+          "experts": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"baseline": ["BE"], "routed": ["RE"], "active": ["BE", "RE"], "hit_baseline": []},
+            "fields": {
+              "baseline": {"type": "array", "required": true, "example": ["BE"], "items": {"type": "string"}},
+              "routed": {"type": "array", "required": true, "example": ["RE"], "items": {"type": "string"}},
+              "active": {"type": "array", "required": true, "example": ["BE", "RE"], "items": {"type": "string"}},
+              "hit_baseline": {"type": "array", "required": true, "example": [], "items": {"type": "string"}}
+            }
+          },
+          "generation": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"expert": "", "hit": false},
+            "fields": {
+              "expert": {"type": "string", "required": true, "example": ""},
+              "hit": {"type": "boolean", "required": true, "example": false}
+            }
+          },
+          "routing": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"hit_log": [], "rule_count": 0, "hit_baseline": []},
+            "fields": {
+              "hit_log": {
+                "type": "array",
+                "required": true,
+                "example": [],
+                "items": {
+                  "type": "object",
+                  "required": true,
+                  "additional_allowed": true,
+                  "fields": {
+                    "when_contains": {"type": "array", "required": true, "example": ["战斗"], "items": {"type": "string"}},
+                    "source": {"type": "string", "required": true, "example": "body", "enum": ["outline", "body", "both"]},
+                    "hit": {"type": "array", "required": true, "example": ["战斗"], "items": {"type": "string"}},
+                    "activated": {"type": "array", "required": true, "example": ["RE"], "items": {"type": "string"}},
+                    "category": {"type": "string", "required": false, "example": "战斗"},
+                    "hit_from_project": {"type": "array", "required": false, "example": ["战斗"], "items": {"type": "string"}},
+                    "hit_from_default": {"type": "array", "required": false, "example": [], "items": {"type": "string"}},
+                    "hit_source_word": {"type": "string", "required": false, "example": "本书词典"}
+                  }
+                }
+              },
+              "rule_count": {"type": "integer", "required": true, "example": 0},
+              "hit_baseline": {"type": "array", "required": true, "example": [], "items": {"type": "string"}}
+            }
+          },
+          "inputs": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"outline_chars": 12, "body_chars": 34, "ledger_dir": "04_台账"},
+            "fields": {
+              "outline_chars": {"type": "integer", "required": true, "example": 12},
+              "body_chars": {"type": "integer", "required": true, "example": 34},
+              "ledger_dir": {"type": "string", "required": true, "example": "04_台账"}
+            }
+          },
+          "order": {"type": "array", "required": true, "example": ["preflight", "gate.plan"], "items": {"type": "string"}},
+          "downgrade": {"type": "array", "required": true, "example": ["retrieval", "soft_guard"], "items": {"type": "string"}},
+          "fail_closed": {"type": "array", "required": true, "example": ["正文或章卡缺失"], "items": {"type": "string"}},
+          "key": {"type": "string", "required": true, "example": "a1b2c3d4e5f60718"}
+        }
+      }
+    },
+    "moe_scheduler.build_plan": {
+      "provider": "moe_scheduler.build_plan（内部调用 gate.Gate.plan）",
+      "consumer": "run_pipeline（路由专家、调度状态、成本账本目录）",
+      "change": "C104-ITER",
+      "schema": {
+        "type": "object",
+        "required": true,
+        "additional_allowed": true,
+        "example": {
+          "chapter_no": 8,
+          "key": "a1b2c3d4e5f60718",
+          "experts": {"baseline": ["BE"], "routed": ["RE"], "active": ["BE", "RE"], "hit_baseline": []},
+          "generation": {"expert": "", "hit": false},
+          "routing": {"hit_log": [], "rule_count": 0, "hit_baseline": []},
+          "inputs": {"outline_chars": 12, "body_chars": 34, "ledger_dir": "04_台账"},
+          "order": ["preflight", "gate.plan", "context_pack"],
+          "downgrade": ["retrieval", "soft_guard"],
+          "fail_closed": ["正文或章卡缺失"],
+          "resources": {
+            "context_budget_chars": 80000,
+            "context_reserve_ratio": 0.15,
+            "cost_limit_per_chapter": 0,
+            "review_warn_limit": 30,
+            "downgrade_order": ["retrieval", "soft_guard"]
+          },
+          "scheduler": {
+            "enabled": true,
+            "plan_hash": "0123456789abcdef",
+            "managed_files": ["run_manifest.json", "cost_ledger.csv"]
+          }
+        },
+        "fields": {
+          "chapter_no": {"type": "integer", "required": true, "example": 8},
+          "experts": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"baseline": ["BE"], "routed": ["RE"], "active": ["BE", "RE"], "hit_baseline": []},
+            "fields": {
+              "baseline": {"type": "array", "required": true, "example": ["BE"], "items": {"type": "string"}},
+              "routed": {"type": "array", "required": true, "example": ["RE"], "items": {"type": "string"}},
+              "active": {"type": "array", "required": true, "example": ["BE", "RE"], "items": {"type": "string"}},
+              "hit_baseline": {"type": "array", "required": true, "example": [], "items": {"type": "string"}}
+            }
+          },
+          "generation": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"expert": "", "hit": false},
+            "fields": {
+              "expert": {"type": "string", "required": true, "example": ""},
+              "hit": {"type": "boolean", "required": true, "example": false}
+            }
+          },
+          "routing": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"hit_log": [], "rule_count": 0, "hit_baseline": []},
+            "fields": {
+              "hit_log": {
+                "type": "array",
+                "required": true,
+                "example": [],
+                "items": {
+                  "type": "object",
+                  "required": true,
+                  "additional_allowed": true,
+                  "fields": {
+                    "when_contains": {"type": "array", "required": true, "example": ["战斗"], "items": {"type": "string"}},
+                    "source": {"type": "string", "required": true, "example": "body", "enum": ["outline", "body", "both"]},
+                    "hit": {"type": "array", "required": true, "example": ["战斗"], "items": {"type": "string"}},
+                    "activated": {"type": "array", "required": true, "example": ["RE"], "items": {"type": "string"}},
+                    "category": {"type": "string", "required": false, "example": "战斗"},
+                    "hit_from_project": {"type": "array", "required": false, "example": ["战斗"], "items": {"type": "string"}},
+                    "hit_from_default": {"type": "array", "required": false, "example": [], "items": {"type": "string"}},
+                    "hit_source_word": {"type": "string", "required": false, "example": "本书词典"}
+                  }
+                }
+              },
+              "rule_count": {"type": "integer", "required": true, "example": 0},
+              "hit_baseline": {"type": "array", "required": true, "example": [], "items": {"type": "string"}}
+            }
+          },
+          "inputs": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"outline_chars": 12, "body_chars": 34, "ledger_dir": "04_台账"},
+            "fields": {
+              "outline_chars": {"type": "integer", "required": true, "example": 12},
+              "body_chars": {"type": "integer", "required": true, "example": 34},
+              "ledger_dir": {"type": "string", "required": true, "example": "04_台账"}
+            }
+          },
+          "order": {"type": "array", "required": true, "example": ["preflight", "gate.plan"], "items": {"type": "string"}},
+          "downgrade": {"type": "array", "required": true, "example": ["retrieval", "soft_guard"], "items": {"type": "string"}},
+          "fail_closed": {"type": "array", "required": true, "example": ["正文或章卡缺失"], "items": {"type": "string"}},
+          "key": {"type": "string", "required": true, "example": "a1b2c3d4e5f60718"},
+          "resources": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"context_budget_chars": 80000, "context_reserve_ratio": 0.15, "cost_limit_per_chapter": 0, "review_warn_limit": 30, "downgrade_order": ["retrieval"]},
+            "fields": {
+              "context_budget_chars": {"type": "integer", "required": true, "example": 80000},
+              "context_reserve_ratio": {"type": "number", "required": true, "example": 0.15},
+              "cost_limit_per_chapter": {"type": "integer", "required": true, "example": 0},
+              "review_warn_limit": {"type": "integer", "required": true, "example": 30},
+              "downgrade_order": {"type": "array", "required": true, "example": ["retrieval"], "items": {"type": "string"}}
+            }
+          },
+          "scheduler": {
+            "type": "object",
+            "required": true,
+            "additional_allowed": true,
+            "example": {"enabled": true, "plan_hash": "0123456789abcdef", "managed_files": ["run_manifest.json"]},
+            "fields": {
+              "enabled": {"type": "boolean", "required": true, "example": true},
+              "plan_hash": {"type": "string", "required": true, "example": "0123456789abcdef"},
+              "managed_files": {"type": "array", "required": true, "example": ["run_manifest.json"], "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  },
+  "gaps": [
+    {
+      "id": "GAP-C104-001",
+      "status": "open",
+      "change": "C104-ITER",
+      "provider": "model_baseline.WATCHED_SECTIONS",
+      "consumer": "配置基线升级门禁",
+      "section": "model_router",
+      "observed": "config.json 存在 model_router 段（热备开关与候选顺序），但 model_baseline.WATCHED_SECTIONS 未包含该段；该段变更不会被模型基线指纹捕获。",
+      "evidence": ["config.json:545", "model_baseline.py:17"],
+      "resolution": "需主理人裁决后显式更新冻结文件；C104-ITER 仅记录契约缺口，不改冻结判据。",
+      "report": "output/contract_gap_report.json"
+    }
+  ],
+  "change_log": [
+    {
+      "change": "C104-ITER",
+      "date": "2026-12-05",
+      "reason": "首次冻结三条消费者驱动契约，并登记 model_router 未纳入 WATCHED_SECTIONS 的契约缺口。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "task": "终检独立验证：深层 hidden 判定 + workbuddy_task 横幅",
+    "mode": "本地离线，直接 import，只读 engine，不修改源码",
+    "python": "3.13.14",
+    "max_spoiler_nodes": 100000,
+    "depth_definition": "n = 叶子 hidden dict 上方的容器包装层数"
+  },
+  "has_spoiler_deep": [
+    {
+      "depth": 7,
+      "result": true,
+      "exception": null,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "depth": 10,
+      "result": true,
+      "exception": null,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "depth": 2000,
+      "result": true,
+      "exception": null,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "e2e_workbuddy_task": [
+    {
+      "depth": 3,
+      "banner_present": true,
+      "spoiler_files_count": 1,
+      "spoiler_files_contains_this_pack": true,
+      "pack_path": "质检任务\\task_C008_E99.md",
+      "expected_banner": true,
+      "pass": true
+    },
+    {
+      "depth": 7,
+      "banner_present": true,
+      "spoiler_files_count": 1,
+      "spoiler_files_contains_this_pack": true,
+      "pack_path": "质检任务\\task_C008_E99.md",
+      "expected_banner": true,
+      "pass": true
+    }
+  ],
+  "verdict": "通过"
+}

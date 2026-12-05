@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "sentence_rhythm_by_chapter_type_xuanhuan",
+    "rules_hash": "4c4c490a3ef91e42db1b2c3eae09bbee85d427baab142e7fafcf2cda98928fea",
+    "rules": {
+      "kind": "json",
+      "formal": "sentence_rhythm_by_chapter_type_xuanhuan.json",
+      "skeleton": "sentence_rhythm_by_chapter_type_xuanhuan.json.init",
+      "required_sections": [
+        "version",
+        "source",
+        "tiers",
+        "_verification"
+      ],
+      "tier_names": [
+        "tension",
+        "normal",
+        "atmosphere"
+      ],
+      "required_tier_fields": [
+        "p25",
+        "p50",
+        "p75",
+        "cv_target",
+        "cv_warn_below",
+        "cv_hard_below",
+        "sample_chapters",
+        "sample_sentences",
+        "label_source",
+        "human_confirmed"
+      ],
+      "width_factor": 0.95,
+      "cv_hard_absolute_floor": 0.45,
+      "precheck_required": true,
+      "min_chapters_per_tier": 30,
+      "required_verification": {
+        "user_asserted_real_data": true,
+        "raw_corpus_available": true,
+        "source_type": "human_completed_corpus_recomputed",
+        "human_authored": true,
+        "chapter_files_verified": true
+      },
+      "note": "C091 玄幻专用分档句长画像；运行前冻结 width=0.95、cv_hard>=0.45，只作只读诊断，不进 R1—R15、不改门禁，导入不等于启用"
+    },
+    "created_at": "2026-12-04T23:01:25",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "version": "",
+    "source": "",
+    "tiers": {},
+    "_verification": {}
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "chapter": 1,
+  "chars": 198,
+  "bench_percentile": {
+    "status": "not_measured",
+    "percentile": null,
+    "note": "无 webnovel_reference.json；未建参考分布，不得声称百分位"
+  },
+  "tension": {
+    "status": "not_measured",
+    "curve": null,
+    "proxy_available": true,
+    "proxy_status": "proxy_available",
+    "proxy": {
+      "version": "1.0",
+      "chapter": 1,
+      "status": "proxy_available",
+      "score": 0.0669,
+      "grade": "low",
+      "sample_ok": true,
+      "signals": {
+        "sentence_cv": 0.118,
+        "sentence_cv_norm": 0.1311,
+        "turn_hits": 0,
+        "turn_density_per_100_chars": 0.0,
+        "turn_density_norm": 0.0,
+        "emotion_hits": 0,
+        "emotion_density_per_100_chars": 0.0,
+        "emotion_density_norm": 0.0,
+        "paragraph_cv": 0.112,
+        "paragraph_cv_norm": 0.14,
+        "chars": 180,
+        "sentences": 11,
+        "paragraphs": 11
+      },
+      "components": {
+        "sentence_cv": {
+          "raw": 0.118,
+          "normalized": 0.1311,
+          "cap": 0.9,
+          "weight": 0.35
+        },
+        "turn_density": {
+          "raw": 0.0,
+          "normalized": 0.0,
+          "cap": 1.2,
+          "weight": 0.25
+        },
+        "emotion_density": {
+          "raw": 0.0,
+          "normalized": 0.0,
+          "cap": 3.0,
+          "weight": 0.25
+        },
+        "paragraph_cv": {
+          "raw": 0.112,
+          "normalized": 0.14,
+          "cap": 0.8,
+          "weight": 0.15
+        }
+      },
+      "weights": {
+        "sentence_cv": 0.35,
+        "turn_density": 0.25,
+        "emotion_density": 0.25,
+        "paragraph_cv": 0.15
+      },
+      "sample_note": "样本充足，可作为观测值横向比较",
+      "note": "确定性观测代理，不是 100-Endings 张力真值；零模型调用；不进门禁、不产 critical、可被反证",
+      "boundary": {
+        "method": "deterministic_proxy",
+        "not_100_endings": true,
+        "model_calls": 0,
+        "verdict": "observation_only"
+      },
+      "method": "deterministic_proxy",
+      "not_100_endings": true,
+      "model_calls": 0,
+      "verdict": "observation_only"
+    },
+    "boundary": {
+      "method": "deterministic_proxy",
+      "not_100_endings": true,
+      "model_calls": 0,
+      "verdict": "observation_only"
+    },
+    "not_100_endings": true,
+    "model_calls": 0,
+    "verdict": "observation_only",
+    "note": "100-Endings 真张力未测；proxy 为确定性观测代理（非真值、零模型调用、不进门禁、不产 critical）"
+  },
+  "rhythm": {
+    "metrics": {
+      "n_sent": 11,
+      "p25": 16.5,
+      "p50": 17.0,
+      "p75": 18.5,
+      "iqr": 2.0,
+      "cv": 0.118
+    },
+    "source": "text_metrics（诊断口径，非门禁）",
+    "profile_present": true,
+    "note": "发布判据仍由 release_gate R13/R14/R15 承担"
+  },
+  "verdict": {
+    "hold": true,
+    "critical": 4,
+    "warning": 0,
+    "label": "HOLD"
+  },
+  "integration": "只读聚合，不新增判定、不调用模型"
+}

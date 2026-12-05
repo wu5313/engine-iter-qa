@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "chapters": {
+    "1": {
+      "chapter_no": 1,
+      "key": "f0a88b15524fcc49",
+      "plan_hash": "4031324a3ea8df16",
+      "status": "done",
+      "created_at": "2026-12-05T08:27:12",
+      "updated_at": "2026-12-05T08:27:12",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/uat_prepared_with_profile\\work\\UAT2\\out\\report_C001.md"
+      },
+      "findings": {
+        "total": 2,
+        "info": 1,
+        "critical": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    }
+  }
+}

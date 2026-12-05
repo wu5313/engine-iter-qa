@@ -1,0 +1,4 @@
+issue_id,chapter_no,risk_id,severity,priority,title,finding,status,owner,decision,created_at,updated_at
+1c5cba00db3f,1,M4,critical,P0,字数不足：84 字（下限 200，差 116）,按 T6 第⑨项预算补齐；优先展开场景与细节，勿用重复动作/心理活动注水（注水会由 E1/repetition 拦截）,open,,,2026-12-05T08:27:06,2026-12-05T08:27:06
+3afa7dddad33,1,M4,critical,P0,[R3] 单句独立成段 1 处,段落仅 1 句且去标点后不足 25 字；示例：夜色沉沉,open,,,2026-12-05T08:27:06,2026-12-05T08:27:06
+8b9b4c69d0c1,1,M4,critical,P0,[R4] 裸对白段 1 处,对白未附着叙述，非对白部分不足 10 字；示例：“你终于来了。”,open,,,2026-12-05T08:27:06,2026-12-05T08:27:06

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C095-ITER-session-model-precision-control",
+  "criteria_hash": "7a251fb6cddd408a00f459c94a8ddf8d8f6067358489829112ae8e759f7bbeaa",
+  "decision": "INEFFECTIVE",
+  "samples_sha256": "b1dbbce8119f675d221d3a13ec1e82c3b97dab5c65f69b28c092bed9f37c87cc",
+  "checker_sha256": "69e97f9847be7d708e731e992c94b47cb54438fa66ad407838b96d6944d173f5",
+  "sample_count": 16,
+  "hit_rate": 0.875,
+  "mean_abs_error": 3.69,
+  "observed_p25": 24.0,
+  "observed_p50": 25.0,
+  "observed_p75": 29.75,
+  "sentence_count_ok_rate": 0.0,
+  "excerpt_overlap_max": 6,
+  "new_critical": 11,
+  "by_bucket": {
+    "lt_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 3.25,
+      "sentence_count_ok_rate": 0.0
+    },
+    "at_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 4.5,
+      "sentence_count_ok_rate": 0.0
+    },
+    "at_p50": {
+      "n": 4,
+      "hit_rate": 0.5,
+      "mean_abs_error": 6.0,
+      "sentence_count_ok_rate": 0.0
+    },
+    "at_p75": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 1.0,
+      "sentence_count_ok_rate": 0.0
+    }
+  },
+  "rhythm_diagnostic": {
+    "status": "diagnostic_only_not_a_pass_gate",
+    "reason": "单样本 2—3 句 << 55 句门槛，sentence_rhythm_profile.evaluate 返回 insufficient",
+    "by_bucket_observed_chars": {
+      "lt_p25": {
+        "p25": 21.75,
+        "p50": 23.0,
+        "p75": 24.0
+      },
+      "at_p25": {
+        "p25": 24.0,
+        "p50": 24.5,
+        "p75": 25.0
+      },
+      "at_p50": {
+        "p25": 25.0,
+        "p50": 25.5,
+        "p75": 26.5
+      },
+      "at_p75": {
+        "p25": 35.75,
+        "p50": 36.5,
+        "p75": 37.25
+      }
+    }
+  },
+  "pass_conditions": {
+    "min_samples": 16,
+    "artifact_completeness": 1.0,
+    "hit_rate_min": 0.75,
+    "sentence_count_ok_rate_min": 0.75,
+    "mean_abs_error_max": 6.0,
+    "excerpt_overlap_max": 12,
+    "new_critical_max": 0,
+    "all_buckets_present": true,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "note": "与 C092H/C094 不同：本轮单臂绝对达标，无 A/B delta；门槛针对会话模型生成结果级精度"
+  },
+  "decision_tree_applied": "会话模型未达绝对精度门槛，如实记录哪项未过；不接主链/门禁/账单；本变更号不自动定调全局路线（区别于 C094），是否继续由用户裁决",
+  "reason": "会话模型未达冻结精度门槛：2—3 句达标率 0.0000 未达门槛 0.75；new_critical 11 超门槛",
+  "finished_at": "2026-12-05T00:04:42+08:00"
+}

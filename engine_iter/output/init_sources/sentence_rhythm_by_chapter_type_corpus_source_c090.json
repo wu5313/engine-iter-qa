@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "source": "从《遮天》与《绝世武神》两部人类完本东方玄幻语料按 keyword_density_v1_dual 启发式重算；使用 C090 玄幻专用宽度 0.95×P50 与 CV 绝对硬下限 0.45；标签未经人工逐章确认",
+  "tiers": {
+    "tension": {
+      "p25": 11.0,
+      "p50": 32.0,
+      "p75": 47.0,
+      "cv_target": [
+        0.67,
+        0.84
+      ],
+      "cv_warn_below": 0.58,
+      "cv_hard_below": 0.54,
+      "sample_chapters": 944,
+      "sample_sentences": 71380,
+      "label_source": "keyword_density_v1_dual",
+      "human_confirmed": false,
+      "per_chapter_cv_p50": 0.77,
+      "label": "紧张 / 冲突 / 爽点"
+    },
+    "atmosphere": {
+      "p25": 14.0,
+      "p50": 31.0,
+      "p75": 45.0,
+      "cv_target": [
+        0.6,
+        0.81
+      ],
+      "cv_warn_below": 0.5,
+      "cv_hard_below": 0.45,
+      "sample_chapters": 656,
+      "sample_sentences": 50982,
+      "label_source": "keyword_density_v1_dual",
+      "human_confirmed": false,
+      "per_chapter_cv_p50": 0.73,
+      "label": "氛围 / 情绪 / 描写"
+    },
+    "normal": {
+      "p25": 11.0,
+      "p50": 27.0,
+      "p75": 40.0,
+      "cv_target": [
+        0.58,
+        0.76
+      ],
+      "cv_warn_below": 0.53,
+      "cv_hard_below": 0.49,
+      "sample_chapters": 2260,
+      "sample_sentences": 223974,
+      "label_source": "keyword_density_v1_dual",
+      "human_confirmed": false,
+      "per_chapter_cv_p50": 0.65,
+      "label": "常规叙事 / 推进"
+    }
+  },
+  "_verification": {
+    "precheck_pass": true,
+    "user_asserted_real_data": true,
+    "raw_corpus_available": true,
+    "source_type": "human_completed_corpus_recomputed",
+    "human_authored": true,
+    "chapter_files_verified": true,
+    "label_source": "keyword_density_v1_dual",
+    "human_confirmed": false
+  }
+}

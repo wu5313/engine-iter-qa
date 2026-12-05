@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "chapters": {
+    "8": {
+      "chapter_no": 8,
+      "key": "d92b9745561271a7",
+      "plan_hash": "cbc6f58732a7e5b6",
+      "status": "done",
+      "created_at": "2026-12-03T19:04:38",
+      "updated_at": "2026-12-03T19:04:38",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine\\output\\diagnose_wb_20261203\\report_C008.md"
+      },
+      "findings": {
+        "total": 9,
+        "warning": 3,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ]
+    }
+  }
+}

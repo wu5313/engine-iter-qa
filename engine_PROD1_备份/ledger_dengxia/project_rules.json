@@ -1,0 +1,71 @@
+{
+  "name": "灯下无谱（历史遗留示例）",
+  "_comment": "本文件迁移自通用 config 的本书专有规则。通用引擎不再包含换灯/塔主/格影等词汇。",
+  "routing_rules": [
+    {
+      "when_contains": [
+        "换灯",
+        "候灯",
+        "过灯",
+        "叫名字",
+        "念名"
+      ],
+      "activate": [
+        "E5",
+        "E4"
+      ],
+      "gen_expert": "G3"
+    },
+    {
+      "when_contains": [
+        "塔主",
+        "格影",
+        "半牌",
+        "灯痕",
+        "候主"
+      ],
+      "activate": [
+        "E6",
+        "E4"
+      ]
+    },
+    {
+      "when_contains": [
+        "登记簿",
+        "簿子",
+        "灰印",
+        "账册"
+      ],
+      "activate": [
+        "E3",
+        "E2"
+      ]
+    },
+    {
+      "when_contains": [
+        "举牌",
+        "空牌",
+        "白牌",
+        "名字牌"
+      ],
+      "activate": [
+        "E5",
+        "E4"
+      ]
+    }
+  ],
+  "quality_rules": {
+    "state_conflict_pairs": [
+      {
+        "ledger_has": "灵石耗尽",
+        "body_has": "掷出灵石"
+      }
+    ]
+  },
+  "repetition": {
+    "whitelist": [
+      "铁要烧透了才打得动"
+    ],
+    "_说明": "核心台词，全书计划出现三次"
+  }
+}

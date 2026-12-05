@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "arc",
+    "rules_hash": "9d2ae67c5db0ab81eaa4c2b639e0b174c7ac8b1be8dde3c24ad335d137df3fe3",
+    "rules": {
+      "kind": "jsonl",
+      "formal": "arc.jsonl",
+      "skeleton": "arc.jsonl.init",
+      "required_fields": [
+        "角色",
+        "阶段",
+        "价值观",
+        "动机",
+        "关系状态"
+      ],
+      "min_records": 1,
+      "note": "弧线档案与错位事故样本；导入只供数据，不自动升级 E10 阻断"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "rows": []
+  }
+}

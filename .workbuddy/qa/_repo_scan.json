@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "root": "D:\\Workbuddy\\写作库\\engine",
+  "scanned_at": "2026-12-01T15:29:23Z",
+  "total_files": 57,
+  "source_files": 28,
+  "other_files": 29,
+  "truncated": false,
+  "max_files": 20000,
+  "languages": {
+    "Python": 28
+  },
+  "primary_language": "Python",
+  "test_frameworks": [],
+  "test_files": [],
+  "test_file_count": 0,
+  "feature_files": [],
+  "gherkin_step_dirs": [],
+  "dependency_files": [],
+  "ci_systems": [],
+  "coverage_configs": [],
+  "process_documents": [],
+  "notes": [
+    "未识别到测试文件——这是「未找到」而非「不存在」，需人工确认测试目录命名规则",
+    "未发现 .feature 文件，无法判断项目是否采用 Gherkin/BDD"
+  ]
+}

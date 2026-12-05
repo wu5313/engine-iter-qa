@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C075-ITER-nothink-nobias-baseline",
+  "criteria_hash": "f0c2637bd1328a4995b0e5d127796e905e744e8a98619c408210be4c906d978d",
+  "decision": "MEASURED",
+  "sample_count": 32,
+  "completion_rate": 1.0,
+  "api_error_rate": 0.0,
+  "artifact_completeness": 1.0,
+  "reasoning_nonempty_rate": 0.0,
+  "hit_rate": 0.5938,
+  "mean_abs_error": 7.09,
+  "observed_p25": 20.0,
+  "observed_p50": 25.0,
+  "observed_p75": 29.25,
+  "by_bucket": {
+    "lt_p25": {
+      "n": 8,
+      "target_chars": 11,
+      "hit_rate": 0.0,
+      "mean_measured_chars": 21.25,
+      "mean_abs_error": 10.25,
+      "bias_direction": "too_long"
+    },
+    "at_p25": {
+      "n": 8,
+      "target_chars": 14,
+      "hit_rate": 0.375,
+      "mean_measured_chars": 20.0,
+      "mean_abs_error": 6.0,
+      "bias_direction": "too_long"
+    },
+    "at_p50": {
+      "n": 8,
+      "target_chars": 26,
+      "hit_rate": 1.0,
+      "mean_measured_chars": 26.38,
+      "mean_abs_error": 3.38,
+      "bias_direction": "in_band"
+    },
+    "at_p75": {
+      "n": 8,
+      "target_chars": 40,
+      "hit_rate": 1.0,
+      "mean_measured_chars": 31.25,
+      "mean_abs_error": 8.75,
+      "bias_direction": "in_band"
+    }
+  },
+  "measurement": {
+    "text_scope": "first_sentence",
+    "count_mode": "char_after_punct_strip",
+    "band_tolerance": 0.35,
+    "min_samples": 30,
+    "completion_rate_min": 1.0,
+    "api_error_rate_max": 0.0,
+    "reasoning_nonempty_rate_max": 0.0,
+    "artifact_completeness_min": 1.0,
+    "bucket_report_fields": [
+      "n",
+      "target_chars",
+      "hit_rate",
+      "mean_measured_chars",
+      "mean_abs_error",
+      "bias_direction"
+    ],
+    "bias_direction_rule": "mean_measured_chars > target_chars*(1+band_tolerance) => too_long; mean_measured_chars < target_chars*(1-band_tolerance) => too_short; otherwise in_band"
+  },
+  "reason": "自然长度基线测量完成",
+  "finished_at": "2026-12-04T18:52:11+08:00"
+}

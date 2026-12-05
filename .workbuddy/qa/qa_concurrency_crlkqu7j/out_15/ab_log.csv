@@ -1,0 +1,2 @@
+run_id,chapter_no,config_hash,baseline_hash,variant_hash,model,metrics,decision,note,timestamp
+20261203164246_1,1,4262da7c7ab0df2c,,,,"{""findings"": {""critical"": 1, ""info"": 1, ""total"": 3, ""warning"": 1}, ""hold"": true, ""review"": {""P0"": 1, ""P2"": 1, ""P3"": 0, ""closed"": 0, ""confirmed"": 0, ""open"": 2, ""rejected"": 0, ""synced"": 0, ""total"": 2}}",hold,,2026-12-03T16:42:46

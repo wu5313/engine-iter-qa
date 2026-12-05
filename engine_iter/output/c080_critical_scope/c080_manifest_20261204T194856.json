@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C080-ITER-critical-scope-diagnosis",
+  "criteria_hash": "2ce8c9607540b15cf39787bdaf1ecc1ffa75a21418621f6f6bd7f34ff0b6b99b",
+  "status": "SCOPE_DIAGNOSTIC_PASS",
+  "locked_at": "2026-12-04T19:46:31+08:00",
+  "c079_report_sha256": "d9c4ed5cc5094788e8aa5b639fcbde10c7fecab7329140a30726d856efb8b412",
+  "c079_rows_sha256": "d941ab4c15814b28bb3527af056c327b3ab14ce4069d5a16ab213d0fefb88761",
+  "source_hashes": {
+    "release_gate": "df0fee1b746a4964bd455afef028ff376919d9491e297dff026adb4d436e2a91",
+    "style_profile": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406"
+  },
+  "scope_sha256": "ce9b91560a224baed275bcc6384c6672d8640d4a508c9cce8c9aed3c8d9d6db7",
+  "row_count": 64,
+  "artifacts": {
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/c080_critical_scope\\c080_manifest_20261204T194856.json",
+    "rows": "D:\\MoE-AI\\engine_iter\\output/c080_critical_scope\\c080_rows_20261204T194856.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/c080_critical_scope\\c080_report_20261204T194856.json"
+  },
+  "reason": "单句结构口径 critical 差为 0 且 C079 长度主指标达标",
+  "started_at": "2026-12-04T19:48:56+08:00",
+  "finished_at": "2026-12-04T19:48:56+08:00"
+}

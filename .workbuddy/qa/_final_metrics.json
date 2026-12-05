@@ -1,0 +1,203 @@
+{
+ "recheck_verdict": "有条件通过（B1—B5 与 D2 增量口径均闭环；无阻断、无不通过维度；剩余待核实项按裁决规则不得伪造无条件通过）",
+ "log_basis": "_final8_pytest.log / _final8_smoke.log / _final8_unittest.log / _final8_py38.log（2026-12-02 变异覆盖扩展后最终实测）",
+ "pytest": {
+  "passed": 272,
+  "subtests_passed": 170,
+  "seconds": 41.71
+ },
+ "unittest": {
+  "passed": 272,
+  "seconds": 40.794
+ },
+ "python38": {
+  "version": "3.8.10 embeddable",
+  "compile": "OK",
+  "passed": 272,
+  "seconds": 32.992,
+  "note": "2026-12-02 在最终代码上重跑 Python 3.8.10 真机 265 tests OK，覆盖新增 wordcount/report/run_eval 与 B1—B5 用例"
+ },
+ "coverage": {
+  "core_weighted_pct": 90.2,
+  "all_engine_pct": 41.9,
+  "modules": {
+   "gate.py": {
+    "pct": 97.0,
+    "covered": 64,
+    "statements": 66
+   },
+   "experts.py": {
+    "pct": 94.1,
+    "covered": 370,
+    "statements": 393
+   },
+   "ledger.py": {
+    "pct": 85.2,
+    "covered": 276,
+    "statements": 324
+   },
+   "report.py": {
+    "pct": 100.0,
+    "covered": 55,
+    "statements": 55
+   },
+   "outline_slice.py": {
+    "pct": 96.7,
+    "covered": 29,
+    "statements": 30
+   },
+   "context_pack.py": {
+    "pct": 84.5,
+    "covered": 163,
+    "statements": 193
+   }
+  },
+  "core_weighted_pct_role": "reference_only（cherry-pick 六模块，不作放行依据）",
+  "gate_source": "quality_gate.json A/1.0（阈值口径版本；产品版本 A/1.3）",
+  "source": "_cov_report5.txt"
+ },
+ "mutation": {
+  "custom_mutants": {
+   "total": 21,
+   "killed": 21,
+   "note": "2026-12-02 扩展基线至 75 用例并新增 M19—M21（wordcount 非法区间/纯汉字占比、run_eval 任务包隔离）后单次全量重跑 21/21；历史 17/18 拼合与 18/18 快照口径已废止",
+   "single_run_killed": 21,
+   "single_run_total": 21,
+   "baseline_cases": 75
+  },
+  "mutmut_smoke": {
+   "total": 6,
+   "killed": 6,
+   "file": "engine/gate.py"
+  }
+ },
+ "security_scan": {
+  "bandit": {
+   "version": "1.9.4",
+   "issues": 0
+  },
+  "semgrep": {
+   "version": "1.187.0",
+   "rules": 201,
+   "files": 113,
+   "findings": 0,
+   "errors": 0,
+   "note": "初扫 1 条 B310；scheme 已校验，加带理由的 nosemgrep 定向豁免后复扫 0"
+  },
+  "pip_audit": {
+   "version": "2.10.1",
+   "initial": {
+    "vulnerabilities": 10,
+    "packages": 4
+   },
+   "final": {
+    "vulnerabilities": 0,
+    "packages": 0
+   },
+   "upgraded": [
+    "mcp 1.30.0",
+    "opentelemetry-api/sdk/exporter 1.45.2",
+    "pip 26.2",
+    "wcmatch 11.2"
+   ],
+   "note": "semgrep 1.187.0仍pin旧依赖，升级后扫描功能已复验通过"
+  },
+  "trivy": {
+   "version": "0.76.2",
+   "scanners": [
+    "vuln",
+    "secret",
+    "misconfig"
+   ],
+   "findings": 0,
+   "db_repository": "public.ecr.aws/aquasecurity/trivy-db:2",
+   "note": "mirror.gcr.io 502、ghcr.io 超时，换源到 public.ecr.aws；checks bundle 回落内置，项目无配置文件"
+  }
+ },
+ "implementation": {
+  "verdict": "通过",
+  "metric_policy": "quality_gate.json A/1.0（阈值口径版本；产品版本 A/1.3）；本轮实测数优先，历史基线单独标注，不混用",
+  "final_incremental_fix": {
+   "issue": "D2 delta 第 4 项：run_pipeline 用标题字符串判 incomplete，与 merge() 语义分叉；抽出 helper 后 merge() 残留 errs 未定义触发 NameError",
+   "change": "report.py 新增 incomplete_from_findings()，merge() 与 run_pipeline.py 共用；merge() 重新计算 errs；test_d23 新增两态锁定；test_d22 test_03 改为只写 04_台账/project.json",
+   "verification": "_final8_* 四套回归 265/265/265/3+262 全通过"
+  },
+  "nameerror_fix": {
+   "file": "engine/repetition.py",
+   "change": "import sys 提到模块顶部，删除 __main__ 块内重复 import",
+   "verification": "importlib 隔离加载后调用 main() 不再抛 NameError；rc=2 为样例文件重复句命中后的正常拦截退出"
+  },
+  "has_spoiler": {
+   "file": "engine/llm.py",
+   "keys": "SPOILER_KEYS={可见性,visibility}，strip+lower 规范化",
+   "budget": "MAX_SPOILER_NODES=100000，超限 fail-closed",
+   "traversal": "显式栈迭代，旧 depth>6 静默截断已移除",
+   "e2e": "depth 7/10/2000 命中，任务包横幅存在、spoiler_files=1"
+  },
+  "perf_gate": {
+   "file": "_perf_gate.json",
+   "checks": "8/8 通过",
+   "scope": "local_baseline_not_production_slo"
+  },
+  "regression": {
+   "pytest": "272 passed + 170 subtests (Python 3.13.14, 44.11s)",
+   "unittest": "272 OK (42.972s)",
+   "python38": "272 OK (34.342s)",
+   "smoke": "3 passed, 269 deselected (-m smoke)",
+   "bdd": "5 scenarios / test_d19_bdd.py executable",
+   "config_check": "78 keys / 78 referenced / 0 suspected dead",
+   "ast_parse": "55 files / 0 syntax errors（只读，不写 pyc）",
+   "mutation": "21/21 killed in single full run（75 用例基线；M19—M21 覆盖 wordcount/run_eval）",
+   "perf_gate": "8/8 passed（最终代码重采基线）",
+   "recovery_drill": "snapshot→破坏→rollback 字节一致；LLM API 失败写 stderr",
+   "bandit": 0,
+   "semgrep": 0,
+   "compileall": "历史 0；本轮沙箱拦截 pyc 写入，改用只读 AST 解析，不宣称 compileall 通过"
+  },
+  "concurrent_changes": "终检期间发现另一授权会话新增 auto_boundary.py 并将 version 改为 A/1.1，已登记于 变更登记表 C001；非本轮派发，未回退，全量回归通过"
+ },
+ "api_live": {
+  "tests": 5,
+  "transport": "127.0.0.1 OpenAI-compatible mock HTTP",
+  "paths": [
+   "success",
+   "invalid-json",
+   "http-500",
+   "connection-abort",
+   "non-http-scheme"
+  ],
+  "boundary": "未提供外部真实模型端点与凭据，因此未调用厂商模型；真实 HTTP 链路已实测"
+ },
+ "concurrency": {
+  "pipeline": {
+   "runs": 20,
+   "wall_s": 1.3871,
+   "rps": 14.49,
+   "p95_s": 0.6014,
+   "errors": 0
+  },
+  "append": {
+   "workers": 8,
+   "rows": 80,
+   "registered_ids": 80,
+   "empty_ids": 0,
+   "duplicate_ids": 0,
+   "p95_s": 6.4277,
+   "errors": 0
+  },
+  "read": {
+   "runs": 20,
+   "p95_s": 0.3403,
+   "errors": 0
+  }
+ },
+ "toolchain": [
+  "pytest 9.2.0",
+  "coverage 7.18.0",
+  "mutmut 3.9.0",
+  "bandit 1.9.4",
+  "semgrep 1.187.0",
+  "pip-audit 2.10.1",
+  "trivy 0.76.2"
+ ]
+}

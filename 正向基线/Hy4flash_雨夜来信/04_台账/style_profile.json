@@ -1,0 +1,25 @@
+{
+  "sentence_chars": {
+    "p25": 13.6,
+    "p50": 26,
+    "p75": 39.6,
+    "_note": "p50 沿用人为设定目标 26；p25/p75 由豪门宠婚 516 章 38023 句实测分位比（12/23/35）归一化到 p50=26 得到，用于句长节奏（IQR）目标，不参与 R5 critical 判定。题材来源：都市言情单部作品。C043 跨题材实测《绝世武神》玄幻 IQR p50=40.0（本画像等效 26.0），差异 24%，严禁跨题材混用。"
+  },
+  "sentence_cv": {
+    "p05": 0.55,
+    "p25": 0.61,
+    "p50": 0.66,
+    "p75": 0.70,
+    "p95": 0.78,
+    "_note": "C041 用豪门宠婚 516 章逐章按 engine/text_metrics 口径实测标定。CV 是离散度，目标为靠近 0.66 且不越出 [0.55,0.78]，不是越高越好；仅作诊断与 A/B 主判据，不进入 C030 冻结门禁。题材来源：都市言情。C043 跨题材实测玄幻 CV p50=0.77、p95=0.93，安全带 [0.55,0.78] 仅覆盖玄幻章节 53.8%，本带仅适用于言情题材；后续 A/B 判据由 engine/cv_criteria.py 从本字段读取，不再硬编码。"
+  },
+  "clause_chars": {
+    "p50": 9
+  },
+  "paragraph_chars": {
+    "p50": 42
+  },
+  "dialogue_per_paragraph": 0.55,
+  "source": "target_only + measured_quantiles",
+  "_note": "中心值为人为设定正向目标；P25/P75 来自人类语料实测（详见 sentence_chars._note）。CV 目标带来自 C041 逐章实测（详见 sentence_cv._note），仅作诊断与 A/B 主判据。句长中位数偏差超过 35% 由 style_guard 告警、release_gate R5 拦截；节奏（IQR）只做 warning 辅助证据，不新增 critical（与 CV 共因，避免重复告警）。"
+}

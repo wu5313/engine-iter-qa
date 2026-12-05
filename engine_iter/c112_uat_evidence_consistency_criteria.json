@@ -1,0 +1,103 @@
+{
+  "change_id": "C112-ITER",
+  "title": "UAT 签字证据一致性与诚实口径收口",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "scope": "engine_iter 的 uat/签字文档与 output/客观工件；不改 run_pipeline、release_gate、门禁、账单、模型链路",
+  "first_principles": [
+    "UAT 是作者确认需求符合性的主体性事实，机器测试与代理工件只能提供客观证据，不能替代签字",
+    "签字与日期必须由作者本人填写；工程侧只转录 exit 与报告结论，不得代填姓名日期",
+    "若作者因编辑器限制口头确认并由工程侧代勾形式标记，必须在文件内显式留痕，且认领意思表示以本人签字为准",
+    "核验器必须把说明文字中的 AI 字样与签字单元格分开，避免误报；也必须用表格单元格解析避免严格正则假阴性"
+  ],
+  "expected_signer": "吴猛",
+  "date_regex": "^\\d{4}-\\d{1,2}-\\d{1,2}$",
+  "expected_scenarios": {
+    "UAT-1": {
+      "exit": 0,
+      "conclusion": "- 发现总数：1 ｜ 拦截项：0 ｜ 结论：✅ 通过"
+    },
+    "UAT-2": {
+      "exit": 2,
+      "conclusion": "- 发现总数：2 ｜ 拦截项：1 ｜ 结论：**⛔ 暂缓发布（存在拦截项）**"
+    },
+    "UAT-3": {
+      "exit": 2,
+      "conclusion": "- 发现总数：4 ｜ 拦截项：3 ｜ 结论：**⛔ 暂缓发布（存在拦截项）**"
+    },
+    "UAT-4": {
+      "exit": 2,
+      "conclusion": "- 发现总数：5 ｜ 拦截项：4 ｜ 结论：**⛔ 暂缓发布（存在拦截项）**",
+      "evidence_required": [
+        "[R13] 句长 CV 越界",
+        "目标来自 style_profile.sentence_cv"
+      ]
+    },
+    "UAT-5": {
+      "exit": 2,
+      "conclusion": "- 发现总数：1 ｜ 拦截项：0 ｜ 结论：**⚠ 检测不完整（1 个专家执行异常 / 激活分母 2，结论不可作为发布依据）**",
+      "proxy_mode_required": "developer_module_fault_injection_proxy",
+      "proxy_result_required": "criteria_matched"
+    }
+  },
+  "locked_artifacts": {
+    "output/uat_prepared/uat_prepared.json": "7abcc109f2d46ebeea2273d1bec2431f2de6dfe84f4d90450a5b077185c9ce07",
+    "output/uat_prepared_with_profile/uat_prepared.json": "a332dff0bc2e48427cdd65a12ec4d6ac6c30f9ec58877cd8caf04cfa24d57122",
+    "output/uat_proxy/uat_proxy_report.json": "f76fdffa533db09240a297dd151052db6a3a6610809b73b680b3793f2477d11c",
+    "external_profile": {
+      "path": "../正向基线/大奉打更人_玄幻/04_台账/style_profile.json",
+      "sha256": "0f30edf5366340be5e3d6122b1d67ddd5924ddeb06169a642f1bfc7b3d8e8638",
+      "cv_band": [
+        0.6,
+        0.67
+      ],
+      "cv_p50": 0.63
+    }
+  },
+  "document_integrity": {
+    "uat_plan": {
+      "path": "uat/UAT_PLAN.md",
+      "must_contain": [
+        "UAT 需求符合性以签字栏为准",
+        "## 2. 签字栏（作者已填写，2026-12-05）",
+        "5 场景判据与实测一致，UAT-4 认领画像已确认，需求符合性予以确认",
+        "作者选择 A 路径：复核开发者代理模块级注入证据，非本人实跑 CLI 全链路"
+      ],
+      "must_not_contain": [
+        "仓库无作者实测画像",
+        "签字栏（待真实作者填写）",
+        "|  |  |  |  |"
+      ]
+    },
+    "profile_claim": {
+      "path": "uat/候选画像认领清单.md",
+      "must_contain": [
+        "B（大奉打更人·玄幻）",
+        "☑ 是",
+        "工程侧依其认领签字代填形式标记",
+        "签字日期由本人填写"
+      ],
+      "must_not_contain": [
+        "签字日期待本人填"
+      ]
+    }
+  },
+  "forbidden_signer_values": [
+    "AI",
+    "agent",
+    "待填",
+    "预填",
+    "开发者",
+    "作者签字"
+  ],
+  "proxy_boundary": {
+    "must_not_upgrade_uat": true,
+    "proxy_status": "developer_proxy_not_user_uat",
+    "uat5_evidence_kind": "author-reviewed_module_injection_proxy_not_cli_e2e"
+  },
+  "decision": {
+    "pass_verdict": "EVIDENCE_CONSISTENT",
+    "fail_verdict": "INCONSISTENT",
+    "meaning": "通过只表示签字、认领、客观工件与诚实口径一致；不修改门禁 v6，不把 UAT-5 A 路径倒签为本人实跑 CLI 全链路"
+  }
+}

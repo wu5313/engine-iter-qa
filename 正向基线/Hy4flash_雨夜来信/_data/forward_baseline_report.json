@@ -1,0 +1,189 @@
+{
+  "scope": "仅正向测试；数据源为本隔离项目《雨夜来信》，不读取逆向语料",
+  "model": "Hy4 flash（当前 WorkBuddy 会话模型）",
+  "generation_variants": [
+    {
+      "variant": "full_oneshot",
+      "chapters": 2,
+      "word_pass": 0,
+      "chars_min": 982,
+      "chars_max": 1062,
+      "chars_avg": 1022.0,
+      "sentence_p50_min": 14.0,
+      "sentence_p50_max": 15.0,
+      "sentence_p50_avg": 14.5,
+      "clause_p50_avg": 7.0,
+      "paragraph_p50_avg": 19.0,
+      "dialogue_per_paragraph_avg": 0.249,
+      "banned_hit_chapters": 0
+    },
+    {
+      "variant": "full_scene",
+      "chapters": 2,
+      "word_pass": 0,
+      "chars_min": 1240,
+      "chars_max": 1277,
+      "chars_avg": 1258.5,
+      "sentence_p50_min": 11.0,
+      "sentence_p50_max": 12.0,
+      "sentence_p50_avg": 11.5,
+      "clause_p50_avg": 7.0,
+      "paragraph_p50_avg": 13.5,
+      "dialogue_per_paragraph_avg": 0.37,
+      "banned_hit_chapters": 0
+    },
+    {
+      "variant": "hy4_constrained",
+      "chapters": 8,
+      "word_pass": 8,
+      "chars_min": 1410,
+      "chars_max": 1559,
+      "chars_avg": 1475.0,
+      "sentence_p50_min": 17.5,
+      "sentence_p50_max": 23.0,
+      "sentence_p50_avg": 19.4,
+      "clause_p50_avg": 7.8,
+      "paragraph_p50_avg": 35.2,
+      "dialogue_per_paragraph_avg": 0.37,
+      "banned_hit_chapters": 0
+    },
+    {
+      "variant": "minimal_oneshot",
+      "chapters": 2,
+      "word_pass": 0,
+      "chars_min": 1118,
+      "chars_max": 1304,
+      "chars_avg": 1211.0,
+      "sentence_p50_min": 13.0,
+      "sentence_p50_max": 15.0,
+      "sentence_p50_avg": 14.0,
+      "clause_p50_avg": 7.5,
+      "paragraph_p50_avg": 21.8,
+      "dialogue_per_paragraph_avg": 0.34,
+      "banned_hit_chapters": 0
+    },
+    {
+      "variant": "minimal_scene",
+      "chapters": 1,
+      "word_pass": 0,
+      "chars_min": 1279,
+      "chars_max": 1279,
+      "chars_avg": 1279.0,
+      "sentence_p50_min": 12.0,
+      "sentence_p50_max": 12.0,
+      "sentence_p50_avg": 12.0,
+      "clause_p50_avg": 7.0,
+      "paragraph_p50_avg": 12.5,
+      "dialogue_per_paragraph_avg": 0.389,
+      "banned_hit_chapters": 0
+    }
+  ],
+  "routing": {
+    "chapters_with_route_log": 8,
+    "route_hit_instances": 44,
+    "unique_route_groups": 19,
+    "route_groups": [
+      "人设/底线[正文]",
+      "危机/暴雨[章纲+正文]",
+      "危机/暴雨[章纲]",
+      "和解/并肩[章纲]",
+      "回忆/当年[章纲+正文]",
+      "坦白/选择[正文]",
+      "坦白/选择[章纲]",
+      "填过往/童年[正文]",
+      "家庭/父母[章纲]",
+      "开口/坦白[正文]",
+      "开口/坦白[章纲]",
+      "心动/偏爱[章纲]",
+      "感情/情义[正文]",
+      "旧信/邮戳[正文]",
+      "旧信/邮戳[章纲+正文]",
+      "旧信/邮戳[章纲]",
+      "闺蜜/同事[正文]",
+      "闺蜜/同事[章纲+正文]",
+      "闺蜜/同事[章纲]"
+    ],
+    "generators": [
+      "G2",
+      "G3"
+    ]
+  },
+  "semantic_backfill": {
+    "task_total": 28,
+    "json_valid_rate": 1.0,
+    "contract_valid_rate": 1.0,
+    "evidence_hit_rate": 1.0,
+    "findings_per_task": 1.464,
+    "empty_task_rate": 0.0714,
+    "by_expert": {
+      "AF": {
+        "tasks": 8,
+        "findings": 23,
+        "hits": 23
+      },
+      "E10": {
+        "tasks": 5,
+        "findings": 3,
+        "hits": 3
+      },
+      "E6": {
+        "tasks": 4,
+        "findings": 4,
+        "hits": 4
+      },
+      "E8": {
+        "tasks": 6,
+        "findings": 6,
+        "hits": 6
+      },
+      "E7": {
+        "tasks": 4,
+        "findings": 4,
+        "hits": 4
+      },
+      "E9": {
+        "tasks": 1,
+        "findings": 1,
+        "hits": 1
+      }
+    },
+    "by_dimension": {
+      "over-explain": 3,
+      "time-complexity": 2,
+      "hook": 7,
+      "prose": 3,
+      "tidy-single-track": 2,
+      "motivation": 2,
+      "pacing": 2,
+      "moral-ambiguity": 2
+    },
+    "by_severity": {
+      "warning": 14,
+      "info": 27
+    }
+  },
+  "local_model_gate": {
+    "default_channel": {
+      "json_valid_rate_min": 0.98,
+      "contract_valid_rate_min": 0.98,
+      "evidence_exact_hit_min": 0.95,
+      "findings_per_task_min": 0.5,
+      "empty_task_rate_max": 0.1,
+      "generation_word_pass": "8/8",
+      "banned_phrases": 0,
+      "non_chinese_tokens": 0,
+      "style_p50_tolerance": 0.35
+    },
+    "backup_channel": {
+      "json_valid_rate_min": 0.9,
+      "contract_valid_rate_min": 0.9,
+      "evidence_exact_hit_min": 0.8,
+      "findings_per_task_min": 0.5,
+      "empty_task_rate_max": 0.2
+    },
+    "reject": {
+      "evidence_exact_hit_below": 0.8,
+      "reason": "证据不可逐字复现时，检查结论不可证伪，不能进入默认质检链路"
+    }
+  }
+}

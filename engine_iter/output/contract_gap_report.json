@@ -1,0 +1,26 @@
+{
+  "change": "C104-ITER",
+  "config_has_model_router": true,
+  "evidence": [
+    "config.json:545",
+    "model_baseline.py:17"
+  ],
+  "gap_id": "GAP-C104-001",
+  "note": "契约缺口报告；C104-ITER 不修改 model_baseline.py 冻结文件。",
+  "observed_gap": true,
+  "resolution": "需主理人裁决后显式更新冻结文件；C104-ITER 仅记录契约缺口，不改冻结判据。",
+  "section": "model_router",
+  "status": "open",
+  "watched_sections": [
+    "model_tiers",
+    "experts",
+    "quality_rules",
+    "routing_rules",
+    "baseline_experts",
+    "context",
+    "hybrid_retrieval",
+    "semantic_vector",
+    "temporal_kg",
+    "moe_scheduler"
+  ]
+}

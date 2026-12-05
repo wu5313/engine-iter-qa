@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "chapters": {
+    "8": {
+      "chapter_no": 8,
+      "key": "c4fc3cf99b0ac8e1",
+      "plan_hash": "75a6d363a78f22de",
+      "status": "done",
+      "created_at": "2026-12-03T19:50:46",
+      "updated_at": "2026-12-03T19:50:46",
+      "attempt": 1,
+      "outputs": {
+        "report": "output/diagnose_baseline_check\\report_C008.md"
+      },
+      "findings": {
+        "total": 9,
+        "warning": 3,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ]
+    }
+  }
+}

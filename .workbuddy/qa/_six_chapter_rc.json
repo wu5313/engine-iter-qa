@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "task": "D 替代六章退出码契约",
+    "agent": "白樾（系统·验收级）",
+    "generated_at": "2026-12-01 23:41:52",
+    "python": "3.13.14",
+    "engine": "D:\\Workbuddy\\写作库\\engine",
+    "mode": "本地离线实跑；engine 只读，产物落 .workbuddy/qa",
+    "disclaimer": "合成替代夹具，非 FROZEN:274 所述原著 113—118 语料；原语料目录已删除。仅验证退出码契约，不据合成内容判定原著需求符合性。"
+  },
+  "contract_source": {
+    "run_pipeline.py": {
+      "0": "通过（无 critical）",
+      "2": "critical 或检测不完整（report.merge hold）",
+      "1": "入参/环境问题（正文不存在、无台账、台账异常、章卡缺该章）",
+      "file": "engine/run_pipeline.py:83-92,109-110,118-125,287"
+    },
+    "preflight.py": {
+      "0": "通过",
+      "1": "warning",
+      "2": "critical",
+      "file": "engine/preflight.py:35-39,174-175,194-195,293"
+    },
+    "frozen_claim": "FROZEN.md:274『113—118 六章 退出码全 0，零拦截』"
+  },
+  "scenarios": [
+    {
+      "id": "RP-CLEAN-113",
+      "tool": "run_pipeline.py",
+      "desc": "合成第113章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 113 章（151 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_113\\_out\\report_C113.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_113\\_out\\report_C113.md",
+      "cmd": "run_pipeline.py --chapter 第0113章 --chapter-no 113 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CLEAN-114",
+      "tool": "run_pipeline.py",
+      "desc": "合成第114章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 114 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_114\\_out\\report_C114.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_114\\_out\\report_C114.md",
+      "cmd": "run_pipeline.py --chapter 第0114章 --chapter-no 114 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CLEAN-115",
+      "tool": "run_pipeline.py",
+      "desc": "合成第115章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 115 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_115\\_out\\report_C115.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_115\\_out\\report_C115.md",
+      "cmd": "run_pipeline.py --chapter 第0115章 --chapter-no 115 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CLEAN-116",
+      "tool": "run_pipeline.py",
+      "desc": "合成第116章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 116 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_116\\_out\\report_C116.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_116\\_out\\report_C116.md",
+      "cmd": "run_pipeline.py --chapter 第0116章 --chapter-no 116 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CLEAN-117",
+      "tool": "run_pipeline.py",
+      "desc": "合成第117章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 117 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_117\\_out\\report_C117.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_117\\_out\\report_C117.md",
+      "cmd": "run_pipeline.py --chapter 第0117章 --chapter-no 117 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CLEAN-118",
+      "tool": "run_pipeline.py",
+      "desc": "合成第118章清样（无拦截）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 118 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_118\\_out\\report_C118.md",
+        "[结论] [OK] 通过"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\clean_118\\_out\\report_C118.md",
+      "cmd": "run_pipeline.py --chapter 第0118章 --chapter-no 118 --ledger-dir <clean> --out <tmp>"
+    },
+    {
+      "id": "RP-CRIT-NODE",
+      "tool": "run_pipeline.py",
+      "desc": "正文出现卷末终局节点（governance 节点保护）",
+      "expect_rc": 2,
+      "actual_rc": 2,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 113 章（151 字）",
+        "[节点保护] 1 条终局节点提前出现",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_node\\_out\\report_C113.md",
+        "[结论] [HOLD] 暂缓发布（存在拦截项）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_node\\_out\\report_C113.md",
+      "cmd": "run_pipeline.py --chapter <body 含『为护同伴而死』> --chapter-no 113"
+    },
+    {
+      "id": "RP-CRIT-REPEAT",
+      "tool": "run_pipeline.py",
+      "desc": "同章完全重复句≥12字（E1/repetition）",
+      "expect_rc": 2,
+      "actual_rc": 2,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 114 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_repeat\\_out\\report_C114.md",
+        "[结论] [HOLD] 暂缓发布（存在拦截项）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_repeat\\_out\\report_C114.md",
+      "cmd": "run_pipeline.py --chapter <body 含重复句> --chapter-no 114"
+    },
+    {
+      "id": "RP-CRIT-STATE",
+      "tool": "run_pipeline.py",
+      "desc": "台账左臂断×正文双手（E2 状态矛盾）",
+      "expect_rc": 2,
+      "actual_rc": 2,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 115 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_state\\_out\\report_C115.md",
+        "[结论] [HOLD] 暂缓发布（存在拦截项）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_state\\_out\\report_C115.md",
+      "cmd": "run_pipeline.py --chapter <body 含『沈砚双手』> --ledger-dir <state 左臂断>"
+    },
+    {
+      "id": "RP-CRIT-FORESHADOW",
+      "tool": "run_pipeline.py",
+      "desc": "伏笔计划回收章100、当前116（E4 超期）",
+      "expect_rc": 2,
+      "actual_rc": 2,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 已从整册章卡切出第 116 章（150 字）",
+        "[报告] D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_foreshadow\\_out\\report_C116.md",
+        "[结论] [HOLD] 暂缓发布（存在拦截项）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\crit_foreshadow\\_out\\report_C116.md",
+      "cmd": "run_pipeline.py --chapter 第0116章 --chapter-no 116 --ledger-dir <foreshadow 超期>"
+    },
+    {
+      "id": "RP-ERR-NOFILE",
+      "tool": "run_pipeline.py",
+      "desc": "--chapter 指向不存在文件",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "错误：正文路径不存在或不是文件：D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\err_nofile\\不存在.md。请检查路径，或使用绝对路径。"
+      ],
+      "stderr_tail": [],
+      "evidence": "stdout 中文提示",
+      "cmd": "run_pipeline.py --chapter <不存在.md>"
+    },
+    {
+      "id": "RP-ERR-NOLEDGER",
+      "tool": "run_pipeline.py",
+      "desc": "未传 --ledger-dir 且 config 未配置",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "[ERROR] 未指定台账目录。新书请先用 init_project.py 初始化，再用 --ledger-dir <项目>/04_台账 指定；演示用 --ledger-dir demo/ledger。"
+      ],
+      "stderr_tail": [],
+      "evidence": "stdout 中文提示",
+      "cmd": "run_pipeline.py --chapter <body>（省略 --ledger-dir）"
+    },
+    {
+      "id": "RP-ERR-CARDMISS",
+      "tool": "run_pipeline.py",
+      "desc": "章卡有第113—118标记、请求999（slice missing）",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "[章纲] 章卡中找不到第 999 章；章卡现有章号 113—118——请先补该章章卡，或确认章号是否正确"
+      ],
+      "stderr_tail": [],
+      "evidence": "stdout 中文提示",
+      "cmd": "run_pipeline.py --chapter <body> --chapter-no 999 --outline <card>"
+    },
+    {
+      "id": "RP-ERR-BADLEDGER",
+      "tool": "run_pipeline.py",
+      "desc": "--ledger-dir 指向不存在目录（fail-closed）",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "[ERROR] 台账目录不存在：D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\err_badledger\\no_such_ledger（请先运行 init_project.py，或检查 --ledger-dir）"
+      ],
+      "stderr_tail": [],
+      "evidence": "stdout 中文提示",
+      "cmd": "run_pipeline.py --ledger-dir <不存在目录>"
+    },
+    {
+      "id": "PF-OPENBOOK-CLEAN",
+      "tool": "preflight.py",
+      "desc": "五层齐备六章项目 openbook",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "结论：通过（critical 0 / warning 0）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_openbook\\report.md",
+      "cmd": "preflight.py --project <base> --mode openbook"
+    },
+    {
+      "id": "PF-WARN-MISSING-L1",
+      "tool": "preflight.py",
+      "desc": "缺 L1 设定圣经（warning）",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "结论：警告（critical 0 / warning 1）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_missing_l1\\report.md",
+      "cmd": "preflight.py --project <无01_设定> --mode openbook"
+    },
+    {
+      "id": "PF-CRIT-CHANGE-T3",
+      "tool": "preflight.py",
+      "desc": "T3 重设默认拒绝（critical）",
+      "expect_rc": 2,
+      "actual_rc": 2,
+      "pass": true,
+      "key_stdout": [
+        "结论：拦截（critical 1 / warning 0）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_change_t3\\report.md",
+      "cmd": "preflight.py --mode change --level T3"
+    },
+    {
+      "id": "PF-CHANGE-T1",
+      "tool": "preflight.py",
+      "desc": "T1 向下细化（通过）",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "结论：通过（critical 0 / warning 0）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_change_t1\\report.md",
+      "cmd": "preflight.py --mode change --level T1 --source L3 --target L4"
+    },
+    {
+      "id": "PF-GRAPH-WARN",
+      "tool": "preflight.py",
+      "desc": "graph 拓扑缺陷（warning）",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "|---|---|---|",
+        "| 🟡 警告 | 因果链节点 N-03 无前驱引用（孤儿节点）；节点应能追溯到起因；否则应删除或补前驱 | 主线因果链表 |",
+        "| 🟡 警告 | 支线 S-01 触发于第 5 章但无汇入章；无汇入点的支线不允许存在；补汇入章或砍掉 | 支线表 |",
+        "| 🟡 警告 | 转折 T-01 前置铺垫章 45 晚于转折章 30；铺垫必须在转折之前；章号写反或转折位置需调整 | 关键转折清单 |",
+        "",
+        "报告：D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_graph\\report.md"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_graph\\report.md",
+      "cmd": "preflight.py --project <含拓扑缺陷> --mode graph"
+    },
+    {
+      "id": "PF-SYMBOLIC-NOLEDGER",
+      "tool": "preflight.py",
+      "desc": "symbolic 模式缺 04_台账",
+      "expect_rc": 1,
+      "actual_rc": 1,
+      "pass": true,
+      "key_stdout": [
+        "❌ 缺少台账目录：D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_symbolic_noledger\\04_台账（请先运行 init_project.py）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_symbolic_noledger\\report.md",
+      "cmd": "preflight.py --project <无04_台账> --mode symbolic"
+    },
+    {
+      "id": "PF-BATCH-CLEAN",
+      "tool": "preflight.py",
+      "desc": "六章章卡 batch 清样",
+      "expect_rc": 0,
+      "actual_rc": 0,
+      "pass": true,
+      "key_stdout": [
+        "结论：通过（critical 0 / warning 0）"
+      ],
+      "stderr_tail": [],
+      "evidence": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\_six_chapter_fixture\\scenarios\\pf_batch\\report.md",
+      "cmd": "preflight.py --project <base> --mode batch"
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": [],
+    "rc_matrix": {
+      "run_pipeline": {
+        "clean_113_118": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "critical": {
+          "RP-CRIT-NODE": 2,
+          "RP-CRIT-REPEAT": 2,
+          "RP-CRIT-STATE": 2,
+          "RP-CRIT-FORESHADOW": 2
+        },
+        "error": {
+          "RP-ERR-NOFILE": 1,
+          "RP-ERR-NOLEDGER": 1,
+          "RP-ERR-CARDMISS": 1,
+          "RP-ERR-BADLEDGER": 1
+        }
+      },
+      "preflight": {
+        "PF-OPENBOOK-CLEAN": 0,
+        "PF-WARN-MISSING-L1": 1,
+        "PF-CRIT-CHANGE-T3": 2,
+        "PF-CHANGE-T1": 0,
+        "PF-GRAPH-WARN": 1,
+        "PF-SYMBOLIC-NOLEDGER": 1,
+        "PF-BATCH-CLEAN": 0
+      }
+    },
+    "engine_source_changed": []
+  }
+}

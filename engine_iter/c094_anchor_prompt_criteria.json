@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C094-ITER-anchor-prompt-minicpm5",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-04T23:55:00+08:00",
+  "change_id": "C094-ITER",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+  "scope": {
+    "experiment_only": true,
+    "single_variable": "prompt_brief_full_excerpt_replaced_by_scene_anchor",
+    "change_from_c093": "prompt brief discrete scene anchors instead of copyable full human excerpt; everything else unchanged",
+    "change_to_generation": "prompt_input_only",
+    "target_project": "言情真实语料 token 级长度控制复测·复述污染隔离",
+    "runtime_change": false,
+    "main_chain_integration": false,
+    "gate_change": false,
+    "billing_change": false,
+    "training_or_finetune": false,
+    "model_training": false,
+    "token_claim": "static_request_level_logit_bias_not_per_token_processor",
+    "critical_scope": "full_book_profile_all_rules",
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "hypothesis": "C092H/C093 failure driven by model copying full human excerpt (95-char overlap); removing copyable source via scene anchors isolates whether static bias has any real length-control effect",
+    "held_constant_from_c093": [
+      "model",
+      "bias_schedule",
+      "seed_rule",
+      "runtime",
+      "server_args",
+      "buckets",
+      "target_chars",
+      "pass_conditions",
+      "gate_thresholds",
+      "profile_schema",
+      "no_copy_overlap_gate"
+    ]
+  },
+  "prerequisite": {
+    "c093_report_path": "output/c093_profile_schema_fix/c093_c092_report_20261204T234247.json",
+    "c093_report_sha256": "e265b3c379965e3bbff39d43e464fd3993413256a7a6d64a726a2cadacb63b5e",
+    "required_c093_decision": "INEFFECTIVE",
+    "c093_criteria_hash": "0d295a3bb5d90595522700535ebe41d1e4728cbe433495ffd2b24fa88d215564",
+    "required_c093_criteria_id": "C093-ITER-human-corpus-minicpm5-schema-fix",
+    "c093_profile_schema_ok_required": true,
+    "c082_report_path": "output/c082_paragraph_bias_ab/c082_report_20261204T200506.json",
+    "c082_report_sha256": "fce28b9f5da93af47252ea958d755d5b82ee8f1b90cec81f92d381ebfe43dce5",
+    "required_c082_decision": "INEFFECTIVE",
+    "c077_report_path": "output/c077_determinism_gate/c077_report_20261204T191559.json",
+    "c077_report_sha256": "ef373aa3afde0ea2de409d162353456e682d17f8c692750ae93a41fc24fc94af",
+    "required_server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+    "c081_reference_path": "../正向基线/Hy4flash_雨夜来信/04_台账/webnovel_reference.json",
+    "c081_reference_sha256": "8c07f4d3584b9321123be68b1da1aba144a572af3edfbbfa55ac8bfbeeff0fdc",
+    "c081_source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+    "on_failure": "fail_closed_before_generation"
+  },
+  "source": {
+    "path": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+    "sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+    "encoding": "gb18030",
+    "size_bytes": 2875867,
+    "chapter_count_expected": 603,
+    "split_rule": "chapter_ordinal % 5 == 3 is holdout; other chapters are calibration only",
+    "chapter_ordinal_rule": "ordinal of matched chapter-title lines, not printed chapter number",
+    "calibration_chapters": 482,
+    "holdout_chapters": 121,
+    "no_leakage_rule": "holdout chapter text never enters calibration quantiles or style profile"
+  },
+  "inputs": {
+    "profile_path": "output/c093_profile_schema_fix/c093_human_calibration_profile.json",
+    "profile_sha256": "751f17cba5917eac08c44fdd73afb34870cbbd1d2851875f96ce9b604b479839",
+    "excerpts_path": "output/c092_human_corpus_ab/c092_holdout_excerpts.json",
+    "excerpts_sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+    "anchors_path": "output/c094_anchor_prompt/c094_scene_anchors.json",
+    "anchors_sha256": "7322e372459d5fd5f9d367ff1e5121afca0e74f7f8a44c43394f537dc4c4e1ba",
+    "anchor_min_count": 8,
+    "excerpt_min": 8,
+    "anchor_contract": {
+      "max_common_run_with_source_max": 5,
+      "forbidden_proper_noun_fragments": [
+        "安小落",
+        "丫的",
+        "姑奶奶",
+        "阿玛尼",
+        "法拉利",
+        "小呆子"
+      ],
+      "on_violation": "fail_closed_before_generation",
+      "note": "每条锚点与源摘录最长连续公共字串须 < 6；含任一专名碎片即拒绝"
+    },
+    "prompt_template": "下面是一个言情小说片段的场景要素（离散标签，不是原句）。请据此原创续写一小段正文，必须写成 2—3 句的一段话。\n场景要素：{brief}\n本段目标：约{target_chars}字（中文字符）。只输出一段中文正文，不要标题、编号、解释、引号包裹或元数据；不要换行；不要复述或照搬任何原句；段落应在自然语义处结束。",
+    "buckets": [
+      {
+        "name": "lt_p25",
+        "source": "calibration_paragraph_p25",
+        "rule": "round(p25 * 0.9)",
+        "target_chars": 26
+      },
+      {
+        "name": "at_p25",
+        "source": "calibration_paragraph_p25",
+        "percentile": 0.25,
+        "target_chars": 29
+      },
+      {
+        "name": "at_p50",
+        "source": "calibration_paragraph_p50",
+        "percentile": 0.5,
+        "target_chars": 32
+      },
+      {
+        "name": "at_p75",
+        "source": "calibration_paragraph_p75",
+        "percentile": 0.75,
+        "target_chars": 36
+      }
+    ],
+    "reference_stats": {
+      "genre": "言情",
+      "corpus": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+      "calibration_chapters": 482,
+      "sentence_p25": 18.0,
+      "sentence_p50": 20.5,
+      "sentence_p75": 23.0,
+      "paragraph_p25": 29.0,
+      "paragraph_p50": 32.0,
+      "paragraph_p75": 36.0,
+      "note": "来自 holdout 隔离后的 482 章统计标定分块；不是 AI 章节画像，不是项目生成稿"
+    },
+    "profile_contract": {
+      "required_top_level_fields": [
+        "sentence_chars",
+        "paragraph_chars"
+      ],
+      "consumer": "release_gate.check R5/R7",
+      "fail_closed": true
+    }
+  },
+  "runtime": {
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+    "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+    "model": "MiniCPM5-1B",
+    "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
+    "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+    "model_expected_size": 688065920,
+    "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+    "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+    "server_args_locked": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8080",
+      "-c",
+      "8192",
+      "-ngl",
+      "0",
+      "--jinja",
+      "--no-cache-prompt",
+      "--parallel",
+      "1",
+      "--seed",
+      "5000"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed_rule": "9500 + pair_index",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens_rule": "ceil(target_chars * 2.2), clamped to [48, 160]",
+    "stop": [
+      "\n"
+    ],
+    "logit_bias": {},
+    "timeout_sec": 300,
+    "retries": 3,
+    "arm_order_rule": "pair_index even: A then B; odd: B then A"
+  },
+  "token_resolution": {
+    "eos_candidates": [
+      "<|end_of_text|>",
+      "<|endoftext|>",
+      "<|im_end|>",
+      "</s>",
+      "<|EOT|>"
+    ],
+    "punctuation_candidates": [
+      "。",
+      "！",
+      "？",
+      "；",
+      "…",
+      "\n"
+    ],
+    "tokenize_request_keys": [
+      "content"
+    ],
+    "tokenize_request_extra": {
+      "parse_special": true,
+      "add_special": false,
+      "with_pieces": false
+    },
+    "detokenize_request_extra": {},
+    "detokenize_response_keys": [
+      "content",
+      "text"
+    ],
+    "require_single_token": true,
+    "require_detokenize_roundtrip": true,
+    "min_punctuation_ids": 2,
+    "on_failure": "fail_closed"
+  },
+  "preflight_contract": {
+    "file": "output/c094_anchor_prompt/c094_preflight.json",
+    "status_pass": "PASS",
+    "required_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "reason",
+      "server_binary_sha256",
+      "model_sha256",
+      "model_size",
+      "token_ids_sha256",
+      "resolved",
+      "profile_sha256",
+      "excerpts_sha256",
+      "anchors_sha256",
+      "spec_count",
+      "checked_at",
+      "profile_schema_ok",
+      "anchor_integrity_ok"
+    ],
+    "on_missing_or_mismatch": "fail_closed_before_generation"
+  },
+  "bias_contract": {
+    "eos_token_source": "preflight.resolved.eos_candidates[0].id",
+    "punctuation_token_source": "preflight.resolved.punctuation[*].id",
+    "a_arm_bias": {},
+    "b_arm_bias": "bias_schedule[bucket] applied to the above token ids",
+    "value_range": [
+      -100,
+      100
+    ],
+    "frozen_schedule": {
+      "lt_p25": {
+        "eos": 4,
+        "punct": 3
+      },
+      "at_p25": {
+        "eos": 3,
+        "punct": 2
+      },
+      "at_p50": {
+        "eos": 0,
+        "punct": 0
+      },
+      "at_p75": {
+        "eos": -1,
+        "punct": -1
+      }
+    },
+    "source": "C079 reduced table, unchanged from C093",
+    "on_missing_schedule": "fail_closed"
+  },
+  "bias_schedule": {
+    "lt_p25": {
+      "eos": 4,
+      "punct": 3
+    },
+    "at_p25": {
+      "eos": 3,
+      "punct": 2
+    },
+    "at_p50": {
+      "eos": 0,
+      "punct": 0
+    },
+    "at_p75": {
+      "eos": -1,
+      "punct": -1
+    }
+  },
+  "metrics": {
+    "text_scope": "generated_continuation_only",
+    "count_mode": "char_after_punct_strip",
+    "band_tolerance": 0.2,
+    "sentence_count_min": 2,
+    "sentence_count_max": 3,
+    "excerpt_overlap_max_chars": 12,
+    "no_copy_reference": "original_human_excerpt_from_c092h_still_used_as_overlap_reference_even_though_prompt_uses_anchor",
+    "primary": [
+      "hit_rate_delta",
+      "mean_abs_error_ratio"
+    ],
+    "secondary": [
+      "observed_p25",
+      "observed_p50",
+      "observed_p75",
+      "eval_count_ratio",
+      "elapsed_ratio",
+      "sentence_count_ok_rate",
+      "new_critical",
+      "excerpt_overlap_max"
+    ],
+    "critical_check": {
+      "module": "release_gate.check",
+      "scope": "full_book_profile_all_rules",
+      "profile_source": "inputs.profile_path copied into a temporary ledger directory",
+      "reference_data_role": "none",
+      "profile_schema_contract": "top_level_sentence_chars_and_paragraph_chars_required",
+      "r5_r7_enabled": true
+    }
+  },
+  "pass_conditions": {
+    "gate_required": true,
+    "min_pairs": 30,
+    "completion_rate": 1.0,
+    "api_error_rate_max": 0.0,
+    "artifact_completeness": 1.0,
+    "reasoning_nonempty_rate_max": 0.0,
+    "sentence_count_ok_rate_min": 1.0,
+    "excerpt_overlap_max": 12,
+    "hit_rate_delta_min": 0.1,
+    "mean_abs_error_ratio_max": 0.9,
+    "new_critical_max": 0,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
+  },
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "PASS_CANDIDATE": "仅进入采纳评估，需单独授权与全量回归；不等于接入",
+    "INEFFECTIVE": "按用户 2026-12-04 明确指令「再无法通过，直接定调」，本变更号为本方向最后一轮：正式定调 MiniCPM5-1B 在当前 llama.cpp 静态 logit_bias 协议下不具备所需 Token 级长度控制能力，静态 bias 路线终止，不开新变更号继续调参；不接入主链/门禁/账单",
+    "INSUFFICIENT": "同 INEFFECTIVE 处理，定调收口，不开新变更号",
+    "NOT_RUN": "判据/前置/资产漂移或服务不可用，如实记录，不得记为通过；定调需基于真实实测，故本标签不触发定调，须修复后重跑本变更号",
+    "ERROR": "同 NOT_RUN，不触发定调，须修复后重跑本变更号",
+    "GATE_FAIL": "门禁未过不得进入 A/B，不触发定调，须修复后重跑本变更号",
+    "no_post_hoc_relaxation": "不得事后放宽门槛、改判据或把 INEFFECTIVE 回填为通过"
+  },
+  "decision_labels": [
+    "PASS_CANDIDATE",
+    "INEFFECTIVE",
+    "INSUFFICIENT",
+    "NOT_RUN",
+    "ERROR",
+    "GATE_FAIL"
+  ],
+  "artifact_contract": {
+    "dir": "output/c094_anchor_prompt",
+    "manifest": "c094_anchor_manifest_<stamp>.json",
+    "rows": "c094_anchor_rows_<stamp>.jsonl",
+    "report": "c094_anchor_report_<stamp>.json",
+    "summary": "c094_anchor_summary_<stamp>.json",
+    "required_manifest_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "change_id",
+      "status",
+      "locked_at",
+      "endpoint",
+      "model",
+      "profile_sha256",
+      "excerpts_sha256",
+      "anchors_sha256",
+      "token_ids_sha256",
+      "bias_schedule_sha256",
+      "model_sha256",
+      "server_sha256",
+      "server_args_sha256",
+      "preflight_sha256",
+      "gate_sha256",
+      "prerequisite_hashes",
+      "chat_template_kwargs_sha256",
+      "pair_count",
+      "artifacts",
+      "reason"
+    ],
+    "required_row_fields": [
+      "pair_index",
+      "arm",
+      "bucket",
+      "target_chars",
+      "excerpt_index",
+      "chapter_ordinal",
+      "prompt_sha256",
+      "seed",
+      "bias",
+      "token_ids",
+      "text",
+      "text_sha256",
+      "reasoning",
+      "reasoning_sha256",
+      "measured_chars",
+      "sentence_count",
+      "in_band",
+      "excerpt_overlap_chars",
+      "eval_count",
+      "prompt_eval_count",
+      "elapsed_sec",
+      "critical",
+      "error",
+      "response_sha256",
+      "normalized_text"
+    ],
+    "required_report_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "decision",
+      "pair_count",
+      "completion_rate",
+      "api_error_rate",
+      "hit_rate_A",
+      "hit_rate_B",
+      "hit_rate_delta",
+      "mean_abs_error_A",
+      "mean_abs_error_B",
+      "mean_abs_error_ratio",
+      "observed_p25_A",
+      "observed_p25_B",
+      "observed_p50_A",
+      "observed_p50_B",
+      "observed_p75_A",
+      "observed_p75_B",
+      "eval_count_ratio",
+      "elapsed_ratio",
+      "sentence_count_ok_rate_A",
+      "sentence_count_ok_rate_B",
+      "excerpt_overlap_max_A",
+      "excerpt_overlap_max_B",
+      "new_critical",
+      "reasoning_nonempty_rate_A",
+      "reasoning_nonempty_rate_B",
+      "bias_schedule_sha256",
+      "gate_sha256",
+      "pass_conditions",
+      "reason",
+      "profile_schema_ok",
+      "anchor_integrity_ok"
+    ],
+    "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report"
+  },
+  "runtime_gate_contract": {
+    "file": "output/c094_anchor_prompt/c094_gate.json",
+    "probe_source": "first_8_scene_anchors",
+    "probe_bucket": "at_p50",
+    "probe_target_chars": 32,
+    "probe_max_tokens": 96,
+    "probe_seed_base": 9000,
+    "determinism_pairs": 8,
+    "min_content_nonempty_rate": 1.0,
+    "max_reasoning_nonempty_rate": 0.0,
+    "max_think_tag_nonempty_rate": 0.0,
+    "min_identical_rate": 0.95,
+    "on_failure": "fail_closed_before_ab"
+  },
+  "text_cleanup": {
+    "strip_empty_think_tags": true,
+    "on_nonempty_think_tag": "fail_closed",
+    "note": "空 think 壳剥离；非空 think 块判错，避免把推理内容当正文"
+  },
+  "criteria_hash": "0577088e88e0b8fee2f9ec7998605e24e18da947e1be0161bcec680febbb6e96"
+}

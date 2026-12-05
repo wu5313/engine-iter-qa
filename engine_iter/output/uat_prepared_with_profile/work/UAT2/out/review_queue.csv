@@ -1,0 +1,2 @@
+issue_id,chapter_no,risk_id,severity,priority,title,finding,status,owner,decision,created_at,updated_at
+989715c9b049,1,M4,critical,P0,字数不足：71 字（下限 800，差 729）,按 T6 第⑨项预算补齐；优先展开场景与细节，勿用重复动作/心理活动注水（注水会由 E1/repetition 拦截）,open,,,2026-12-05T08:27:12,2026-12-05T08:27:12

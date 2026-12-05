@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C071-ITER-token-length-guide-llamacpp-minicpm5-1b",
+  "criteria_hash": "120b3d50b5e1e7ae62a80fa04d8c4c87060d4decdbf3f7c5c716466729bdd401",
+  "status": "ERROR",
+  "locked_at": "2026-12-04T15:16:08+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/completions",
+  "model": "MiniCPM5-1B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c",
+  "server_binary_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "model_size": 688065920,
+  "preflight_sha256": "884c716a30c42427ad0a73417a149c0c2f979e29cfb3bd117374268e18cdc218",
+  "preflight_status": "PASS",
+  "pair_count": 32,
+  "max_pairs": 0,
+  "artifacts": {
+    "manifest": "d:\\MoE-AI\\engine_iter\\output/token_length_guide_c071\\token_length_guide_manifest_20261204T182513.json",
+    "rows": "d:\\MoE-AI\\engine_iter\\output/token_length_guide_c071\\token_length_guide_rows_20261204T182513.jsonl",
+    "report": "d:\\MoE-AI\\engine_iter\\output/token_length_guide_c071\\token_length_guide_report_20261204T182513.json"
+  },
+  "reason": "API 错误率 0.531 > 0.000",
+  "started_at": "2026-12-04T18:25:13+08:00",
+  "finished_at": "2026-12-04T18:25:37+08:00"
+}

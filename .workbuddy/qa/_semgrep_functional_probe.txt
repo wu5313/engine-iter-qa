@@ -1,0 +1,43 @@
+Semgrep functional verification (offline) - 2026-12-01
+Purpose: judge whether the 5 pip pin conflicts affect semgrep scanning.
+
+[1] Version / startup
+    command: semgrep --version
+    result : 1.187.0   (exit 0)  -> CLI starts normally
+
+[2] Minimal offline scan (local rule, metrics off, version-check off)
+    command: semgrep scan --config _semgrep_probe_rule.yaml \
+               --metrics=off --disable-version-check --json _semgrep_probe_target.py
+    result : exit 0
+             Scan completed successfully.
+             Findings: 1 (1 blocking); Rules run: 1; Targets scanned: 1; Parsed lines: ~100.0%
+             result JSON: errors=0, results=1
+               check_id=probe-eval-detect path=_semgrep_probe_target.py line=1
+             -> core pattern matching + parsing + JSON output works
+
+[3] Import check of conflicting-package consumers inside semgrep
+    All OK:
+      semgrep.telemetry, semgrep.metrics, semgrep.meta,
+      semgrep.mcp.server, semgrep.mcp.utilities.tracing, semgrep.mcp.semgrep,
+      wcmatch.glob, mcp
+    Note: `import opentelemetry.api` FAILS with ModuleNotFoundError, but that path
+    does not exist in opentelemetry 1.45.2 (API flattened to opentelemetry.trace /
+    opentelemetry._logs / opentelemetry.attributes etc.). Semgrep 1.187.0 source
+    uses the NEW flat paths, so this is NOT a semgrep breakage. Verified via grep
+    of semgrep/*.py import lines.
+
+[4] Residual environment hygiene (observed, not a scan failure)
+    pip emits: "Ignoring invalid distribution ~pentelemetry-api / ~pentelemetry-proto"
+    site-packages contains leftover dirs: opentelemetry/~ersion, ~race, ~roto
+    -> interrupted-upgrade residue; cosmetic to pip check but should be cleaned.
+
+CONCLUSION
+    Core semgrep scanning is NOT affected by the 5 pin conflicts (verified end-to-end).
+    Conflicts are real at the metadata level (pip check exit 1) but the upgraded
+    packages remain API-compatible with semgrep 1.187.0's actual imports.
+
+UNTESTED (would require network, forbidden this run)
+    - metrics/telemetry EXPORT path (--metrics=on): opentelemetry OTLP exporter
+      actually transmitting; only import + metrics=off path exercised.
+    - semgrep MCP server runtime request handling (only import verified).
+    - semgrep internal LSP/ocaml engine binary under prolonged multi-rule load.

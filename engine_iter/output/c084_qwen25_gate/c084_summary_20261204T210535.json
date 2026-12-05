@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C084-ITER-qwen25-7b-nothink-gate",
+  "criteria_hash": "e8d09cb2a12a239ada1420508f9857af22caa2fd18c5bba16f6f5be6f80346cd",
+  "gate_sha256": "f2d71ce6ba2367038a616dc11c98b035dcfe49f183936ee197daa86aab45ab7a",
+  "gate_decision": "PASS",
+  "ab_decision": "NOT_RUN",
+  "ab_report_sha256": "",
+  "model_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "reason": "gate_only：未进入 A/B",
+  "finished_at": "2026-12-04T21:11:02+08:00"
+}

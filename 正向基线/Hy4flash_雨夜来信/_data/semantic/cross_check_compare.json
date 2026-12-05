@@ -1,0 +1,454 @@
+{
+  "口径": "独立执行者只读任务包，不读 C026 结果与项目文档；机械复核其输出并与 C026 自证比对",
+  "task_total": 28,
+  "cross": {
+    "result_files": 28,
+    "json_valid_rate": 1.0,
+    "contract_valid_rate": 1.0,
+    "evidence_hit_rate": 1.0,
+    "findings_total": 23,
+    "findings_per_task": 0.821,
+    "empty_task_count": 12,
+    "empty_task_rate": 0.4286,
+    "severity": {
+      "info": 16,
+      "warning": 7
+    },
+    "dimensions": {
+      "文字质感": 6,
+      "主题直说/过度解释": 4,
+      "节奏递进": 1,
+      "人物动机": 2,
+      "爽点与钩子": 2
+    }
+  },
+  "self_c026": {
+    "findings_total": 41,
+    "findings_per_task": 1.464,
+    "empty_task_count": 2,
+    "empty_task_rate": 0.0714
+  },
+  "差异": {
+    "findings_ratio_cross_over_self": 0.561,
+    "empty_rate_gap": 0.3571,
+    "shared_title_count": 0,
+    "cross_only_count": 23,
+    "self_only_count": 41
+  },
+  "rows": [
+    {
+      "task": "task_C001_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "以判定句代替呈现，语气被直接说破"
+      ],
+      "self_only": [
+        "时间层次偏单点",
+        "钩子解释偏直",
+        "问句钩子有效但稍直白"
+      ]
+    },
+    {
+      "task": "task_C001_E10.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "改变阶段可能提前"
+      ]
+    },
+    {
+      "task": "task_C001_E6.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "职业反应由动作呈现"
+      ]
+    },
+    {
+      "task": "task_C001_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "新人物由事件引入"
+      ]
+    },
+    {
+      "task": "task_C002_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 2,
+      "cross_evidence_hits": 2,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "“终于收起玩笑的语气”为套路化过渡语",
+        "主角自我说明推理边界，解释压过呈现"
+      ],
+      "self_only": [
+        "关键背景由台词直给",
+        "环境感官简洁",
+        "线索单线收束"
+      ]
+    },
+    {
+      "task": "task_C002_E10.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 0,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": []
+    },
+    {
+      "task": "task_C002_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "陈放反应可区分"
+      ]
+    },
+    {
+      "task": "task_C003_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 3,
+      "cross_evidence_hits": 3,
+      "self_findings": 2,
+      "shared_titles": [],
+      "cross_only": [
+        "“十七”被重新定性为编号，推翻前文日期判定",
+        "章末连续“沈知遥把……”起句，动作堆叠机械",
+        "铜牌背面先被认定为日期，前后自相矛盾"
+      ],
+      "self_only": [
+        "动机部分靠台词交代",
+        "反转落在背诵动作"
+      ]
+    },
+    {
+      "task": "task_C003_E10.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 0,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": []
+    },
+    {
+      "task": "task_C004_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "“她忽然明白”直接点明并套用AI味过渡词"
+      ],
+      "self_only": [
+        "危机钩子信号明确",
+        "场景锚点略密",
+        "开场感官稳定"
+      ]
+    },
+    {
+      "task": "task_C004_E7.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "说明段落偏密"
+      ]
+    },
+    {
+      "task": "task_C004_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "值班员反应可区分"
+      ]
+    },
+    {
+      "task": "task_C005_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 3,
+      "cross_evidence_hits": 3,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "未来报纸标题提前写死关键结果，削弱悬念",
+        "林屿对暗道是否早知情的前后证词冲突",
+        "林屿自述昨晚已见未来报纸，与“只是怀疑”冲突"
+      ],
+      "self_only": [
+        "反方动机被直接定性",
+        "悬念对象清楚",
+        "未来线缺少交叉"
+      ]
+    },
+    {
+      "task": "task_C005_E7.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "未来报纸以标题直接倾倒关键设定"
+      ],
+      "self_only": [
+        "段落长度起伏不足"
+      ]
+    },
+    {
+      "task": "task_C005_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "陈放、秦岚连续三章未出场，达到欠账阈值"
+      ],
+      "self_only": [
+        "维修工由危机引入"
+      ]
+    },
+    {
+      "task": "task_C006_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "以抽象判断句概括心理变化"
+      ],
+      "self_only": [
+        "推断带视角支撑",
+        "期待钩子信号明确",
+        "母亲态度由叙述概括"
+      ]
+    },
+    {
+      "task": "task_C006_E10.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "改变阶段仍偏接纳"
+      ]
+    },
+    {
+      "task": "task_C006_E6.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "周妍出场章未落地人物卡的习惯细节与外貌记忆点"
+      ],
+      "self_only": [
+        "周妍观察方式稳定"
+      ]
+    },
+    {
+      "task": "task_C006_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "陈放、秦岚自第2章起连续四章未出场，超过欠账阈值"
+      ],
+      "self_only": [
+        "配角反应可区分"
+      ]
+    },
+    {
+      "task": "task_C007_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "自我纠正式心理句读感别扭"
+      ],
+      "self_only": [
+        "危机钩子落地",
+        "监控切入提供切换锚点",
+        "自我修正句读感生硬"
+      ]
+    },
+    {
+      "task": "task_C007_E10.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "共同承担尚未沉淀"
+      ]
+    },
+    {
+      "task": "task_C007_E6.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "周妍人设一致"
+      ]
+    },
+    {
+      "task": "task_C007_E7.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "质问段夹入自我纠正的心理句，打断对话节奏"
+      ],
+      "self_only": [
+        "句子自我改口"
+      ]
+    },
+    {
+      "task": "task_C007_E8.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "陈放、秦岚连续五章未出场，远超欠账阈值"
+      ],
+      "self_only": [
+        "两人反应分工清楚"
+      ]
+    },
+    {
+      "task": "task_C008_AF.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 3,
+      "cross_evidence_hits": 3,
+      "self_findings": 3,
+      "shared_titles": [],
+      "cross_only": [
+        "以“终于知道”作陈词滥调式收尾",
+        "以对偶式抒情句总结全篇，解释压过呈现",
+        "结尾以“原来不是…而是…”直白点破主题"
+      ],
+      "self_only": [
+        "坦白保留代价",
+        "收束句完成身份落点",
+        "物证收束较整齐"
+      ]
+    },
+    {
+      "task": "task_C008_E6.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "周妍“怕蛇”反差标签在收束章仍未落地"
+      ],
+      "self_only": [
+        "坦白由证据触发"
+      ]
+    },
+    {
+      "task": "task_C008_E7.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 1,
+      "cross_evidence_hits": 1,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [
+        "结局关键真相由长段台词集中倾倒，设定揭示失衡"
+      ],
+      "self_only": [
+        "钟摆锚点清晰"
+      ]
+    },
+    {
+      "task": "task_C008_E9.md",
+      "cross_error": "",
+      "self_error": "",
+      "cross_findings": 0,
+      "cross_evidence_hits": 0,
+      "self_findings": 1,
+      "shared_titles": [],
+      "cross_only": [],
+      "self_only": [
+        "偏爱落点偏台词"
+      ]
+    }
+  ]
+}

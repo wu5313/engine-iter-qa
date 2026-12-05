@@ -1,0 +1,44 @@
+{
+  "root": "D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_t93u3gp0",
+  "pipeline": {
+    "runs": 20,
+    "wall_s": 6.8177,
+    "throughput_rps": 2.93,
+    "median_s": 2.4977,
+    "p95_s": 3.0715,
+    "max_s": 3.1053,
+    "errors": []
+  },
+  "append": {
+    "workers": 8,
+    "expected_rows": 80,
+    "actual_rows": 83,
+    "registered_ids": 80,
+    "sample_rows": [
+      "并发W1R5",
+      "并发W1R6",
+      "并发W1R7",
+      "并发W1R8",
+      "并发W1R9"
+    ],
+    "sample_names": [
+      "并发W0R0",
+      "并发W0R1",
+      "并发W0R2",
+      "并发W0R3",
+      "并发W0R4"
+    ],
+    "errors": [],
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "p95_s": 2.8112
+  },
+  "read": {
+    "runs": 20,
+    "p95_s": 1.3029,
+    "errors": [],
+    "row_counts": [
+      "3"
+    ]
+  }
+}

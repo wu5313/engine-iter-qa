@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C096-ITER-session-model-sentence-force",
+  "criteria_hash": "e23db874a77580cb25baf54b9678f0a39f00675cf2157ea6c6e32e28aba9feb8",
+  "decision": "PASS_CANDIDATE",
+  "samples_sha256": "068431b9c1e52dadaa309202d8a6398d15949a9e23fbead93cf501ffc71e8f6e",
+  "checker_sha256": "01456b89454112bbfcab0808f0577ac737b219d89088d11a6029461d1a17a590",
+  "sample_count": 16,
+  "sentence_structure_ok_rate": 1.0,
+  "hit_rate": 1.0,
+  "mean_abs_error": 2.75,
+  "observed_p25": 29.75,
+  "observed_p50": 30.5,
+  "observed_p75": 34.5,
+  "sentence_count_ok_rate": 1.0,
+  "excerpt_overlap_max": 6,
+  "new_critical": 0,
+  "by_bucket": {
+    "lt_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 2.5,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 2.5,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p50": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 1.75,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p75": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 4.25,
+      "sentence_count_ok_rate": 1.0
+    }
+  },
+  "rhythm_diagnostic": {
+    "status": "diagnostic_only_not_a_pass_gate",
+    "reason": "单样本 2—3 句 << 55 句门槛，sentence_rhythm_profile.evaluate 返回 insufficient",
+    "by_bucket_observed_chars": {
+      "lt_p25": {
+        "p25": 27.75,
+        "p50": 28.5,
+        "p75": 29.25
+      },
+      "at_p25": {
+        "p25": 30.5,
+        "p50": 32.0,
+        "p75": 33.0
+      },
+      "at_p50": {
+        "p25": 30.0,
+        "p50": 30.0,
+        "p75": 30.75
+      },
+      "at_p75": {
+        "p25": 39.75,
+        "p50": 40.0,
+        "p75": 40.5
+      }
+    }
+  },
+  "pass_conditions": {
+    "min_samples": 16,
+    "artifact_completeness": 1.0,
+    "sentence_structure_ok_rate_min": 1.0,
+    "hit_rate_min": 0.75,
+    "sentence_count_ok_rate_min": 1.0,
+    "mean_abs_error_max": 6.0,
+    "excerpt_overlap_max": 12,
+    "new_critical_max": 0,
+    "all_buckets_present": true,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "note": "相对 C095：sentence_count_ok_rate 门槛由 0.75 提到 1.0，并新增 sentence_structure_ok_rate=1.0 结构强制门槛；其余门槛不变"
+  },
+  "decision_tree_applied": "会话模型在显式句数强制下达到全部冻结门槛（尤其 2 句结构 100%）；仅进入采纳评估，需单独授权与全量回归，不等于接入主链",
+  "reason": "会话模型生成结果级精度达到冻结门槛（仅采纳评估，非接入授权）",
+  "finished_at": "2026-12-05T00:13:44+08:00"
+}

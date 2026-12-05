@@ -1,0 +1,99 @@
+{
+  "attribution": {
+    "engine_path": "d:\\MoE-AI\\engine_iter",
+    "hardware_label": "i7-1165G7/16G/核显",
+    "hardware_note": "验收口径固定标注；不自动探测、不随运行机器漂移。",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python_executable": "C:\\Users\\wumeng\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+    "python_version": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "cases": {
+    "demo_replay": {
+      "elapsed_sec": 0.471121,
+      "peak_growth_mb": 0.032,
+      "runs": 3,
+      "samples": [
+        {
+          "elapsed_sec": 0.483297,
+          "peak_growth_mb": 0.0322
+        },
+        {
+          "elapsed_sec": 0.471121,
+          "peak_growth_mb": 0.032
+        },
+        {
+          "elapsed_sec": 0.440074,
+          "peak_growth_mb": 0.032
+        }
+      ]
+    },
+    "small_batch": {
+      "elapsed_sec": 0.008537,
+      "peak_growth_mb": 0.0183,
+      "runs": 3,
+      "samples": [
+        {
+          "elapsed_sec": 0.007931,
+          "peak_growth_mb": 0.0191
+        },
+        {
+          "elapsed_sec": 0.008537,
+          "peak_growth_mb": 0.0183
+        },
+        {
+          "elapsed_sec": 0.00873,
+          "peak_growth_mb": 0.0183
+        }
+      ]
+    },
+    "wordcount_pure": {
+      "elapsed_sec": 0.235149,
+      "peak_growth_mb": 0.0171,
+      "runs": 3,
+      "samples": [
+        {
+          "elapsed_sec": 0.235149,
+          "peak_growth_mb": 0.0171
+        },
+        {
+          "elapsed_sec": 0.233296,
+          "peak_growth_mb": 0.0171
+        },
+        {
+          "elapsed_sec": 0.267442,
+          "peak_growth_mb": 0.0171
+        }
+      ]
+    }
+  },
+  "change": "C104-ITER",
+  "gates": {
+    "memory_limit_mb": {
+      "demo_replay": 8.0,
+      "small_batch": 8.0,
+      "wordcount_pure": 4.0
+    },
+    "ratio_limit": 2.0
+  },
+  "method": {
+    "absolute_floor_sec": {
+      "demo_replay": 0.05,
+      "small_batch": 0.02,
+      "wordcount_pure": 0.005
+    },
+    "aggregation": "3 次取中位数",
+    "command": "python -m pytest qa_perf_baseline.py -q",
+    "memory": "tracemalloc.get_traced_memory（当前进程峰值增量，不含子进程）",
+    "memory_gate_mb": {
+      "demo_replay": 8.0,
+      "small_batch": 8.0,
+      "wordcount_pure": 4.0
+    },
+    "relative_gate": "实测 ≤ 2× 基线；另有绝对下限防止亚毫秒抖动",
+    "reset_command": "QA_PERF_BASELINE_RESET=1 python -m pytest qa_perf_baseline.py -q",
+    "scope_note": "不跑 516 章大规模压测；demo 仅单次回放。",
+    "timer": "time.perf_counter"
+  },
+  "version": "1.0"
+}

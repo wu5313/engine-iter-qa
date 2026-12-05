@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C085-ITER-qwen25-7b-paragraph-bias-ab",
+  "criteria_hash": "5dda7840b589904b678554e256773d659503babaf11cfa4d07addd08aec7b30f",
+  "gate_sha256": "caaf199a28699b0a0e9aae3a0b734cbb7f233a797f22088ddf5291bd1802a9e1",
+  "gate_decision": "PASS",
+  "ab_decision": "NOT_RUN",
+  "ab_report_sha256": "",
+  "model_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "reason": "gate_only：未进入 A/B",
+  "finished_at": "2026-12-04T21:19:31+08:00"
+}

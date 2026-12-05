@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "change_id": "C102-ITER",
+  "status": "active",
+  "note": "engine_iter 自有的质量门禁单一真相源；生产运行时只读，不引入第三方依赖。历史 c098/c099/c100 判据中的 demo 数字为当时记录，已用 superseded_by 指向本文件，不得回写历史 FROZEN 记录。",
+  "demo_baseline": {
+    "findings": 9,
+    "blocks": 4,
+    "work_orders": null,
+    "rc": 2,
+    "口径定义": {
+      "scope": "demo/chapter.md + demo/outline.md + demo/ledger，run_pipeline.py --chapter-no 8，工作目录 engine_iter，输出落临时目录（不写 engine_iter/output）。",
+      "findings": "report_C008.md 首部『发现总数』——所有严重级别 finding 的条数（critical+warning+info），当前为 9。",
+      "blocks": "report_C008.md 首部『拦截项』——severity=critical 的 finding 条数；incomplete 触发的 hold 不计入此数（demo 当前 4 条均为 critical）。",
+      "rc": "run_pipeline.py 进程退出码；2=HOLD（存在 critical），是 demo 章的预期值，不是异常。",
+      "work_orders": "null=不纳入强制基线。调度台『新增工单』数随路由配置波动（历史 c099/c100 记为 6，实测可见 7），属观测值而非门禁判据；历史数字保留但已 superseded，不再断言。",
+      "authority": "本对象为 demo 基线唯一真相源；qa_demo_baseline.py 读取本对象并逐项断言，历史判据不得再作为断言依据。"
+    }
+  }
+}

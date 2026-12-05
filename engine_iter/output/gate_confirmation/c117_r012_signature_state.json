@@ -1,0 +1,22 @@
+{
+  "change_id": "C117-ITER",
+  "date": "2026-12-05",
+  "criteria_sha256": "63f198196eb9840b94a5ffa31e365fdffe1e611f31a9c7bb1882224863531a07",
+  "verdict": "R012_SIGNED_CI_PENDING",
+  "signature_facts": {
+    "review_log_rows": 12,
+    "signed_rows": 12,
+    "blank_rows": 0,
+    "r012_signer": "吴猛",
+    "r012_date": "2026-12-5",
+    "ai_prefilled": false
+  },
+  "preserved": {
+    "R-001_verdict": "不通过",
+    "R-012_conclusion": "R-001 历史「不通过」成立且保留；其工程阻断已清零，当前状态不是历史快照本身。整体门禁仍为有条件通过。",
+    "c116_criteria_sha256": "8a66fb679e89d6d64b61505177b9a53b4ffa25d09061eb1bb91223e7e25d722f",
+    "c116_state_index_sha256": "fab2206134c404098e5bb71f6a38f02b73dc21a4a01977423b6e986eda8e68e8"
+  },
+  "overall_gate": "有条件通过",
+  "overall_reason": "R-012 已由本人签字；DEF-006 仍缺真实 Git remote 与 CI run_id，整体门禁不升级为完全通过。"
+}

@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C072-ITER-output-format-diagnosis",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-04T18:34:26+08:00",
+  "criteria_hash": "30967f25c2a21d498f82085daf4d9a04d848bc11d187f2d9f59be18911c9d3a3",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+  "scope": {
+    "diagnostic_only": true,
+    "main_chain_integration": false,
+    "gate_change": false,
+    "billing_change": false,
+    "training_or_finetune": false,
+    "not_adoption": "diagnosis cannot authorize production adoption"
+  },
+  "inputs": {
+    "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+    "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
+    "profile_required_fields": [
+      "sentence_chars.p25",
+      "sentence_chars.p50",
+      "sentence_chars.p75"
+    ],
+    "card_min_files": 8,
+    "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一句话。\n章卡：\n{brief}\n本句目标：约{target_chars}字（中文字符）。只输出一句中文正文，不要标题、编号、解释、引号包裹或元数据；句子应在自然语义处结束。",
+    "buckets": [
+      {
+        "name": "lt_p25",
+        "source": "p25",
+        "factor": 0.8
+      },
+      {
+        "name": "at_p25",
+        "source": "p25",
+        "factor": 1.0
+      },
+      {
+        "name": "at_p50",
+        "source": "p50",
+        "factor": 1.0
+      },
+      {
+        "name": "at_p75",
+        "source": "p75",
+        "factor": 1.0
+      }
+    ],
+    "probe_indices": [
+      0,
+      1,
+      8,
+      9,
+      16,
+      17,
+      24,
+      25
+    ],
+    "probe_rule": "deterministic subset of token_length_guide.build_specs: first two cards of each of four buckets"
+  },
+  "runtime": {
+    "endpoint": "http://127.0.0.1:8080/v1/completions",
+    "native_endpoint": "http://127.0.0.1:8080/completion",
+    "chat_endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+    "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+    "model": "MiniCPM5-1B",
+    "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
+    "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+    "model_expected_size": 688065920,
+    "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+    "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+    "server_args_locked": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8080",
+      "-c",
+      "8192",
+      "-ngl",
+      "0",
+      "--jinja"
+    ],
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed_rule": "2000 + probe_index",
+    "timeout_sec": 300,
+    "retries": 3
+  },
+  "token_resolution": {
+    "eos_candidates": [
+      "<|end_of_text|>",
+      "<|endoftext|>",
+      "<|im_end|>",
+      "</s>",
+      "<|EOT|>"
+    ],
+    "punctuation_candidates": [
+      "。",
+      "！",
+      "？",
+      "；",
+      "…",
+      "\n"
+    ],
+    "tokenize_request_keys": [
+      "content"
+    ],
+    "tokenize_request_extra": {
+      "parse_special": true,
+      "add_special": false,
+      "with_pieces": false
+    },
+    "detokenize_request_extra": {},
+    "detokenize_response_keys": [
+      "content",
+      "text"
+    ],
+    "require_single_token": true,
+    "require_detokenize_roundtrip": true,
+    "min_punctuation_ids": 2,
+    "on_failure": "fail_closed"
+  },
+  "preflight_contract": {
+    "file": "output/c072_output_format_diagnosis/c072_preflight.json",
+    "status_pass": "PASS",
+    "required_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "reason",
+      "server_binary_sha256",
+      "model_sha256",
+      "model_size",
+      "token_ids_sha256",
+      "resolved",
+      "checked_at"
+    ],
+    "on_missing_or_mismatch": "fail_closed_before_diagnosis"
+  },
+  "bias_schedule": {
+    "lt_p25": {
+      "eos": -100,
+      "punct": -5
+    },
+    "at_p25": {
+      "eos": -100,
+      "punct": -5
+    },
+    "at_p50": {
+      "eos": -20,
+      "punct": 2
+    },
+    "at_p75": {
+      "eos": 0,
+      "punct": 6
+    }
+  },
+  "stages": [
+    {
+      "name": "first_token",
+      "endpoint_key": "native_endpoint",
+      "format": "raw",
+      "stop": [],
+      "bias": "none",
+      "n_predict": 1,
+      "return_tokens": true,
+      "purpose": "observe raw first token without stop truncation"
+    },
+    {
+      "name": "raw_stop",
+      "endpoint_key": "native_endpoint",
+      "format": "raw",
+      "stop": [
+        "\n"
+      ],
+      "bias": "none",
+      "n_predict": 8,
+      "return_tokens": true,
+      "purpose": "reproduce C071 empty_response under same raw prompt and stop"
+    },
+    {
+      "name": "chat_stop",
+      "endpoint_key": "chat_endpoint",
+      "format": "chat_user",
+      "stop": [
+        "\n"
+      ],
+      "bias": "none",
+      "max_tokens": 8,
+      "purpose": "test whether chat template wrapper reduces early stop"
+    },
+    {
+      "name": "chat_bias",
+      "endpoint_key": "chat_endpoint",
+      "format": "chat_user",
+      "stop": [
+        "\n"
+      ],
+      "bias": "schedule_B",
+      "max_tokens": 8,
+      "purpose": "test whether frozen static bias remains effective under chat template"
+    }
+  ],
+  "diagnosis": {
+    "stop_token_texts": [
+      "\n"
+    ],
+    "metadata_prefix_regex": "^(示例|章卡|场景预算|信息锚点|出场人物|目标|本句目标)",
+    "thresholds": {
+      "raw_stop_empty_rate_min": 0.5,
+      "first_token_stop_ratio_min": 0.5,
+      "chat_stop_empty_rate_max_for_promising": 0.25,
+      "chat_empty_rate_improvement_min": 0.25
+    },
+    "decision_labels": [
+      "FORMAT_MISMATCH_CONFIRMED",
+      "CHAT_TEMPLATE_PROMISING",
+      "INCONCLUSIVE",
+      "NOT_RUN",
+      "ERROR"
+    ]
+  },
+  "artifact_contract": {
+    "dir": "output/c072_output_format_diagnosis",
+    "manifest": "c072_manifest_<stamp>.json",
+    "rows": "c072_rows_<stamp>.jsonl",
+    "report": "c072_report_<stamp>.json",
+    "required_manifest_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "locked_at",
+      "model",
+      "model_sha256",
+      "server_sha256",
+      "preflight_sha256",
+      "probe_count",
+      "stage_count",
+      "artifacts",
+      "reason"
+    ],
+    "required_row_fields": [
+      "probe_index",
+      "stage",
+      "bucket",
+      "target_chars",
+      "prompt_sha256",
+      "seed",
+      "bias",
+      "text",
+      "text_sha256",
+      "token_ids",
+      "first_token_id",
+      "first_token_text",
+      "empty",
+      "metadata_prefix",
+      "prompt_eval_count",
+      "eval_count",
+      "truncated",
+      "elapsed_sec",
+      "error"
+    ],
+    "required_report_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "decision",
+      "probe_count",
+      "stage_count",
+      "empty_rate_raw_stop",
+      "stop_first_token_ratio",
+      "empty_rate_chat_stop",
+      "empty_rate_chat_bias",
+      "metadata_prefix_rate_raw_stop",
+      "metadata_prefix_rate_chat_stop",
+      "thresholds",
+      "reason"
+    ],
+    "on_fail": "write manifest with NOT_RUN/ERROR and empty rows"
+  }
+}

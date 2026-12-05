@@ -1,0 +1,48 @@
+{
+  "chapter": 2,
+  "scenes": [
+    {
+      "scene_id": "C002-S1",
+      "orientation": "default",
+      "preconditions": [],
+      "postconditions": [],
+      "forbidden_states": [
+        "不得提前出现第8章才揭示的写信人身份",
+        "不得把一年后的报纸当作已解释事实",
+        "第8章之前不得公开写信人身份",
+        "不得让钟楼修复提前完成"
+      ],
+      "info_gain": "旧报纸记载十年前钟楼曾停工；停工原因被删去一段",
+      "location": "档案室"
+    },
+    {
+      "scene_id": "C002-S2",
+      "orientation": "default",
+      "preconditions": [],
+      "postconditions": [],
+      "forbidden_states": [
+        "不得提前出现第8章才揭示的写信人身份",
+        "不得把一年后的报纸当作已解释事实",
+        "第8章之前不得公开写信人身份",
+        "不得让钟楼修复提前完成"
+      ],
+      "info_gain": "旧报纸记载十年前钟楼曾停工；停工原因被删去一段",
+      "location": "编辑部走廊"
+    }
+  ],
+  "_source": {
+    "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第02章.md",
+    "rule": "C056/1.0",
+    "projected_fields": [
+      "scene_id",
+      "orientation",
+      "forbidden_states",
+      "info_gain",
+      "location"
+    ],
+    "left_empty": [
+      "preconditions",
+      "postconditions"
+    ]
+  }
+}

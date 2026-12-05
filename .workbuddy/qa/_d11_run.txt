@@ -1,0 +1,343 @@
+test_d11_01_py38_grammar (test_d11_compat.D11Compatibility.test_d11_01_py38_grammar)
+README:3 声明 Python 3.8+ 可跑；核查 28 个 .py 是否含 3.9+ 语法。 ... D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\alias_miner.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\config_check.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\context_pack.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\entity_linker.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\experts.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\gate.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\generation.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\governance.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\graph_plan.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\id_registry.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\init_project.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\ledger.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\ledger_sync.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\llm.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\migrate_ids.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\naming_tool.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\outline_slice.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\planner.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\preflight.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\repetition.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\report.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\retrieval.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\rules_loader.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\run_eval.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\run_pipeline.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\symbolic.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\version_tool.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:67: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\voice.py' mode='r' encoding='utf-8-sig'>
+  src = open(fn, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_d11_02_gbk_console (test_d11_compat.D11Compatibility.test_d11_02_gbk_console)
+GBK 控制台（PYTHONIOENCODING=gbk, PYTHONUTF8=0）下 emoji/中文是否抛 UnicodeEncodeError。 ... FAIL
+test_d11_03_cjk_and_space_path (test_d11_compat.D11Compatibility.test_d11_03_cjk_and_space_path)
+项目路径含中文 + 空格时跑完整 pipeline。 ... ok
+test_d11_04_no_third_party_imports (test_d11_compat.D11Compatibility.test_d11_04_no_third_party_imports)
+核查 README:3『零第三方依赖』声明。 ... D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\alias_miner.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\config_check.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\context_pack.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\entity_linker.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\experts.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\gate.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\generation.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\governance.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\graph_plan.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\id_registry.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\init_project.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\ledger.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\ledger_sync.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\llm.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\migrate_ids.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\naming_tool.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\outline_slice.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\planner.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\preflight.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\repetition.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\report.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\retrieval.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\rules_loader.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\run_eval.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\run_pipeline.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\symbolic.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\version_tool.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:175: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\voice.py' mode='r' encoding='utf-8-sig'>
+  tree = ast.parse(open(fn, encoding="utf-8-sig").read(), filename=fn)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_d11_05_import_from_different_cwd (test_d11_compat.D11Compatibility.test_d11_05_import_from_different_cwd)
+从 engine / qa / 系统临时目录三种 cwd 调用导入。 ... FAIL
+test_d11_06_bom_and_no_bom (test_d11_compat.D11Compatibility.test_d11_06_bom_and_no_bom)
+UTF-8 BOM 与无 BOM 正文都能 run_pipeline。 ... ok
+test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance)
+三类错误是否给出可操作指引而非裸 traceback。 ... 
+  test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance) (case='正文文件不存在')
+三类错误是否给出可操作指引而非裸 traceback。 ... FAIL
+test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_openbook.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_batch.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_graph.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+  test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics) (mode='graph')
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... FAIL
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_symbolic.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_voice.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ph9mrvk7\\out\\pf_routing.md' mode='r' encoding='utf-8'>
+  text = open(outp, encoding="utf-8").read() if os.path.exists(outp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... FAIL
+test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns)
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... 
+  test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... FAIL
+  test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... FAIL
+D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py:350: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_f72grpmx\\out\\report_C001.md' mode='r' encoding='utf-8'>
+  real = open(os.path.join(p.out(), "report_C001.md"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_d11_10_stdout_paths (test_d11_compat.D11Usability.test_d11_10_stdout_paths)
+stdout 提示路径是否可读（非仅绝对乱码）。 ... ok
+
+======================================================================
+FAIL: test_d11_02_gbk_console (test_d11_compat.D11Compatibility.test_d11_02_gbk_console)
+GBK 控制台（PYTHONIOENCODING=gbk, PYTHONUTF8=0）下 emoji/中文是否抛 UnicodeEncodeError。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 111, in test_d11_02_gbk_console
+    self.assertNotIn("UnicodeEncodeError", se + so,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "GBK 控制台触发 UnicodeEncodeError（stderr=%r）" % se[:400])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UnicodeEncodeError' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 229, in main\n    print("[����] %s" % ("\\u26d4 �ݻ����������������\ue8e9" if hold else "\\u2705 ͨ��"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'gbk\' codec can\'t encode character \'\\u2705\' in position 5: illegal multibyte sequence\n[����] ��Ŀ����δ���أ�ʹ��ͨ�ò㣩\n[·��] ���� [\'E1\', \'E2\', \'E4\', \'E5\'] + ·�� [] �� ����ר�� [\'E1\', \'E2\', \'E4\', \'E5\'] | ����ר�� ��\n[·��] ���й����� 0 ��\n[ר��] ���� 4 ������������ 1 ��\n[����] C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_1omjcj13\\out\\report_C001.md\n' : GBK 控制台触发 UnicodeEncodeError（stderr='Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 229, in main\n    print("[����] %s" % ("\\u26d4 �ݻ����������������\ue8e9" if hold else "\\u2705 ͨ��"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'gbk\' codec can\'t e'）
+
+======================================================================
+FAIL: test_d11_05_import_from_different_cwd (test_d11_compat.D11Compatibility.test_d11_05_import_from_different_cwd)
+从 engine / qa / 系统临时目录三种 cwd 调用导入。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 209, in test_d11_05_import_from_different_cwd
+    self.assertEqual(r, 0, "cwd=%s 直接 import 失败：%s" % (label, e))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : cwd=qa 目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'
+
+======================================================================
+FAIL: test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance) (case='正文文件不存在')
+三类错误是否给出可操作指引而非裸 traceback。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 258, in test_d11_07_error_guidance
+    self.assertNotIn("Traceback", se, "%s 输出裸 traceback：%s" % (label, se[:300]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 71, in main\n    body = open(args.chapter, encoding="utf-8").read()\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'C:\\\\Users\\\\wumeng\\\\AppData\\\\Local\\\\Temp\\\\qa_proj_0k0mu1hh\\\\不存在.md\'\n' : 正文文件不存在 输出裸 traceback：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 234, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 71, in main
+    body = open(args.chapter, encoding="utf-8").read()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+F
+
+======================================================================
+FAIL: test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics) (mode='graph')
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 306, in test_d11_08_exit_code_semantics
+    self.assertEqual(rc, want,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+                     "preflight %s 退出码 %d 与报告级别(期望 %d)不一致" % (
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         mode, rc, want))
+                         ^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : preflight graph 退出码 0 与报告级别(期望 1)不一致
+
+======================================================================
+FAIL: test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 314, in test_d11_08_exit_code_semantics
+    self.assertNotIn("Traceback", se4,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                     "graph_plan.py 独立 CLI 崩溃：%s" % se4[:300])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 183, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 179, in main\n    sys.exit(0)\n    ^^^\nNameError: name \'sys\' is not defined. Did you forget to import \'sys\'?\n' : graph_plan.py 独立 CLI 崩溃：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\graph_plan.py", line 183, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\graph_plan.py", line 179, in main
+    sys.exit(0)
+    ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+
+
+======================================================================
+FAIL: test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 333, in test_d11_09_markdown_table_columns
+    self.assertEqual(c, 5, "4 列表格应恰有 5 个竖线，实际 %d：%s" % (c, ln))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 8 != 5 : 4 列表格应恰有 5 个竖线，实际 8：| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |
+
+======================================================================
+FAIL: test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 342, in test_d11_09_markdown_table_columns
+    self.assertEqual(c, 5, "governance 4 列表格破表：%s" % ln)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 5 : governance 4 列表格破表：| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |
+
+----------------------------------------------------------------------
+Ran 10 tests in 13.610s
+
+FAILED (failures=7)
+[D11-01] 28 文件；3.8 语法失败=0；3.9+ 语法=0；walrus(3.8 合法)=0
+[D11-02] gbk 严格模式 rc=1, stderr 前 160 字='Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\en'
+[D11-03] 中文+空格路径 rc=0, err=''
+[D11-04] 非标准库且非本地 import：无
+[D11-05] run_py(cwd=engine): rc=0 'OK_IMPORT'
+[D11-05] 直接 import：{'engine 内': (0, 'OK_IMPORT', ''), 'qa 目录': (1, '', "ModuleNotFoundError: No module named 'gate'"), '系统临时目录': (1, '', "ModuleNotFoundError: No module named 'gate'")}
+[D11-05] CLI --help：{'engine 内': (0, ''), 'qa 目录': (0, ''), '系统临时目录': (0, '')}
+[D11-06] utf-8-sig head=b'\xef\xbb\xbf' rc=0 err=''
+[D11-06] utf-8 head=b'\xe7\xac\xac' rc=0 err=''
+[D11-07] 缺--ledger-dir rc=1 stdout='❌ 未指定台账目录。新书请先用 init_project.py 初始化，再用 --ledger-dir <项目>/04_台账 指定；演示用 --ledger-dir demo/ledger。\n' stderr=''
+[D11-07] 正文文件不存在 rc=1 stdout='' stderr='Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", l'
+[D11-07] 章卡缺章 rc=1 stdout='[章纲] 章卡中找不到第 99 章；章卡现有章号 1—1——请先补该章章卡，或确认章号是否正确\n' stderr=''
+[D11-08] pipeline 普通 rc=0
+[D11-08] pipeline 含 critical rc=2
+[D11-08] preflight change(T2无审批) rc=2
+[D11-08] preflight openbook  rc=1 期望=1 警告标记=True
+[D11-08] preflight batch     rc=1 期望=1 警告标记=True
+[D11-08] preflight graph     rc=0 期望=1 警告标记=True
+[D11-08] preflight symbolic  rc=0 期望=0 警告标记=False
+[D11-08] preflight voice     rc=0 期望=0 警告标记=False
+[D11-08] preflight routing   rc=0 期望=0 警告标记=False
+[D11-08] graph_plan.py 独立 CLI rc=1 err='Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 183, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 179, in main\n    sys'
+[D11-09] report.merge 表格行竖线数：[5, 5, 8]
+[D11-09] governance.report 表格行竖线数：[5, 5, 7]
+[D11-10] stdout 含替换字符=False
+[D11-10] [报告] 路径=C:\Users\wumeng\AppData\Local\Temp\qa_proj_fgm0tl1b\out\report_C001.md（绝对=True，存在=True）

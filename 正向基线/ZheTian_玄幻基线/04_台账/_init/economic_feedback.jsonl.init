@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "economic_feedback",
+    "rules_hash": "46fbb44384a6a2a9377f783cdad52bbc16a96ee92a6665ddbbe7cc281429b03a",
+    "rules": {
+      "kind": "jsonl",
+      "formal": "economic_feedback.jsonl",
+      "skeleton": "economic_feedback.jsonl.init",
+      "required_fields": [
+        "chapter",
+        "platform_status",
+        "retention"
+      ],
+      "min_records": 1,
+      "note": "平台审核/留存数据；只记录关联，不推断因果"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "rows": []
+  }
+}

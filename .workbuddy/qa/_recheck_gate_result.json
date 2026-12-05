@@ -1,0 +1,114 @@
+{
+  "ok": false,
+  "verdict": "不通过",
+  "recheck_date": "2026-12-02",
+  "trigger": "把指标口径和 NameError 这两项修掉，然后启动复评",
+  "reasons": [
+    "用户本轮指定的两项修复已闭环：指标口径统一到 quality_gate.json A/1.0，repetition.py 的 as-library NameError 已消除",
+    "但 D3 系统/E2E/UAT/BDD、D4 冒烟/回归/探索性、D7 兼容/体验/可用性三个维度不通过，任一不通过即一票否决",
+    "5 项阻断未消除：BDD 零 .feature、无独立冒烟集/marker/CI、字数门禁接线无端到端回归、run_eval CLI 硬编码且无 --out、文档路径与版本契约冲突",
+    "八域齐备：通过 2 ｜ 有条件通过 3 ｜ 不通过 3 ｜ 待核实 0"
+  ],
+  "counts": {
+    "通过": 2,
+    "有条件通过": 3,
+    "不通过": 3,
+    "待核实": 0
+  },
+  "blocking": [
+    {
+      "id": "B1",
+      "dimension": "D3",
+      "summary": "BDD 零 .feature、零 BDD 框架，初评阻断未闭环",
+      "evidence": "全库 find -iname '*.feature' 零命中；_recheck_D3_system.md:23-28"
+    },
+    {
+      "id": "B2",
+      "dimension": "D4",
+      "summary": "无独立冒烟集、无 pytest marker、无 CI 分组",
+      "evidence": "pytest.ini:1-5 无 markers；全库无 .github/、无 Makefile/冒烟脚本；_recheck_D4_assurance.md:11-15"
+    },
+    {
+      "id": "B3",
+      "dimension": "D4",
+      "summary": "run_pipeline.py:191-218 字数门禁接线无 committed 端到端回归",
+      "evidence": "初评承诺的 test_d17_wordcount.py 端到端 rc=2 未实现；_recheck_D4_assurance.md:20"
+    },
+    {
+      "id": "B4",
+      "dimension": "D4/D7",
+      "summary": "run_eval --mode task CLI 硬编码 os.path.join(HERE, 'output')，无 --out",
+      "evidence": "run_eval.py:102；D18 只覆盖 task_mode(..., out) 库函数；_recheck_D4_assurance.md:21"
+    },
+    {
+      "id": "B5",
+      "dimension": "D7",
+      "summary": "FROZEN/方法论仍写 output/task_ 旧路径，README 版本、专家清单、demo 发现数与 wordcount 文档未同步",
+      "evidence": "FROZEN.md:38,259；方法论/04_人物塑造工程化与补充技巧.md:172；README.md:1,13,62,195；_recheck_D7_compat.md:12-23"
+    }
+  ],
+  "conditions": [
+    "生产规模 SLO 维持待核实，禁止对外宣称已验证",
+    "在最终代码上重采并发/内存基线并刷新 _perf_gate.py 的 SHA256",
+    "补故障注入/恢复演练证据与 LLM 降级路径独立复测日志",
+    "退出码碎片化（P6）需抽 report.exit_code(findings) 单一函数并参数化锁定三态",
+    "标点凑数目前只 warning 不 critical，需明确产品口径",
+    "llm.chat() API 直调路径仍静默失败，需补 stderr/日志或关闭该路径"
+  ],
+  "open_items_marked_pending": [
+    "真实 UAT（日产能≥2章、L3<10% 判据不可判定，无真实用户记录）",
+    "Python 3.8 本轮真机（新增 wordcount.py 未被 3.8 覆盖）",
+    "原著 113—118 真实语料上的字数门禁符合性",
+    "GBK × 中文空格路径交叉、Linux/macOS",
+    "run_eval CLI 无 --out 对实际用户的影响"
+  ],
+  "dimensions": [
+    {"id": "D1", "name": "单元/组件测试", "verdict": "有条件通过", "evidence_file": "_recheck_D1_unit.md"},
+    {"id": "D2", "name": "集成/接口测试", "verdict": "通过", "evidence_file": "_recheck_D2_integration.md"},
+    {"id": "D3", "name": "系统/E2E/UAT/BDD", "verdict": "不通过", "evidence_file": "_recheck_D3_system.md"},
+    {"id": "D4", "name": "冒烟/回归/探索性", "verdict": "不通过", "evidence_file": "_recheck_D4_assurance.md"},
+    {"id": "D5", "name": "性能/可靠性", "verdict": "有条件通过", "evidence_file": "_recheck_D5_perf.md"},
+    {"id": "D6", "name": "安全/剧透锁", "verdict": "通过", "evidence_file": "_recheck_D6_security.md"},
+    {"id": "D7", "name": "兼容/体验/可用性", "verdict": "不通过", "evidence_file": "_recheck_D7_compat.md"},
+    {"id": "D8", "name": "QA流程/指标/代码审查", "verdict": "有条件通过", "evidence_file": "_recheck_D8_process.md", "note": "原判不通过；B1/FROZEN.md:374 文案与 C1/变更登记项已在本轮修复，余 C2/U1/U2/U3 为条件/待核实"}
+  ],
+  "user_requested_fixes": {
+    "metric_policy": {
+      "status": "闭环",
+      "evidence": "quality_gate.json A/1.0；三口径并列；17/18 为单次全量、18/18 废止；FROZEN.md:374 已改写；_gate_result/_final_metrics/_gate_findings 同步"
+    },
+    "nameerror": {
+      "status": "闭环",
+      "evidence": "engine/repetition.py:24 顶部 import sys；隔离加载后 main() 无 NameError（rc=2 为样例重复句命中）"
+    }
+  },
+  "fresh_commands": [
+    "python -m pytest .workbuddy/qa -q → 245 passed, 165 subtests passed（_recheck_pytest.log）",
+    "python -m unittest discover -s .workbuddy/qa -p 'test_*.py' -q → Ran 245 tests, OK（_recheck_unittest.log）",
+    "python engine/config_check.py --quiet → 配置键 78 / 已引用 78 / 疑似死参数 0",
+    "python -m json.tool quality_gate.json / _gate_result.json / _final_metrics.json → JSON_ALL_OK",
+    "python AST parse engine/*.py + .workbuddy/qa/test_*.py → 49 files / 0 errors",
+    "importlib 隔离加载 repetition.py 后调用 main() → 无 NameError，rc=2"
+  ],
+  "evidence_files": [
+    "T13字数条款复评报告_20261202.md",
+    "_recheck_D1_unit.md",
+    "_recheck_D2_integration.md",
+    "_recheck_D3_system.md",
+    "_recheck_D4_assurance.md",
+    "_recheck_D5_perf.md",
+    "_recheck_D6_security.md",
+    "_recheck_D7_compat.md",
+    "_recheck_D8_process.md",
+    "_recheck_pytest.log",
+    "_recheck_unittest.log",
+    "quality_gate.json"
+  ],
+  "thresholds_used": {
+    "min_dimensions": 8,
+    "blocking_severities": ["blocker", "critical", "阻断"],
+    "quality_gate_config": "quality_gate.json A/1.0（阈值单一真相源，禁止报告文案另立标准）",
+    "verdict_rule": "任一阻断或任一维度不通过 => 总体不通过；存在待核实 => 最多有条件通过"
+  },
+  "excluded_dimensions": []
+}

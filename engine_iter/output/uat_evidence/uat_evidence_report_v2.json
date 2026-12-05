@@ -1,0 +1,216 @@
+{
+  "change_id": "C113-ITER",
+  "verdict": "EVIDENCE_CONSISTENT_V2",
+  "ok": true,
+  "criteria_sha256": "5c7137307692404f50159e763973410b1e15fe63f94f1423bdcd1f23052ba76b",
+  "document_sha256": {
+    "uat/UAT_PLAN.md": "7b1875bd479d3b796824609b21702d11e7b6d2a572a700f30c8a537f6861860b",
+    "uat/候选画像认领清单.md": "57eca861069b47575d00e1de8f6949c9b6a3a6c91772dab360fbf082e0893af3"
+  },
+  "artifact_sha256": {
+    "output/uat_prepared/uat_prepared.json": "7abcc109f2d46ebeea2273d1bec2431f2de6dfe84f4d90450a5b077185c9ce07",
+    "output/uat_prepared_with_profile/uat_prepared.json": "a332dff0bc2e48427cdd65a12ec4d6ac6c30f9ec58877cd8caf04cfa24d57122"
+  },
+  "external_profile_sha256": "0f30edf5366340be5e3d6122b1d67ddd5924ddeb06169a642f1bfc7b3d8e8638",
+  "proxy_byte_sha256_audit_only": "0dd4a86b320b7b9c3697d5152e1f28935f9342ac54d8111612ff639a3af10cd2",
+  "proxy_semantic_sha256": "75947557cda752283da9c14a879e217297c3e3792a65bf5101a3956fafd204cf",
+  "counts": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "criteria_hash",
+      "ok": true,
+      "detail": "expected=5c7137307692404f50159e763973410b1e15fe63f94f1423bdcd1f23052ba76b actual=5c7137307692404f50159e763973410b1e15fe63f94f1423bdcd1f23052ba76b"
+    },
+    {
+      "name": "criteria_status_locked",
+      "ok": true,
+      "detail": "status=locked_before_running"
+    },
+    {
+      "name": "criteria_supersedes_c112",
+      "ok": true,
+      "detail": "supersedes=C112-ITER"
+    },
+    {
+      "name": "artifact_hash:output/uat_prepared/uat_prepared.json",
+      "ok": true,
+      "detail": "expected=7abcc109f2d46ebeea2273d1bec2431f2de6dfe84f4d90450a5b077185c9ce07 actual=7abcc109f2d46ebeea2273d1bec2431f2de6dfe84f4d90450a5b077185c9ce07"
+    },
+    {
+      "name": "artifact_hash:output/uat_prepared_with_profile/uat_prepared.json",
+      "ok": true,
+      "detail": "expected=a332dff0bc2e48427cdd65a12ec4d6ac6c30f9ec58877cd8caf04cfa24d57122 actual=a332dff0bc2e48427cdd65a12ec4d6ac6c30f9ec58877cd8caf04cfa24d57122"
+    },
+    {
+      "name": "proxy_semantic_hash",
+      "ok": true,
+      "detail": "expected=75947557cda752283da9c14a879e217297c3e3792a65bf5101a3956fafd204cf actual=75947557cda752283da9c14a879e217297c3e3792a65bf5101a3956fafd204cf excluded=['executed_at', 'scenarios[*].stdout_excerpt']"
+    },
+    {
+      "name": "external_profile_hash",
+      "ok": true,
+      "detail": "expected=0f30edf5366340be5e3d6122b1d67ddd5924ddeb06169a642f1bfc7b3d8e8638 actual=0f30edf5366340be5e3d6122b1d67ddd5924ddeb06169a642f1bfc7b3d8e8638"
+    },
+    {
+      "name": "external_profile_cv",
+      "ok": true,
+      "detail": "band=[0.6, 0.67] p50=0.63"
+    },
+    {
+      "name": "uat_plan_contains:UAT 需求符合性以签字栏为准",
+      "ok": true,
+      "detail": "token=UAT 需求符合性以签字栏为准"
+    },
+    {
+      "name": "uat_plan_contains:## 2. 签字栏（作者已填写，2026-12-",
+      "ok": true,
+      "detail": "token=## 2. 签字栏（作者已填写，2026-12-05）"
+    },
+    {
+      "name": "uat_plan_contains:5 场景判据与实测一致，UAT-4 认领画像已确",
+      "ok": true,
+      "detail": "token=5 场景判据与实测一致，UAT-4 认领画像已确认，需求符合性予以确认"
+    },
+    {
+      "name": "uat_plan_contains:作者选择 A 路径：复核开发者代理模块级注入证据",
+      "ok": true,
+      "detail": "token=作者选择 A 路径：复核开发者代理模块级注入证据，非本人实跑 CLI 全链路"
+    },
+    {
+      "name": "uat_plan_absent:仓库无作者实测画像",
+      "ok": true,
+      "detail": "token=仓库无作者实测画像"
+    },
+    {
+      "name": "uat_plan_absent:签字栏（待真实作者填写）",
+      "ok": true,
+      "detail": "token=签字栏（待真实作者填写）"
+    },
+    {
+      "name": "uat_plan_absent:|  |  |  |  |",
+      "ok": true,
+      "detail": "token=|  |  |  |  |"
+    },
+    {
+      "name": "claim_contains:B（大奉打更人·玄幻）",
+      "ok": true,
+      "detail": "token=B（大奉打更人·玄幻）"
+    },
+    {
+      "name": "claim_contains:☑ 是",
+      "ok": true,
+      "detail": "token=☑ 是"
+    },
+    {
+      "name": "claim_contains:工程侧依其认领签字代填形式标记",
+      "ok": true,
+      "detail": "token=工程侧依其认领签字代填形式标记"
+    },
+    {
+      "name": "claim_contains:签字日期由本人填写",
+      "ok": true,
+      "detail": "token=签字日期由本人填写"
+    },
+    {
+      "name": "claim_absent:签字日期待本人填",
+      "ok": true,
+      "detail": "token=签字日期待本人填"
+    },
+    {
+      "name": "signature_rows_complete",
+      "ok": true,
+      "detail": "found=['UAT-1', 'UAT-2', 'UAT-3', 'UAT-4', 'UAT-5'] expected=['UAT-1', 'UAT-2', 'UAT-3', 'UAT-4', 'UAT-5']"
+    },
+    {
+      "name": "signature_row:UAT-1",
+      "ok": true,
+      "detail": "signer=吴猛 date=2026-12-5 exit=0 conclusion_match=True"
+    },
+    {
+      "name": "signature_row:UAT-2",
+      "ok": true,
+      "detail": "signer=吴猛 date=2026-12-5 exit=2 conclusion_match=True"
+    },
+    {
+      "name": "signature_row:UAT-3",
+      "ok": true,
+      "detail": "signer=吴猛 date=2026-12-5 exit=2 conclusion_match=True"
+    },
+    {
+      "name": "signature_row:UAT-4",
+      "ok": true,
+      "detail": "signer=吴猛 date=2026-12-5 exit=2 conclusion_match=True"
+    },
+    {
+      "name": "signature_row:UAT-5",
+      "ok": true,
+      "detail": "signer=吴猛 date=2026-12-5 exit=2 conclusion_match=True"
+    },
+    {
+      "name": "uat_overall_conclusion",
+      "ok": true,
+      "detail": "overall=5 场景判据与实测一致，UAT-4 认领画像已确认，需求符合性予以确认"
+    },
+    {
+      "name": "claim_signature",
+      "ok": true,
+      "detail": "profile=B（大奉打更人·玄幻） signer=吴猛 date=2026-12-5"
+    },
+    {
+      "name": "claim_checkbox_audit_trail",
+      "ok": true,
+      "detail": "line=- 作者确认该画像归属其真实项目：☑ 是（作者反馈编辑器无法勾选，工程侧依其认领签字代填形式标记；认领意思表示以第 4 节本人签字为准）"
+    },
+    {
+      "name": "prepared_status",
+      "ok": true,
+      "detail": "status=prepared_pending_author_signature"
+    },
+    {
+      "name": "prepared_evidence:UAT-1",
+      "ok": true,
+      "detail": "exit=0 conclusion_match=True checks={'exit_matches': True, 'report_text_matches': True}"
+    },
+    {
+      "name": "prepared_evidence:UAT-2",
+      "ok": true,
+      "detail": "exit=2 conclusion_match=True checks={'exit_matches': True, 'report_text_matches': True}"
+    },
+    {
+      "name": "prepared_evidence:UAT-3",
+      "ok": true,
+      "detail": "exit=2 conclusion_match=True checks={'exit_matches': True, 'report_text_matches': True}"
+    },
+    {
+      "name": "with_profile_status",
+      "ok": true,
+      "detail": "status=prepared_pending_author_signature"
+    },
+    {
+      "name": "with_profile_evidence:UAT-4",
+      "ok": true,
+      "detail": "exit=2 evidence=| 🔴 拦截 | RG | [R13] 句长 CV 越界：0.073（目标带区间 0.6—0.67）；CV 目标来自 style_profile.sentence_cv；CV 过高同样不像人类，按目标带判 | 04_台账/style_profile.json:sentence_cv |"
+    },
+    {
+      "name": "proxy_status_boundary",
+      "ok": true,
+      "detail": "status=developer_proxy_not_user_uat"
+    },
+    {
+      "name": "proxy_evidence:UAT-5",
+      "ok": true,
+      "detail": "exit=2 mode=developer_module_fault_injection_proxy result=criteria_matched"
+    }
+  ],
+  "boundary": {
+    "does_not_change_gate": true,
+    "does_not_upgrade_uat5_to_cli_e2e": true,
+    "supersedes_c112": true,
+    "local_model_calls": 0,
+    "network_calls": 0
+  }
+}

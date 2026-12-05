@@ -1,0 +1,58 @@
+{
+  "association_rule": {
+    "boundary": "只统计同章各维度共现次数，不得据此断言质量导致留存或收益",
+    "method": "cooccurrence_only",
+    "no_causal_inference": true,
+    "outputs": [
+      "per_chapter",
+      "cooccurrence_counts"
+    ]
+  },
+  "change_id": "C109-ITER",
+  "criteria_hash": "4b7d9bddbd423c57f9c913b9cc987941b602f64c4feec29309f34ee13bef1873",
+  "criteria_id": "c109_economic_feedback",
+  "expected_tests": 8,
+  "formal_name": "economic_feedback.jsonl",
+  "hash_rule": "排除 criteria_hash；sha256(json.dumps(sort_keys=True, ensure_ascii=False, default=str))，与 token_length_guide.compute_criteria_hash 同口径",
+  "locked_at": "2026-12-05",
+  "min_records": 1,
+  "optional_fields": [
+    "revenue",
+    "quality_band",
+    "note"
+  ],
+  "qa": "qa_economic_feedback.py",
+  "required_fields": [
+    "chapter",
+    "platform_status",
+    "retention"
+  ],
+  "schema_version": "1.0",
+  "scope": {
+    "description": "只读正式 economic_feedback.jsonl，做质量—过审—留存—收益的关联观察；不推断因果、不进门禁、不改主链。",
+    "module": "M12 经济反馈",
+    "no_causal_inference": true,
+    "no_model_call": true,
+    "no_network": true,
+    "not_in_gate": true,
+    "readonly": true,
+    "skeleton_isolated": true,
+    "stdlib_only": true
+  },
+  "skeleton_name": "economic_feedback.jsonl.init",
+  "soft_signal": {
+    "blocking": false,
+    "changes_exit_code": false,
+    "changes_findings": false,
+    "critical": false,
+    "in_release_gate": false,
+    "severity": "warning"
+  },
+  "status": "locked_before_running",
+  "status_values": {
+    "empty": "正式文件存在但无有效记录",
+    "invalid": "存在坏行或必填字段缺失",
+    "not_available": "正式文件不存在或缺字段/空记录，不臆造数据",
+    "ok": "正式文件有效加载"
+  }
+}

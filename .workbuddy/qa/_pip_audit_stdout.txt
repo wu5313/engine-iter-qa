@@ -1,0 +1,3 @@
+WARNING: Ignoring invalid distribution ~pentelemetry-api (C:\Users\wumeng\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~pentelemetry-proto (C:\Users\wumeng\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages)
+No known vulnerabilities found

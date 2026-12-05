@@ -1,0 +1,29 @@
+{
+  "change_id": "C115-ITER",
+  "date": "2026-12-05",
+  "criteria_sha256": "bd289ff5774c36cad8e9e29bd33322994786fa556c8ff2ef7c31ebbfd17783fc",
+  "verdict": "SIGNATURES_BACKFILLED_CI_PENDING",
+  "signature_facts": {
+    "review_log": "R-001—R-011 共 11 条，吴猛本人签字",
+    "defect_log": "8 条关闭确认行，吴猛本人签字",
+    "test_plan": "5 条确认行，吴猛本人签字",
+    "ai_prefilled": false,
+    "historical_conclusions_rewritten": false
+  },
+  "gate_updates": {
+    "验收UAT": "通过（限定口径，C113）",
+    "性能测试": "通过（限定本机单用户 CLI，C114）",
+    "兼容性测试": "通过（限定 Windows 11 + Python 3.13.14，C114）",
+    "可靠性测试": "通过（真实进程 kill 演练，C114）",
+    "QA流程": "有条件通过（真实签字已完成；CI push 外部实跑待补）"
+  },
+  "overall_gate": "有条件通过",
+  "overall_reason": "签字类主体事实已由吴猛本人完成；DEF-006 仍缺真实 Git remote 与 CI run_id，整体门禁不得升级为完全通过。",
+  "not_upgraded": [
+    "R-001 历史不通过结论未改写为通过",
+    "R-007 历史代理阶段结论未回改",
+    "DEF-006 未关闭",
+    "CI run_id 未伪造",
+    "项目所有人签字未被表述为独立第三方评审"
+  ]
+}

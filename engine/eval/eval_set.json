@@ -1,0 +1,13 @@
+{
+  "meta": {"version": "A/1.0-frozen", "desc": "一致性回归测试集：从 demo 与实际章节滚动积累；台账变更后必须跑 --mode check 校验题库"},
+  "cases": [
+    {"id": "ST001", "type": "state", "question": "主角叶尘当前的境界是什么？", "ledger": "state", "match_field": "对象", "match_value": "叶尘", "answer_field": "境界", "answer": "筑基七层"},
+    {"id": "ST002", "type": "state", "question": "叶尘当前的伤势状态？", "ledger": "state", "match_field": "对象", "match_value": "叶尘", "answer_field": "伤势", "answer": "左臂断(旧伤未愈)"},
+    {"id": "ST003", "type": "state", "question": "叶尘所在地？", "ledger": "state", "match_field": "对象", "match_value": "叶尘", "answer_field": "所在地", "answer": "青云剑宗后山洞府"},
+    {"id": "NM001", "type": "naming", "question": "「青云剑宗」的禁用变体有哪些？", "ledger": "naming", "match_field": "正名", "match_value": "青云剑宗", "answer_field": "禁用变体", "answer": "青云宗/青云门"},
+    {"id": "NM002", "type": "naming", "question": "主角功法的正名是什么？", "ledger": "naming", "match_field": "类别", "match_value": "功法", "answer_field": "正名", "answer": "青云剑诀"},
+    {"id": "TL001", "type": "timeline", "question": "台账最新叙事年份？", "ledger": "timeline", "match_field": "章号", "match_value": "7", "answer_field": "叙事年份", "answer": "409"},
+    {"id": "FS001", "type": "foreshadow", "question": "伏笔 F001 的表层提示（谜底除外）？", "ledger": "foreshadow", "match_field": "编号", "match_value": "F001", "answer_field": "表层提示", "answer": "玉佩来历不明且遇敌发烫"},
+    {"id": "FS002", "type": "foreshadow", "question": "伏笔 F002 的可见性状态？", "ledger": "foreshadow", "match_field": "编号", "match_value": "F002", "answer_field": "可见性", "answer": "hidden"}
+  ]
+}

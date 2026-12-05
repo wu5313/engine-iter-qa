@@ -1,0 +1,147 @@
+....D:\Workbuddy\写作库\.workbuddy\qa\_common.py:142: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_d00_out_vdty6j9h\\guide_C008_G1.md' mode='r' encoding='utf-8'>
+  text = open(fp, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\_common.py:142: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_d00_out_vdty6j9h\\report_C008.md' mode='r' encoding='utf-8'>
+  text = open(fp, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\_common.py:142: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_d00_out_vdty6j9h\\质检任务\\task_C008_E3.md' mode='r' encoding='utf-8'>
+  text = open(fp, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\_common.py:142: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_d00_out_vdty6j9h\\质检任务\\task_C008_E7.md' mode='r' encoding='utf-8'>
+  text = open(fp, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........D:\Workbuddy\写作库\.workbuddy\qa\test_d01_contract.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_1834i3ax\\out_idem\\report_C008.md' mode='r' encoding='utf-8'>
+  first = open(rep, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d01_contract.py:150: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_1834i3ax\\out_idem\\report_C008.md' mode='r' encoding='utf-8'>
+  second = open(rep, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............................................................D:\Workbuddy\写作库\.workbuddy\qa\test_d03_routing.py:278: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_wxjqcuxy\\02_大纲\\章卡.md' mode='r' encoding='utf-8'>
+  raw = open(card, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............D:\Workbuddy\写作库\engine\llm.py:197: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_d04a_7qr1eh0y\\质检任务\\task_C008_E99.md' mode='w' encoding='utf-8'>
+  open(fp, "w", encoding="utf-8").write("\n".join(pack))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................[警告] 该专家 prompt 缺少 %s 占位符，台账数据未注入；请在 config 的 prompt 中补 %s。
+D:\Workbuddy\写作库\engine\llm.py:197: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_out_ldrkx80t\\质检任务\\task_C008_E7.md' mode='w' encoding='utf-8'>
+  open(fp, "w", encoding="utf-8").write("\n".join(pack))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...F.......D:\Workbuddy\写作库\.workbuddy\qa\test_d06_context.py:52: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\demo\\outline.md' mode='r' encoding='utf-8'>
+  self.outline = open(DEMO_OUTLINE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...............................................D:\Workbuddy\写作库\.workbuddy\qa\test_d08_report.py:183: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_mz5i7m9d\\out_enc\\report_C008.md'>
+  raw = open(rep, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d08_report.py:187: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_mz5i7m9d\\out_enc\\report_C008.md' mode='r' encoding='utf-8-sig'>
+  text = open(rep, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d08_report.py:193: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_mz5i7m9d\\out_enc\\质检任务\\task_C008_E3.md'>
+  b = open(fp, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_gx635srd\\out1\\report_C008.md' mode='r' encoding='utf-8'>
+  texts.append(open(rp, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_gx635srd\\out2\\report_C008.md' mode='r' encoding='utf-8'>
+  texts.append(open(rp, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_p21s67xg\\03_正文\\第0008章.md' mode='r' encoding='utf-8'>
+  changes = plan_updates(led, open(body, encoding="utf-8").read(), 9)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:100: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_u9x7ot41\\03_正文\\第0008章.md' mode='r' encoding='utf-8'>
+  text = open(body, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_o4o1yeuz\\versioned.txt' mode='r' encoding='utf-8'>
+  self.assertEqual(open(fp, encoding="utf-8").read(), "ORIGINAL",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:129: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_o4o1yeuz\\.versions\\versioned.txt\\001_初版.txt' mode='r' encoding='utf-8'>
+  backed.append((fn, open(os.path.join(vdir, fn), encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:129: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_o4o1yeuz\\.versions\\versioned.txt\\002_回退前自动备份.txt' mode='r' encoding='utf-8'>
+  backed.append((fn, open(os.path.join(vdir, fn), encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\foreshadow.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\state.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\naming.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\timeline.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\character.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\growth.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\ensemble.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_j791egj1\\04_台账\\cp.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[编码] 台账 character.csv 非 UTF-8，已拒绝读取；请转码为 UTF-8 后重试。
+...................................................
+======================================================================
+FAIL: test_27_has_spoiler_detection (test_d05_taskpack.D05TaskPack.test_27_has_spoiler_detection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d05_taskpack.py", line 194, in test_27_has_spoiler_detection
+    self.assertFalse(found,
+    ~~~~~~~~~~~~~~~~^^^^^^^
+                     "深度超过 6 层时不检测（llm.py:31 depth>6 直接 return False）——"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "实测 %d 层嵌套被漏检" % 8)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 深度超过 6 层时不检测（llm.py:31 depth>6 直接 return False）——实测 8 层嵌套被漏检
+
+----------------------------------------------------------------------
+Ran 228 tests in 58.774s
+
+FAILED (failures=1)
+
+[D6-1] full=3010  relevant=2801  relevant/full=0.9306  削减=6.9% （demo 3 人夹具；FROZEN 的约 47% 针对生产 20 人语料，需另行核实）
+
+[D6-6] 总预算裁剪 195310 → 79110（cap=80000，配置驱动）
+[D11-01] 28 文件；3.8 语法失败=0；3.9+ 语法=0；walrus(3.8 合法)=0
+[D11-02] gbk 严格模式 rc=0, stderr 前 160 字=''
+[D11-02] Python 3.13 TextIOWrapper: 'gbk strict'
+[D11-02] 文件重定向 rc=0, stderr=''
+[D11-03] 中文+空格路径 rc=0, err=''
+[D11-04] 非标准库且非本地 import：无
+[D11-05] run_py(cwd=engine): rc=0 'OK_IMPORT'
+[D11-05] 直接 import：{'engine 内': (0, 'OK_IMPORT', ''), 'qa 目录': (1, '', "ModuleNotFoundError: No module named 'gate'"), '系统临时目录': (1, '', "ModuleNotFoundError: No module named 'gate'")}
+[D11-05] CLI --help：{'engine 内': (0, ''), 'qa 目录': (0, ''), '系统临时目录': (0, '')}
+[D11-05] README 用法（按文档先 cd engine）rc=0 err=
+[D11-06] utf-8-sig head=b'\xef\xbb\xbf' rc=0 err=''
+[D11-06] utf-8 head=b'\xe7\xac\xac' rc=0 err=''
+[D11-07] 缺--ledger-dir rc=1 stdout='[ERROR] 未指定台账目录。新书请先用 init_project.py 初始化，再用 --ledger-dir <项目>/04_台账 指定；演示用 --ledger-dir demo/ledger。\n' stderr=''
+[D11-07] 正文文件不存在 rc=1 stdout='错误：正文路径不存在或不是文件：C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_3qf7p533\\不存在.md。请检查路径，或使用绝对路径。\n' stderr=''
+[D11-07] 章卡缺章 rc=1 stdout='[章纲] 章卡中找不到第 99 章；章卡现有章号 1—1——请先补该章章卡，或确认章号是否正确\n' stderr=''
+[D11-08] pipeline 普通 rc=0
+[D11-08] pipeline 含 critical rc=2
+[D11-08] preflight change(T2无审批) rc=2
+[D11-08] preflight openbook  rc=1 期望=1 警告标记=True
+[D11-08] preflight batch     rc=1 期望=1 警告标记=True
+[D11-08] preflight graph     rc=1 期望=1 警告标记=True
+[D11-08] preflight symbolic  rc=0 期望=0 警告标记=False
+[D11-08] preflight voice     rc=0 期望=0 警告标记=False
+[D11-08] preflight routing   rc=1 期望=1 警告标记=True
+[D11-08] graph_plan.py 独立 CLI rc=1 err=''
+[D11-09] report.merge 表格行竖线数：[5, 5, 5]
+[D11-09] governance.report 表格行竖线数：[5, 5, 5]
+[D11-10] stdout 含替换字符=False
+[D11-10] [报告] 路径=C:\Users\wumeng\AppData\Local\Temp\qa_proj_0lu9gfxq\out\report_C001.md（绝对=True，存在=True）
+[MEASURE] D12-1_demo_pipeline {"bytes": 1330, "chars": 466, "runs_s": [0.5336, 0.3984, 0.3342], "median_s": 0.3984, "rc": [2, 2, 2], "findings": [8, 8, 8], "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}
+[MEASURE] D12-2_body_10k {"chars": 10000, "elapsed_s": 0.3065, "rc": 2, "findings": 12, "err": null}
+[MEASURE] D12-3_body_100k {"chars": 100000, "elapsed_s": 0.3551, "exceeded_180s": false, "rc": 2, "findings": 12, "err": null}
+[MEASURE] D12-4_big_ledger_pipeline {"tables": {"foreshadow": 1000, "state": 1000, "naming": 1000, "timeline": 1000, "character": 1000, "growth": 1000, "ensemble": 1000, "cp": 1000}, "elapsed_s": 0.4528, "rc": 2, "findings": 1001, "err": null}
+[MEASURE] D12-5_build_pack {"elapsed_s": 0.2246, "sections": 8, "pack_text_chars": 28067, "sections_sum_chars": 27610, "budget": 80000, "hits_budget": false, "scaling_100_500_1000": [{"rows": 100, "elapsed_s": 0.0744, "pack_text_chars": 28061}, {"rows": 500, "elapsed_s": 0.1662, "pack_text_chars": 28067}, {"rows": 1000, "elapsed_s": 0.2455, "pack_text_chars": 28067}]}
+[MEASURE] D12-6_repeat_stability {"runs": [{"rc": 2, "findings": 8, "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}, {"rc": 2, "findings": 8, "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}, {"rc": 2, "findings": 8, "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}, {"rc": 2, "findings": 8, "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}, {"rc": 2, "findings": 8, "conclusion": "[HOLD] 暂缓发布（存在拦截项）"}], "distinct_signatures": 1, "stable": true}
+[MEASURE] D12-7_memory {"samples": [164922, 212307, 257109, 302324, 347331, 392250, 436858, 481072, 526354, 571476, 615994, 660850, 705574, 749907, 338366, 375087, 411823, 447707, 483188, 519429], "first": 164922, "last": 519429, "growth_bytes": 354507, "peak_bytes": 2148904}
+[MEASURE] D12-8_interruption_residue {"sweep": [{"kill_after_s": 0.05, "out_files": [], "report_files": [], "half_reports": []}, {"kill_after_s": 0.15, "out_files": [], "report_files": [], "half_reports": []}, {"kill_after_s": 0.25, "out_files": [], "report_files": [], "half_reports": []}, {"kill_after_s": 0.35, "out_files": ["report_C008.md"], "report_files": ["report_C008.md"], "half_reports": []}, {"kill_after_s": 0.45, "out_files": ["report_C008.md"], "report_files": ["report_C008.md"], "half_reports": []}], "any_half_reports": false, "note": "多终止点扫描；检查超时/中断后输出目录是否残留半截报告"}
+[MEASURE] D12-9_ledger_load_scaling {"points": [{"median_s": 0.00057, "runs_s": [0.00901, 0.00057, 0.00048], "loaded": 100, "rows": 100}, {"median_s": 0.00266, "runs_s": [0.013, 0.00266, 0.00254], "loaded": 500, "rows": 500}, {"median_s": 0.0049, "runs_s": [0.01364, 0.0049, 0.00477], "loaded": 1000, "rows": 1000}]}
+[MEASURE] results_file=D:\Workbuddy\写作库\.workbuddy\qa\_d12_results.json

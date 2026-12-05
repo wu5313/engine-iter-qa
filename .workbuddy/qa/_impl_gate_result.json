@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "verdict": "通过",
+  "reasons": [
+    "全部维度通过，且无阻断级问题"
+  ],
+  "counts": {
+    "通过": 4,
+    "有条件通过": 0,
+    "不通过": 0,
+    "待核实": 0
+  },
+  "blocking": [],
+  "missing_dimensions": [],
+  "dimensions": [
+    "安全修复",
+    "性能门槛",
+    "流程文档",
+    "回归验证"
+  ],
+  "excluded_dimensions": [
+    "探索性测试真实性",
+    "生产 SLO",
+    "外部模型端点",
+    "UAT/WCAG"
+  ],
+  "thresholds_used": {
+    "min_dimensions": 7,
+    "blocking_severities": [
+      "blocker",
+      "critical",
+      "阻断"
+    ]
+  }
+}

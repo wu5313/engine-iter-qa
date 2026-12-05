@@ -1,0 +1,226 @@
+{
+  "purpose": "slop_profile 语料组合预检；只读，不建画像",
+  "criteria_locked": {
+    "ai_min_chapters": 30,
+    "human_min_chapters": 30,
+    "length_ratio": [
+      0.5,
+      2.0
+    ],
+    "proper_noun_ratio_max": 0.5,
+    "n": 4,
+    "top": 60,
+    "ratio_min": 2.0,
+    "min_ai_per_10k": 1.0,
+    "probe_phrase": "就在这时他缓缓地睁开眼睛",
+    "probe_injections": 6
+  },
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "id": "D1",
+      "name": "题材一致",
+      "pass": true,
+      "detail": "AI=玄幻 人类=玄幻"
+    },
+    {
+      "id": "D2",
+      "name": "样本量",
+      "pass": false,
+      "detail": "AI 23 章 / 人类 3971 章（门槛各 30）"
+    },
+    {
+      "id": "D3",
+      "name": "长度比",
+      "pass": true,
+      "detail": "0.804（允许 [0.5,2.0]，AI章均2726字/人类章均3393字）"
+    },
+    {
+      "id": "D4",
+      "name": "专名占比",
+      "pass": true,
+      "detail": "23.3%（上限 50%，命中 14/60）"
+    },
+    {
+      "id": "D5",
+      "name": "可证伪对照（注入AI侧，与ratio同构）",
+      "pass": true,
+      "detail": "AI侧注入 就在这时他缓缓地睁开眼睛 ×6 后候选含 就在这时：是"
+    }
+  ],
+  "ai_side": [
+    {
+      "name": "灯下无谱",
+      "path": "D:\\Workbuddy\\原著小说\\小说发布\\灯下无谱_第089-110章_20261130.md",
+      "type": "file",
+      "encoding": "utf-8-sig",
+      "chapters": 22,
+      "chars": 59043
+    },
+    {
+      "name": "血醒",
+      "path": "D:\\Workbuddy\\写作库\\原著小说\\九州剑台_长篇\\03_正文\\第0003章_血醒.md",
+      "type": "file",
+      "encoding": "utf-8-sig",
+      "chapters": 1,
+      "chars": 3662
+    }
+  ],
+  "human_side": [
+    {
+      "name": "斗破苍穹",
+      "path": "C:\\Users\\wumeng\\Downloads\\斗破苍穹.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 1471,
+      "chars": 6037631
+    },
+    {
+      "name": "绝世武神",
+      "path": "C:\\Users\\wumeng\\Downloads\\绝世武神.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 2500,
+      "chars": 7435885
+    }
+  ],
+  "candidates_top20": [
+    {
+      "text": "雁回岭的",
+      "ai_per_10k": 5.45,
+      "human_per_10k": 0.0,
+      "ratio": 545.0
+    },
+    {
+      "text": "吴砚看着",
+      "ai_per_10k": 5.45,
+      "human_per_10k": 0.0,
+      "ratio": 545.0
+    },
+    {
+      "text": "看了很久",
+      "ai_per_10k": 4.82,
+      "human_per_10k": 0.0,
+      "ratio": 482.0
+    },
+    {
+      "text": "李家客卿",
+      "ai_per_10k": 4.19,
+      "human_per_10k": 0.0,
+      "ratio": 419.0
+    },
+    {
+      "text": "一样东西",
+      "ai_per_10k": 3.35,
+      "human_per_10k": 0.01,
+      "ratio": 335.0
+    },
+    {
+      "text": "了一句话",
+      "ai_per_10k": 2.93,
+      "human_per_10k": 0.01,
+      "ratio": 293.0
+    },
+    {
+      "text": "老烟枪说",
+      "ai_per_10k": 2.93,
+      "human_per_10k": 0.0,
+      "ratio": 293.0
+    },
+    {
+      "text": "了三十年",
+      "ai_per_10k": 2.51,
+      "human_per_10k": 0.0,
+      "ratio": 251.0
+    },
+    {
+      "text": "吴砚站在",
+      "ai_per_10k": 2.51,
+      "human_per_10k": 0.0,
+      "ratio": 251.0
+    },
+    {
+      "text": "是桑家的",
+      "ai_per_10k": 2.51,
+      "human_per_10k": 0.0,
+      "ratio": 251.0
+    },
+    {
+      "text": "瞎阿丙说",
+      "ai_per_10k": 2.51,
+      "human_per_10k": 0.0,
+      "ratio": 251.0
+    },
+    {
+      "text": "第二烽台",
+      "ai_per_10k": 2.51,
+      "human_per_10k": 0.0,
+      "ratio": 251.0
+    },
+    {
+      "text": "他说了一",
+      "ai_per_10k": 2.3,
+      "human_per_10k": 0.0,
+      "ratio": 230.0
+    },
+    {
+      "text": "四万一千",
+      "ai_per_10k": 2.3,
+      "human_per_10k": 0.0,
+      "ratio": 230.0
+    },
+    {
+      "text": "万一千三",
+      "ai_per_10k": 2.3,
+      "human_per_10k": 0.0,
+      "ratio": 230.0
+    },
+    {
+      "text": "千三百户",
+      "ai_per_10k": 2.3,
+      "human_per_10k": 0.0,
+      "ratio": 230.0
+    },
+    {
+      "text": "桑家先祖",
+      "ai_per_10k": 2.3,
+      "human_per_10k": 0.0,
+      "ratio": 230.0
+    },
+    {
+      "text": "三千七百",
+      "ai_per_10k": 2.09,
+      "human_per_10k": 0.0,
+      "ratio": 209.0
+    },
+    {
+      "text": "了一会儿",
+      "ai_per_10k": 2.09,
+      "human_per_10k": 0.0,
+      "ratio": 209.0
+    },
+    {
+      "text": "是总司的",
+      "ai_per_10k": 1.88,
+      "human_per_10k": 0.0,
+      "ratio": 188.0
+    }
+  ],
+  "proper_noun_hits": [
+    "雁回岭的",
+    "吴砚看着",
+    "李家客卿",
+    "吴砚站在",
+    "是桑家的",
+    "桑家先祖",
+    "吴砚把这",
+    "吴砚的手",
+    "桑家的规",
+    "桑家的人",
+    "是雁回岭",
+    "吴砚把信",
+    "看着吴砚",
+    "在雁回岭"
+  ],
+  "note": "FAIL 表示当前组合会产生假画像风险，禁止据此建生产画像；PASS 仅为准入，仍须按 C064 完整验收流程并换发布号。"
+}

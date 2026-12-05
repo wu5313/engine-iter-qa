@@ -1,0 +1,219 @@
+{
+  "purpose": "slop_profile 语料组合预检；只读，不建画像",
+  "criteria_locked": {
+    "ai_min_chapters": 30,
+    "human_min_chapters": 30,
+    "length_ratio": [
+      0.5,
+      2.0
+    ],
+    "proper_noun_ratio_max": 0.5,
+    "n": 4,
+    "top": 60,
+    "ratio_min": 2.0,
+    "min_ai_per_10k": 1.0,
+    "probe_phrase": "就在这时他缓缓地睁开眼睛",
+    "probe_injections": 6
+  },
+  "verdict": "PASS",
+  "checks": [
+    {
+      "id": "D1",
+      "name": "题材一致",
+      "pass": true,
+      "detail": "AI=都市 人类=都市"
+    },
+    {
+      "id": "D2",
+      "name": "样本量",
+      "pass": true,
+      "detail": "AI 30 章 / 人类 1001 章（门槛各 30）"
+    },
+    {
+      "id": "D3",
+      "name": "长度比",
+      "pass": true,
+      "detail": "0.753（允许 [0.5,2.0]，AI章均2443字/人类章均3245字）"
+    },
+    {
+      "id": "D4",
+      "name": "专名占比",
+      "pass": true,
+      "detail": "25.0%（上限 50%，命中 15/60）"
+    },
+    {
+      "id": "D5",
+      "name": "可证伪对照（注入AI侧，与ratio同构）",
+      "pass": true,
+      "detail": "AI侧注入 就在这时他缓缓地睁开眼睛 ×7 后候选含 就在这时：是"
+    }
+  ],
+  "ai_side": [
+    {
+      "name": "魔都风少",
+      "path": "D:\\MoE-AI\\原著小说\\魔都风少_长篇\\魔都风少_第1-30章合集.md",
+      "type": "file",
+      "encoding": "utf-8-sig",
+      "chapters": 30,
+      "chars": 73282
+    }
+  ],
+  "human_side": [
+    {
+      "name": "爱如死局",
+      "path": "C:\\Users\\wumeng\\Downloads\\爱如死局，无路可逃.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 398,
+      "chars": 1661533
+    },
+    {
+      "name": "豪门宠婚",
+      "path": "C:\\Users\\wumeng\\Downloads\\豪门宠婚，爵少你别闹.txt",
+      "type": "file",
+      "encoding": "gb18030",
+      "chapters": 603,
+      "chars": 1586680
+    }
+  ],
+  "candidates_top20": [
+    {
+      "text": "吴砚辞把",
+      "ai_per_10k": 27.26,
+      "human_per_10k": 0.0,
+      "ratio": 2726.0
+    },
+    {
+      "text": "吴砚辞说",
+      "ai_per_10k": 12.61,
+      "human_per_10k": 0.0,
+      "ratio": 1261.0
+    },
+    {
+      "text": "把钢笔帽",
+      "ai_per_10k": 11.31,
+      "human_per_10k": 0.0,
+      "ratio": 1131.0
+    },
+    {
+      "text": "吴砚辞看",
+      "ai_per_10k": 11.31,
+      "human_per_10k": 0.0,
+      "ratio": 1131.0
+    },
+    {
+      "text": "砚辞看着",
+      "ai_per_10k": 10.2,
+      "human_per_10k": 0.0,
+      "ratio": 1020.0
+    },
+    {
+      "text": "砚辞把钢",
+      "ai_per_10k": 9.46,
+      "human_per_10k": 0.0,
+      "ratio": 946.0
+    },
+    {
+      "text": "辞把钢笔",
+      "ai_per_10k": 9.46,
+      "human_per_10k": 0.0,
+      "ratio": 946.0
+    },
+    {
+      "text": "敲了一下",
+      "ai_per_10k": 8.72,
+      "human_per_10k": 0.0,
+      "ratio": 872.0
+    },
+    {
+      "text": "周启明说",
+      "ai_per_10k": 7.05,
+      "human_per_10k": 0.0,
+      "ratio": 705.0
+    },
+    {
+      "text": "笔帽敲了",
+      "ai_per_10k": 6.49,
+      "human_per_10k": 0.0,
+      "ratio": 649.0
+    },
+    {
+      "text": "停了一下",
+      "ai_per_10k": 6.31,
+      "human_per_10k": 0.0,
+      "ratio": 631.0
+    },
+    {
+      "text": "钢笔帽敲",
+      "ai_per_10k": 6.31,
+      "human_per_10k": 0.0,
+      "ratio": 631.0
+    },
+    {
+      "text": "帽敲了一",
+      "ai_per_10k": 5.93,
+      "human_per_10k": 0.0,
+      "ratio": 593.0
+    },
+    {
+      "text": "看了很久",
+      "ai_per_10k": 4.08,
+      "human_per_10k": 0.0,
+      "ratio": 408.0
+    },
+    {
+      "text": "辞看着那",
+      "ai_per_10k": 3.52,
+      "human_per_10k": 0.0,
+      "ratio": 352.0
+    },
+    {
+      "text": "辞看着她",
+      "ai_per_10k": 3.52,
+      "human_per_10k": 0.0,
+      "ratio": 352.0
+    },
+    {
+      "text": "2007",
+      "ai_per_10k": 3.52,
+      "human_per_10k": 0.0,
+      "ratio": 352.0
+    },
+    {
+      "text": "吴砚辞站",
+      "ai_per_10k": 3.15,
+      "human_per_10k": 0.0,
+      "ratio": 315.0
+    },
+    {
+      "text": "钢笔帽在",
+      "ai_per_10k": 2.97,
+      "human_per_10k": 0.0,
+      "ratio": 297.0
+    },
+    {
+      "text": "笔帽在桌",
+      "ai_per_10k": 2.97,
+      "human_per_10k": 0.0,
+      "ratio": 297.0
+    }
+  ],
+  "proper_noun_hits": [
+    "吴砚辞把",
+    "吴砚辞说",
+    "吴砚辞看",
+    "砚辞看着",
+    "砚辞把钢",
+    "周启明说",
+    "吴砚辞站",
+    "吴砚辞坐",
+    "周启明把",
+    "砚辞坐在",
+    "砚辞站在",
+    "砚辞把手",
+    "吴砚辞没",
+    "砚辞把那",
+    "苏晚把文"
+  ],
+  "note": "FAIL 表示当前组合会产生假画像风险，禁止据此建生产画像；PASS 仅为准入，仍须按 C064 完整验收流程并换发布号。"
+}

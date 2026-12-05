@@ -1,0 +1,6 @@
+rules:
+  - id: probe-eval-detect
+    pattern: eval(...)
+    message: "probe: eval() usage detected"
+    languages: [python]
+    severity: WARNING

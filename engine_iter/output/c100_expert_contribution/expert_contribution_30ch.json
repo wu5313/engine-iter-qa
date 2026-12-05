@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0",
+  "change": "C100-ITER",
+  "mode": "read_only_per_chapter_finding_count",
+  "criteria_hash": "4af1b4105da0b0655fa1279c37a31374a475d3307f154b1cdc5fda6877a5b02d",
+  "data_source": "report_C*.md 表格「专家」列；诊断副本按章号去重",
+  "unit": "chapter_count_with_finding（产生过≥1条 finding 的独立章数）",
+  "independent_chapters": 30,
+  "chapters": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "min_chapters_for_downgrade": 30,
+  "sample_sufficient": true,
+  "baseline_experts": [
+    "E1",
+    "E2",
+    "E4",
+    "E5",
+    "E11"
+  ],
+  "experts": [
+    {
+      "code": "E1",
+      "is_baseline": true,
+      "chapter_count_with_finding": 10,
+      "chapters": [
+        31,
+        32,
+        35,
+        40,
+        41,
+        44,
+        46,
+        53,
+        54,
+        58
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E2",
+      "is_baseline": true,
+      "chapter_count_with_finding": 2,
+      "chapters": [
+        45,
+        57
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E4",
+      "is_baseline": true,
+      "chapter_count_with_finding": 30,
+      "chapters": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E5",
+      "is_baseline": true,
+      "chapter_count_with_finding": 4,
+      "chapters": [
+        42,
+        44,
+        49,
+        59
+      ],
+      "status": "contributing"
+    },
+    {
+      "code": "E11",
+      "is_baseline": true,
+      "chapter_count_with_finding": 0,
+      "chapters": [],
+      "status": "zero_in_sample"
+    }
+  ],
+  "downgrade_candidates": [
+    "E11"
+  ],
+  "decision": "data_sufficient_apply_downgrade",
+  "config_changed": false,
+  "note": "demo台账含言情超期伏笔等数据，与玄幻正文不匹配；E4等专家会每章报同类台账finding，贡献度偏台账噪音，须在结论标注，不得据此把专家当真实稳定贡献",
+  "per_report": [
+    {
+      "file": "output\\c100_expert_samples\\report_C031.md",
+      "chapter": 31,
+      "experts": [
+        "E1",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C032.md",
+      "chapter": 32,
+      "experts": [
+        "E1",
+        "E10",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 7
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C033.md",
+      "chapter": 33,
+      "experts": [
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C034.md",
+      "chapter": 34,
+      "experts": [
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C035.md",
+      "chapter": 35,
+      "experts": [
+        "E1",
+        "E4",
+        "E6",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 8
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C036.md",
+      "chapter": 36,
+      "experts": [
+        "E10",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C037.md",
+      "chapter": 37,
+      "experts": [
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 4
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C038.md",
+      "chapter": 38,
+      "experts": [
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 4
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C039.md",
+      "chapter": 39,
+      "experts": [
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 4
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C040.md",
+      "chapter": 40,
+      "experts": [
+        "E1",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C041.md",
+      "chapter": 41,
+      "experts": [
+        "E1",
+        "E4",
+        "E6",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 8
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C042.md",
+      "chapter": 42,
+      "experts": [
+        "E4",
+        "E5",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C043.md",
+      "chapter": 43,
+      "experts": [
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 4
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C044.md",
+      "chapter": 44,
+      "experts": [
+        "E1",
+        "E4",
+        "E5",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C045.md",
+      "chapter": 45,
+      "experts": [
+        "E2",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C046.md",
+      "chapter": 46,
+      "experts": [
+        "E1",
+        "E10",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 7
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C047.md",
+      "chapter": 47,
+      "experts": [
+        "E10",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C048.md",
+      "chapter": 48,
+      "experts": [
+        "E3",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C049.md",
+      "chapter": 49,
+      "experts": [
+        "E10",
+        "E4",
+        "E5",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 7
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C050.md",
+      "chapter": 50,
+      "experts": [
+        "E10",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C051.md",
+      "chapter": 51,
+      "experts": [
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C052.md",
+      "chapter": 52,
+      "experts": [
+        "E10",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C053.md",
+      "chapter": 53,
+      "experts": [
+        "E1",
+        "E3",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C054.md",
+      "chapter": 54,
+      "experts": [
+        "E1",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C055.md",
+      "chapter": 55,
+      "experts": [
+        "E10",
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 5
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C056.md",
+      "chapter": 56,
+      "experts": [
+        "E4",
+        "E7",
+        "E9",
+        "RG"
+      ],
+      "finding_rows": 7
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C057.md",
+      "chapter": 57,
+      "experts": [
+        "E2",
+        "E4",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C058.md",
+      "chapter": 58,
+      "experts": [
+        "E1",
+        "E4",
+        "E6",
+        "RG"
+      ],
+      "finding_rows": 7
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C059.md",
+      "chapter": 59,
+      "experts": [
+        "E4",
+        "E5",
+        "E7",
+        "RG"
+      ],
+      "finding_rows": 6
+    },
+    {
+      "file": "output\\c100_expert_samples\\report_C060.md",
+      "chapter": 60,
+      "experts": [
+        "E4",
+        "RG"
+      ],
+      "finding_rows": 4
+    }
+  ],
+  "recommendation": "样本充分：候选专家可降为按需路由"
+}

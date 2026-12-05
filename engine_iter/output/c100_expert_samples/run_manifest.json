@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "chapters": {
+    "31": {
+      "chapter_no": 31,
+      "key": "5ed00c8b0b36fccb",
+      "plan_hash": "1e79986fe88d7740",
+      "status": "done",
+      "created_at": "2026-12-05T01:14:54",
+      "updated_at": "2026-12-05T01:15:23",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C031.md"
+      },
+      "findings": {
+        "total": 5,
+        "warning": 2,
+        "critical": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "32": {
+      "chapter_no": 32,
+      "key": "192211313156b9f1",
+      "plan_hash": "ba02c647f3364bfd",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:23",
+      "updated_at": "2026-12-05T01:15:28",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C032.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 2,
+        "critical": 3,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "33": {
+      "chapter_no": 33,
+      "key": "a10fda5e387218cb",
+      "plan_hash": "5e5dc55803d10751",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:29",
+      "updated_at": "2026-12-05T01:15:34",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C033.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 3,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "34": {
+      "chapter_no": 34,
+      "key": "de97e34cc38a20f1",
+      "plan_hash": "ac517753b8bc5109",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:34",
+      "updated_at": "2026-12-05T01:15:39",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C034.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 3,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "35": {
+      "chapter_no": 35,
+      "key": "4aabb30d2107e16c",
+      "plan_hash": "5131580981cc56f4",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:39",
+      "updated_at": "2026-12-05T01:15:44",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C035.md"
+      },
+      "findings": {
+        "total": 8,
+        "warning": 2,
+        "critical": 3,
+        "info": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "36": {
+      "chapter_no": 36,
+      "key": "bd9913a35605fd12",
+      "plan_hash": "996ca820702eb631",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:44",
+      "updated_at": "2026-12-05T01:15:49",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C036.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 3,
+        "warning": 1,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "37": {
+      "chapter_no": 37,
+      "key": "00696a139f5bd059",
+      "plan_hash": "7fc337b967e475e5",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:50",
+      "updated_at": "2026-12-05T01:15:55",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C037.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "38": {
+      "chapter_no": 38,
+      "key": "7877b6fabbae36a0",
+      "plan_hash": "fc50704d5d479797",
+      "status": "done",
+      "created_at": "2026-12-05T01:15:55",
+      "updated_at": "2026-12-05T01:16:00",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C038.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "39": {
+      "chapter_no": 39,
+      "key": "4f6425468caf59bb",
+      "plan_hash": "dd16ccd50a79fdef",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:00",
+      "updated_at": "2026-12-05T01:16:05",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C039.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 3,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "40": {
+      "chapter_no": 40,
+      "key": "cfef26cd67f01812",
+      "plan_hash": "075d01366dd859b5",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:05",
+      "updated_at": "2026-12-05T01:16:09",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C040.md"
+      },
+      "findings": {
+        "total": 5,
+        "warning": 2,
+        "critical": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "41": {
+      "chapter_no": 41,
+      "key": "fc5870dbf5da7717",
+      "plan_hash": "6b45169eb96eab46",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:09",
+      "updated_at": "2026-12-05T01:16:14",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C041.md"
+      },
+      "findings": {
+        "total": 8,
+        "warning": 1,
+        "critical": 4,
+        "info": 3
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "42": {
+      "chapter_no": 42,
+      "key": "6b1d2c22c5c41450",
+      "plan_hash": "3c188e2246bfdf71",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:14",
+      "updated_at": "2026-12-05T01:16:19",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C042.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "43": {
+      "chapter_no": 43,
+      "key": "28a9305126787584",
+      "plan_hash": "9284b9ba6f5830a9",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:19",
+      "updated_at": "2026-12-05T01:16:24",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C043.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "44": {
+      "chapter_no": 44,
+      "key": "9b844573a8fb9eae",
+      "plan_hash": "86139429d07154f8",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:25",
+      "updated_at": "2026-12-05T01:16:30",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C044.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 2,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "45": {
+      "chapter_no": 45,
+      "key": "776df1c11da44b3e",
+      "plan_hash": "79a2fcb3bc5b0e53",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:30",
+      "updated_at": "2026-12-05T01:16:35",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C045.md"
+      },
+      "findings": {
+        "total": 5,
+        "info": 1,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "46": {
+      "chapter_no": 46,
+      "key": "370932a53b41f276",
+      "plan_hash": "5c051ffc8e987684",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:35",
+      "updated_at": "2026-12-05T01:16:40",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C046.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 1,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "47": {
+      "chapter_no": 47,
+      "key": "02a298fbda802082",
+      "plan_hash": "add60c3423dec1f7",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:40",
+      "updated_at": "2026-12-05T01:16:45",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C047.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "48": {
+      "chapter_no": 48,
+      "key": "f50c9e02ef7216d2",
+      "plan_hash": "5061c40d2ac47570",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:45",
+      "updated_at": "2026-12-05T01:16:50",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C048.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "49": {
+      "chapter_no": 49,
+      "key": "a76909145a68a18a",
+      "plan_hash": "29094465b3d4783b",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:50",
+      "updated_at": "2026-12-05T01:16:55",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C049.md"
+      },
+      "findings": {
+        "total": 7,
+        "critical": 4,
+        "warning": 1,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "50": {
+      "chapter_no": 50,
+      "key": "29287e5002a73621",
+      "plan_hash": "fdf090c74675e946",
+      "status": "done",
+      "created_at": "2026-12-05T01:16:55",
+      "updated_at": "2026-12-05T01:17:00",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C050.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "51": {
+      "chapter_no": 51,
+      "key": "16b3b6280c70db2f",
+      "plan_hash": "c6979a2ad694e1ac",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:00",
+      "updated_at": "2026-12-05T01:17:05",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C051.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "52": {
+      "chapter_no": 52,
+      "key": "68d3bb2e02a4ecff",
+      "plan_hash": "825795b2138c78f1",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:05",
+      "updated_at": "2026-12-05T01:17:10",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C052.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "53": {
+      "chapter_no": 53,
+      "key": "80e24ed3f99646c9",
+      "plan_hash": "a5dfaebd18c0560f",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:10",
+      "updated_at": "2026-12-05T01:17:15",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C053.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 1,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "54": {
+      "chapter_no": 54,
+      "key": "12ede069753fcc7d",
+      "plan_hash": "b4639a4b0480fbd4",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:15",
+      "updated_at": "2026-12-05T01:17:20",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C054.md"
+      },
+      "findings": {
+        "total": 6,
+        "warning": 1,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "55": {
+      "chapter_no": 55,
+      "key": "9caf452c1d3b97c3",
+      "plan_hash": "c4696d274b0ca3cc",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:20",
+      "updated_at": "2026-12-05T01:17:25",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C055.md"
+      },
+      "findings": {
+        "total": 5,
+        "critical": 4,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "56": {
+      "chapter_no": 56,
+      "key": "58bbd9ff4408de13",
+      "plan_hash": "0767b0238d7c8657",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:25",
+      "updated_at": "2026-12-05T01:17:30",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C056.md"
+      },
+      "findings": {
+        "total": 7,
+        "critical": 4,
+        "info": 2,
+        "warning": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "57": {
+      "chapter_no": 57,
+      "key": "a0dd8dcbfb17d8c7",
+      "plan_hash": "54c24b19227c7f63",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:30",
+      "updated_at": "2026-12-05T01:17:35",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C057.md"
+      },
+      "findings": {
+        "total": 6,
+        "info": 2,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "58": {
+      "chapter_no": 58,
+      "key": "a4d4ee3b961e6a8b",
+      "plan_hash": "de5c319439a92a01",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:35",
+      "updated_at": "2026-12-05T01:17:40",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C058.md"
+      },
+      "findings": {
+        "total": 7,
+        "warning": 1,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "59": {
+      "chapter_no": 59,
+      "key": "2c9e03b161aa54bb",
+      "plan_hash": "cbd977051b977e0a",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:40",
+      "updated_at": "2026-12-05T01:17:45",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C059.md"
+      },
+      "findings": {
+        "total": 6,
+        "critical": 4,
+        "warning": 1,
+        "info": 1
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    },
+    "60": {
+      "chapter_no": 60,
+      "key": "bbf4bccf6f6b2d2b",
+      "plan_hash": "a5d740f6f6163fff",
+      "status": "done",
+      "created_at": "2026-12-05T01:17:45",
+      "updated_at": "2026-12-05T01:17:50",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine_iter\\output/c100_expert_samples\\report_C060.md"
+      },
+      "findings": {
+        "total": 4,
+        "critical": 4
+      },
+      "notes": [
+        "hold=True"
+      ],
+      "draft": true
+    }
+  }
+}

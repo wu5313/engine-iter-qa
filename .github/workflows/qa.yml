@@ -1,0 +1,50 @@
+name: qa
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+      - run: python -m pip install pytest
+      - run: python -m pytest .workbuddy/qa -q -m smoke
+
+  full:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+      - run: python -m pip install pytest coverage
+      - run: python -m pytest .workbuddy/qa -q
+      - run: cd engine && python config_check.py --quiet
+
+  # C102-ITER / P0-5：新增独立 job 指向 engine_iter。
+  # 原有 smoke/full 是针对冻结基线 engine 的 PROD-1 回归，原样保留不动。
+  engine_iter:
+    name: engine_iter QA (C102-ITER)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+      - run: python -m pip install -r engine_iter/requirements-dev.txt
+      - name: pytest qa_*.py (engine_iter)
+        working-directory: engine_iter
+        run: python -m pytest qa_*.py -q
+      - name: config_check (engine_iter)
+        working-directory: engine_iter
+        run: python config_check.py --quiet
+      # E5：静态安全扫描只针对 engine_iter 生产模块；无 working-directory，
+      # 必须在 repo root 运行——cwd=engine_iter 时 -r engine_iter 扫到 0 文件会假绿。
+      # 不吞退出码（无 || true），不为过 CI 排除任何生产模块。
+      - name: bandit SAST (engine_iter production modules)
+        run: python -m bandit -r engine_iter -x 'engine_iter/qa_*,engine_iter/c0*,engine_iter/_*,engine_iter/tests/*' -ll

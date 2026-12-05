@@ -1,0 +1,48 @@
+{
+  "change_id": "C114-ITER",
+  "date": "2026-12-05",
+  "criteria_sha256": "43ccc2adae16e06bad22d6a81789ccca7fb61cb9eaa8c132fac703e70f421ed8",
+  "verdict": "FOUR_DIMENSIONS_CONFIRMED_PENDING_SIGNATURE",
+  "dimensions": {
+    "性能测试": {
+      "status": "通过",
+      "scope": "限定本机单用户 CLI 章节级流水线；不外推高并发服务或跨机复现",
+      "evidence": "output/perf_baseline/perf_baseline.json；python -m pytest qa_perf_baseline.py -q 3/3",
+      "user_decision": "本机单用户通过"
+    },
+    "兼容性测试": {
+      "status": "通过",
+      "scope": "限定 Windows 11 + Python 3.13.14 已实测；Python 3.8+ / POSIX 未验证",
+      "evidence": "README.md 已收窄声明；DEF-004 有意保留不阻塞收窄范围",
+      "user_decision": "收窄范围通过"
+    },
+    "可靠性测试": {
+      "status": "通过",
+      "scope": "真实 run_pipeline 子进程中途 kill；临时目录演练，不覆盖生产数据",
+      "evidence": "output/reliability_kill/kill_drill_report.json 11/11；无半截报告、台账不变、无锁残留、重跑恢复 demo 9/4/rc=2",
+      "user_decision": "现在补做 kill 演练"
+    },
+    "QA流程": {
+      "status": "有条件通过",
+      "scope": "工程侧证据与签字表已准备；真实评审签字与 CI push 外部实跑未完成",
+      "evidence": "TEST_PLAN.md / REVIEW_LOG.md / DEFECT_LOG.md 已更正并准备签字表；D:/MoE-AI 非 Git 仓库，CI run_id 不可伪造",
+      "user_decision": "准备签字表由我填"
+    }
+  },
+  "overall_gate": "有条件通过",
+  "overall_reason": "三项可本机确认维度按限定口径通过；QA流程待真实评审签字与外部 CI 实跑，整体不得升级为完全通过。",
+  "verification": {
+    "pytest": "390 passed",
+    "stderr": "0 bytes",
+    "skip": 0,
+    "compileall": "exit 0",
+    "bandit": "High 0 / Medium 0 / Low 19 / exit 0",
+    "frozen_baseline": "engine 与 PROD1 备份 common 221 diff 0"
+  },
+  "not_upgraded": [
+    "整体门禁未升级为完全通过",
+    "CI run_id 未伪造",
+    "签字/日期未预填",
+    "UAT-5 未倒签为本人实跑 CLI 全链路"
+  ]
+}

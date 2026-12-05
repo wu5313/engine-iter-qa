@@ -1,0 +1,252 @@
+{
+  "baseline_passed": 75,
+  "baseline_total": 75,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "experts.py",
+      "note": "E1 禁词阈值 > 改 >=：恰好等于上限也报（阈值边界失效）",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE1Hard.test_e1_ban_word_exactly_at_limit_no_report"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M02",
+      "file": "experts.py",
+      "note": "E1 段落长度 > 改 >=：220 字也判超长",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE1Hard.test_e1_paragraph_length_boundary"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M03",
+      "file": "experts.py",
+      "note": "E2 空表提示 info 降级为 warning（跳过不等于有问题）",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE2State.test_e2_empty_state_table_reports_info"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M04",
+      "file": "experts.py",
+      "note": "E2 冲突判定加次数门槛：单次「双手」不再报（漏检）",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE2State.test_e2_conflict_positive"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M05",
+      "file": "experts.py",
+      "note": "E3 年份比较 < 改 <=：与台账同年也报回溯",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE3Timeline.test_e3_same_year_as_ledger_is_not_backward"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M06",
+      "file": "experts.py",
+      "note": "E3 只认出关年四位：三位纪年算术全部失效",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE3Timeline.test_e3_closure_arithmetic",
+        "TestE3Timeline.test_e3_entry_year_forms",
+        "TestE3Timeline.test_e3_long_duration_words_are_counted"
+      ],
+      "n_broken": 3,
+      "survivors": 72
+    },
+    {
+      "id": "M07",
+      "file": "experts.py",
+      "note": "E3 算术判定取反：算对才报，算错放过",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE3Timeline.test_e3_closure_arithmetic",
+        "TestE3Timeline.test_e3_entry_year_forms",
+        "TestE3Timeline.test_e3_long_duration_words_are_counted"
+      ],
+      "n_broken": 3,
+      "survivors": 72
+    },
+    {
+      "id": "M08",
+      "file": "experts.py",
+      "note": "E4 埋设章判定取反：新钩子统计口径颠倒",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE4Foreshadow.test_e4_reveal_without_new_hook"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M09",
+      "file": "experts.py",
+      "note": "E5 抹除正名的步骤失效：正名被误判为禁用变体",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE5Naming.test_e5_variant_substring_of_canonical_no_misfire"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M10",
+      "file": "experts.py",
+      "note": "E5 表外专名阈值 2 改 1：偶然出现一次即告警（噪声）",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE5Naming.test_e5_out_of_table_name_threshold"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M11",
+      "file": "experts.py",
+      "note": "E5 变体判定回到原文：正名子串误报",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE5Naming.test_e5_variant_substring_of_canonical_no_misfire"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M12",
+      "file": "repetition.py",
+      "note": "章内重复句长度门槛 >= 改 >：恰好 12 字的重复被放过",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE1Hard.test_e1_duplicate_sentence_critical",
+        "TestE1Hard.test_e1_repetition_threshold_ignores_cwd"
+      ],
+      "n_broken": 2,
+      "survivors": 73
+    },
+    {
+      "id": "M13",
+      "file": "report.py",
+      "note": "拦截判定取错级别：critical 不再拦截",
+      "status": "KILLED",
+      "killed_by": [
+        "TestReportMerge.test_merge_hold_only_on_critical"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M14",
+      "file": "outline_slice.py",
+      "note": "章卡切片章号比对取反：切出别的章",
+      "status": "KILLED",
+      "killed_by": [
+        "TestOutlineSlice.test_slice_chapter_status"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M15",
+      "file": "context_pack.py",
+      "note": "名词表去重取反：人物卡与名词表重复注入",
+      "status": "KILLED",
+      "killed_by": [
+        "TestContextPack.test_naming_dedup_drops_character_rows"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M16",
+      "file": "context_pack.py",
+      "note": "剧透锁闸门恒真：检查态也产出生成本动态段",
+      "status": "KILLED",
+      "killed_by": [
+        "TestContextPack.test_check_pack_keeps_full_ledger"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M17",
+      "file": "ledger.py",
+      "note": "E4 跳过条件错位：跳过存活行，已回收行反被报超期",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE4Foreshadow.test_e4_due_window_boundary",
+        "TestE4Foreshadow.test_e4_overdue_critical",
+        "TestE4Foreshadow.test_e4_recovered_status_skipped"
+      ],
+      "n_broken": 3,
+      "survivors": 72
+    },
+    {
+      "id": "M18",
+      "file": "ledger.py",
+      "note": "E4 超前判定 > 改 >=：计划章=当前章被升格为超期 critical",
+      "status": "KILLED",
+      "killed_by": [
+        "TestE4Foreshadow.test_e4_reveal_without_new_hook"
+      ],
+      "n_broken": 1,
+      "survivors": 74
+    },
+    {
+      "id": "M19",
+      "file": "wordcount.py",
+      "note": "字数非法区间判定取反：3000-2000 静默放行（fail-closed 失效）",
+      "status": "KILLED",
+      "killed_by": [
+        "T18P0WordCount.test_08_wordcount_boundary",
+        "T21WordCountE2E.test_06_invalid_range_fail_closed"
+      ],
+      "n_broken": 2,
+      "survivors": 73
+    },
+    {
+      "id": "M20",
+      "file": "wordcount.py",
+      "note": "纯汉字占比判定取反：标点凑数不再拦截",
+      "status": "KILLED",
+      "killed_by": [
+        "T18P0WordCount.test_09_punctuation_padding_rejected",
+        "T21WordCountE2E.test_05_punctuation_padding_blocks"
+      ],
+      "n_broken": 2,
+      "survivors": 73
+    },
+    {
+      "id": "M21",
+      "file": "run_eval.py",
+      "note": "评测任务包退回顶层目录：剧透包与作者产物混放",
+      "status": "KILLED",
+      "killed_by": [
+        "T18P0EvalIsolation.test_01_task_lands_in_subdir",
+        "T18P0EvalIsolation.test_04_no_hidden_in_author_readable_top",
+        "T22RunEvalCLI.test_01_cli_out_respected",
+        "T22RunEvalCLI.test_02_banner_and_prompt"
+      ],
+      "n_broken": 4,
+      "survivors": 71
+    }
+  ],
+  "killed": 21,
+  "total": 21,
+  "kill_rate": 100.0
+}

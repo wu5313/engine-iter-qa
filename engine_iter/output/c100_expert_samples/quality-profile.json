@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "chapter": 60,
+  "chars": 2550,
+  "bench_percentile": {
+    "status": "not_measured",
+    "percentile": null,
+    "note": "无 webnovel_reference.json；未建参考分布，不得声称百分位"
+  },
+  "tension": {
+    "status": "not_measured",
+    "curve": null,
+    "note": "100-Endings 未实现；章末钩子信号不等于张力指标"
+  },
+  "rhythm": {
+    "metrics": {
+      "n_sent": 68,
+      "p25": 14.75,
+      "p50": 32.5,
+      "p75": 48.25,
+      "iqr": 33.5,
+      "cv": 0.63
+    },
+    "source": "text_metrics（诊断口径，非门禁）",
+    "profile_present": false,
+    "note": "发布判据仍由 release_gate R13/R14/R15 承担"
+  },
+  "verdict": {
+    "hold": true,
+    "critical": 4,
+    "warning": 0,
+    "label": "HOLD"
+  },
+  "integration": "只读聚合，不新增判定、不调用模型"
+}

@@ -1,0 +1,7 @@
+verdict= 通过
+  has_spoiler d=7    result=True  err=None pass=True
+  has_spoiler d=10   result=True  err=None pass=True
+  has_spoiler d=2000 result=True  err=None pass=True
+  e2e d=3  banner=True  spoiler_files=1 pass=True
+  e2e d=7  banner=True  spoiler_files=1 pass=True
+结果已写入: D:\Workbuddy\写作库\.workbuddy\qa\_impl_spoiler_e2e.json

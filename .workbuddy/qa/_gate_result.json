@@ -1,0 +1,49 @@
+{
+  "ok": false,
+  "verdict": "有条件通过",
+  "reasons": [
+    "B1—B5 五项阻断已闭环：BDD、冒烟/CI、字数端到端、run_eval CLI、文档路径与版本",
+    "附加条件已闭环：退出码单一映射、llm 失败日志、字数虚高 critical、非法区间 fail-closed、故障恢复演练",
+    "八域复评：通过 3 ｜ 有条件通过 5 ｜ 不通过 0 ｜ 阻断 0（详见 T13二次复评报告_20261202.md 与 _recheck2_gate_result.json）",
+    "本轮实测：pytest 272 passed + 170 subtests；unittest 272 OK；Python 3.8.10 真机 272 OK；smoke 3 passed（_final8_* 日志）",
+    "覆盖率三口径并列：全引擎 41.9%（目标≥35，达标）、关键模块最低 0%（subprocess-only CLI 由 E2E 锁定）、核心六模块加权 90.2%（仅参考）",
+    "变异单次全量 21/21=100%（75 用例基线，含 M19—M21 覆盖 wordcount/run_eval）；性能门槛重采 8/8；config 78/78 键 0 死参数；AST 55 文件 0 语法错误",
+    "剩余待核实：真实 UAT、外部 CI 实跑回执、生产规模 SLO、trivy 无清单可扫——按裁决规则最多有条件通过"
+  ],
+  "counts": {
+    "通过": 3,
+    "有条件通过": 5,
+    "不通过": 0,
+    "待核实": 0
+  },
+  "blocking": [],
+  "conditions": [
+    "补真实用户 UAT 记录",
+    "补 GitHub Actions 外部 CI 实跑回执",
+    "生产规模 SLO 需授权压测，否则保持待核实",
+    "trivy 需有可识别依赖/容器/K8s 配置，当前 0 Results 不作无漏洞证明"
+  ],
+  "boundaries": [
+    "原著 113—118 缺失按用户授权豁免，不作阻断/待核实",
+    "API 实调为 127.0.0.1 本地 mock，非厂商模型",
+    "pyc 写入被沙箱拦截，本轮只做只读 AST 解析，不宣称 compileall 通过"
+  ],
+  "missing_dimensions": [],
+  "dimensions": [
+    "D1 单元/组件：有条件通过",
+    "D2 集成/接口：通过（增量复核）",
+    "D3 系统/E2E/UAT/BDD：有条件通过",
+    "D4 冒烟/回归/探索性：通过",
+    "D5 性能/可靠性：有条件通过",
+    "D6 安全/剧透锁：有条件通过",
+    "D7 兼容/体验/可用性：有条件通过",
+    "D8 QA流程/指标/代码审查：通过"
+  ],
+  "excluded_dimensions": [],
+  "thresholds_used": {
+    "min_dimensions": 8,
+    "blocking_severities": ["blocker", "critical", "阻断"],
+    "quality_gate_config": "quality_gate.json A/1.0（product_version=A/1.3）",
+    "verdict_rule": "任一阻断或任一维度不通过 => 不通过；存在待核实 => 最多有条件通过"
+  }
+}

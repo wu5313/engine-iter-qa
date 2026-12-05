@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C094-ITER-anchor-prompt-minicpm5",
+  "criteria_hash": "1d6c09b81688e7897ba260d9921bc608263d8385f4116f7738cce4dc33388b9d",
+  "gate_sha256": "484b7ba69a166b497793d849426a5afd9d6aec1b1fe6ebfa4a7d0e8c9fe194d5",
+  "gate_decision": "PASS",
+  "ab_decision": "INEFFECTIVE",
+  "ab_report_sha256": "6ccf7f97c6979b45fb2623910fe82e7a7157151408aba160a3409b277179eac6",
+  "decision_tree_applied": "按用户 2026-12-04 明确指令「再无法通过，直接定调」，本变更号为本方向最后一轮：正式定调 MiniCPM5-1B 在当前 llama.cpp 静态 logit_bias 协议下不具备所需 Token 级长度控制能力，静态 bias 路线终止，不开新变更号继续调参；不接入主链/门禁/账单",
+  "final_disposition": "定调收口_静态bias路线终止",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "reason": "锁定判据未全部满足：A 2—3 句达标率不足；B 2—3 句达标率不足；new_critical 超门槛；hit_rate_delta 未达门槛；mean_abs_error_ratio 未达门槛",
+  "finished_at": "2026-12-04T23:56:51+08:00"
+}

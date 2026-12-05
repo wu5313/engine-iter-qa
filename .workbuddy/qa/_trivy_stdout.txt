@@ -1,0 +1,20 @@
+2026-12-01T23:16:11+08:00	INFO	[vulndb] Need to update DB
+2026-12-01T23:16:11+08:00	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-01T23:16:11+08:00	INFO	[vulndb] Downloading artifact...	repo="public.ecr.aws/aquasecurity/trivy-db:2"
+2026-12-01T23:23:49+08:00	INFO	[vulndb] Artifact successfully downloaded	repo="public.ecr.aws/aquasecurity/trivy-db:2"
+2026-12-01T23:23:49+08:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T23:23:49+08:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-01T23:23:49+08:00	INFO	[checks-client] Need to update the checks bundle
+2026-12-01T23:23:49+08:00	INFO	[checks-client] Downloading the checks bundle...
+2026-12-01T23:23:59+08:00	ERROR	[misconfig] Falling back to embedded checks	err="failed to download checks bundle: download error: OCI repository error: 1 error occurred:\n\t* Get \"https://mirror.gcr.io/v2/\": Bad Gateway\n\n"
+2026-12-01T23:24:00+08:00	INFO	[secret] Secret scanning is enabled
+2026-12-01T23:24:00+08:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+2026-12-01T23:24:00+08:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-01T23:24:00+08:00	INFO	Number of language-specific files	num=0
+2026-12-01T23:24:00+08:00	INFO	Detected config files	num=0
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+

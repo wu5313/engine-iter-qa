@@ -1,0 +1,174 @@
+test_d11_01_py38_grammar (test_d11_compat.D11Compatibility.test_d11_01_py38_grammar)
+README:3 声明 Python 3.8+ 可跑；核查 28 个 .py 是否含 3.9+ 语法。 ... ok
+test_d11_02_gbk_console (test_d11_compat.D11Compatibility.test_d11_02_gbk_console)
+GBK 控制台（PYTHONIOENCODING=gbk, PYTHONUTF8=0）下 emoji/中文是否抛 UnicodeEncodeError。 ... FAIL
+test_d11_03_cjk_and_space_path (test_d11_compat.D11Compatibility.test_d11_03_cjk_and_space_path)
+项目路径含中文 + 空格时跑完整 pipeline。 ... ok
+test_d11_04_no_third_party_imports (test_d11_compat.D11Compatibility.test_d11_04_no_third_party_imports)
+核查 README:3『零第三方依赖』声明。 ... ok
+test_d11_05_import_from_different_cwd (test_d11_compat.D11Compatibility.test_d11_05_import_from_different_cwd)
+从 engine / qa / 系统临时目录三种 cwd 调用导入。 ... FAIL
+test_d11_06_bom_and_no_bom (test_d11_compat.D11Compatibility.test_d11_06_bom_and_no_bom)
+UTF-8 BOM 与无 BOM 正文都能 run_pipeline。 ... ok
+test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance)
+三类错误是否给出可操作指引而非裸 traceback。 ... 
+  test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance) (case='正文文件不存在')
+三类错误是否给出可操作指引而非裸 traceback。 ... FAIL
+test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... 
+  test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics) (mode='graph')
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... FAIL
+test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。 ... FAIL
+test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns)
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... 
+  test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... FAIL
+  test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。 ... FAIL
+test_d11_10_stdout_paths (test_d11_compat.D11Usability.test_d11_10_stdout_paths)
+stdout 提示路径是否可读（非仅绝对乱码）。 ... ok
+
+======================================================================
+FAIL: test_d11_02_gbk_console (test_d11_compat.D11Compatibility.test_d11_02_gbk_console)
+GBK 控制台（PYTHONIOENCODING=gbk, PYTHONUTF8=0）下 emoji/中文是否抛 UnicodeEncodeError。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 120, in test_d11_02_gbk_console
+    self.assertNotIn("UnicodeEncodeError", se + so,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "GBK 控制台触发 UnicodeEncodeError（stderr=%r）" % se[:400])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UnicodeEncodeError' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 229, in main\n    print("[����] %s" % ("\\u26d4 �ݻ����������������\ue8e9" if hold else "\\u2705 ͨ��"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'gbk\' codec can\'t encode character \'\\u2705\' in position 5: illegal multibyte sequence\n[����] ��Ŀ����δ���أ�ʹ��ͨ�ò㣩\n[·��] ���� [\'E1\', \'E2\', \'E4\', \'E5\'] + ·�� [] �� ����ר�� [\'E1\', \'E2\', \'E4\', \'E5\'] | ����ר�� ��\n[·��] ���й����� 0 ��\n[ר��] ���� 4 ������������ 1 ��\n[����] C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_ge_gnfdm\\out\\report_C001.md\n' : GBK 控制台触发 UnicodeEncodeError（stderr='Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 229, in main\n    print("[����] %s" % ("\\u26d4 �ݻ����������������\ue8e9" if hold else "\\u2705 ͨ��"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'gbk\' codec can\'t e'）
+
+======================================================================
+FAIL: test_d11_05_import_from_different_cwd (test_d11_compat.D11Compatibility.test_d11_05_import_from_different_cwd)
+从 engine / qa / 系统临时目录三种 cwd 调用导入。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 232, in test_d11_05_import_from_different_cwd
+    self.assertEqual(failures, [], "；".join(failures))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["cwd=qa 目录 直接 import 失败：ModuleNotFoundErr[389 chars]'\n'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+"cwd=qa 目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'"
+
++ []
+- ["cwd=qa 目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'",
+-  "cwd=系统临时目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'",
+-  'README.md:144 记录的 python -c 导入用法在 engine 外失败：Traceback (most recent call '
+-  'last):\n'
+-  '  File "<string>", line 1, in <module>\n'
+-  "    from id_registry import bootstrap_from_ledger;print('OK')\n"
+-  '    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
+-  "ModuleNotFoundError: No module named 'id_registry'\n"] : cwd=qa 目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'；cwd=系统临时目录 直接 import 失败：ModuleNotFoundError: No module named 'gate'；README.md:144 记录的 python -c 导入用法在 engine 外失败：Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from id_registry import bootstrap_from_ledger;print('OK')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'id_registry'
+
+
+======================================================================
+FAIL: test_d11_07_error_guidance (test_d11_compat.D11Usability.test_d11_07_error_guidance) (case='正文文件不存在')
+三类错误是否给出可操作指引而非裸 traceback。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 279, in test_d11_07_error_guidance
+    self.assertNotIn("Traceback", se, "%s 输出裸 traceback：%s" % (label, se[:300]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 71, in main\n    body = open(args.chapter, encoding="utf-8").read()\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'C:\\\\Users\\\\wumeng\\\\AppData\\\\Local\\\\Temp\\\\qa_proj_jicmdr2f\\\\不存在.md\'\n' : 正文文件不存在 输出裸 traceback：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 234, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 71, in main
+    body = open(args.chapter, encoding="utf-8").read()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+F
+
+======================================================================
+FAIL: test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics) (mode='graph')
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 327, in test_d11_08_exit_code_semantics
+    self.assertEqual(rc, want,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+                     "preflight %s 退出码 %d 与报告级别(期望 %d)不一致" % (
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         mode, rc, want))
+                         ^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : preflight graph 退出码 0 与报告级别(期望 1)不一致
+
+======================================================================
+FAIL: test_d11_08_exit_code_semantics (test_d11_compat.D11Usability.test_d11_08_exit_code_semantics)
+退出码 0/1/2 与 FROZEN 第七节（0 通过 / 1 警告 / 2 拦截）是否一致。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 335, in test_d11_08_exit_code_semantics
+    self.assertNotIn("Traceback", se4,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                     "graph_plan.py 独立 CLI 崩溃：%s" % se4[:300])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 183, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 179, in main\n    sys.exit(0)\n    ^^^\nNameError: name \'sys\' is not defined. Did you forget to import \'sys\'?\n' : graph_plan.py 独立 CLI 崩溃：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\graph_plan.py", line 183, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\graph_plan.py", line 179, in main
+    sys.exit(0)
+    ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+
+
+======================================================================
+FAIL: test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 354, in test_d11_09_markdown_table_columns
+    self.assertEqual(c, 5, "4 列表格应恰有 5 个竖线，实际 %d：%s" % (c, ln))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 8 != 5 : 4 列表格应恰有 5 个竖线，实际 8：| 🟡 警告 | X | 含竖线|标题；细节 | A|B|C |
+
+======================================================================
+FAIL: test_d11_09_markdown_table_columns (test_d11_compat.D11Usability.test_d11_09_markdown_table_columns) (row='| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |')
+报告 Markdown 表格是否始终 4 列（证据含竖线时是否破表）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d11_compat.py", line 363, in test_d11_09_markdown_table_columns
+    self.assertEqual(c, 5, "governance 4 列表格破表：%s" % ln)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 5 : governance 4 列表格破表：| 🟡 警告 | 门禁 | 含|竖线；细节 | A|B |
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.190s
+
+FAILED (failures=7)
+[D11-01] 28 文件；3.8 语法失败=0；3.9+ 语法=0；walrus(3.8 合法)=0
+[D11-02] gbk 严格模式 rc=1, stderr 前 160 字='Traceback (most recent call last):\n  File "D:\\Workbuddy\\д����\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\д����\\en'
+[D11-03] 中文+空格路径 rc=0, err=''
+[D11-04] 非标准库且非本地 import：无
+[D11-05] run_py(cwd=engine): rc=0 'OK_IMPORT'
+[D11-05] 直接 import：{'engine 内': (0, 'OK_IMPORT', ''), 'qa 目录': (1, '', "ModuleNotFoundError: No module named 'gate'"), '系统临时目录': (1, '', "ModuleNotFoundError: No module named 'gate'")}
+[D11-05] CLI --help：{'engine 内': (0, ''), 'qa 目录': (0, ''), '系统临时目录': (0, '')}
+[D11-05] README:144 用法从临时目录 rc=1 err=ModuleNotFoundError: No module named 'id_registry'
+[D11-06] utf-8-sig head=b'\xef\xbb\xbf' rc=0 err=''
+[D11-06] utf-8 head=b'\xe7\xac\xac' rc=0 err=''
+[D11-07] 缺--ledger-dir rc=1 stdout='❌ 未指定台账目录。新书请先用 init_project.py 初始化，再用 --ledger-dir <项目>/04_台账 指定；演示用 --ledger-dir demo/ledger。\n' stderr=''
+[D11-07] 正文文件不存在 rc=1 stdout='' stderr='Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", l'
+[D11-07] 章卡缺章 rc=1 stdout='[章纲] 章卡中找不到第 99 章；章卡现有章号 1—1——请先补该章章卡，或确认章号是否正确\n' stderr=''
+[D11-08] pipeline 普通 rc=0
+[D11-08] pipeline 含 critical rc=2
+[D11-08] preflight change(T2无审批) rc=2
+[D11-08] preflight openbook  rc=1 期望=1 警告标记=True
+[D11-08] preflight batch     rc=1 期望=1 警告标记=True
+[D11-08] preflight graph     rc=0 期望=1 警告标记=True
+[D11-08] preflight symbolic  rc=0 期望=0 警告标记=False
+[D11-08] preflight voice     rc=0 期望=0 警告标记=False
+[D11-08] preflight routing   rc=0 期望=0 警告标记=False
+[D11-08] graph_plan.py 独立 CLI rc=1 err='Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 183, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\graph_plan.py", line 179, in main\n    sys'
+[D11-09] report.merge 表格行竖线数：[5, 5, 8]
+[D11-09] governance.report 表格行竖线数：[5, 5, 7]
+[D11-10] stdout 含替换字符=False
+[D11-10] [报告] 路径=C:\Users\wumeng\AppData\Local\Temp\qa_proj_gtnxk7r5\out\report_C001.md（绝对=True，存在=True）

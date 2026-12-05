@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "source": "用户提供的大样本实测基数摘要；原始语料未随本次任务提供",
+  "tiers": {
+    "tension": {
+      "label": "紧张 / 冲突 / 爽点",
+      "p25": 10,
+      "p50": 20,
+      "p75": 36,
+      "cv_target": [
+        0.65,
+        0.75
+      ],
+      "cv_warn_below": 0.6,
+      "cv_hard_below": 0.55
+    },
+    "normal": {
+      "label": "常规叙事 / 推进",
+      "p25": 13,
+      "p50": 25,
+      "p75": 44,
+      "cv_target": [
+        0.6,
+        0.7
+      ],
+      "cv_warn_below": 0.55,
+      "cv_hard_below": 0.5
+    },
+    "atmosphere": {
+      "label": "氛围 / 情绪 / 描写",
+      "p25": 16,
+      "p50": 31,
+      "p75": 55,
+      "cv_target": [
+        0.55,
+        0.65
+      ],
+      "cv_warn_below": 0.52,
+      "cv_hard_below": 0.5
+    }
+  },
+  "_verification": {
+    "precheck_pass": true,
+    "precheck_scope": "structure_only_no_raw_corpus",
+    "user_asserted_real_data": true,
+    "raw_corpus_available": false,
+    "source_type": "user_provided_large_sample_summary",
+    "large_sample_tested": true,
+    "note": "用户明确说明三档基数来自大样本测试；本次只记录用户提供的摘要值，未对原始语料做独立重算"
+  }
+}

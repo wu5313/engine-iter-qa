@@ -1,0 +1,73 @@
+{
+  "note": "C055 真实场景证据入口；无真实数据即 INSUFFICIENT，不伪造通过",
+  "scenes_dir": "../_data/scenes_from_cards",
+  "ledger_dir": "D:/MoE-AI/正向基线/Hy4flash_雨夜来信/04_台账",
+  "min_files_locked": 8,
+  "rows": [
+    {
+      "file": "第01章.scenes.json",
+      "sha": "fac059174f696c2df587872ff8caca0fe1176d240b09f403ac012416f51f2a11",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第02章.scenes.json",
+      "sha": "321e1cd10713eead0854a1e5bface11e616c91221ab1821c21a2b7939e184bc0",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第03章.scenes.json",
+      "sha": "679d715b3e788e3cfc87144c433c69f9e14ec7d620acf9da1a6ce0ac978cb3f5",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第04章.scenes.json",
+      "sha": "5dfe81807075754b4dd87c8963716244431d41d0cc3347584a51c59b60ae689d",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第05章.scenes.json",
+      "sha": "c0ec64cf46a3f0d0a3e1e7ccc63c7e3a136aa814eedc0fe062182578812f832b",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第06章.scenes.json",
+      "sha": "3dcc330948e16ab34a2d51d90088eb9f9435044385ba2d3e6633f1fd2ad55cb3",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第07章.scenes.json",
+      "sha": "993ec28abef8f30b9e5d199292223f368cc63a9f85854a6e7d1259759bf8a6cf",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    },
+    {
+      "file": "第08章.scenes.json",
+      "sha": "9672a4de9dc5dca64175fe80329b262db319f9dea4c3d7683836f3c7af4744fc",
+      "valid": true,
+      "findings": [],
+      "normalized": []
+    }
+  ],
+  "stats": {
+    "files_scanned": 8,
+    "unique_files": 8,
+    "invalid_files": 0,
+    "findings_by_class": {},
+    "critical_candidates": [],
+    "distinct_incident_candidates": 0
+  },
+  "verdict": "NO_INCIDENT"
+}

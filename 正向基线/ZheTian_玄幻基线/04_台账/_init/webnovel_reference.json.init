@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "webnovel_reference",
+    "rules_hash": "7169fff5c01ca5a7a6703ee47fcf7d2324ebbcec5f966091520b42d16f127441",
+    "rules": {
+      "kind": "json",
+      "formal": "webnovel_reference.json",
+      "skeleton": "webnovel_reference.json.init",
+      "required_sections": [
+        "genre",
+        "corpus",
+        "count",
+        "metrics",
+        "rows"
+      ],
+      "min_corpus_chapters": 30,
+      "precheck_required": true,
+      "required_row_fields": [
+        "file",
+        "chars",
+        "sentence_p50",
+        "paragraph_p50",
+        "dialogue_per_paragraph",
+        "theme_per_10k",
+        "connector_per_10k",
+        "emotion_per_10k",
+        "hook_signal",
+        "complete"
+      ],
+      "required_verification": {
+        "human_authored": true,
+        "source_type": "human_completed",
+        "chapter_files_verified": true,
+        "ai_generated_ratio": 0,
+        "no_self_reference": true
+      },
+      "note": "人类完本语料参考分布；AI 生成稿不得作参考，导入只供 quality_profile 代理百分位，不改 R13/R14/R15"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "genre": "",
+    "corpus": "",
+    "count": 0,
+    "metrics": {},
+    "rows": [],
+    "_verification": {}
+  }
+}

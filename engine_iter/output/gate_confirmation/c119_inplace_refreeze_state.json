@@ -1,0 +1,76 @@
+{
+  "change_id": "C119-ITER",
+  "date": "2026-12-05",
+  "criteria_sha256": "73464c466c067bfd9f401fa8068c1de8656083d4314a994ca6becec127a571ea",
+  "verdict": "INPLACE_REFREEZE_CHAIN_BLOCKED",
+  "code_changes_applied": {
+    "criteria_files_changed": 36,
+    "base_field_changes": 215,
+    "hash_propagation_rounds": 2,
+    "py_hash_constants_changed": 6,
+    "urlopen_files_changed": 14,
+    "llm_py_nosec_untouched": true
+  },
+  "experiments_rerun": [
+    {
+      "id": "C076",
+      "verdict": "ERROR",
+      "report": "output/c076_minicpm5_bias_ab/c076_report_20261205T105629.json"
+    },
+    {
+      "id": "C077",
+      "verdict": "INEFFECTIVE",
+      "report": "output/c077_determinism_gate/c077_report_20261204T191559.json",
+      "change_from_prior": "PASS_CANDIDATE -> INEFFECTIVE"
+    }
+  ],
+  "downstream_blocked": {
+    "reason": "C077 新 verdict=INEFFECTIVE，C078 及其后链式实验的 prerequisite.required_decision 仍要求 PASS_CANDIDATE，按 fail-closed 不得改写为通过",
+    "experiments": ["C078", "C079", "C080", "C082", "C083", "C092-C097"]
+  },
+  "regression": {
+    "command": "python -m pytest qa_*.py tests/integration -q",
+    "passed": 397,
+    "failed": 24,
+    "interpretation": "失败均为链式 prerequisite 不匹配/上游 verdict 变化后的 fail-closed；不得通过改断言做绿"
+  },
+  "rollback_attempt": {
+    "requested_by_user": true,
+    "method": "c119_rollback.py 确定性逆向",
+    "result": "PARTIAL_NOT_BYTE_EXACT",
+    "reason": "无 C119 前备份；部分非目标字段（如 output 相对路径）在逆向中被误改，重新应用 C119 后仍留下 25 failed / 396 passed，未恢复到 414/421 前的全绿状态",
+    "current_state": "已恢复到 C119 后已知阻断态附近，非可信全量回滚；需用户提供 C119 前备份才能字节级恢复",
+    "backup_search": "已在 D:/MoE-AI 与 D 盘 maxdepth=5 查找 engine_iter 备份目录/压缩包；仅找到工程快照 engine_PROD1_备份（C101 前）与 QA 备份片段，均非 C119 前快照"
+  },
+  "git_preparation": {
+    "gitignore_created": "D:/MoE-AI/.gitignore",
+    "workflow_runner": "windows-latest",
+    "workflow_python": "3.13.14",
+    "local_repo_initialized": true,
+    "staged_files": 3258,
+    "staged_mb": 22.7,
+    "large_assets_excluded": true,
+    "not_committed_or_pushed": true,
+    "reason": "缺 Git remote URL，且 C119 回滚未恢复到可信全绿状态"
+  },
+  "external_blockers": {
+    "git_remote_url": "missing",
+    "ci_run_id": "missing",
+    "defect_006": "pending_external_ci",
+    "independent_reviewer": "removed_by_user_decision: 用户明确取消独立第三方评审要求，仅保留项目所有人签字边界",
+    "external_http_endpoint": "user chose local-service-only"
+  },
+  "background_server": {
+    "task_id": "qxI2fm",
+    "exit_code": 127,
+    "cause": "C077 重跑完成后由工程侧 Stop-Process 主动终止；stderr 显示模型加载、监听与数千次推理均正常，无 OOM 或 error 终止",
+    "impact": "不影响 C076/C077 已生成报告与 verdict"
+  },
+  "boundary": {
+    "engine_and_prod1_backup_untouched": true,
+    "config_router_billing_untouched": true,
+    "no_ci_run_id_forged": true,
+    "no_reviewer_signature_forged": true,
+    "no_uat5_signature_forged": true
+  }
+}

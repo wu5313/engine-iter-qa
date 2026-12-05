@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C083-ITER-nanbeige42-3b-paragraph-bias-ab",
+  "criteria_hash": "1fdaf75360564f9509f71a7d90f37c43caff08b94ea210373b44dc111c74a43b",
+  "status": "PASS",
+  "reason": "tokenizer roundtrip PASS；未调用生成端点；spec 来源为 C082 显式段落目标",
+  "server_binary_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24",
+  "model_size": 2684023968,
+  "token_ids_sha256": "290162f3c2f6c6554b3086bac6f3214f611e45be59001fb2d7d7ff892f448b0c",
+  "resolved": {
+    "eos_candidates": [
+      {
+        "text": "<|endoftext|>",
+        "id": 166102
+      },
+      {
+        "text": "<|im_end|>",
+        "id": 166101
+      },
+      {
+        "text": "</s>",
+        "id": 2
+      }
+    ],
+    "punctuation": [
+      {
+        "text": "。",
+        "id": 10416
+      },
+      {
+        "text": "！",
+        "id": 115004
+      },
+      {
+        "text": "？",
+        "id": 102218
+      },
+      {
+        "text": "；",
+        "id": 40206
+      },
+      {
+        "text": "…",
+        "id": 6691
+      }
+    ],
+    "unresolved": [
+      {
+        "text": "<|end_of_text|>",
+        "reason": "not_single_or_roundtrip"
+      },
+      {
+        "text": "<|EOT|>",
+        "reason": "not_single_or_roundtrip"
+      },
+      {
+        "text": "\n",
+        "reason": "not_single_or_roundtrip"
+      }
+    ],
+    "model": "Nanbeige4.2-3B",
+    "sha256": "290162f3c2f6c6554b3086bac6f3214f611e45be59001fb2d7d7ff892f448b0c"
+  },
+  "checked_at": "2026-12-04T20:35:54+08:00",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "spec_count": 32
+}

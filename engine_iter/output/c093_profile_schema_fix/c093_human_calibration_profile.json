@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "C093-human-calibration-profile-top-level",
+  "source": "C:/Users/wumeng/Downloads/豪门宠婚，爵少你别闹.txt",
+  "source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+  "source_encoding": "gb18030",
+  "total_chapters": 603,
+  "calibration_rule": "chapter_ordinal % 5 != 3",
+  "holdout_rule": "chapter_ordinal % 5 == 3",
+  "calibration_chapters": 482,
+  "holdout_chapters": 121,
+  "sentence_chars": {
+    "p25": 18.0,
+    "p50": 20.5,
+    "p75": 23.0
+  },
+  "paragraph_chars": {
+    "p25": 29.0,
+    "p50": 32.0,
+    "p75": 36.0
+  },
+  "metrics": {
+    "sentence_chars": {
+      "p25": 18.0,
+      "p50": 20.5,
+      "p75": 23.0
+    },
+    "paragraph_chars": {
+      "p25": 29.0,
+      "p50": 32.0,
+      "p75": 36.0
+    }
+  },
+  "profile_contract": {
+    "required_top_level_fields": [
+      "sentence_chars",
+      "paragraph_chars"
+    ],
+    "consumer": "release_gate.check R5/R7",
+    "fix_from": "C092H nested metrics.sentence_chars was not read by release_gate"
+  },
+  "_note": "C093 只修画像 schema：顶层分位供发布门禁 R5/R7 读取；不改变 C092H 统计值、holdout 切分或 A/B 判据。"
+}

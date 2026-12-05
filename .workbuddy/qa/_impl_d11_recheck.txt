@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ D11Compatibility.test_d11_01_py38_grammar __________________
+
+self = <test_d11_compat.D11Compatibility testMethod=test_d11_01_py38_grammar>
+
+    def test_d11_01_py38_grammar(self):
+        """README:3 声明 Python 3.8+ 可跑；核查 28 个 .py 是否含 3.9+ 语法。"""
+>       self.assertEqual(len(PYFILES), 28, "engine 顶层 .py 数量应与声明一致")
+E       AssertionError: 29 != 28 : engine 顶层 .py 数量应与声明一致
+
+test_d11_compat.py:107: AssertionError
+=========================== short test summary info ===========================
+FAILED test_d11_compat.py::D11Compatibility::test_d11_01_py38_grammar - Asser...
+1 failed in 0.11s

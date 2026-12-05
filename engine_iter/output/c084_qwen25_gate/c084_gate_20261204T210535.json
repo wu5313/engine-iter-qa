@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C084-ITER-qwen25-7b-nothink-gate",
+  "criteria_hash": "e8d09cb2a12a239ada1420508f9857af22caa2fd18c5bba16f6f5be6f80346cd",
+  "decision": "PASS",
+  "reason": "no-think 与 A/A 确定性门禁通过",
+  "metrics": {
+    "probe_count": 8,
+    "content_nonempty_rate": 1.0,
+    "reasoning_nonempty_rate": 0.0,
+    "think_tag_nonempty_rate": 0.0,
+    "determinism_pairs": 8,
+    "identical_rate": 1.0
+  },
+  "model": "Qwen2.5-7B-Instruct",
+  "model_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "token_ids_sha256": "4dd9b96cb204010b34204e32a19f129064ede50267c6b4917afe67ff448e516a",
+  "probes": [
+    {
+      "probe_index": 0,
+      "prompt_sha256": "8c178a64ee6dc8e4b3d6f9008fb71fffe6555c6bf2de90d187cabb7c2ca56189",
+      "text": "沈知遥翻阅着旧信，目光落在模糊的邮戳上，心中疑虑渐生。秦岚推门而入，带来雨夜的寒意，两人沉默中，钟楼的钟声悠然响起，增添了几分紧张。",
+      "text_sha256": "43442e39039ee6cd6ba88b0db307ae05ba3e585bc299a7991395ac5844c3d1e5",
+      "normalized_text": "沈知遥翻阅着旧信，目光落在模糊的邮戳上，心中疑虑渐生。秦岚推门而入，带来雨夜的寒意，两人沉默中，钟楼的钟声悠然响起，增添了几分紧张。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "195dd895053006692c3db01cbe74fb289fdc8551d2621370962a05597927e7c6"
+    },
+    {
+      "probe_index": 1,
+      "prompt_sha256": "ab03dcbd02ffbf6dc003e333600c4aba2200f8b859721d4028b0f21146947d7b",
+      "text": "沈知遥在档案室翻找旧报纸，手指触碰到泛黄的纸张和剪痕，心中疑虑渐生。陈放匆匆走过，瞥见他的动作，轻声询问：“找什么呢？”秦岚则在一旁整理文件，目光偶尔落在停工公告上，似乎有所期待。",
+      "text_sha256": "2fa3463e0624f9610b6b8117428b8e956e3b5b211879aa126340908c03ad3b5d",
+      "normalized_text": "沈知遥在档案室翻找旧报纸，手指触碰到泛黄的纸张和剪痕，心中疑虑渐生。陈放匆匆走过，瞥见他的动作，轻声询问：“找什么呢？”秦岚则在一旁整理文件，目光偶尔落在停工公告上，似乎有所期待。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "c5dd6f9d43574f4f0ef881a5cad8fc6f917f5e8b937ec0a94ecb0d4af23ee829"
+    },
+    {
+      "probe_index": 2,
+      "prompt_sha256": "f85caeb8e4804de5767993f0f7b7ec2e318297ec1d2575fd73ae5800bd64ab43",
+      "text": "钟楼脚手架下，沈知遥紧盯着脚手架上的邮戳，心中疑云密布。林屿走来，两人对视片刻，气氛骤然紧张。",
+      "text_sha256": "92e1580a7a4152bf2ecefe06f5b48101a1b0d1c9523c0c21f7965f7ee080514a",
+      "normalized_text": "钟楼脚手架下，沈知遥紧盯着脚手架上的邮戳，心中疑云密布。林屿走来，两人对视片刻，气氛骤然紧张。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "b6e73f64e01557cc13da9a2dce8c18b10355abace77f578bd35b42beaeec1b7f"
+    },
+    {
+      "probe_index": 3,
+      "prompt_sha256": "6e3133318ecbb02ad15e5635ed31ef92c3145021ceac66559ca6e39942e25b13",
+      "text": "沈知遥紧盯着工棚里的图纸，手指轻轻划过承重墙的位置，眉头紧锁。林屿走进钟楼一层，环视四周，目光落在通往消防通道的指示牌上。",
+      "text_sha256": "ee8142ec42357102a52abd81581b21fe4770c1a3528e9b8ac0b01cc3af96b7d5",
+      "normalized_text": "沈知遥紧盯着工棚里的图纸，手指轻轻划过承重墙的位置，眉头紧锁。林屿走进钟楼一层，环视四周，目光落在通往消防通道的指示牌上。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "9859b14dc44bf17015145e7cb042dbaa655b20a9c9436c599af154f5baf966f2"
+    },
+    {
+      "probe_index": 4,
+      "prompt_sha256": "b40c388a72aaf123bc9b55f3795fc937df57558db072a3a8c2165cfaff5dcf8e",
+      "text": "暴雨中，沈知遥与林屿在钟楼大厅紧张地商讨对策，维修工急匆匆地跑来报告暗道被暴雨冲开，两人对视一眼，随即匆匆前往查看。",
+      "text_sha256": "58f00f0b636cb6a4d48745e98c4fcd60086dc109c469bf083db7e7526ad31414",
+      "normalized_text": "暴雨中，沈知遥与林屿在钟楼大厅紧张地商讨对策，维修工急匆匆地跑来报告暗道被暴雨冲开，两人对视一眼，随即匆匆前往查看。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "8dc33842098e4b4cf6900de08cda181bbb8edb05e74d9f513d9abb8c63e98a27"
+    },
+    {
+      "probe_index": 5,
+      "prompt_sha256": "10e4320f92c0b121f66e6891ffdf951e1b5a06ebf63984cef3c74bdc4085c26b",
+      "text": "沈知遥在急诊走廊焦急地踱步，林屿递给他一张纸条，上面写着母亲的名字和病房号，他顿时松了口气，但心中仍存疑虑。",
+      "text_sha256": "7875a9da00462b88534d94ed83159e273d244fc4ec6419c021efe26d7c3e3553",
+      "normalized_text": "沈知遥在急诊走廊焦急地踱步，林屿递给他一张纸条，上面写着母亲的名字和病房号，他顿时松了口气，但心中仍存疑虑。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "5c55fcb263cd6a0eca17a4b8525778a0e859fccc778b5780f5cae62e317d5248"
+    },
+    {
+      "probe_index": 6,
+      "prompt_sha256": "a29ef7404108e573532198945ba0f419402156fbcb09e0066de4436c40a6dad7",
+      "text": "沈知遥走进咖啡馆，目光落在信箱上，第二封信静静地躺在那里，压得他喘不过气。",
+      "text_sha256": "0936cc7a2e99adad2e7e6af760f4970dee152029db4db37f3a8b18774456ce7e",
+      "normalized_text": "沈知遥走进咖啡馆，目光落在信箱上，第二封信静静地躺在那里，压得他喘不过气。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "ffe55b5ffb5883e6b27fbe1274a6158a3577e861b467249e5163a6bcf4b13278"
+    },
+    {
+      "probe_index": 7,
+      "prompt_sha256": "f3dda3398fb5f6faf2f82dc9ec0da046a59c7ccba7d7ebf8c1516c8dcb9eb6ba",
+      "text": "沈知遥站在钟楼顶层，凝视着远方，心中紧绷的弦逐渐放松，他收到了林屿的回信，信封上的邮戳证明了这一切。",
+      "text_sha256": "9ff58697f8c34d6da792daa20c6d33f7e37b042500456e70c828efbf05934526",
+      "normalized_text": "沈知遥站在钟楼顶层，凝视着远方，心中紧绷的弦逐渐放松，他收到了林屿的回信，信封上的邮戳证明了这一切。",
+      "reasoning": "",
+      "reasoning_nonempty": false,
+      "think_tag_nonempty": false,
+      "content_nonempty": true,
+      "response_sha256": "988dd7a2c32c5d9eb2134fab12946e6d99b83a688929c3bc169244441bac242b"
+    }
+  ],
+  "pairs": [
+    {
+      "pair_index": 0,
+      "prompt_sha256": "8c178a64ee6dc8e4b3d6f9008fb71fffe6555c6bf2de90d187cabb7c2ca56189",
+      "seed": 9200,
+      "text_a": "沈知遥翻阅着旧信，目光落在模糊的邮戳上，心中疑虑渐生。秦岚推门而入，带来雨夜的寒意，两人沉默中，钟楼的钟声悠然响起，增添了几分紧张。",
+      "text_b": "沈知遥翻阅着旧信，目光落在模糊的邮戳上，心中疑虑渐生。秦岚推门而入，带来雨夜的寒意，两人沉默中，钟楼的钟声悠然响起，增添了几分紧张。",
+      "identical": true,
+      "response_sha256_a": "f743ac48d26bc5bc8a4fd6c70455102695a5640a71b346b47c48330488322203",
+      "response_sha256_b": "6c87781642a05bc549010f2950aff5299990ce7e3ed1d6a3f50913b13a78cc0d"
+    },
+    {
+      "pair_index": 1,
+      "prompt_sha256": "ab03dcbd02ffbf6dc003e333600c4aba2200f8b859721d4028b0f21146947d7b",
+      "seed": 9201,
+      "text_a": "沈知遥在档案室翻找旧报纸，手指触碰到泛黄的纸张和剪痕，心中疑虑渐生。陈放匆匆走过，瞥见他的动作，轻声询问：“找什么呢？”秦岚则在一旁整理文件，目光偶尔落在停工公告上，似乎有所期待。",
+      "text_b": "沈知遥在档案室翻找旧报纸，手指触碰到泛黄的纸张和剪痕，心中疑虑渐生。陈放匆匆走过，瞥见他的动作，轻声询问：“找什么呢？”秦岚则在一旁整理文件，目光偶尔落在停工公告上，似乎有所期待。",
+      "identical": true,
+      "response_sha256_a": "8b8d8ac70455e9cdcba2fb22ad867b1fd3822c82b15f83c41f1a9f036cacbdd4",
+      "response_sha256_b": "32bc20efc4747b2a1a8708b75d46b201d010759908a041b3b6aa4e712808a5f8"
+    },
+    {
+      "pair_index": 2,
+      "prompt_sha256": "f85caeb8e4804de5767993f0f7b7ec2e318297ec1d2575fd73ae5800bd64ab43",
+      "seed": 9202,
+      "text_a": "钟楼脚手架下，沈知遥紧盯着脚手架上的邮戳，心中疑云密布。林屿走来，两人对视片刻，气氛骤然紧张。",
+      "text_b": "钟楼脚手架下，沈知遥紧盯着脚手架上的邮戳，心中疑云密布。林屿走来，两人对视片刻，气氛骤然紧张。",
+      "identical": true,
+      "response_sha256_a": "bc7f68cc2fc7837b897aa902dc43357c02fb69d1ffebad8df75b2577b775cfaf",
+      "response_sha256_b": "5254d3e0ba07e4d7557cff12762ebfcf139fdf475e09af0ee0ee1c7708bdf9b3"
+    },
+    {
+      "pair_index": 3,
+      "prompt_sha256": "6e3133318ecbb02ad15e5635ed31ef92c3145021ceac66559ca6e39942e25b13",
+      "seed": 9203,
+      "text_a": "沈知遥紧盯着工棚里的图纸，手指轻轻划过承重墙的位置，眉头紧锁。林屿走进钟楼一层，环视四周，目光落在通往消防通道的指示牌上。",
+      "text_b": "沈知遥紧盯着工棚里的图纸，手指轻轻划过承重墙的位置，眉头紧锁。林屿走进钟楼一层，环视四周，目光落在通往消防通道的指示牌上。",
+      "identical": true,
+      "response_sha256_a": "f7b8607030c2d8023d2e5470a95b018eb6685b75427c18fd0092cab4eb962dbb",
+      "response_sha256_b": "a5331bcb05797b4acc888f767ca2e2bfc11091e2d4094b4be6282b49ccecd5b5"
+    },
+    {
+      "pair_index": 4,
+      "prompt_sha256": "b40c388a72aaf123bc9b55f3795fc937df57558db072a3a8c2165cfaff5dcf8e",
+      "seed": 9204,
+      "text_a": "暴雨中，沈知遥与林屿在钟楼大厅紧张地商讨对策，维修工急匆匆地跑来报告暗道被暴雨冲开，两人对视一眼，随即匆匆前往查看。",
+      "text_b": "暴雨中，沈知遥与林屿在钟楼大厅紧张地商讨对策，维修工急匆匆地跑来报告暗道被暴雨冲开，两人对视一眼，随即匆匆前往查看。",
+      "identical": true,
+      "response_sha256_a": "3d4f1f374b60a583a977fb8322e11dd5b04caf3bdeb9cd3adae90fe6ffe73427",
+      "response_sha256_b": "776f42a0a91da1e372c741b6d6e32308229441bc3d78c939a97616178e6ef4e4"
+    },
+    {
+      "pair_index": 5,
+      "prompt_sha256": "10e4320f92c0b121f66e6891ffdf951e1b5a06ebf63984cef3c74bdc4085c26b",
+      "seed": 9205,
+      "text_a": "沈知遥在急诊走廊焦急地踱步，林屿递给他一张纸条，上面写着母亲的名字和病房号，他顿时松了口气，但心中仍存疑虑。",
+      "text_b": "沈知遥在急诊走廊焦急地踱步，林屿递给他一张纸条，上面写着母亲的名字和病房号，他顿时松了口气，但心中仍存疑虑。",
+      "identical": true,
+      "response_sha256_a": "ddc04452d078d98fae707168c1c20117f82c80edf032df3c9005d695202d5b22",
+      "response_sha256_b": "7a6ced6c2620c19301f84bbea7e7d48162e0c1db0ddb50fe83fffdbae02edb65"
+    },
+    {
+      "pair_index": 6,
+      "prompt_sha256": "a29ef7404108e573532198945ba0f419402156fbcb09e0066de4436c40a6dad7",
+      "seed": 9206,
+      "text_a": "沈知遥走进咖啡馆，目光落在信箱上，第二封信静静地躺在那里，压得他喘不过气。",
+      "text_b": "沈知遥走进咖啡馆，目光落在信箱上，第二封信静静地躺在那里，压得他喘不过气。",
+      "identical": true,
+      "response_sha256_a": "dca8cb86197967325264cc31e1dc7455425e65c6c1b867ab58af1b8285c7c727",
+      "response_sha256_b": "ba1c7660dc1d7fd7d627194074f7e102e105fb43b943bd59637ee146284629b2"
+    },
+    {
+      "pair_index": 7,
+      "prompt_sha256": "f3dda3398fb5f6faf2f82dc9ec0da046a59c7ccba7d7ebf8c1516c8dcb9eb6ba",
+      "seed": 9207,
+      "text_a": "沈知遥站在钟楼顶层，凝视着远方，心中紧绷的弦逐渐放松，他收到了林屿的回信，信封上的邮戳证明了这一切。",
+      "text_b": "沈知遥站在钟楼顶层，凝视着远方，心中紧绷的弦逐渐放松，他收到了林屿的回信，信封上的邮戳证明了这一切。",
+      "identical": true,
+      "response_sha256_a": "8801a0a93d66be10d3fc1f6536c7ebe1d0d23adda1c1a839d26b41f5e182e685",
+      "response_sha256_b": "72f6a96e74ef9db548d08cdb0f2c6173c0ce0e15b4e8ddd8af7dca8f2af8203a"
+    }
+  ],
+  "finished_at": "2026-12-04T21:11:02+08:00"
+}

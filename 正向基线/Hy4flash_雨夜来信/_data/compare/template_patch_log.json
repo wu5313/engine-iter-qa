@@ -1,0 +1,579 @@
+[
+  {
+    "chapter": 2,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 2,
+        "text": "“半夜翻这个，秦岚又给你派活了？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“这段被人剪了。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 15,
+        "text": "“这名字和信上的一样？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 24,
+        "text": "“查到能发的程度了吗？”她问。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 28,
+        "text": "沈知遥抬头：“什么话？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 30,
+        "text": "“如果真是藏东西，剪掉报道的人就还在这儿。”"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 6,
+        "text": "陈放俯身看了一眼，茶杯停在半空，指节在杯壁上敲了一下。"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 8,
+        "text": "陈放把报纸翻到正面，指了指日期，声音里那点笑意淡了。"
+      }
+    ],
+    "paras_before": 42,
+    "paras_after": 33
+  },
+  {
+    "chapter": 3,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 3,
+        "text": "“我没写过。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 3,
+        "text": "“邮戳是旧邮政支局的。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“你们报社的人都这样查稿吗，先让对方自己说漏？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“我只是来核实来源。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 9,
+        "text": "“那是风吹的，不是第十二下。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 9,
+        "text": "“你怎么知道我说的是钟声？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 10,
+        "text": "“信里写了。”他说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 10,
+        "text": "“信里只写别让它敲第十二下，没提钟声。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 11,
+        "text": "“第三行是，如果你还认得钟楼的钟声，就别让它敲第十二下。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 12,
+        "text": "“你背得很熟。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 12,
+        "text": "“十年前就背过。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 12,
+        "text": "“那你为什么说没写过？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 15,
+        "text": "“借阅卡上也是你的名字。十年前九月十七，你借过旧报合订本。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“那是我母亲的卡，她不会用新名字。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“你十年前离城，不是自己走的。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 20,
+        "text": "“你母亲没告诉你？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 20,
+        "text": "“她什么都不说。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 22,
+        "text": "“如果这个不是你写的，谁还能写出第三行？”"
+      }
+    ],
+    "paras_before": 43,
+    "paras_after": 24
+  },
+  {
+    "chapter": 1,
+    "changes": [],
+    "paras_before": 33,
+    "paras_after": 32
+  },
+  {
+    "chapter": 2,
+    "changes": [],
+    "paras_before": 34,
+    "paras_after": 33
+  },
+  {
+    "chapter": 3,
+    "changes": [],
+    "paras_before": 25,
+    "paras_after": 24
+  },
+  {
+    "chapter": 4,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 3,
+        "text": "“空鼓？”她问。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 4,
+        "text": "“夹层里有什么？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 8,
+        "text": "“你现在信了？那半句不是被水坏的，是被人剪走的。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 10,
+        "text": "“消防通道，从这里进去，能到一层大厅。晚上物业锁门，钥匙只在一楼值班室。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 10,
+        "text": "“你有钥匙？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 14,
+        "text": "“这划痕像在找什么。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“有人在里面？”她压低声音。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 18,
+        "text": "“夜间不让进，明天再来看。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 22,
+        "text": "“他一直在看我们。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 23,
+        "text": "“十年前也是这个数，说明有人按同一套编号做事。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 23,
+        "text": "“编号里藏着锁？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 26,
+        "text": "“有人最近开过。”他说。"
+      }
+    ],
+    "paras_before": 44,
+    "paras_after": 31
+  },
+  {
+    "chapter": 5,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 4,
+        "text": "“消防通道锁了，正门也打不开，只能走暗道。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 4,
+        "text": "“暗道在哪？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“你昨晚就知道？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 15,
+        "text": "“这不可能。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“我昨晚看见的也是这份。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“昨晚看见的人是你？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“他不是来救人的，他是来让我们别查。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 20,
+        "text": "“先救人。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 23,
+        "text": "“锁门的人穿灰……”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 25,
+        "text": "“他认识灰外套。”沈知遥说。"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 29,
+        "text": "暗道尽头站着的人，为什么会拿着一年后的报纸？"
+      }
+    ],
+    "paras_before": 42,
+    "paras_after": 30
+  },
+  {
+    "chapter": 6,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“你自己呢？”秦岚问。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“没事。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“你以前见血就站不住。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 3,
+        "text": "“老周说楼梯间的门是被人从外面锁的。”她说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 4,
+        "text": "“你昨晚就知道暗道里有人。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“如果你没看过这份，为什么看见时不惊讶？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 7,
+        "text": "“因为有人先给我打过电话。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 7,
+        "text": "“谁？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 10,
+        "text": "“脸色不对，先去测血压。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 13,
+        "text": "“你晕血了。医生说休息半小时就行。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 18,
+        "text": "“哪个母亲？你的还是他的？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 20,
+        "text": "“那是谁的？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 24,
+        "text": "“你今天问的问题比过去三个月都多。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 24,
+        "text": "“因为答案都在别人嘴里。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 27,
+        "text": "“他走得比手术结束还早。”周妍说。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 30,
+        "text": "“准备给谁？”"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 16,
+        "text": "她拿起来，只看到四个字：问你母亲。"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 31,
+        "text": "等她输完液醒来，椅背上只剩一张写着“问你母亲”的纸条……"
+      }
+    ],
+    "paras_before": 51,
+    "paras_after": 32
+  },
+  {
+    "chapter": 7,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“你藏了一封信。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 2,
+        "text": "“我藏的是报纸。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 4,
+        "text": "“你调监控？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 6,
+        "text": "“我怕有人把老周的伤算到我头上。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 9,
+        "text": "“你为什么不早给我看？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 9,
+        "text": "“我怕你也觉得是恶作剧。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 12,
+        "text": "“我妈以前的同事，或者搭档。我不确定。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 13,
+        "text": "“他越劝你别去，你越要去，这不是反常吗？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“林屿。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“他为什么拿？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“他说别让我去钟楼。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 17,
+        "text": "“他拿走钥匙，又不让你上楼，那他想护的是谁？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“你确定？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“一个在我身边，一个在暗道尽头。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“视力、光线、积水，都有可能看错。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 20,
+        "text": "“他手指上的疤一样，我给他绑布条时看清了。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 22,
+        "text": "“是他。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 23,
+        "text": "“你别追。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 23,
+        "text": "“我只想问一句话。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 25,
+        "text": "“我不能不去。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 29,
+        "text": "“他开门的动作很熟，不像第一次。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 32,
+        "text": "“那就让他知道，你不是一个人来。”"
+      }
+    ],
+    "paras_before": 57,
+    "paras_after": 34
+  },
+  {
+    "chapter": 8,
+    "changes": [
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“我认识的保安说，临时楼梯只到顶层下面，最后一段要爬铁梯。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 1,
+        "text": "“铁梯不稳。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 7,
+        "text": "“我说过别一个人来。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 14,
+        "text": "“谁写的？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 15,
+        "text": "“我母亲。她当年在旧邮政支局做分拣，也在钟楼修缮项目做记录。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 16,
+        "text": "“她也是我母亲的搭档？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 17,
+        "text": "“所以十年前那张邮戳不是写给我的？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 19,
+        "text": "“第三行是谁写的？”她问。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 21,
+        "text": "“那这份报纸呢？”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 29,
+        "text": "“你等的是真相，还是我？”她问。"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 30,
+        "text": "“以前是真相。现在两个都等。”"
+      },
+      {
+        "type": "merge_naked_dialogue",
+        "into": 31,
+        "text": "“我在楼下等，你们别让我等太久。”"
+      },
+      {
+        "type": "merge_short_single",
+        "into": 32,
+        "text": "她把回信放进钟楼顶端，终于知道自己该等谁。"
+      }
+    ],
+    "paras_before": 47,
+    "paras_after": 33
+  }
+]

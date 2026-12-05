@@ -1,0 +1,207 @@
+{
+  "model": "qwen2.5:7b",
+  "backend": "核显 100% GPU",
+  "metrics": {
+    "tasks": 8,
+    "valid_json": 8,
+    "valid_rate": 1.0,
+    "findings": 8,
+    "findings_per_task": 1.0,
+    "evidence_hits": 6,
+    "evidence_total": 8,
+    "evidence_rate": 0.75
+  },
+  "checks": {
+    "json_valid_rate": true,
+    "evidence_from_body": false,
+    "non_empty_findings": true,
+    "no_systemic_empty": true
+  },
+  "decision": "不达标",
+  "rows": [
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C001_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 40.6,
+      "prompt_tokens": 1686,
+      "completion_tokens": 55,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "情节是否过度工整、单线收束": 1
+      },
+      "titles": {
+        "情节走向较为清晰": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C001_AF"
+    },
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C002_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 22.9,
+      "prompt_tokens": 1668,
+      "completion_tokens": 57,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "情节是否过度工整、单线收束": 1
+      },
+      "titles": {
+        "情节发展自然": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C002_AF"
+    },
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C003_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 27.7,
+      "prompt_tokens": 1755,
+      "completion_tokens": 91,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "情节是否过度工整、单线收束": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C003_AF"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 1,
+      "evidence_rate": 0.0,
+      "file": "task_C004_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 21.2,
+      "prompt_tokens": 1705,
+      "completion_tokens": 43,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C004_AF"
+    },
+    {
+      "evidence_hits": 0,
+      "evidence_total": 1,
+      "evidence_rate": 0.0,
+      "file": "task_C005_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 22.6,
+      "prompt_tokens": 1719,
+      "completion_tokens": 52,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "warning": 1
+      },
+      "dimensions": {
+        "文字质感": 1
+      },
+      "titles": {
+        "句式呆板": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C005_AF"
+    },
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C006_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 20.8,
+      "prompt_tokens": 1700,
+      "completion_tokens": 42,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "文字质感": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C006_AF"
+    },
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C007_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 22.2,
+      "prompt_tokens": 1634,
+      "completion_tokens": 55,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "情节是否过度工整、单线收束": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C007_AF"
+    },
+    {
+      "evidence_hits": 1,
+      "evidence_total": 1,
+      "evidence_rate": 1.0,
+      "file": "task_C008_AF.result.md",
+      "status": "valid",
+      "elapsed_sec": 24.2,
+      "prompt_tokens": 1710,
+      "completion_tokens": 67,
+      "parsed": true,
+      "findings": 1,
+      "severity": {
+        "info": 1
+      },
+      "dimensions": {
+        "主题是否直说/过度解释": 1
+      },
+      "titles": {
+        "未发现问题": 1
+      },
+      "raw_severity_hits": 1,
+      "task": "task_C008_AF"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "task": "F 扩大本地 pipeline 并发基线",
+    "label": "本地基线，不是生产 SLO；未在生产环境压测，不代表生产容量",
+    "engine": "D:\\Workbuddy\\写作库\\engine",
+    "python": "3.13.14",
+    "mix": "A1:30次@8并发 + A2:30次@16并发 = 60次；B:16x10追加；C:32次@16只读"
+  },
+  "root": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\qa_conc_wide_k2b16mvv",
+  "pipeline_8": {
+    "label": "pipeline @8",
+    "concurrency": 8,
+    "runs": 30,
+    "rc_distribution": {
+      "2": 30
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 0.5858,
+    "p95_s": 0.6255,
+    "max_s": 0.664,
+    "wall_s": 2.3088,
+    "throughput_rps": 12.99
+  },
+  "pipeline_16": {
+    "label": "pipeline @16",
+    "concurrency": 16,
+    "runs": 30,
+    "rc_distribution": {
+      "2": 30
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 1.1411,
+    "p95_s": 1.7063,
+    "max_s": 1.7324,
+    "wall_s": 2.4934,
+    "throughput_rps": 12.03
+  },
+  "pipeline_mixed": {
+    "label": "pipeline mixed 8/16 (60 runs)",
+    "concurrency": "8+16",
+    "runs": 60,
+    "rc_distribution": {
+      "2": 60
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 0.68345,
+    "p95_s": 1.5194,
+    "max_s": 1.7324,
+    "wall_s": 4.8022,
+    "throughput_rps": 12.49,
+    "out_files_total": 120,
+    "out_dirs_distinct": 60
+  },
+  "append": {
+    "label": "ledger append @16",
+    "concurrency": 16,
+    "runs": 16,
+    "rc_distribution": {
+      "0": 16
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 3.1039,
+    "p95_s": 8.6414,
+    "max_s": 9.6528,
+    "wall_s": 9.6668,
+    "base_rows": 3,
+    "expected_added": 160,
+    "expected_rows": 163,
+    "actual_rows": 163,
+    "lost_rows": 0,
+    "registered_ids": 160,
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "distinct_names": 160
+  },
+  "read": {
+    "label": "ledger read @16",
+    "concurrency": 16,
+    "runs": 32,
+    "rc_distribution": {
+      "0": 32
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 0.45135000000000003,
+    "p95_s": 0.6204,
+    "max_s": 0.6938,
+    "wall_s": 1.0736,
+    "throughput_rps": 29.81,
+    "row_counts": [
+      "3"
+    ]
+  },
+  "file_residue": {
+    "out_files_total": 120,
+    "tmp_root": "D:\\Workbuddy\\写作库\\.workbuddy\\qa\\qa_conc_wide_k2b16mvv",
+    "tmp_files_before_cleanup": 142,
+    "qa_temp_dirs_before": [
+      "qa_conc_wide_5jdz91ek"
+    ],
+    "qa_temp_dirs_after_cleanup": [
+      "qa_conc_wide_5jdz91ek"
+    ],
+    "residue_dirs": [],
+    "engine_output_files_before": 0,
+    "engine_output_files_after": 0,
+    "engine_output_polluted": false
+  },
+  "conclusion": {
+    "label": "本地基线，不是生产 SLO",
+    "pipeline_errors": 0,
+    "pipeline_error_rate": 0.0,
+    "pipeline_throughput_rps": 12.49,
+    "pipeline_p95_s": 1.5194,
+    "pipeline_max_s": 1.7324,
+    "append_race_detected": false,
+    "append_race_detail": {
+      "lost_rows": 0,
+      "duplicate_ids": 0,
+      "empty_ids": 0,
+      "distinct_names": 160
+    },
+    "file_residue_dirs": [],
+    "engine_output_polluted": false
+  }
+}

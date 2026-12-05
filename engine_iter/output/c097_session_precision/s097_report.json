@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "change_id": "C097-ITER",
+  "criteria_id": "C097-ITER-main-chain-session-precision",
+  "criteria_hash": "843a718a8e5a1c0c3163fe9fbfb61dc54df39e309fdaae20b6a2e17a564dd0b2",
+  "enabled_by": "--session-precision <samples.jsonl>",
+  "model": {
+    "local_model_calls": 0,
+    "generator": "none"
+  },
+  "status": "PASS_CANDIDATE",
+  "reason": "会话模型生成结果级精度达到冻结门槛（仅采纳评估，非接入授权）",
+  "samples_sha256": "068431b9c1e52dadaa309202d8a6398d15949a9e23fbead93cf501ffc71e8f6e",
+  "decision": "PASS_CANDIDATE",
+  "sample_count": 16,
+  "sentence_structure_ok_rate": 1.0,
+  "hit_rate": 1.0,
+  "mean_abs_error": 2.75,
+  "observed_p25": 29.75,
+  "observed_p50": 30.5,
+  "observed_p75": 34.5,
+  "sentence_count_ok_rate": 1.0,
+  "excerpt_overlap_max": 6,
+  "new_critical": 0,
+  "by_bucket": {
+    "lt_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 2.5,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p25": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 2.5,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p50": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 1.75,
+      "sentence_count_ok_rate": 1.0
+    },
+    "at_p75": {
+      "n": 4,
+      "hit_rate": 1.0,
+      "mean_abs_error": 4.25,
+      "sentence_count_ok_rate": 1.0
+    }
+  },
+  "rhythm_diagnostic": {
+    "status": "diagnostic_only_not_a_pass_gate",
+    "reason": "单样本 2—3 句 << 55 句门槛，sentence_rhythm_profile.evaluate 返回 insufficient",
+    "by_bucket_observed_chars": {
+      "lt_p25": {
+        "p25": 27.75,
+        "p50": 28.5,
+        "p75": 29.25
+      },
+      "at_p25": {
+        "p25": 30.5,
+        "p50": 32.0,
+        "p75": 33.0
+      },
+      "at_p50": {
+        "p25": 30.0,
+        "p50": 30.0,
+        "p75": 30.75
+      },
+      "at_p75": {
+        "p25": 39.75,
+        "p50": 40.0,
+        "p75": 40.5
+      }
+    }
+  },
+  "decision_tree_applied": "只读回放达到 C096 冻结门槛；工件记为 PASS_CANDIDATE（诊断工件，不改门禁）",
+  "measured_by": {
+    "checker": "c096_sentence_force",
+    "checker_sha256": "01456b89454112bbfcab0808f0577ac737b219d89088d11a6029461d1a17a590",
+    "adapter_sha256": "847932a8abac23b827048db5a72df28b17f995bd598357f19fc26a4b7c198dc7",
+    "judge_separation": "生成方不参与判定；engine_iter 脚本独立测量"
+  },
+  "finished_at": "2026-12-05T00:23:21+08:00",
+  "pass_conditions": {
+    "min_samples": 16,
+    "artifact_completeness": 1.0,
+    "sentence_structure_ok_rate_min": 1.0,
+    "hit_rate_min": 0.75,
+    "sentence_count_ok_rate_min": 1.0,
+    "mean_abs_error_max": 6.0,
+    "excerpt_overlap_max": 12,
+    "new_critical_max": 0,
+    "all_buckets_present": true,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression",
+    "note": "C097 主链接入：判定阈值沿用 C096 冻结值，本工具只回放只读样本、产独立工件；gate_change=false / no_rewrite_formal_body=true，不改变 findings/报告/退出码",
+    "gate_change": false,
+    "no_rewrite_formal_body": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a23234-a47f-782e-8aa7-3938a0998b38",
+  "CreatedAt": "2026-12-01T23:24:00.5115363+08:00",
+  "ArtifactName": "D:/Workbuddy/写作库/engine",
+  "ArtifactType": "filesystem"
+}

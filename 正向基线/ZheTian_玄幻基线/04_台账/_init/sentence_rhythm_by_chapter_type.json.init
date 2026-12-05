@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "sentence_rhythm_by_chapter_type",
+    "rules_hash": "d3cc2bbfd62dd1eff1bf119f5b55582fe9c21294d8e478c1133c83bf4b84b45a",
+    "rules": {
+      "kind": "json",
+      "formal": "sentence_rhythm_by_chapter_type.json",
+      "skeleton": "sentence_rhythm_by_chapter_type.json.init",
+      "required_sections": [
+        "version",
+        "source",
+        "tiers",
+        "_verification"
+      ],
+      "tier_names": [
+        "tension",
+        "normal",
+        "atmosphere"
+      ],
+      "required_tier_fields": [
+        "p25",
+        "p50",
+        "p75",
+        "cv_target",
+        "cv_warn_below",
+        "cv_hard_below"
+      ],
+      "width_factor": 1.2,
+      "precheck_required": true,
+      "required_verification": {
+        "user_asserted_real_data": true,
+        "raw_corpus_available": false,
+        "source_type": "user_provided_large_sample_summary"
+      },
+      "note": "章节功能分档句长基数；只作节奏评估与后续微调底座，默认不进 R1—R15，导入不等于启用门禁"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "version": "",
+    "source": "",
+    "tiers": {},
+    "_verification": {}
+  }
+}

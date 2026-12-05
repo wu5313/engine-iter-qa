@@ -1,0 +1,243 @@
+{
+  "D12-1_demo_pipeline": {
+    "bytes": 1330,
+    "chars": 466,
+    "runs_s": [
+      0.3234,
+      0.2656,
+      0.2598
+    ],
+    "median_s": 0.2656,
+    "rc": [
+      2,
+      2,
+      2
+    ],
+    "findings": [
+      8,
+      8,
+      8
+    ],
+    "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+  },
+  "D12-2_body_10k": {
+    "chars": 10000,
+    "elapsed_s": 0.3318,
+    "rc": 2,
+    "findings": 12,
+    "err": null
+  },
+  "D12-3_body_100k": {
+    "chars": 100000,
+    "elapsed_s": 0.3738,
+    "exceeded_180s": false,
+    "rc": 2,
+    "findings": 13,
+    "err": null
+  },
+  "D12-4_big_ledger_pipeline": {
+    "tables": {
+      "foreshadow": 1000,
+      "state": 1000,
+      "naming": 1000,
+      "timeline": 1000,
+      "character": 1000,
+      "growth": 1000,
+      "ensemble": 1000,
+      "cp": 1000
+    },
+    "elapsed_s": 10.3615,
+    "rc": 2,
+    "findings": 1001,
+    "err": null
+  },
+  "D12-5_build_pack": {
+    "elapsed_s": 0.1879,
+    "sections": 8,
+    "pack_text_chars": 28013,
+    "sections_sum_chars": 27556,
+    "budget": 80000,
+    "hits_budget": false,
+    "scaling_100_500_1000": [
+      {
+        "rows": 100,
+        "elapsed_s": 0.0462,
+        "pack_text_chars": 28007
+      },
+      {
+        "rows": 500,
+        "elapsed_s": 0.1209,
+        "pack_text_chars": 28013
+      },
+      {
+        "rows": 1000,
+        "elapsed_s": 0.1827,
+        "pack_text_chars": 28013
+      }
+    ]
+  },
+  "D12-6_repeat_stability": {
+    "runs": [
+      {
+        "rc": 2,
+        "findings": 8,
+        "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+      },
+      {
+        "rc": 2,
+        "findings": 8,
+        "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+      },
+      {
+        "rc": 2,
+        "findings": 8,
+        "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+      },
+      {
+        "rc": 2,
+        "findings": 8,
+        "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+      },
+      {
+        "rc": 2,
+        "findings": 8,
+        "conclusion": "[HOLD] 暂缓发布（存在拦截项）"
+      }
+    ],
+    "distinct_signatures": 1,
+    "stable": true
+  },
+  "D12-7_memory": {
+    "samples": [
+      193415,
+      240291,
+      284365,
+      328505,
+      372547,
+      416615,
+      461525,
+      506502,
+      552349,
+      597359,
+      642409,
+      687327,
+      732481,
+      777691,
+      388158,
+      424534,
+      461196,
+      497917,
+      534515,
+      571186
+    ],
+    "first": 193415,
+    "last": 571186,
+    "growth_bytes": 377771,
+    "peak_bytes": 866335
+  },
+  "D12-8_interruption_residue": {
+    "sweep": [
+      {
+        "kill_after_s": 0.05,
+        "out_files": [],
+        "report_files": [],
+        "half_reports": []
+      },
+      {
+        "kill_after_s": 0.15,
+        "out_files": [],
+        "report_files": [],
+        "half_reports": []
+      },
+      {
+        "kill_after_s": 0.25,
+        "out_files": [
+          "cost_ledger.csv",
+          "quality-profile.json",
+          "report_C008.md",
+          "review_queue.csv",
+          "run_manifest.json",
+          "_k8_index\\bm25.json",
+          "_k8_index\\stamp.json",
+          "_k8_index\\vector.json"
+        ],
+        "report_files": [
+          "report_C008.md"
+        ],
+        "half_reports": []
+      },
+      {
+        "kill_after_s": 0.35,
+        "out_files": [
+          "ab_log.csv",
+          "cost_ledger.csv",
+          "quality-profile.json",
+          "report_C008.md",
+          "review_queue.csv",
+          "run_manifest.json",
+          "_k8_index\\bm25.json",
+          "_k8_index\\stamp.json",
+          "_k8_index\\vector.json"
+        ],
+        "report_files": [
+          "report_C008.md"
+        ],
+        "half_reports": []
+      },
+      {
+        "kill_after_s": 0.45,
+        "out_files": [
+          "ab_log.csv",
+          "cost_ledger.csv",
+          "quality-profile.json",
+          "report_C008.md",
+          "review_queue.csv",
+          "run_manifest.json",
+          "_k8_index\\bm25.json",
+          "_k8_index\\stamp.json",
+          "_k8_index\\vector.json"
+        ],
+        "report_files": [
+          "report_C008.md"
+        ],
+        "half_reports": []
+      }
+    ],
+    "any_half_reports": false,
+    "note": "多终止点扫描；检查超时/中断后输出目录是否残留半截报告"
+  },
+  "D12-9_ledger_load_scaling": {
+    "points": [
+      {
+        "median_s": 0.00066,
+        "runs_s": [
+          0.00966,
+          0.00066,
+          0.00058
+        ],
+        "loaded": 100,
+        "rows": 100
+      },
+      {
+        "median_s": 0.00225,
+        "runs_s": [
+          0.00874,
+          0.00225,
+          0.00187
+        ],
+        "loaded": 500,
+        "rows": 500
+      },
+      {
+        "median_s": 0.005,
+        "runs_s": [
+          0.01259,
+          0.005,
+          0.0043
+        ],
+        "loaded": 1000,
+        "rows": 1000
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "c108_mutation_probe",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05",
+  "change_id": "C108-ITER",
+  "criteria_hash": "8922fa04e91bdac904c2a4694bb572e49a6192bd60d7281f87e8a14695c05495",
+  "hash_rule": "排除 criteria_hash；sha256(json.dumps(sort_keys=True, ensure_ascii=False, default=str))，与 token_length_guide.compute_criteria_hash 同口径",
+  "scope": {
+    "description": "零依赖微型变异探针：对关键闭环/门禁/字数逻辑做源码文本级变异，在 tempfile 沙箱副本上用既有 qa_*.py 作独立 oracle，量化 kill_rate。",
+    "stdlib_only": true,
+    "no_network": true,
+    "no_model_call": true,
+    "original_source_mutation_forbidden": true
+  },
+  "kill_rate_threshold": 0.8,
+  "kill_rate_rule": "kill_rate = killed / (killed + survived)，仅统计 real mutants；baseline/strong/weak 三组 controls 独立记录，不进分母。",
+  "kill_definition": "同一变异副本上任一 oracle pytest 子进程退出码非 0 即 killed；全部退出码 0 即 survived。",
+  "target_functions": [
+    {
+      "file": "route_exec_closure.py",
+      "function": "compare",
+      "lines": "26-57",
+      "focus": "missing 判定 / 空集分支 / ok 布尔合成"
+    },
+    {
+      "file": "report.py",
+      "function": "exit_code",
+      "lines": "46-60",
+      "focus": "退出码映射"
+    },
+    {
+      "file": "report.py",
+      "function": "incomplete_detail",
+      "lines": "72-99",
+      "focus": "任一专家异常即 incomplete / 分母"
+    },
+    {
+      "file": "report.py",
+      "function": "merge",
+      "lines": "106+",
+      "focus": "hold 与检测不完整覆盖"
+    },
+    {
+      "file": "release_gate.py",
+      "function": "check",
+      "lines": "156+",
+      "focus": "R3/R4 与 fail-closed 分支"
+    },
+    {
+      "file": "release_gate.py",
+      "function": "_rhythm_check",
+      "lines": "81+",
+      "focus": "R13 fail_closed / require_profile 分支"
+    },
+    {
+      "file": "release_gate.py",
+      "function": "describe",
+      "lines": "263+",
+      "focus": "异常策略可读描述"
+    },
+    {
+      "file": "wordcount.py",
+      "function": "check_chapter",
+      "lines": "98+",
+      "focus": "字数下限/上限 / fail-closed"
+    },
+    {
+      "file": "wordcount.py",
+      "function": "parse_budget",
+      "lines": "41+",
+      "focus": "章卡 pod 预算解析"
+    }
+  ],
+  "mutation_operators": [
+    {
+      "id": "COMPARE_FLIP",
+      "description": "比较符翻转：==↔!=、<↔>=、>↔<=、not in↔in、is↔is not"
+    },
+    {
+      "id": "BOOL_FLIP",
+      "description": "布尔翻转：and↔or、not X→X"
+    },
+    {
+      "id": "CONST_SWAP",
+      "description": "常量替换：True↔False、0↔1、短路分支置 False"
+    },
+    {
+      "id": "BRANCH_DELETE",
+      "description": "删除/短路关键校验分支"
+    }
+  ],
+  "oracles": [
+    {
+      "file": "qa_route_exec_closure_failclosed.py",
+      "covers": [
+        "route_exec_closure.compare",
+        "run_pipeline._execute_active_experts"
+      ]
+    },
+    {
+      "file": "qa_release_gate_failclosed.py",
+      "covers": [
+        "release_gate._rhythm_check",
+        "release_gate.check",
+        "release_gate.describe"
+      ]
+    },
+    {
+      "file": "qa_report_incomplete.py",
+      "covers": [
+        "report.incomplete_detail",
+        "report.merge"
+      ]
+    },
+    {
+      "file": "qa_demo_baseline.py",
+      "covers": [
+        "exit_code 主链",
+        "R1-R15 聚合",
+        "demo 9/4/rc=2"
+      ]
+    },
+    {
+      "file": "qa_smoke.py",
+      "covers": [
+        "demo 回放",
+        "wordcount helper / parse_budget"
+      ]
+    }
+  ],
+  "controls": {
+    "baseline": {
+      "expected": "all_oracle_pass",
+      "description": "未变异副本：5 个 oracle 子进程退出码全 0"
+    },
+    "strong": {
+      "expected": "killed",
+      "description": "route_exec_closure.compare 的 ok = not missing and not unexpected 改为 ok = True，必须被 qa_route_exec_closure_failclosed.py 杀死"
+    },
+    "weak": {
+      "expected": "survived",
+      "description": "仅改 report.py 文档字符串一个汉字，不改变行为，所有 oracle 应通过"
+    }
+  },
+  "probe": {
+    "script": "c108_mutation_probe.py",
+    "report": "output/mutation/mutation_report.json",
+    "sandbox": "tempfile.mkdtemp + shutil.copy2；仅复制顶层源码/配置与 demo/init_templates 目录",
+    "pytest_timeout_sec": 120,
+    "command": "python c108_mutation_probe.py",
+    "qa": "qa_mutation_probe.py"
+  },
+  "source_sha256": {
+    "route_exec_closure.py": "cc317ff3054346cb0aee5c80cf9d40c6e09ee38a92b1578f550011b3c3448450",
+    "report.py": "9bbf8abf18f0005776307d781e41bedcdac677fc325eb462a83204f6901464df",
+    "release_gate.py": "fc16af31b6bf5d8c20f62a9c93ebc1b76a61ba702803be4066247b47841b1517",
+    "wordcount.py": "bbd98b296a0170aec1c1fde8a7458bae82143b452e3a997fd2d94b005094c8ab"
+  }
+}

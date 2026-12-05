@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "pack_registry",
+    "rules_hash": "1ae27fd8f9265c3050c05dfce0f7076cacd4181bf7237d7790f3ac24f89c97c9",
+    "rules": {
+      "kind": "json",
+      "formal": "pack_registry.json",
+      "skeleton": "pack_registry.json.init",
+      "required_sections": [
+        "packs"
+      ],
+      "pack_fields": [
+        "id",
+        "version",
+        "compatible_engine"
+      ],
+      "min_packs": 1,
+      "note": "包注册与版本锁定；不做动态 import，不替代 genre_profile"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "packs": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "criteria_hash": "aef9e2ba5fa94899e4e07f180fa42e9617b13612c3b72c4b94911b4c01394ecc",
+  "rules_hash": "4c4c490a3ef91e42db1b2c3eae09bbee85d427baab142e7fafcf2cda98928fea",
+  "inputs": {
+    "report": {
+      "path": "D:/MoE-AI/engine_iter/output/c090_xuanhuan_rhythm/report.json",
+      "sha256": "a959f7dfc7cbb6da12fd930d42dbf006a8683ee18bd7af3452362f8cb59c1dd4"
+    },
+    "webnovel_reference": {
+      "path": "D:/MoE-AI/engine_iter/output/init_sources/webnovel_reference_xuanhuan_c090.json",
+      "sha256": "c1e0267702ca1af1b94765ac1b2ea92735671b644badc3ca1e395433ffab972d"
+    },
+    "rhythm": {
+      "path": "D:/MoE-AI/engine_iter/output/init_sources/sentence_rhythm_by_chapter_type_corpus_source_c090.json",
+      "sha256": "aec9bdba3e492a586f8b30d2213aedf3fa17fab0270cd8c3bcbacbec7a1b135c"
+    }
+  },
+  "generated_at": "2026-12-04T23:01:25",
+  "dry_run": false,
+  "imports": {
+    "webnovel_reference": {
+      "status": "unchanged",
+      "formal": "D:/MoE-AI/正向基线/ZheTian_玄幻基线\\04_台账\\webnovel_reference.json",
+      "source_sha256": "c1e0267702ca1af1b94765ac1b2ea92735671b644badc3ca1e395433ffab972d"
+    },
+    "xuanhuan_item": {
+      "status": "imported",
+      "formal": "D:/MoE-AI/正向基线/ZheTian_玄幻基线\\04_台账\\sentence_rhythm_by_chapter_type_xuanhuan.json",
+      "source_sha256": "aec9bdba3e492a586f8b30d2213aedf3fa17fab0270cd8c3bcbacbec7a1b135c"
+    }
+  },
+  "status": [
+    {
+      "item": "sentence_rhythm_by_chapter_type_xuanhuan",
+      "skeleton": "present",
+      "status": "not_enabled",
+      "formal": "present",
+      "imports": 1,
+      "enabled_by_import": true
+    },
+    {
+      "item": "webnovel_reference",
+      "skeleton": "present",
+      "status": "not_enabled",
+      "formal": "present",
+      "imports": 2,
+      "enabled_by_import": true
+    }
+  ],
+  "isolation": {
+    "init_dir": "D:/MoE-AI/正向基线/ZheTian_玄幻基线\\04_台账\\_init",
+    "skeletons": [
+      "arc.jsonl.init",
+      "economic_feedback.jsonl.init",
+      "pack_registry.json.init",
+      "rhythm_template.json.init",
+      "sentence_rhythm_by_chapter_type.json.init",
+      "sentence_rhythm_by_chapter_type_corpus.json.init",
+      "sentence_rhythm_by_chapter_type_xuanhuan.json.init",
+      "slop_profile.json.init",
+      "webnovel_reference.json.init"
+    ],
+    "overlap": [],
+    "formal_absent": [
+      "arc",
+      "economic_feedback",
+      "pack_registry",
+      "rhythm_template",
+      "sentence_rhythm_by_chapter_type",
+      "sentence_rhythm_by_chapter_type_corpus",
+      "slop_profile"
+    ],
+    "isolated": true,
+    "note": "路径不重合只证明加载器不会按精确文件名读到骨架；行为隔离另由 qa_init_closure 回归证明"
+  },
+  "formal_sha256": "aec9bdba3e492a586f8b30d2213aedf3fa17fab0270cd8c3bcbacbec7a1b135c",
+  "loaders": {
+    "xuanhuan": true,
+    "summary": false,
+    "corpus": false
+  }
+}

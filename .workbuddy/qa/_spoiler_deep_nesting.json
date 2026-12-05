@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "task": "C: has_spoiler 深层嵌套审查（新行为：无深度截断）",
+    "mode": "本地离线，直接 import，只读 engine，不修改源码",
+    "python": "3.13.14",
+    "target": "engine/llm.py has_spoiler(obj, depth=0)",
+    "implementation": "显式栈迭代；键名 str(k).strip().lower() 规范化；节点数 > MAX_SPOILER_NODES 时 fail-closed 返回 True；旧 depth>6 护栏已删除，depth 仅兼容保留",
+    "max_spoiler_nodes": 100000,
+    "depth_definition": "n = 叶子 spoiler dict 上方的容器包装层数；叶子处于递归深度 n",
+    "depths": [
+      1,
+      3,
+      6,
+      7,
+      8,
+      10
+    ],
+    "assertion_basis": "按本轮实现档新行为断言：任何深度均命中 True；旧版 depth>6 漏报为期望的断言已废弃"
+  },
+  "depth_probe": [
+    {
+      "container": "dict",
+      "depth": 1,
+      "shape": "dict->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "dict",
+      "depth": 3,
+      "shape": "dict->dict->dict->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "dict",
+      "depth": 6,
+      "shape": "dict->dict->dict->dict->dict->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "dict",
+      "depth": 7,
+      "shape": "dict->dict->dict->dict->dict->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "dict",
+      "depth": 8,
+      "shape": "dict->dict->dict->dict->dict->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "dict",
+      "depth": 10,
+      "shape": "dict->dict->dict->dict->dict->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 1,
+      "shape": "list->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 3,
+      "shape": "list->list->list->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 6,
+      "shape": "list->list->list->list->list->list->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 7,
+      "shape": "list->list->list->list->list->list->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 8,
+      "shape": "list->list->list->list->list->list->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "list",
+      "depth": 10,
+      "shape": "list->list->list->list->list->list->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 1,
+      "shape": "dict->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 3,
+      "shape": "dict->list->dict->dict->leaf",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 6,
+      "shape": "list->dict->list->dict->list->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 7,
+      "shape": "dict->list->dict->list->dict->list->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 8,
+      "shape": "list->dict->list->dict->list->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    },
+    {
+      "container": "mixed",
+      "depth": 10,
+      "shape": "list->dict->list->dict->list->dict->...",
+      "result": true,
+      "exception": null,
+      "design_expected": true,
+      "match_design": true,
+      "note": "命中剧透"
+    }
+  ],
+  "recursion_safety": [
+    {
+      "depth": 100,
+      "result": true,
+      "exception": null,
+      "no_overflow": true,
+      "note": "显式栈迭代无深度截断，超深结构不应触发 RecursionError；hidden 应命中 True"
+    },
+    {
+      "depth": 2000,
+      "result": true,
+      "exception": null,
+      "no_overflow": true,
+      "note": "显式栈迭代无深度截断，超深结构不应触发 RecursionError；hidden 应命中 True"
+    }
+  ],
+  "false_positive": [
+    {
+      "case": "全 known",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "meta 值",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "近似值 hiddenness",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "布尔值",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "列表值",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "字符串注释含 hidden",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    },
+    {
+      "case": "普通业务数据",
+      "result": false,
+      "exception": null,
+      "is_false_positive": false,
+      "note": "非剧透结构若返回 True 即为误判"
+    }
+  ],
+  "false_negative": [
+    {
+      "case": "英文键深层(7)",
+      "depth": 7,
+      "result": true,
+      "exception": null,
+      "is_missed": false,
+      "note": "命中"
+    },
+    {
+      "case": "浅层明确 hidden + 深层 hidden",
+      "depth": 7,
+      "result": true,
+      "exception": null,
+      "is_missed": false,
+      "note": "浅层存在明确 hidden，短路命中（非漏判）"
+    }
+  ],
+  "field_level_leak": [
+    {
+      "case": "DROP_FIELDS 终点状态（整行 known，无 hidden 标记）",
+      "drop_fields": [
+        "下一阶段标志",
+        "不可逆点",
+        "作者私藏过往",
+        "允许下一阶段章",
+        "副本章范围",
+        "终点状态"
+      ],
+      "result": false,
+      "exception": null,
+      "note": "设计上 has_spoiler 不判定字段级私藏；真正的剥离在产出侧 GENERATION_DROP"
+    },
+    {
+      "case": "深层(7) hidden + 字段级私藏同现",
+      "result": true,
+      "exception": null,
+      "note": "深层 hidden 应命中（字段级不判定属设计，非漏报）"
+    }
+  ],
+  "key_value_precision": [
+    {
+      "case": "中文键 可见性",
+      "depth": 0,
+      "result": true,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    },
+    {
+      "case": "英文键 visibility",
+      "depth": 0,
+      "result": true,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    },
+    {
+      "case": "大小写混合键 Visibility",
+      "depth": 0,
+      "result": true,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    },
+    {
+      "case": "键带尾空格 可见性 ",
+      "depth": 0,
+      "result": true,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    },
+    {
+      "case": "结构化值 [hidden]",
+      "depth": 0,
+      "result": false,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    },
+    {
+      "case": "值带空格 HIDDEN ",
+      "depth": 0,
+      "result": true,
+      "exception": null,
+      "note": "浅层测试；键名按 str(k).strip().lower() 规范化后匹配 SPOILER_KEYS，值按 str(v).strip().lower()=='hidden' 判定；结构化值 [hidden] 的字符串为 \"['hidden']\"，不匹配，属预期"
+    }
+  ],
+  "e2e_banner": [
+    {
+      "depth": 3,
+      "banner_present": true,
+      "spoiler_files_count": 1,
+      "note": "d=3 应有横幅并登记"
+    },
+    {
+      "depth": 7,
+      "banner_present": true,
+      "spoiler_files_count": 1,
+      "note": "d=7 深层 hidden 仍命中 → 警示横幅存在、spoiler_files 非空（新行为）"
+    }
+  ],
+  "summary": {
+    "total_checks": 30,
+    "passed": 30,
+    "failed": 0,
+    "all_pass": true,
+    "failed_checks": []
+  }
+}

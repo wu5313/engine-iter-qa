@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "kind": "initialization",
+    "status": "not_enabled",
+    "item": "rhythm_template",
+    "rules_hash": "fdb617d7208a7bc96c3a312f9733b5a7af58adb8f682c51838374be865c9b210",
+    "rules": {
+      "kind": "json",
+      "formal": "rhythm_template.json",
+      "skeleton": "rhythm_template.json.init",
+      "required_sections": [
+        "genre",
+        "tension_marks",
+        "fingerprint"
+      ],
+      "min_corpus_chapters": 30,
+      "note": "黄金节奏模板；导入不改 C051 的 R13/R14/R15 判据"
+    },
+    "created_at": "2026-12-04T22:42:43",
+    "notice": "初始化占位；默认不参与全局或局部运行，导入须显式动作并留痕"
+  },
+  "data": {
+    "genre": "",
+    "tension_marks": [],
+    "fingerprint": {},
+    "_verification": {}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "chapters": {
+    "1": {
+      "chapter_no": 1,
+      "key": "0aa6462f08f9d11e",
+      "plan_hash": "b892b417dbd7323e",
+      "status": "done",
+      "created_at": "2026-12-03T16:42:44",
+      "updated_at": "2026-12-03T16:42:45",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\.workbuddy\\qa\\qa_concurrency_crlkqu7j\\out_17\\report_C001.md"
+      },
+      "findings": {
+        "total": 3,
+        "warning": 1,
+        "info": 1,
+        "critical": 1
+      },
+      "notes": [
+        "hold=True"
+      ]
+    }
+  }
+}

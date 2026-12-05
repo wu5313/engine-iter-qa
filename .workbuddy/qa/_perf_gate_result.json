@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "scope": "local_baseline_not_production_slo",
+    "label": "本地基线回归门槛结果，非生产 SLO；未在生产环境压测",
+    "gate_file": "_perf_gate.json",
+    "concurrency_file": "_concurrency_wide.json",
+    "memory_file": "_memory_longrun.json",
+    "input_sha256": {
+      "gate": "5335cb079aac9d88cd60216ce4f4774673f0338effc9f8e00e1024daab6001a4",
+      "concurrency": "2a18128c48bf1ad969601c175bf7543df236da36787d06746d8e2899918b0d97",
+      "memory": "12ab78e65bdfff9387875ac473278e819082c5da700bb4ca6f78088db45b118b"
+    },
+    "deterministic": true,
+    "note": "结果不含时间戳；相同输入必得相同输出。字段缺失一律待核实，不默认通过。"
+  },
+  "items": [
+    {
+      "id": "pipeline_16_p95_max_s",
+      "description": "pipeline @16 并发 P95 延迟上限",
+      "source": "concurrency",
+      "jsonpath": "pipeline_16.p95_s",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 2.8,
+      "unit": "s",
+      "actual": 1.7063,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 1.7063 <= 2.8 s，距门槛余量 1.0937 s（相对实测 +64.1%）。",
+      "rationale": "基线 @16 P95=2.5419s（30 次）。取 2.8s 留 10.2% 余量吸收单机调度抖动。仅约束 P95，不约束 max（基线 max=3.0697s），允许偶发长尾但不回归整体分布。"
+    },
+    {
+      "id": "mixed_p95_max_s",
+      "description": "60 次混合并发（@8+@16）P95 延迟上限",
+      "source": "concurrency",
+      "jsonpath": "pipeline_mixed.p95_s",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 2.8,
+      "unit": "s",
+      "actual": 1.5194,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 1.5194 <= 2.8 s，距门槛余量 1.2806 s（相对实测 +84.3%）。",
+      "rationale": "基线 60 次混合 P95=2.5208s，wall=8.0102s、7.49 rps。取与 @16 相同的 2.8s 上限（余量 11.1%），统一判定口径，便于两次基线横向对比。"
+    },
+    {
+      "id": "error_rate_max",
+      "description": "并发场景错误率上限（覆盖全部 5 类场景）",
+      "source": "concurrency",
+      "jsonpath": [
+        "pipeline_8.error_rate",
+        "pipeline_16.error_rate",
+        "pipeline_mixed.error_rate",
+        "append.error_rate",
+        "read.error_rate"
+      ],
+      "reduce": "max",
+      "op": "<=",
+      "threshold": 0,
+      "unit": "ratio",
+      "actual": 0.0,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 0 <= 0 ratio，零容忍项达标。",
+      "rationale": "基线 5 类场景（30+30+60+16+32 次）error_rate 均为 0.0。任意非零都表示负载下出现功能级失败，非性能噪声，故零容忍。"
+    },
+    {
+      "id": "append_duplicate_ids_max",
+      "description": "16 路并发追加 160 行的重复 ID 数上限",
+      "source": "concurrency",
+      "jsonpath": "append.duplicate_ids",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 0,
+      "unit": "count",
+      "actual": 0,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 0 <= 0 count，零容忍项达标。",
+      "rationale": "基线 16x10 并发追加，expected_added=160、registered_ids=160、duplicate_ids=0。重复 ID 直接破坏账本数据完整性，零容忍。"
+    },
+    {
+      "id": "append_empty_ids_max",
+      "description": "16 路并发追加 160 行的空 ID 数上限",
+      "source": "concurrency",
+      "jsonpath": "append.empty_ids",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 0,
+      "unit": "count",
+      "actual": 0,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 0 <= 0 count，零容忍项达标。",
+      "rationale": "基线 empty_ids=0。空 ID 会让后续幂等与链路追踪失效，且与重复 ID 同属写入竞争的直接证据，零容忍。"
+    },
+    {
+      "id": "file_residue_max",
+      "description": "并发运行后残留的临时目录数上限",
+      "source": "concurrency",
+      "jsonpath": "file_residue.residue_dirs",
+      "reduce": "len",
+      "op": "<=",
+      "threshold": 0,
+      "unit": "count",
+      "actual": 0,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 0 <= 0 count，零容忍项达标。",
+      "rationale": "基线 residue_dirs=[]、engine_output_files_after=0、engine_output_polluted=false。临时目录残留会累积并污染后续运行，零容忍。"
+    },
+    {
+      "id": "memory_second_half_net_growth_max_bytes",
+      "description": "210 轮隔离诊断中 engine 后半程净增字节上限",
+      "source": "memory",
+      "jsonpath": "isolation_diagnostic.growth_mid_to_last_bytes",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 65536,
+      "unit": "bytes",
+      "actual": 19064,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 19064 <= 65536 bytes，距门槛余量 46472 bytes（相对实测 +243.8%）。",
+      "rationale": "隔离诊断后半程 engine 净增 18730 B（≈18KB），属噪声量级。未套用 10~20% 余量：按比例设 20~22KB 会因 GC 时点与分配器抖动产生假阳性；改用固定 64KB 噪声地板（观测值的 3.5 倍），同时远低于 meta 中 leak_growth_bytes=524288 的泄漏预算，仍能捕获真实无界增长。"
+    },
+    {
+      "id": "gc_garbage_nonzero_rounds_max",
+      "description": "210 轮中 gc.garbage 非零的轮数上限",
+      "source": "memory",
+      "jsonpath": "summary.gc_garbage_nonzero_rounds",
+      "reduce": "value",
+      "op": "<=",
+      "threshold": 0,
+      "unit": "count",
+      "actual": 0,
+      "pass": true,
+      "status": "通过",
+      "reason": "通过：实际 0 <= 0 count，零容忍项达标。",
+      "rationale": "基线 210 轮 gc_garbage_nonzero_rounds=0、gc_total_collected=19681。非零意味着存在不可回收对象（循环引用未打破），与泄漏直接相关，零容忍。"
+    }
+  ],
+  "overall": {
+    "pass": true,
+    "status": "通过",
+    "passed": 8,
+    "failed": 0,
+    "pending": 0,
+    "total": 8
+  }
+}

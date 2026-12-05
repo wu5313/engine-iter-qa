@@ -1,0 +1,10 @@
+[通过] 8/8 通过，0 不通过，0 待核实
+  通过  pipeline_16_p95_max_s: actual=2.5419 <= 2.8
+  通过  mixed_p95_max_s: actual=2.5208 <= 2.8
+  通过  error_rate_max: actual=0.0 <= 0
+  通过  append_duplicate_ids_max: actual=0 <= 0
+  通过  append_empty_ids_max: actual=0 <= 0
+  通过  file_residue_max: actual=0 <= 0
+  通过  memory_second_half_net_growth_max_bytes: actual=18730 <= 65536
+  通过  gc_garbage_nonzero_rounds_max: actual=0 <= 0
+结果已写入：D:\Workbuddy\写作库\.workbuddy\qa\_perf_gate_result.json

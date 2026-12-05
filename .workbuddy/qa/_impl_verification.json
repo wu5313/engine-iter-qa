@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "task": "#4 独立复验实现档改动 + #5 复验 F1/F2 修复后全量回归",
+    "reviewer": "终检（独立终检专家，未参与本轮实现）",
+    "mode": "本地离线；不联网、不安装依赖、不修改 engine 源码；仅修改 QA 侧证据文件",
+    "cwd": "D:\\Workbuddy\\写作库\\.workbuddy\\qa",
+    "python": "3.13.14",
+    "scope_note": "静态审查 + 实跑本地测试；未在生产环境压测",
+    "verdict": "通过",
+    "verdict_reason": "F1（test_d05_taskpack.py::test_27 旧断言）与 F2（FROZEN.md:360 旧描述）均已在磁盘确认修复；全量 pytest 0 failed、unittest OK；perf_gate 8/8、bandit 0、semgrep 0 findings、深层 spoiler e2e 与 30 项深度审查全通过。复验期间出现的 D11-01 红灯系另一成员并发新增 engine/auto_boundary.py 触发的硬编码数量断言，已由该成员把断言改为 assertGreaterEqual 后恢复绿灯，不属 F1/F2 回归。"
+  },
+  "rounds": [
+    {
+      "round": "R1 初验（发现 F1/F2）",
+      "c1_pytest": {"exit_code": 1, "failed": 1, "passed": 227, "subtests_passed": 165},
+      "c2_unittest": {"exit_code": 1, "ran": 228, "failures": 1},
+      "finding": "test_d05_taskpack.py::test_27 仍断言旧 depth>6 行为；FROZEN.md:360 仍写「深度上限 6」",
+      "evidence": "_impl_pytest.txt, _impl_unittest.txt"
+    },
+    {
+      "round": "R2 修复后复验（最终）",
+      "c1_pytest": {"exit_code": 1, "failed": 1, "passed": 227, "note": "首次复跑撞上并发新增 auto_boundary.py，D11-01 数量断言 29!=28 失败（非 F1/F2）"},
+      "c2_unittest": {"exit_code": 1, "ran": 228, "failures": 1, "note": "同上，D11-01 失败"},
+      "c1_pytest_after_concurrent_fix": {"exit_code": 0, "passed": 228, "subtests_passed": 165, "elapsed_s": 71.83},
+      "c2_unittest_after_concurrent_fix": {"exit_code": 0, "ran": 235, "status": "OK", "elapsed_s": 72.315},
+      "evidence": "_impl_pytest_final.txt, _impl_unittest_final.txt, _impl_d11_recheck.txt"
+    }
+  ],
+  "commands_final": [
+    {
+      "id": "C1",
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "key_numbers": {"passed": 228, "failed": 0, "subtests_passed": 165, "elapsed_s": 71.83},
+      "conclusion": "通过",
+      "evidence": "_impl_pytest_final.txt"
+    },
+    {
+      "id": "C2",
+      "command": "python -m unittest discover -p \"test_*.py\"",
+      "exit_code": 0,
+      "key_numbers": {"ran": 235, "status": "OK", "elapsed_s": 72.315},
+      "conclusion": "通过",
+      "evidence": "_impl_unittest_final.txt",
+      "note": "R2 首轮 228 tests/1 failure（D11-01 并发文件数量断言）；并发成员把 test_d11_compat.py:111 改为 assertGreaterEqual(len(PYFILES),28) 后重跑 235 tests OK"
+    },
+    {
+      "id": "C3",
+      "command": "python -m compileall -q D:/Workbuddy/写作库/engine",
+      "exit_code": 0,
+      "conclusion": "通过",
+      "evidence": "_impl_compileall.txt"
+    },
+    {
+      "id": "C4",
+      "command": "python -m bandit -r engine -f json -o _bandit_final.json",
+      "exit_code": 0,
+      "key_numbers": {"issues": 0, "loc": 5984},
+      "conclusion": "通过",
+      "evidence": "_bandit_final.json, _impl_bandit_final_stdout.txt"
+    },
+    {
+      "id": "C5",
+      "command": "semgrep.exe scan --config p/default --json --output _semgrep_final.json engine（SEMGREP_ENABLE_VERSION_CHECK=0）",
+      "exit_code": 0,
+      "key_numbers": {"findings": 0, "errors": 0, "files_scanned": 62, "rules_run": 293},
+      "conclusion": "通过",
+      "evidence": "_semgrep_final.json, _impl_semgrep_final_stdout.txt",
+      "note": "结果文件 mtime 00:08:59 为本次新生成；首次复跑曾因 semgrep.dev 读超时 rc=2，禁用版本检查后重跑成功。另有本地规则离线探针 _semgrep_local_probe.json（0 findings/0 errors，29 文件）佐证引擎可用。"
+    },
+    {
+      "id": "C6",
+      "command": "python _perf_gate.py",
+      "exit_code": 0,
+      "key_numbers": {"passed": 8, "failed": 0, "pending": 0, "total": 8},
+      "conclusion": "通过",
+      "evidence": "_perf_gate_result.json, _impl_perfgate_final.txt",
+      "note": "scope=local_baseline_not_production_slo，未被改成生产 SLO"
+    },
+    {
+      "id": "C7",
+      "command": "python _impl_spoiler_e2e.py",
+      "exit_code": 0,
+      "key_numbers": {"d7": true, "d10": true, "d2000": true, "e2e_d3_banner": true, "e2e_d7_banner": true, "e2e_d7_spoiler_files": 1},
+      "conclusion": "通过",
+      "evidence": "_impl_spoiler_e2e.json, _impl_spoiler_e2e_final.txt"
+    },
+    {
+      "id": "C8",
+      "command": "python _spoiler_deep_nesting.py",
+      "exit_code": 0,
+      "key_numbers": {"total_checks": 30, "passed": 30, "failed": 0},
+      "conclusion": "通过",
+      "evidence": "_spoiler_deep_nesting.json, _impl_deep_final.txt"
+    },
+    {
+      "id": "C9",
+      "command": "核对 F1/F2 修复落盘 + FROZEN 阈值未变",
+      "exit_code": 0,
+      "key_numbers": {"f1_fixed": true, "f2_fixed": true, "stale_text_residue": 0},
+      "conclusion": "通过",
+      "evidence": "test_d05_taskpack.py:194, FROZEN.md:360",
+      "detail": "F1: line 194 = assertTrue(found, '迭代遍历后 7 层 hidden 仍应命中；深度截断已移除')，浅层断言保留；F2: line 360 已改为『显式栈迭代检测（支持 可见性/visibility 规范化匹配，无深度上限；节点预算 MAX_SPOILER_NODES=100000 超限 fail-closed）』，grep『深度上限 6』『递归检测（支持』0 残留；FROZEN 硬阈值行（禁词13/段落220/伏笔10/CP5/8万/状态冲突5组）未变；config.json 在终检期间经并发成员把 meta.version 由 A/1.0 改为 A/1.1（00:08:29），diff 仅此一处元数据，无阈值项变更。"
+    }
+  ],
+  "findings_resolved": [
+    {
+      "id": "F1",
+      "original_severity": "阻断",
+      "status": "已修复并复验通过",
+      "problem": "test_d05_taskpack.py::test_27 仍断言旧 depth>6 行为，导致全量 pytest/unittest 红灯。",
+      "fix_applied_by": "关屿",
+      "fix": "line 194 改为 assertTrue(found, '迭代遍历后 7 层 hidden 仍应命中；深度截断已移除')，旧文案删除，浅层断言保留。",
+      "verification": "C1 pytest 228 passed / C2 unittest 235 OK；test_27 以新行为断言通过。",
+      "closure": "能（已闭环）"
+    },
+    {
+      "id": "F2",
+      "original_severity": "一般",
+      "status": "已修复并复验通过",
+      "problem": "FROZEN.md:360 失效模式表第 25 行仍写『深度上限 6』，与新实现不符。",
+      "fix_applied_by": "何序",
+      "fix": "line 360 改为『显式栈迭代检测（支持 可见性/visibility 规范化匹配，无深度上限；节点预算 MAX_SPOILER_NODES=100000 超限 fail-closed）』；未触碰阈值。",
+      "verification": "grep『深度上限 6』『递归检测（支持』0 残留；grep pytest 0 failed。",
+      "closure": "能（已闭环）"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "severity": "提示（非本轮回归）",
+      "item": "并发新增 engine/auto_boundary.py（00:01:41）与 governance.py 编辑（00:02:03 / 00:05:06）",
+      "detail": "复验 R2 首轮 pytest/unittest 曾因 test_d11_compat.py:107 硬编码『len(PYFILES)==28』断言而红灯（29!=28）。该失败与 F1/F2 无关，系另一成员并发新增第 29 个 engine 顶层 .py 触发。该成员随后于 00:04:11 把断言改为 assertGreaterEqual(len(PYFILES),28)，重跑恢复全绿（C1 pytest 0 failed / C2 unittest OK）。终检未修改 engine 或该测试文件。",
+      "status": "已由并发成员自行修复；终检复核通过"
+    },
+    {
+      "id": "O2",
+      "severity": "提示（非本轮回归）",
+      "item": "config.json meta.version 由 A/1.0 改为 A/1.1（00:08:29）",
+      "detail": "终检复验期间并发成员改动了 config.json，diff 仅 meta.version 一处（A/1.0→A/1.1），属版本元数据，无 quality_rules/路由/阈值项变更。此改动发生在终检 C1/C2 最终一轮通过之后；终检未对改动后的 config 重跑全量套件（该改动本身不影响 has_spoiler/test_27/FROZEN 的修复结论）。",
+      "status": "记录备查；阈值未受影响"
+    }
+  ],
+  "not_verified": [
+    {
+      "item": "探索性测试（charter / 时间盒 / 缺陷记录）",
+      "status": "待核实",
+      "reason": "存在 .workbuddy/qa/_exploratory_charter.md 与 _exploratory_findings.md，但探索性测试无法仅靠静态资产判定其执行真实性；需主理人确认本轮是否有针对性探索会话及其记录。"
+    },
+    {
+      "item": "本轮改动在各版本的逐 hunk 归因",
+      "status": "待核实",
+      "reason": "仓库无 .git，仅能以 21:16 备份对照；三处注记齐、阈值未变的结论成立，但无法逐 hunk 证明归属。"
+    }
+  ],
+  "summary": {
+    "f1_resolved": true,
+    "f2_resolved": true,
+    "full_suite_green": true,
+    "new_regression_from_fixes": false,
+    "blocking_findings": 0,
+    "final": "通过：F1/F2 已闭环，全量测试与安全/性能门槛复验通过；并发 auto_boundary.py 引入的 D11-01 红灯已由该成员修复并复核。探索性测试执行真实性仍待主理人确认。"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "chapter": 4,
+  "scenes": [
+    {
+      "scene_id": "C004-S1",
+      "orientation": "default",
+      "preconditions": [],
+      "postconditions": [],
+      "forbidden_states": [
+        "SECRET_WRITER_IDENTITY",
+        "FUTURE_NEWSPAPER_EXPLAINED",
+        "BELL_TOWER_RESTORED"
+      ],
+      "info_gain": "隐患位于钟楼东侧承重墙；十年前停工与此有关"
+    }
+  ],
+  "_source": {
+    "chapter": 4,
+    "rule": "C057/1.0",
+    "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第04章.md"
+  }
+}

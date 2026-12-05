@@ -1,0 +1,241 @@
+{
+  "change_id": "C105-ITER",
+  "counts": {
+    "[ERROR]": 8,
+    "[fail-closed]": 8,
+    "❌": 9,
+    "错误：": 33
+  },
+  "files_with_multiple_prefixes": [
+    "naming_tool.py",
+    "qa_usability.py",
+    "run_pipeline.py"
+  ],
+  "hits": [
+    {
+      "count": 2,
+      "file": "alias_miner.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 1,
+      "file": "brief_freeze.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c072_output_format_diagnosis.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c073_nothink_diagnosis.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c074_nothink_length_guide.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c075_nothink_nobias_baseline.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c076_minicpm5_bias_ab.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c077_determinism_gate.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c078_prompt_ab.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c079_bias_ab.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c080_critical_scope_diagnosis.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c082_paragraph_bias_ab.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c083_nanbeige_test.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c092_human_corpus_ab.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c093_profile_schema_fix.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c094_anchor_prompt.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c095_session_model.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "c096_sentence_force.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "cv_profile_bootstrap.py",
+      "prefix": "[fail-closed]"
+    },
+    {
+      "count": 1,
+      "file": "experts.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "generation.py",
+      "prefix": "[fail-closed]"
+    },
+    {
+      "count": 1,
+      "file": "init_data.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "init_project.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 1,
+      "file": "inspection.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 3,
+      "file": "ledger.py",
+      "prefix": "[ERROR]"
+    },
+    {
+      "count": 1,
+      "file": "migrate_ids.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 1,
+      "file": "naming_tool.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "naming_tool.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 2,
+      "file": "paragraph_balance.py",
+      "prefix": "[fail-closed]"
+    },
+    {
+      "count": 1,
+      "file": "platform_profile.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 2,
+      "file": "preflight.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 3,
+      "file": "qa_usability.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "qa_usability.py",
+      "prefix": "❌"
+    },
+    {
+      "count": 3,
+      "file": "qa_usability.py",
+      "prefix": "[ERROR]"
+    },
+    {
+      "count": 1,
+      "file": "qa_usability.py",
+      "prefix": "[fail-closed]"
+    },
+    {
+      "count": 1,
+      "file": "run_manifest.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 4,
+      "file": "run_pipeline.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 2,
+      "file": "run_pipeline.py",
+      "prefix": "[ERROR]"
+    },
+    {
+      "count": 2,
+      "file": "sentence_balance.py",
+      "prefix": "[fail-closed]"
+    },
+    {
+      "count": 1,
+      "file": "session_precision.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "token_length_guide.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 2,
+      "file": "transition.py",
+      "prefix": "错误："
+    },
+    {
+      "count": 1,
+      "file": "whitelist_apply.py",
+      "prefix": "[fail-closed]"
+    }
+  ],
+  "note": "不写 critical 字段；一致性报告供主理人复验。",
+  "prefixes": [
+    "错误：",
+    "❌",
+    "[ERROR]",
+    "[fail-closed]"
+  ],
+  "recommendation": "开发者工具口径：统一为『错误：』+[ERROR] 仅用于前置校验；本轮只记录不一致，不下 critical 判定。",
+  "scope": "engine_iter/*.py 源码字面量（含 qa_*.py）",
+  "status": "advisory_not_critical"
+}

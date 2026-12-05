@@ -1,0 +1,128 @@
+{
+  "_comment": "质量门禁阈值单一真相源。此前 ≥75% 目标只在 _gate_result.json 文案里出现、无来源，且 90.1% 是 cherry-pick 六模块，刻意排除 governance(10%)/preflight(0%)/run_pipeline(0%)/repetition(29%)。本文件把口径与阈值版本化，禁止在报告文案里另立标准。",
+  "version": "A/1.0",
+  "product_version": "A/2.0",
+  "version_note": "version 是门禁阈值口径版本；product_version 是当前 engine/FROZEN/config 产品版本。二者不同维度，不得混写。product_version 于 2026-12-03 交付审核由 A/1.3 同步至 A/2.0（标注同步，不改 version 阈值口径）。",
+  "effective_from": "2026-12-02",
+  "coverage": {
+    "_comment": "三口径并列，不得只报最好看的那个。门禁以「全引擎」与「关键模块最低」双指标判定；核心模块仅作参考，不作放行依据。",
+    "policy": "dual_metric",
+    "metrics": {
+      "all_engine_pct": {
+        "current": 41.9,
+        "target_min": 35,
+        "source": "_cov_report5.txt (coverage.py 最终全引擎重跑：4439 语句 / 2579 missing)"
+      },
+      "key_modules_min_pct": {
+        "current": 0,
+        "target_min": 0,
+        "source": "_cov_report5.txt：governance 9% / preflight 0% / run_pipeline 0% / repetition 52% / wordcount 88% / report 100% 中的最小值",
+        "note": "preflight/run_pipeline 为 subprocess-only CLI，coverage.py 父进程不 trace 子进程；其行为由 test_d19/d21/d22 端到端锁定，覆盖率口径保持 0 且 target=0 不阻断。"
+      },
+      "core_weighted_pct": {
+        "current": 90.2,
+        "target_min": null,
+        "source": "_cov_report3.txt：gate/experts/ledger/report/outline_slice/context_pack 六模块加权 956/1060（_final_metrics.json 同步）",
+        "role": "reference_only",
+        "note": "历史 cherry-pick 口径，排除低覆盖治理模块。仅供纵向对比，不得作为放行依据。"
+      }
+    }
+  },
+  "mutation": {
+    "_comment": "历史 18/18 曾为 17/18 全量 + M05 单独复验拼合；2026-12-02 先修正变异点得 18/18 单次全量，随后把 wordcount/run_eval 纳入基线并新增 M19—M21，现为 21/21 单次全量。",
+    "policy": "single_run_required",
+    "single_run_killed": 21,
+    "single_run_total": 21,
+    "single_run_rate": 100.0,
+    "target_min_rate": 80,
+    "supplemental": {},
+    "scope": "基线 75 用例（d02 规则 + d18 P0 + d21 字数 E2E + d22 run_eval CLI + d23 契约）；M19—M21 覆盖 wordcount 非法区间/纯汉字占比与 run_eval 任务包隔离",
+    "source": "_mutation.json（阶段1后单次全量重跑；M02 变异点随段落两级实现更新，仍 21/21）"
+  },
+  "tests": {
+    "pytest_min_passed": 272,
+    "smoke_min_passed": 3,
+    "bdd_scenarios_min": 5,
+    "eval_sets": [
+      "eval/eval_set.json",
+      "eval/eval_char_set.json"
+    ],
+    "config_dead_keys_max": 0,
+    "compile_errors_max": 0,
+    "source": "_final8_pytest.log / _final8_smoke.log / _final8_unittest.log / _final8_py38.log（阶段1校准后最终实测）",
+    "historical_note": "_recheck2_D*.md 等八域复评报告为其各自时点快照，保留 261/264 等当日数字，不作为当前门禁依据；当前一律以本文件与 _final7_* 日志为准。"
+  },
+  "security": {
+    "bandit_high_max": 0,
+    "semgrep_blocking_max": 0,
+    "_comment": "trivy 空扫（checks bundle 回退 embedded，0 配置）不作为「无漏洞」证据；联网依赖库扫描需单独授权。"
+  },
+  "calibration_stage1": {
+    "_comment": "阶段1候选阈值来源；密度组 shadow 中，不作为放行依据",
+    "source": "_reverse/measures.json（《绝世武神》2500章完本语料实测）",
+    "density_enforce": false,
+    "han_min_ratio": 0.8,
+    "paragraph": {
+      "warn": 220,
+      "critical": 355
+    },
+    "ban_words_density": {
+      "仿佛": {
+        "warn": 20.16,
+        "critical": 39.12
+      },
+      "似乎": {
+        "warn": 10.2,
+        "critical": 19.51
+      },
+      "瞬间": {
+        "warn": 6.18,
+        "critical": 12.9
+      },
+      "一丝": {
+        "warn": 3.75,
+        "critical": 7.98
+      },
+      "显然": {
+        "warn": 3.49,
+        "critical": 7.78
+      },
+      "刹那": {
+        "warn": 0,
+        "critical": 6.56
+      }
+    },
+    "acceptance": "C030 起 demo 9发现/4拦截（R3 全局强制新增 1 条）；config 145/145键0死参；test_d25 7条通过",
+    "shadow_result": {
+      "stage": "stage1",
+      "corpus": "原著小说/绝世武神.md 2500章",
+      "old_rule": {
+        "ban_words_absolute": 13,
+        "paragraph_single_level": 220,
+        "findings": 2742,
+        "per_chapter": 1.0968
+      },
+      "new_rule": {
+        "hard_ban": 7,
+        "density_words": 6,
+        "density_enforce": false,
+        "paragraph_warn": 220,
+        "paragraph_critical": 355,
+        "findings": 1979,
+        "per_chapter": 0.7916,
+        "hard_ban_findings": 10,
+        "density_findings": 1905,
+        "paragraph_findings": 64
+      },
+      "reduction_pct": 27.8,
+      "interpretation": "密度告警仍覆盖约76%章节，因p75分位本身来自成品常见用法；阶段1只完成口径切换与降噪，不追求零命中。是否提高warn分位留待阶段3人审灰度决定。",
+      "regression": {
+        "pytest": "272 passed + 170 subtests",
+        "smoke": "3 passed, 269 deselected",
+        "unittest": "272 OK",
+        "python38": "272 OK",
+        "mutation": "21/21"
+      }
+    }
+  }
+}

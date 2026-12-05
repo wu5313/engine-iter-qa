@@ -1,0 +1,27 @@
+.................................................. [ 21%]
+......................................................... [ 46%]
+..F......................................................................................................................                                        [100%]
+================================== FAILURES ===================================
+__________________ D05TaskPack.test_27_has_spoiler_detection __________________
+
+self = <test_d05_taskpack.D05TaskPack testMethod=test_27_has_spoiler_detection>
+
+    def test_27_has_spoiler_detection(self):
+        self.assertTrue(has_spoiler({"可见性": "hidden"}), "可见性=hidden 应命中")
+        self.assertTrue(has_spoiler({"visibility": "hidden"}), "visibility=hidden 应命中")
+        self.assertTrue(has_spoiler({"rows": [{"可见性": "HIDDEN "}]}), "大小写/空格应命中")
+        self.assertFalse(has_spoiler({"可见性": "known", "x": [{"可见性": "known"}]}),
+                         "全 known 不应命中")
+        deep = {"可见性": "hidden"}
+        for _ in range(7):
+            deep = {"层": deep}
+        found = has_spoiler(deep)
+>       self.assertFalse(found,
+                         "深度超过 6 层时不检测（llm.py:31 depth>6 直接 return False）——"
+                         "实测 %d 层嵌套被漏检" % 8)
+E       AssertionError: True is not false : 深度超过 6 层时不检测（llm.py:31 depth>6 直接 return False）——实测 8 层嵌套被漏检
+
+test_d05_taskpack.py:194: AssertionError
+=========================== short test summary info ===========================
+FAILED test_d05_taskpack.py::D05TaskPack::test_27_has_spoiler_detection - Ass...
+1 failed, 227 passed, 165 subtests passed in 59.04s

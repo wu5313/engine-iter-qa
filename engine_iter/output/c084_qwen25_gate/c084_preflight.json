@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C084-ITER-qwen25-7b-nothink-gate",
+  "criteria_hash": "e8d09cb2a12a239ada1420508f9857af22caa2fd18c5bba16f6f5be6f80346cd",
+  "status": "PASS",
+  "reason": "tokenizer roundtrip PASS；未调用生成端点；spec 来源为 C082 显式段落目标",
+  "server_binary_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "model_size": 4683073952,
+  "token_ids_sha256": "4dd9b96cb204010b34204e32a19f129064ede50267c6b4917afe67ff448e516a",
+  "resolved": {
+    "eos_candidates": [
+      {
+        "text": "<|im_end|>",
+        "id": 151645
+      },
+      {
+        "text": "</s>",
+        "id": 128247
+      },
+      {
+        "text": "<|endoftext|>",
+        "id": 151643
+      }
+    ],
+    "punctuation": [
+      {
+        "text": "。",
+        "id": 1773
+      },
+      {
+        "text": "！",
+        "id": 6313
+      },
+      {
+        "text": "？",
+        "id": 11319
+      },
+      {
+        "text": "；",
+        "id": 24968
+      },
+      {
+        "text": "…",
+        "id": 1940
+      },
+      {
+        "text": "\n",
+        "id": 198
+      }
+    ],
+    "unresolved": [
+      {
+        "text": "<|end_of_text|>",
+        "reason": "not_single_or_roundtrip"
+      },
+      {
+        "text": "<|EOT|>",
+        "reason": "not_single_or_roundtrip"
+      }
+    ],
+    "model": "Qwen2.5-7B-Instruct",
+    "sha256": "4dd9b96cb204010b34204e32a19f129064ede50267c6b4917afe67ff448e516a"
+  },
+  "checked_at": "2026-12-04T21:05:41+08:00",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "spec_count": 32
+}

@@ -1,0 +1,128 @@
+{
+  "protocol": "_data/compare/naked_protocol.md",
+  "model_flash": "Hy4 flash（C026 初测历史落盘稿，非本轮重新调用）",
+  "model_hy4": "Hy4（按用户所述当前会话模型，运行时未独立校验）",
+  "chapters": [
+    1,
+    5
+  ],
+  "thresholds": {
+    "word_range": [
+      1400,
+      1600
+    ],
+    "sentence_band": [
+      16.9,
+      35.1
+    ],
+    "sentence_gain_min": 3.0
+  },
+  "word_win": false,
+  "sentence_win": false,
+  "verdict": "换模型无显著收益 / 瓶颈在规则层",
+  "ascii_metric_excluded": true,
+  "ascii_metric_reason": "flash 侧混杂章已在 C026 修正，原始观测值丢失；所选第1/5章本来 0 命中，无区分力（协议第6.4条）",
+  "gate_evidence": [
+    {
+      "chapter": 1,
+      "report": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\gate_ch01\\report_C001.md",
+      "wc_chars": 882,
+      "wc_min": 1400,
+      "wc_gap": 518,
+      "sg_target": 26,
+      "sg_actual": 7.0,
+      "sg_deviation_pct": 73,
+      "hold": true
+    },
+    {
+      "chapter": 5,
+      "report": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\gate_ch05\\report_C005.md",
+      "wc_chars": 877,
+      "wc_min": 1400,
+      "wc_gap": 523,
+      "sg_target": 26,
+      "sg_actual": 9.0,
+      "sg_deviation_pct": 65,
+      "hold": true
+    }
+  ],
+  "mechanism": "style_guard 句长口径按 [。！？\\n] 切分，实质测「段落首句长度 / 段落组织」而非纯句法长度。Hy4 裸稿单句独立成段更多（第1章对白/段 0.683 vs flash 0.564），故 p50 更低。C026 已证明同一模型只需「段级场景预算 + 对白附着叙述 + 禁单句独立成段」即可 8/8 达标。因此字数/句长由输出组织规则决定，不由模型推理档位决定。",
+  "rows": [
+    {
+      "chapter": 1,
+      "sides": {
+        "flash": {
+          "chars": 1062,
+          "word_hit": false,
+          "sentence_p50": 15.0,
+          "clause_p50": 7.0,
+          "paragraph_p50": 20.0,
+          "paragraphs": 39,
+          "dialogue_cn_pairs": 22,
+          "dialogue_en_pairs": 0,
+          "dialogue_per_paragraph": 0.564,
+          "ascii_tokens": [],
+          "ascii_token_count": 0,
+          "banned_hits": {}
+        },
+        "hy4": {
+          "chars": 874,
+          "word_hit": false,
+          "sentence_p50": 7.0,
+          "clause_p50": 6.0,
+          "paragraph_p50": 14.0,
+          "paragraphs": 41,
+          "dialogue_cn_pairs": 0,
+          "dialogue_en_pairs": 28,
+          "dialogue_per_paragraph": 0.683,
+          "ascii_tokens": [],
+          "ascii_token_count": 0,
+          "banned_hits": {}
+        }
+      },
+      "delta": {
+        "chars": -188,
+        "sentence_p50": -8.0,
+        "paragraph_p50": -6.0
+      }
+    },
+    {
+      "chapter": 5,
+      "sides": {
+        "flash": {
+          "chars": 982,
+          "word_hit": false,
+          "sentence_p50": 14.0,
+          "clause_p50": 7.0,
+          "paragraph_p50": 18.0,
+          "paragraphs": 37,
+          "dialogue_cn_pairs": 16,
+          "dialogue_en_pairs": 0,
+          "dialogue_per_paragraph": 0.432,
+          "ascii_tokens": [],
+          "ascii_token_count": 0,
+          "banned_hits": {}
+        },
+        "hy4": {
+          "chars": 869,
+          "word_hit": false,
+          "sentence_p50": 9.0,
+          "clause_p50": 7.0,
+          "paragraph_p50": 14.0,
+          "paragraphs": 38,
+          "dialogue_cn_pairs": 0,
+          "dialogue_en_pairs": 15,
+          "dialogue_per_paragraph": 0.395,
+          "ascii_tokens": [],
+          "ascii_token_count": 0,
+          "banned_hits": {}
+        }
+      },
+      "delta": {
+        "chars": -113,
+        "sentence_p50": -5.0,
+        "paragraph_p50": -4.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "C094-scene-anchors",
+  "derived_from": "c092_holdout_excerpts.json",
+  "derived_from_sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+  "source_sha256": "ddb6d7089ae7b75d637e3e7dfc9b14f2b60350c263feeb0c01ffcea72c9bfc3c",
+  "min_run_required": 6,
+  "rule": "discrete_scene_elements_no_continuous_source_run_no_proper_nouns",
+  "count": 8,
+  "anchors": [
+    {
+      "index": 1,
+      "chapter_ordinal": 3,
+      "chapter_title": "第3章 么么哒是我养的狗",
+      "source_text_sha256": "0d9fd85ed12b6d8710e1abfe6f51e09d4daba3bd43e861406c38fe111651d509",
+      "anchor_text": "场景要素：争执｜惊讶｜提高音量｜指责对方越界｜情绪激动。请据此续写一小段正文。",
+      "elements": [
+        "争执",
+        "惊讶",
+        "提高音量",
+        "指责对方越界",
+        "情绪激动"
+      ],
+      "max_common_run_with_source": 1,
+      "anchor_sha256": "ea4a7332a38daba7d89162e9c001ebdb13ee0e777abd3b8d844250da6eabbd68"
+    },
+    {
+      "index": 2,
+      "chapter_ordinal": 8,
+      "chapter_title": "第8章 我来收服务费",
+      "source_text_sha256": "9bf3ca419e8ef905f9e7b620bd772d2645dee03f2452bd930a9024e0938e5cda",
+      "anchor_text": "场景要素：情绪低落｜走出阴影｜自我宽慰｜生活继续｜悔意。请据此续写一小段正文。",
+      "elements": [
+        "情绪低落",
+        "走出阴影",
+        "自我宽慰",
+        "生活继续",
+        "悔意"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "40734c1c1292bd9ac1c36a7c013f1db1180751440f8b72813220ca6c44cdc8e2"
+    },
+    {
+      "index": 3,
+      "chapter_ordinal": 13,
+      "chapter_title": "第13章 我来取嫖资",
+      "source_text_sha256": "1e86c0584c15ecbb81af3acac865e72b304d0c600443fc5472c541b880cf3d21",
+      "anchor_text": "场景要素：数人倒地｜呻吟｜暗自得意｜收敛｜忌惮某人。请据此续写一小段正文。",
+      "elements": [
+        "数人倒地",
+        "呻吟",
+        "暗自得意",
+        "收敛",
+        "忌惮某人"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "abe5d25a56ff439697c93ab1139ffda8358c93bba05f8b06207df8e95ba15228"
+    },
+    {
+      "index": 4,
+      "chapter_ordinal": 18,
+      "chapter_title": "第18章 安小落，love you",
+      "source_text_sha256": "5beb0aedffc266ba452d4f1abd47556f549df9d5d1465293550753670d90db07",
+      "anchor_text": "场景要素：回到餐厅｜饭菜简单｜好奇尝试｜味道超预期｜吃光。请据此续写一小段正文。",
+      "elements": [
+        "回到餐厅",
+        "饭菜简单",
+        "好奇尝试",
+        "味道超预期",
+        "吃光"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "042773e1115f02abf2e77547a2f4acc2e98050b96d9ec38c7c7ea0996bce4a27"
+    },
+    {
+      "index": 5,
+      "chapter_ordinal": 23,
+      "chapter_title": "第23章 陪我吃饭",
+      "source_text_sha256": "7053acab2b6e5622a8bbfe50e254ff7b22f4009f6317c9dec5b74d35c83c5b9a",
+      "anchor_text": "场景要素：厨房忙碌｜备菜烹饪｜专注｜味道独特｜令人难忘。请据此续写一小段正文。",
+      "elements": [
+        "厨房忙碌",
+        "备菜烹饪",
+        "专注",
+        "味道独特",
+        "令人难忘"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "bdef72c52ebd961126ec894921a134f757cfb77feab0a2c9613611ef9dca0a1e"
+    },
+    {
+      "index": 6,
+      "chapter_ordinal": 28,
+      "chapter_title": "第28章 被结婚",
+      "source_text_sha256": "c51cfb96e5dd50bd7d0cc60dba3dea0c1fc5c8c9122c0eca0a27f0f73feedc7f",
+      "anchor_text": "场景要素：婚讯传闻｜众说纷纭｜猜测｜攀附与贬损｜阶层差距。请据此续写一小段正文。",
+      "elements": [
+        "婚讯传闻",
+        "众说纷纭",
+        "猜测",
+        "攀附与贬损",
+        "阶层差距"
+      ],
+      "max_common_run_with_source": 4,
+      "anchor_sha256": "2a1ac3e30b80e5b73b8bca7247974bcfea9c2aad35d02366b61fc9521254801c"
+    },
+    {
+      "index": 7,
+      "chapter_ordinal": 33,
+      "chapter_title": "第33章 她的事，少管",
+      "source_text_sha256": "f665b772fd7f248031570b49a39c5c3caa2def42748b6b817a8fdd07fdafc5cf",
+      "anchor_text": "场景要素：询问无果｜欲言又止｜论坛留言｜暗中帮忙｜试探。请据此续写一小段正文。",
+      "elements": [
+        "询问无果",
+        "欲言又止",
+        "论坛留言",
+        "暗中帮忙",
+        "试探"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "7ea76188752a17302fc442fd13f276001a146c412b50778527debf91ae07460c"
+    },
+    {
+      "index": 8,
+      "chapter_ordinal": 38,
+      "chapter_title": "第38章 取悦我，是我对我最好的道歉",
+      "source_text_sha256": "8fd48340dd4851f456de8bc9a947f98b1f1b28aa848d3d41b7b41dfbc3c65118",
+      "anchor_text": "场景要素：危机逼近｜心跳加速｜紧张｜距离拉近｜肢体纠缠。请据此续写一小段正文。",
+      "elements": [
+        "危机逼近",
+        "心跳加速",
+        "紧张",
+        "距离拉近",
+        "肢体纠缠"
+      ],
+      "max_common_run_with_source": 2,
+      "anchor_sha256": "54ca6f42cff4f59c64ec2305e7cb9943c0379e330527c5425c4aa7e9d34ef570"
+    }
+  ],
+  "generated_at": "2026-12-04T23:51:44"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C073-ITER-nothink-chat-template-diagnosis",
+  "criteria_hash": "98c2157a1c882ad16e88225ccd8d7de25e202b4554a05a4a2e30e0fe2c99e9f2",
+  "decision": "NO_THINK_PROMISING",
+  "probe_count": 8,
+  "stage_count": 7,
+  "prompt_rendered_changed_rate": 1.0,
+  "empty_rate_raw_completion": 0.875,
+  "empty_rate_rendered_completion": 0.0,
+  "empty_rate_chat_default": 1.0,
+  "empty_rate_chat_no_think": 0.0,
+  "empty_rate_chat_reasoning_none": 0.0,
+  "empty_rate_chat_no_think_bias": 0.0,
+  "reasoning_nonempty_rate_chat_no_think": 0.0,
+  "metadata_prefix_rate_chat_no_think": 0.0,
+  "stage_counts": {
+    "apply_template": 8,
+    "raw_completion": 8,
+    "rendered_completion": 8,
+    "chat_default": 8,
+    "chat_no_think": 8,
+    "chat_reasoning_none": 8,
+    "chat_no_think_bias": 8
+  },
+  "error_rate": 0.0,
+  "thresholds": {
+    "prompt_rendered_changed_rate_min": 1.0,
+    "baseline_empty_rate_max": 0.25,
+    "no_think_empty_rate_max_for_promising": 0.25,
+    "no_think_empty_rate_improvement_min": 0.35,
+    "max_error_rate": 0.0
+  },
+  "reason": "no-think 达到冻结改善门槛",
+  "finished_at": "2026-12-04T18:41:31+08:00"
+}

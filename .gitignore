@@ -1,0 +1,70 @@
+# ============================================================
+# engine_iter CI 仓库忽略规则
+# 目标：只提交代码、判据、测试与必要证据工件；排除大模型、小说原文和巨型实验产物。
+# 注意：本文件只影响 Git 跟踪，不删除本地任何文件。
+# ============================================================
+
+# --- Python 运行缓存 ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# --- 本地模型与运行时资产（单文件可达数百 MB / 数 GB）---
+_models/
+engine_iter/_c071_runtime/
+engine_iter/_c083_runtime/
+engine_iter/_c084_runtime/
+engine_iter/_c0*_runtime/
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+*.onnx
+*.pt
+*.ckpt
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# --- 小说原文与写作素材（体积大，且非 CI 必需）---
+原著小说/
+fanqie_tutorial/
+教程库/
+方法论/
+
+# --- 巨型语料实验产物（QA 不读取这些目录）---
+engine_iter/output/c087_xuanhuan_corpus/
+engine_iter/output/c088_xuanhuan_dual_corpus/
+engine_iter/output/c089_xuanhuan_rhythm/
+engine_iter/output/c090_xuanhuan_rhythm/
+engine_iter/output/c100_expert_samples/_k8_index/
+
+# --- 历史 QA 备份与临时文件 ---
+.workbuddy/_qa_backups/
+*.tmp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+
+# --- 本地凭据与环境变量 ---
+.env
+.env.*
+!.env.example

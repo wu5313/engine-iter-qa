@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "chapters": {
+    "8": {
+      "chapter_no": 8,
+      "key": "c4fc3cf99b0ac8e1",
+      "plan_hash": "75a6d363a78f22de",
+      "status": "done",
+      "created_at": "2026-12-02T19:59:50",
+      "updated_at": "2026-12-03T17:52:30",
+      "attempt": 2,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine\\output\\report_C008.md"
+      },
+      "findings": {
+        "total": 9,
+        "warning": 3,
+        "critical": 4,
+        "info": 2
+      },
+      "notes": [
+        "输入变化：旧 key=86160490e09da657 已由本次覆盖",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True",
+        "hold=True"
+      ]
+    },
+    "1": {
+      "chapter_no": 1,
+      "key": "d54080c03f5dfe93",
+      "plan_hash": "839183c4adbb715b",
+      "status": "done",
+      "created_at": "2026-12-03T16:18:17",
+      "updated_at": "2026-12-03T18:22:22",
+      "attempt": 5,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine\\output\\report_C001.md"
+      },
+      "findings": {
+        "total": 6,
+        "info": 6
+      },
+      "notes": [
+        "输入变化：旧 key=e077c71da1892977 已由本次覆盖",
+        "hold=False",
+        "hold=False"
+      ]
+    },
+    "2": {
+      "chapter_no": 2,
+      "key": "c584d7cfac4a865c",
+      "plan_hash": "07500e7e5b057d4d",
+      "status": "done",
+      "created_at": "2026-12-03T18:59:41",
+      "updated_at": "2026-12-03T18:59:41",
+      "attempt": 1,
+      "outputs": {
+        "report": "D:\\MoE-AI\\engine\\output\\report_C002.md"
+      },
+      "findings": {
+        "total": 3,
+        "info": 3
+      },
+      "notes": [
+        "hold=False"
+      ]
+    }
+  }
+}

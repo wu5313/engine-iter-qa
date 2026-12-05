@@ -1,0 +1,37 @@
+{
+  "input": "D:/MoE-AI/正向基线/Hy4flash_雨夜来信/_data/compare/lenvm_p3_reverify_c036_body.md",
+  "changes": [
+    {
+      "type": "R4_merge",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "type": "R7_split",
+      "index": 9,
+      "from": 164,
+      "to": [
+        51,
+        55,
+        58
+      ]
+    },
+    {
+      "type": "R7_split",
+      "index": 7,
+      "from": 156,
+      "to": [
+        61,
+        29,
+        34,
+        32
+      ]
+    }
+  ],
+  "before_rules": [
+    "R4",
+    "R7"
+  ],
+  "after_rules": [],
+  "ok": true
+}

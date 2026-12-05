@@ -1,0 +1,58 @@
+[
+  {
+    "dimension": "D1/D3/D5/D8 契约·路由·任务包·报告",
+    "member": "柯砚（含续跑）",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "最终 pytest 261 passed + 170 subtests、unittest 261 passed；BDD/冒烟/字数端到端/run_eval CLI/故障恢复均有回归；mutmut 自检 6/6 被杀"
+  },
+  {
+    "dimension": "D2 规则精度 + D14a 覆盖率/变异",
+    "member": "苏雅（含续跑）",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "覆盖率三口径并列（quality_gate.json A/1.0）：全引擎 38.9%、关键模块最低 0%（暂不阻断）、核心六模块加权 90.1%（仅参考，不作放行依据）；变异真实口径为单次全量 17/18=94.4%，M05 单独复验不计入分母；mutmut 3.9.0 工具链自检 6/6 被杀；E1—E10 边界用例通过"
+  },
+  {
+    "dimension": "D7 事前控制 + D4b 台账契约 + 验收基线",
+    "member": "白樾",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "symbolic/batch/台账 fail-closed/ID 唯一性修复；FROZEN demo 基线 8 发现/3 拦截；exit code 0/1/2 全模式一致"
+  },
+  {
+    "dimension": "D6 上下文包 + D9 幂等 + D10 异常鲁棒",
+    "member": "闻朔",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "naming 幂等、GBK 台账拒绝、GB18030 正文提示、幂等报告、API 异常 finding 与路径预检均回归通过"
+  },
+  {
+    "dimension": "D12 性能基线 + 可靠性",
+    "member": "骆骋",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "20 次并发 pipeline：14.49 rps、P95 0.6014s、0 错误；8 进程追加 80/80 行、80 个唯一 ID、0 重复；20 次并发只读 P95 0.3403s"
+  },
+  {
+    "dimension": "D13 安全 + D4a 剧透锁",
+    "member": "关屿",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "hidden 脱敏与字段级私藏产出侧剥离通过；bandit 1.9.4 / semgrep 1.187.0 / trivy 0.76.2 均扫描 0 问题（B310 已做 scheme 校验与定向豁免；摘要 except/pass 已修）"
+  },
+  {
+    "dimension": "D11 兼容性 + 可用性",
+    "member": "阮清",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "历史 Python 3.8.10 真机 compileall + 227 条用例 0 失败；本轮 Python 3.13.14 为 245 条 0 失败，未重跑 3.8 真机；GBK 控制台、任意 cwd CLI、退出码契约均通过"
+  },
+  {
+    "dimension": "D14b 死参数 + QA 流程 + 全项目代码审查",
+    "member": "何序",
+    "verdict": "通过",
+    "severity": "无",
+    "evidence": "pytest/coverage/mutmut/bandit/semgrep/pip-audit/trivy 全部安装并实际执行；pip-audit 初扫 10 漏洞已升级至 0；config_check AST 审计 78 键 0 死参数；本地 HTTP mock 完成 API 实调 5 路径；未调用外部厂商端点（无凭据）"
+  }
+]

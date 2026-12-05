@@ -1,0 +1,59 @@
+{
+  "change_id": "C118-ITER",
+  "date": "2026-12-05",
+  "criteria_sha256": "fb9234a88ba4a8f84523fdf4cb70cad61abb13947e97dbb67ff48a9190c6db9e",
+  "verdict": "LEGACY_RISKS_REVIEWED_CI_PENDING",
+  "source_report": ".workbuddy/audit_reports/修复验收报告_C101_C102_C103_20261205.md",
+  "source_section": "五、遗留风险与下一步（如实标注）",
+  "counts": {
+    "total": 8,
+    "closed": 3,
+    "partial": 3,
+    "open": 2
+  },
+  "statuses": {
+    "1": "PARTIAL",
+    "2": "CLOSED",
+    "3": "CLOSED",
+    "4": "PARTIAL",
+    "5": "OPEN",
+    "6": "OPEN",
+    "7": "PARTIAL",
+    "8": "CLOSED"
+  },
+  "executed": [
+    "检查 D:/MoE-AI 与 D:/MoE-AI/engine_iter 的 Git 仓库与 remote 状态",
+    "冻结 C118 当前状态复核判据",
+    "增量审查 prepare_uat.py、reliability_kill_drill.py、uat_evidence_consistency.py",
+    "在原验收报告追加第七节当前状态复核，不回改第五节原文"
+  ],
+  "blocked": {
+    "ci_job": "D:/MoE-AI 与 D:/MoE-AI/engine_iter 均非 Git 仓库且无 remote，无法获取真实 CI run_id；DEF-006 保持 pending_external_ci",
+    "user_decision_items": [
+      "UAT-5 本人实跑 CLI 全链路",
+      "外部真实服务端 HTTP 联调",
+      "冻结链重冻（裸 urlopen / criteria 绝对路径 / retries=0）",
+      "独立第三方评审签字"
+    ]
+  },
+  "incremental_review": {
+    "base_reviewed_nonqa": 128,
+    "current_nonqa": 131,
+    "new_files": [
+      "prepare_uat.py",
+      "reliability_kill_drill.py",
+      "uat_evidence_consistency.py"
+    ],
+    "verdict": "NO_BLOCKER_NO_CRITICAL_NO_MAJOR",
+    "minor_findings": 3
+  },
+  "overall_gate": "有条件通过",
+  "overall_reason": "八项已按证据复核，3 个新增非 QA 脚本已补审；CI push 外部实跑仍未完成，整体门禁不升级",
+  "boundary": {
+    "history_report_unchanged": true,
+    "no_production_code_changed": true,
+    "no_config_or_criteria_changed": true,
+    "no_model_or_network_calls": true,
+    "no_ci_run_id_forged": true
+  }
+}

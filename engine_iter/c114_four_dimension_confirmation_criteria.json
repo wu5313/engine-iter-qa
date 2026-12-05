@@ -1,0 +1,98 @@
+{
+  "change_id": "C114-ITER",
+  "title": "门禁剩余四维度确认：性能、兼容性、可靠性、QA流程",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "scope": "engine_iter 门禁重裁与证据准备；不改 engine/PROD1、不改 config/R1-R15/路由/账单、不调用模型或外部网络",
+  "first_principles": [
+    "确认口径必须来自用户明确选择；工程侧不得把有条件通过擅自升级为通过",
+    "通过范围必须与实测范围一致：本机单用户 CLI 不外推高并发，Win11+Py3.13.14 不外推 3.8+ 或 POSIX",
+    "可靠性必须证伪中断写坏工件：真实子进程 kill 后要验证无半截报告、台账不变、可重跑恢复",
+    "QA 流程签字必须由真实评审人填写；CI push 实跑没有 Git remote 时只能保留待外部验证，不能伪造 run_id"
+  ],
+  "user_decisions": {
+    "performance": "本机单用户通过",
+    "compatibility": "收窄范围通过",
+    "reliability": "现在补做 kill 演练",
+    "qa_process": "准备签字表由我填"
+  },
+  "performance": {
+    "scope": "本地单用户 CLI 章节级流水线；不承诺高并发服务、不承诺跨机复现",
+    "evidence_path": "output/perf_baseline/perf_baseline.json",
+    "evidence_sha256": "b6a3836129b9d5f44074e0aeee2c6d82f11d1d5120ab8e52463d3103bdb73a5a",
+    "command": "python -m pytest qa_perf_baseline.py -q",
+    "must_pass": true,
+    "locked_gates": {
+      "aggregation": "3 次取中位数",
+      "relative_gate": "实测 ≤ 2× 基线",
+      "memory_limit_mb": {
+        "demo_replay": 8.0,
+        "small_batch": 8.0,
+        "wordcount_pure": 4.0
+      },
+      "absolute_floor_sec": {
+        "demo_replay": 0.05,
+        "small_batch": 0.02,
+        "wordcount_pure": 0.005
+      }
+    },
+    "verdict_if_pass": "通过（限定本机单用户 CLI）"
+  },
+  "compatibility": {
+    "measured": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.14"
+    },
+    "scope": "仅 Windows 11 + Python 3.13.14 已实测；其他 OS/Python 版本未验证",
+    "readme_must_contain": [
+      "仅 Windows 11 + Python 3.13.14 已实测",
+      "Python 3.8+ / POSIX 未做矩阵验证"
+    ],
+    "defect_004_policy": "有意保留，不因收窄范围通过而删除或改写历史判据",
+    "verdict_if_pass": "通过（限定已实测环境）"
+  },
+  "reliability_kill_drill": {
+    "target": "真实 run_pipeline.py 子进程",
+    "workspace": "tempfile 临时目录，只用 demo/chapter.md 与 demo/ledger 副本",
+    "kill_method": "subprocess.Popen(...).kill()，必须在进程仍存活时触发",
+    "assertions": [
+      "kill 时子进程 poll() is None",
+      "kill 后进程结束且退出码非 0",
+      "kill 后没有可解析的最终 report_C001.md",
+      "ledger 目录 kill 前后 SHA256 逐文件一致",
+      "kill 后无 *.lock / *.tmp 残留",
+      "同一命令重跑成功并满足 quality_gate 的 demo 基线 9 发现 / 4 拦截 / rc=2",
+      "重跑报告可解析且结论为暂缓发布"
+    ],
+    "expected_demo": {
+      "exit": 2,
+      "findings": 9,
+      "blocks": 4
+    },
+    "report_path": "output/reliability_kill/kill_drill_report.json",
+    "verdict_if_pass": "通过（已验证真实进程中断不污染工件且可重跑）"
+  },
+  "qa_process": {
+    "must_correct_stale_status": [
+      "TEST_PLAN.md 不得再写 3 处 skipTest 假绿未修、覆盖率补测中、约 140 脚本未审查等与 C110 后事实不符的状态",
+      "DEFECT_LOG.md DEF-001/DEF-002/DEF-007 不得再写修复中/处理中；应改为已修复并复核通过，关闭待真实评审",
+      "DEFECT_LOG.md DEF-005 应反映作者已签字且 UAT 证据一致性 C113 通过，但 UAT-5 A 路径非 CLI 全链路",
+      "DEFECT_LOG.md DEF-006 必须保留待 push 实跑；本机不是 Git 仓库，不得伪造 run_id"
+    ],
+    "signature_preparation": {
+      "files": [
+        "REVIEW_LOG.md",
+        "DEFECT_LOG.md"
+      ],
+      "signature_fields_blank": true,
+      "no_ai_predeclared_name_or_date": true,
+      "ci_status": "pending_external_ci"
+    },
+    "verdict_if_signatures_missing": "有条件通过（证据齐备，待真实评审签字与外部 CI）"
+  },
+  "decision": {
+    "pass_verdict": "FOUR_DIMENSIONS_CONFIRMED_PENDING_SIGNATURE",
+    "fail_verdict": "NOT_CONFIRMED",
+    "meaning": "通过仅表示四项确认口径与证据链已按用户选择落实；QA流程在真实签字和 CI run_id 回填前不得升级为完全通过"
+  }
+}

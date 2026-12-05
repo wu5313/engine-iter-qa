@@ -1,0 +1,35 @@
+{
+  "note": "C058 原子状态三项端到端验证；判据运行前锁定",
+  "criteria": {
+    "V1": "8章0 critical",
+    "V2": "C3 提前揭示必现 critical",
+    "V3": "C8 真实override 0 critical 且空override 必现 critical"
+  },
+  "V1": {
+    "critical": 0,
+    "per_chapter": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    }
+  },
+  "V2": {
+    "critical": 1,
+    "titles": [
+      "C003-S1 命中禁止状态「SECRET_WRITER_IDENTITY」"
+    ]
+  },
+  "V3": {
+    "real_override_critical": 0,
+    "empty_override_critical": 1,
+    "empty_override_titles": [
+      "C008-S1 命中禁止状态「SECRET_WRITER_IDENTITY」"
+    ]
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "task": "F 扩大本地 pipeline 并发基线",
+    "label": "本地基线，不是生产 SLO；未在生产环境压测，不代表生产容量",
+    "engine": "D:\\MoE-AI\\engine",
+    "python": "3.13.14",
+    "mix": "A1:30次@8并发 + A2:30次@16并发 = 60次；B:16x10追加；C:32次@16只读"
+  },
+  "root": "D:\\MoE-AI\\.workbuddy\\qa\\qa_conc_wide__4sbotwo",
+  "pipeline_8": {
+    "label": "pipeline @8",
+    "concurrency": 8,
+    "runs": 30,
+    "rc_distribution": {
+      "2": 30
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 1.98095,
+    "p95_s": 2.3394,
+    "max_s": 2.4327,
+    "wall_s": 8.0315,
+    "throughput_rps": 3.74
+  },
+  "pipeline_16": {
+    "label": "pipeline @16",
+    "concurrency": 16,
+    "runs": 30,
+    "rc_distribution": {
+      "2": 30
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 4.0146,
+    "p95_s": 5.0146,
+    "max_s": 5.6636,
+    "wall_s": 8.8704,
+    "throughput_rps": 3.38
+  },
+  "pipeline_mixed": {
+    "label": "pipeline mixed 8/16 (60 runs)",
+    "concurrency": "8+16",
+    "runs": 60,
+    "rc_distribution": {
+      "2": 60
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 2.5439499999999997,
+    "p95_s": 4.6278,
+    "max_s": 5.6636,
+    "wall_s": 16.9018,
+    "throughput_rps": 3.55,
+    "out_files_total": 600,
+    "out_dirs_distinct": 60
+  },
+  "append": {
+    "label": "ledger append @16",
+    "concurrency": 16,
+    "runs": 16,
+    "rc_distribution": {
+      "0": 16
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 5.058400000000001,
+    "p95_s": 6.847,
+    "max_s": 6.9914,
+    "wall_s": 7.4178,
+    "base_rows": 3,
+    "expected_added": 160,
+    "expected_rows": 163,
+    "actual_rows": 163,
+    "lost_rows": 0,
+    "registered_ids": 160,
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "distinct_names": 160
+  },
+  "read": {
+    "label": "ledger read @16",
+    "concurrency": 16,
+    "runs": 32,
+    "rc_distribution": {
+      "0": 32
+    },
+    "errors": [],
+    "error_count": 0,
+    "error_rate": 0.0,
+    "median_s": 2.0503,
+    "p95_s": 2.6993,
+    "max_s": 3.0983,
+    "wall_s": 4.9841,
+    "throughput_rps": 6.42,
+    "row_counts": [
+      "3"
+    ]
+  },
+  "file_residue": {
+    "out_files_total": 600,
+    "tmp_root": "D:\\MoE-AI\\.workbuddy\\qa\\qa_conc_wide__4sbotwo",
+    "tmp_files_before_cleanup": 622,
+    "qa_temp_dirs_before": [
+      "qa_conc_wide_5jdz91ek",
+      "qa_conc_wide_afu1a6fb",
+      "qa_conc_wide_zf7xm69f"
+    ],
+    "qa_temp_dirs_after_cleanup": [
+      "qa_conc_wide_5jdz91ek",
+      "qa_conc_wide_afu1a6fb",
+      "qa_conc_wide_zf7xm69f"
+    ],
+    "residue_dirs": [],
+    "engine_output_files_before": 32,
+    "engine_output_files_after": 32,
+    "engine_output_polluted": false
+  },
+  "conclusion": {
+    "label": "本地基线，不是生产 SLO",
+    "pipeline_errors": 0,
+    "pipeline_error_rate": 0.0,
+    "pipeline_throughput_rps": 3.55,
+    "pipeline_p95_s": 4.6278,
+    "pipeline_max_s": 5.6636,
+    "append_race_detected": false,
+    "append_race_detail": {
+      "lost_rows": 0,
+      "duplicate_ids": 0,
+      "empty_ids": 0,
+      "distinct_names": 160
+    },
+    "file_residue_dirs": [],
+    "engine_output_polluted": false
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "criteria": {
+    "pairs": 6,
+    "char_range": [
+      1400,
+      1600
+    ],
+    "char_basis": "wordcount.count_chars（去空白、含标点）",
+    "primary": "CV 靠近人类目标带，不监控 CV 单调上升",
+    "cv_target": 0.66,
+    "cv_band": [
+      0.61,
+      0.7
+    ],
+    "cv_safe": [
+      0.55,
+      0.78
+    ],
+    "cv_gain_min": 0.02,
+    "p25_band": [
+      12.0,
+      16.0
+    ],
+    "new_rules_allowed": 0,
+    "need_pairs": 4,
+    "diagnostic_only": [
+      "IQR",
+      "P50",
+      "P75"
+    ],
+    "note": "CV 是离散度，过高与过低都不是人类节奏；判据以距 0.66 的绝对距离缩小为准。"
+  },
+  "pairs": [
+    {
+      "control": {
+        "cv": 0.607,
+        "p25": 9.0,
+        "p50": 16.0,
+        "iqr": 16.5,
+        "chars": 1478,
+        "rules": [
+          "R3",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      "experiment": {
+        "cv": 0.861,
+        "p25": 11.0,
+        "p50": 13.5,
+        "iqr": 21.5,
+        "chars": 1442,
+        "rules": [
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      "cv_dist_control": 0.053,
+      "cv_dist_experiment": 0.201,
+      "cv_gain": -0.148,
+      "chars_ok": true,
+      "cv_safe": false,
+      "cv_ok": false,
+      "p25_ok": false,
+      "new_rules": [],
+      "reasons": [
+        "CV未靠近目标带",
+        "P25越界"
+      ],
+      "ok": false,
+      "pair": 1,
+      "order": "对照→实验"
+    },
+    {
+      "control": {
+        "cv": 0.436,
+        "p25": 14.0,
+        "p50": 20.0,
+        "iqr": 11.0,
+        "chars": 1440,
+        "rules": [
+          "R7"
+        ]
+      },
+      "experiment": {
+        "cv": 0.508,
+        "p25": 11.0,
+        "p50": 19.0,
+        "iqr": 15.5,
+        "chars": 1495,
+        "rules": [
+          "R3",
+          "R4",
+          "R7"
+        ]
+      },
+      "cv_dist_control": 0.224,
+      "cv_dist_experiment": 0.152,
+      "cv_gain": 0.072,
+      "chars_ok": true,
+      "cv_safe": false,
+      "cv_ok": false,
+      "p25_ok": false,
+      "new_rules": [
+        "R3",
+        "R4"
+      ],
+      "reasons": [
+        "CV未靠近目标带",
+        "P25越界",
+        "新增违规"
+      ],
+      "ok": false,
+      "pair": 2,
+      "order": "实验→对照"
+    },
+    {
+      "control": {
+        "cv": 0.565,
+        "p25": 11.0,
+        "p50": 19.0,
+        "iqr": 18.0,
+        "chars": 1553,
+        "rules": [
+          "R3",
+          "R4"
+        ]
+      },
+      "experiment": {
+        "cv": 0.715,
+        "p25": 13.5,
+        "p50": 19.0,
+        "iqr": 33.0,
+        "chars": 1507,
+        "rules": [
+          "R3",
+          "R4"
+        ]
+      },
+      "cv_dist_control": 0.095,
+      "cv_dist_experiment": 0.055,
+      "cv_gain": 0.04,
+      "chars_ok": true,
+      "cv_safe": true,
+      "cv_ok": true,
+      "p25_ok": true,
+      "new_rules": [],
+      "reasons": [],
+      "ok": true,
+      "pair": 3,
+      "order": "对照→实验"
+    },
+    {
+      "control": {
+        "cv": 0.611,
+        "p25": 13.0,
+        "p50": 26.0,
+        "iqr": 28.0,
+        "chars": 1533,
+        "rules": [
+          "R3",
+          "R4"
+        ]
+      },
+      "experiment": {
+        "cv": 0.405,
+        "p25": 14.0,
+        "p50": 23.0,
+        "iqr": 16.0,
+        "chars": 1520,
+        "rules": [
+          "R3",
+          "R4"
+        ]
+      },
+      "cv_dist_control": 0.049,
+      "cv_dist_experiment": 0.255,
+      "cv_gain": -0.206,
+      "chars_ok": true,
+      "cv_safe": false,
+      "cv_ok": false,
+      "p25_ok": true,
+      "new_rules": [],
+      "reasons": [
+        "CV未靠近目标带"
+      ],
+      "ok": false,
+      "pair": 4,
+      "order": "实验→对照"
+    },
+    {
+      "control": {
+        "cv": 0.582,
+        "p25": 10.25,
+        "p50": 15.0,
+        "iqr": 11.75,
+        "chars": 1474,
+        "rules": [
+          "R3",
+          "R5"
+        ]
+      },
+      "experiment": {
+        "cv": 0.69,
+        "p25": 12.0,
+        "p50": 18.0,
+        "iqr": 33.0,
+        "chars": 1465,
+        "rules": [
+          "R7"
+        ]
+      },
+      "cv_dist_control": 0.078,
+      "cv_dist_experiment": 0.03,
+      "cv_gain": 0.048,
+      "chars_ok": true,
+      "cv_safe": true,
+      "cv_ok": true,
+      "p25_ok": true,
+      "new_rules": [
+        "R7"
+      ],
+      "reasons": [
+        "新增违规"
+      ],
+      "ok": false,
+      "pair": 5,
+      "order": "对照→实验"
+    },
+    {
+      "control": {
+        "cv": 0.701,
+        "p25": 13.0,
+        "p50": 31.5,
+        "iqr": 34.75,
+        "chars": 1431,
+        "rules": [
+          "R3",
+          "R4",
+          "R7"
+        ]
+      },
+      "experiment": {
+        "cv": 0.709,
+        "p25": 10.0,
+        "p50": 19.0,
+        "iqr": 21.5,
+        "chars": 1520,
+        "rules": [
+          "R3",
+          "R4",
+          "R7"
+        ]
+      },
+      "cv_dist_control": 0.041,
+      "cv_dist_experiment": 0.049,
+      "cv_gain": -0.008,
+      "chars_ok": true,
+      "cv_safe": true,
+      "cv_ok": false,
+      "p25_ok": false,
+      "new_rules": [],
+      "reasons": [
+        "CV未靠近目标带",
+        "P25越界"
+      ],
+      "ok": false,
+      "pair": 6,
+      "order": "实验→对照"
+    }
+  ],
+  "good_pairs": 1,
+  "need_pairs": 4,
+  "verdict": "INEFFECTIVE"
+}

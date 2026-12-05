@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C079-ITER-reduced-bias-ab",
+  "criteria_hash": "fe85dd8ece5c308cd471cbd6c4e6961aa30c57f9896090009f24d4998f48044b",
+  "status": "NOT_RUN",
+  "locked_at": "2026-12-04T19:39:35+08:00",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "MiniCPM5-1B",
+  "profile_sha256": "8f4cfe066a74bd0a858c5f6b92de515dc8217b3db86720b5f4af96e12eee0406",
+  "cards_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "token_ids_sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c",
+  "prompt_template_sha256": "a289acf95a9e3f94d46f7e8a6736efd7cde770bfb393c7f94251c8330309a08a",
+  "brief_sha256": "8ef69e9cb2bb145e61dc55431ba6a2c921ae746e5fbf5f387a5d078f4ad6d684",
+  "bias_schedule_sha256": "e2040ecdf3eb2af84caec8d0b29b7e9edec15face1bc4694b77dea1b43f56e39",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "server_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "server_args_sha256": "dfe399b67b0d1a3785745e75f4ea21f3ae5bf565cafd68dc19051e8a97986545",
+  "preflight_sha256": "a6524ae5da645d6f73b9da14ed429a26010e24741cd5fab3dd8b2341454b1564",
+  "prerequisite_report_sha256": "fda77094f7744de174c50ef8df54c51ec02f4e1f71ada3e9d73c28cb88869fa2",
+  "determinism_report_sha256": "ef373aa3afde0ea2de409d162353456e682d17f8c692750ae93a41fc24fc94af",
+  "chat_template_kwargs_sha256": "0c3212f8dd8b4f87b1f5f66bcd84f146b3a4e156fd4a68e7b0f9aa6a212ee543",
+  "pair_count": 32,
+  "max_pairs": 0,
+  "artifacts": {
+    "manifest": "D:\\MoE-AI\\engine_iter\\output/c079_bias_ab\\c079_manifest_20261204T194146.json",
+    "rows": "D:\\MoE-AI\\engine_iter\\output/c079_bias_ab\\c079_rows_20261204T194146.jsonl",
+    "report": "D:\\MoE-AI\\engine_iter\\output/c079_bias_ab\\c079_report_20261204T194146.json"
+  },
+  "reason": "dry_run：只校验双前置证据、判据、preflight、bias 表与输入，未调用模型",
+  "started_at": "2026-12-04T19:41:46+08:00"
+}

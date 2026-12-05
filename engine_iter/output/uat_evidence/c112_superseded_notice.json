@@ -1,0 +1,18 @@
+{
+  "change_id": "C112-ITER",
+  "superseded_by": "C113-ITER",
+  "date": "2026-12-05",
+  "c112_criteria_sha256": "ea1c53e9f9b42de16d82bc6075346238fe578aeccd8062ab419af17b49975e26",
+  "c112_report": "output/uat_evidence/uat_evidence_report.json",
+  "c112_verdict": "INCONSISTENT",
+  "reason": "C112 将 output/uat_proxy/uat_proxy_report.json 的整文件字节哈希锁为不变量；全量回归中 qa_uat_proxy.setUpClass 会重写该工件，executed_at 与 stdout_excerpt 的幂等哈希合法变化，导致字节哈希漂移。判据字段、status、exit、proxy_result 与报告结论原文未漂移。",
+  "c113_criteria_sha256": "5c7137307692404f50159e763973410b1e15fe63f94f1423bdcd1f23052ba76b",
+  "c113_report": "output/uat_evidence/uat_evidence_report_v2.json",
+  "c113_verdict": "EVIDENCE_CONSISTENT_V2",
+  "proxy_semantic_sha256": "75947557cda752283da9c14a879e217297c3e3792a65bf5101a3956fafd204cf",
+  "excluded_fields": [
+    "executed_at",
+    "scenarios[*].stdout_excerpt"
+  ],
+  "integrity_statement": "C112 判据文件与报告均保持原样，未被回改；C113 仅新增重冻判据与核验口径，不把 C112 失败改写为通过。"
+}

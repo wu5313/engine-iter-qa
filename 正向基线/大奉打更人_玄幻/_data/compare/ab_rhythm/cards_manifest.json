@@ -1,0 +1,77 @@
+{
+  "source_card": "D:\\MoE-AI\\正向基线\\大奉打更人_玄幻\\_data\\cards\\第01章.md",
+  "genre": "玄幻",
+  "target_work": "大奉打更人",
+  "rhythm_line": "- **句长节奏**：不要把所有句子写成同一长度。每 3—5 句安排 1 个短句（9—13 字，例如一个动作、一个判断、一声吆喝），再安排 1 个长句（28 字以上，把一个动作连同感官、心理或环境一口气连起来写）。短句不要短于 9 字；长句与短句交替出现，不要连续多句都是 14—22 字的中等长度。对白也要长短交错。",
+  "criteria": {
+    "pairs": 6,
+    "need_pairs": 4,
+    "char_range": [
+      1400,
+      1600
+    ],
+    "char_basis": "wordcount.count_chars（去空白、含标点）",
+    "primary": "CV 靠近本项目画像目标带，不监控 CV 单调上升",
+    "new_rules_allowed": 0,
+    "diagnostic_only": [
+      "IQR",
+      "P50",
+      "P75"
+    ],
+    "note": "自动生成：来源《大奉打更人》912 章逐章实测（题材=玄幻，口径 engine/text_metrics，见 C043 审计）。**单部作品标定，非题材通用画像；题材泛化未验证**；如需题材常量须多部作品重新标定。由 engine/cv_criteria.py 读取作为本项目 A/B 判据，不进入 C030 冻结门禁。",
+    "source": "style_profile.sentence_cv",
+    "profile_source": "auto_bootstrap_from_audit + measured_gate_targets",
+    "cv_target": 0.63,
+    "cv_band": [
+      0.6,
+      0.67
+    ],
+    "cv_safe": [
+      0.55,
+      0.75
+    ],
+    "cv_gain_min": 0.04,
+    "p25_band": [
+      12.0,
+      16.0
+    ]
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "order": "对照→实验",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    },
+    {
+      "pair": 2,
+      "order": "实验→对照",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    },
+    {
+      "pair": 3,
+      "order": "对照→实验",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    },
+    {
+      "pair": 4,
+      "order": "实验→对照",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    },
+    {
+      "pair": 5,
+      "order": "对照→实验",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    },
+    {
+      "pair": 6,
+      "order": "实验→对照",
+      "control_sha": "904f9fb19c2d31618e9cc015f4076bcdbe38df5503ab24f24382a42e7c2ef54a",
+      "experiment_sha": "edd0806ad35f79d0aabe71c7be40de8571c2861b0cf884a4b484ac2237473375"
+    }
+  ]
+}

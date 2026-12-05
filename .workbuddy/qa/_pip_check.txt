@@ -1,0 +1,5 @@
+semgrep 1.187.0 has requirement mcp==1.29.0, but you have mcp 1.30.0.
+semgrep 1.187.0 has requirement opentelemetry-api~=1.37.0, but you have opentelemetry-api 1.45.2.
+semgrep 1.187.0 has requirement opentelemetry-exporter-otlp-proto-http~=1.37.0, but you have opentelemetry-exporter-otlp-proto-http 1.45.2.
+semgrep 1.187.0 has requirement opentelemetry-sdk~=1.37.0, but you have opentelemetry-sdk 1.45.2.
+semgrep 1.187.0 has requirement wcmatch~=8.3, but you have wcmatch 11.2.

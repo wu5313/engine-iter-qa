@@ -1,0 +1,2 @@
+run_id,chapter_no,config_hash,baseline_hash,variant_hash,model,metrics,decision,note,timestamp
+20261205082705_1,1,e9b3625514991ce4,,,,"{""findings"": {""info"": 1, ""total"": 1}, ""hold"": false, ""review"": {""P0"": 0, ""P2"": 0, ""P3"": 0, ""closed"": 0, ""confirmed"": 0, ""open"": 0, ""rejected"": 0, ""synced"": 0, ""total"": 0}}",pass,,2026-12-05T08:27:05

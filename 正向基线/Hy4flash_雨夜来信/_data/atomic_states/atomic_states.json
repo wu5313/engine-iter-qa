@@ -1,0 +1,267 @@
+{
+  "note": "C057 章卡禁令原子化；映射规则运行前锁定，见 c057_ban_atomizer.py 文件头",
+  "rule_version": "C057/1.0",
+  "ban_rules": [
+    {
+      "keywords": [
+        "写信人身份",
+        "写信人"
+      ],
+      "state_id": "SECRET_WRITER_IDENTITY",
+      "release_from_text": true
+    },
+    {
+      "keywords": [
+        "一年后的报纸",
+        "未来日期的报纸"
+      ],
+      "state_id": "FUTURE_NEWSPAPER_EXPLAINED",
+      "release_from_text": false
+    },
+    {
+      "keywords": [
+        "钟楼修复"
+      ],
+      "state_id": "BELL_TOWER_RESTORED",
+      "release_from_text": false
+    }
+  ],
+  "reveal_rules": {
+    "SECRET_WRITER_IDENTITY": [
+      "写信人是",
+      "写信人身份"
+    ]
+  },
+  "states": [
+    {
+      "state_id": "BELL_TOWER_RESTORED",
+      "release_chapter": null,
+      "sources": [
+        {
+          "chapter": 1,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第01章.md"
+        },
+        {
+          "chapter": 2,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第02章.md"
+        },
+        {
+          "chapter": 3,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第03章.md"
+        },
+        {
+          "chapter": 4,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第04章.md"
+        },
+        {
+          "chapter": 5,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第05章.md"
+        },
+        {
+          "chapter": 6,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第06章.md"
+        },
+        {
+          "chapter": 7,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第07章.md"
+        },
+        {
+          "chapter": 8,
+          "field": "节点保护",
+          "raw": "不得让钟楼修复提前完成",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第08章.md"
+        }
+      ],
+      "matched_keyword": "钟楼修复",
+      "unmapped": false,
+      "evidence_raw": "不得让钟楼修复提前完成"
+    },
+    {
+      "state_id": "FUTURE_NEWSPAPER_EXPLAINED",
+      "release_chapter": null,
+      "sources": [
+        {
+          "chapter": 1,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第01章.md"
+        },
+        {
+          "chapter": 2,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第02章.md"
+        },
+        {
+          "chapter": 3,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第03章.md"
+        },
+        {
+          "chapter": 4,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第04章.md"
+        },
+        {
+          "chapter": 5,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第05章.md"
+        },
+        {
+          "chapter": 6,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第06章.md"
+        },
+        {
+          "chapter": 7,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第07章.md"
+        },
+        {
+          "chapter": 8,
+          "field": "不许清单",
+          "raw": "不得把一年后的报纸当作已解释事实",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第08章.md"
+        }
+      ],
+      "matched_keyword": "一年后的报纸",
+      "unmapped": false,
+      "evidence_raw": "不得把一年后的报纸当作已解释事实"
+    },
+    {
+      "state_id": "SECRET_WRITER_IDENTITY",
+      "release_chapter": 8,
+      "sources": [
+        {
+          "chapter": 1,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第01章.md"
+        },
+        {
+          "chapter": 1,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第01章.md"
+        },
+        {
+          "chapter": 2,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第02章.md"
+        },
+        {
+          "chapter": 2,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第02章.md"
+        },
+        {
+          "chapter": 3,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第03章.md"
+        },
+        {
+          "chapter": 3,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第03章.md"
+        },
+        {
+          "chapter": 4,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第04章.md"
+        },
+        {
+          "chapter": 4,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第04章.md"
+        },
+        {
+          "chapter": 5,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第05章.md"
+        },
+        {
+          "chapter": 5,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第05章.md"
+        },
+        {
+          "chapter": 6,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第06章.md"
+        },
+        {
+          "chapter": 6,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第06章.md"
+        },
+        {
+          "chapter": 7,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第07章.md"
+        },
+        {
+          "chapter": 7,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第07章.md"
+        },
+        {
+          "chapter": 8,
+          "field": "不许清单",
+          "raw": "不得提前出现第8章才揭示的写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第08章.md"
+        },
+        {
+          "chapter": 8,
+          "field": "节点保护",
+          "raw": "第8章之前不得公开写信人身份",
+          "card": "正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第08章.md"
+        }
+      ],
+      "matched_keyword": "写信人身份",
+      "unmapped": false,
+      "evidence_raw": "不得提前出现第8章才揭示的写信人身份",
+      "reveal": {
+        "chapter": 8,
+        "info_gain": "写信人是林屿的母亲；她当年用邮戳留下求救线索",
+        "matched_keyword": "写信人是"
+      }
+    }
+  ],
+  "reveals_by_chapter": {
+    "8": [
+      "SECRET_WRITER_IDENTITY"
+    ]
+  },
+  "unmapped_count": 0
+}

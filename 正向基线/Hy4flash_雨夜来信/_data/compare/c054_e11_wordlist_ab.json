@@ -1,0 +1,271 @@
+{
+  "note": "C054 前后对照；阈值与切章口径同 C053，只有词表变化",
+  "old_wordlist": [
+    "看见",
+    "望见",
+    "听见",
+    "嗅到",
+    "闻到",
+    "摸到",
+    "触到",
+    "冷",
+    "热",
+    "潮湿",
+    "干燥",
+    "光",
+    "暗",
+    "声",
+    "味",
+    "风",
+    "雨",
+    "尘",
+    "火"
+  ],
+  "new_wordlist": [
+    "看见",
+    "望见",
+    "瞧见",
+    "瞥见",
+    "听见",
+    "听到",
+    "嗅到",
+    "闻到",
+    "摸到",
+    "触到",
+    "望向",
+    "打量"
+  ],
+  "threshold": {
+    "switches_min": 2,
+    "sensory_max": 0
+  },
+  "pass_criteria": {
+    "old_hits_must_be": 0,
+    "new_rate_open_interval": [
+      5.0,
+      40.0
+    ],
+    "must_vary_across_works": true
+  },
+  "corpus": [
+    {
+      "label": "绝世武神",
+      "genre": "玄幻",
+      "chapters": 2500,
+      "old": {
+        "sensory_zero": 0,
+        "e11_2_hits": 0,
+        "hit_rate_pct": 0.0
+      },
+      "new": {
+        "sensory_zero": 1081,
+        "e11_2_hits": 763,
+        "hit_rate_pct": 30.52
+      }
+    },
+    {
+      "label": "大奉打更人",
+      "genre": "玄幻",
+      "chapters": 912,
+      "old": {
+        "sensory_zero": 0,
+        "e11_2_hits": 0,
+        "hit_rate_pct": 0.0
+      },
+      "new": {
+        "sensory_zero": 93,
+        "e11_2_hits": 60,
+        "hit_rate_pct": 6.58
+      }
+    },
+    {
+      "label": "斗破苍穹",
+      "genre": "玄幻",
+      "chapters": 1586,
+      "old": {
+        "sensory_zero": 2,
+        "e11_2_hits": 0,
+        "hit_rate_pct": 0.0
+      },
+      "new": {
+        "sensory_zero": 447,
+        "e11_2_hits": 325,
+        "hit_rate_pct": 20.49
+      }
+    }
+  ],
+  "project": [
+    {
+      "chapter": 1,
+      "promised": {
+        "action": 4,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 0,
+        "sensory": 30,
+        "hit": false
+      },
+      "new": {
+        "switches": 0,
+        "sensory": 3,
+        "hit": false
+      },
+      "digest": "5c423a7482d9d25df52eb1b3462e1950e5755c33c5ee6ae4a361a36a20a00c05"
+    },
+    {
+      "chapter": 2,
+      "promised": {
+        "action": 1,
+        "dialogue": 1,
+        "sensory": 1,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 0,
+        "sensory": 11,
+        "hit": false
+      },
+      "new": {
+        "switches": 0,
+        "sensory": 0,
+        "hit": false
+      },
+      "digest": "9ed3390e553ba85c727595dc2c0670d3dd4a1d57ee211c8e4d34c93e6c3e22b2"
+    },
+    {
+      "chapter": 3,
+      "promised": {
+        "action": 3,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 2,
+        "sensory": 14,
+        "hit": false
+      },
+      "new": {
+        "switches": 2,
+        "sensory": 1,
+        "hit": false
+      },
+      "digest": "469a79424f43db83faddf768c683d6a60f71bec1587d121d5c10db8cfc725244"
+    },
+    {
+      "chapter": 4,
+      "promised": {
+        "action": 4,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 0,
+        "sensory": 21,
+        "hit": false
+      },
+      "new": {
+        "switches": 0,
+        "sensory": 1,
+        "hit": false
+      },
+      "digest": "d2e5e1443e04f9f87378358aefff126e77c52f34511bab7c73edb0a6ea7be034"
+    },
+    {
+      "chapter": 5,
+      "promised": {
+        "action": 5,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 1,
+        "sensory": 33,
+        "hit": false
+      },
+      "new": {
+        "switches": 1,
+        "sensory": 1,
+        "hit": false
+      },
+      "digest": "ad87054f74b72d962fbac6abc390ee6fb12fd8fc7421dae14bf98db6bf362aab"
+    },
+    {
+      "chapter": 6,
+      "promised": {
+        "action": 3,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 2,
+        "sensory": 12,
+        "hit": false
+      },
+      "new": {
+        "switches": 2,
+        "sensory": 1,
+        "hit": false
+      },
+      "digest": "04626c3eb85fba13d2f4030f61a4202dab7cca06e12db30cfe6b96bcac4609ee"
+    },
+    {
+      "chapter": 7,
+      "promised": {
+        "action": 4,
+        "dialogue": 4,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 2,
+        "sensory": 17,
+        "hit": false
+      },
+      "new": {
+        "switches": 2,
+        "sensory": 1,
+        "hit": false
+      },
+      "digest": "52f53c4086a7aa00ea1d004d8661a8071feb5ce575ee4443daa854e74cffccdd"
+    },
+    {
+      "chapter": 8,
+      "promised": {
+        "action": 3,
+        "dialogue": 3,
+        "sensory": 2,
+        "scenes": 2
+      },
+      "old": {
+        "switches": 0,
+        "sensory": 11,
+        "hit": false
+      },
+      "new": {
+        "switches": 0,
+        "sensory": 0,
+        "hit": false
+      },
+      "digest": "59476a1f1b49f24090758bf609d3b7e1c1265f2b6b2953a8e56716a663d377d6"
+    }
+  ],
+  "totals": {
+    "chapters": 4998,
+    "old_hits": 0,
+    "new_hits": 1148,
+    "new_rate_pct": 22.97,
+    "per_work_new_rate": [
+      30.52,
+      6.58,
+      20.49
+    ]
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C095-ITER-session-model-precision-control",
+  "criteria_hash": "7a251fb6cddd408a00f459c94a8ddf8d8f6067358489829112ae8e759f7bbeaa",
+  "ab_decision": "INEFFECTIVE",
+  "report_sha256": "083055f1d6b824eeab6edbcc4c395c5095c720220ba5f3ca0d0cd46bb3616122",
+  "samples_sha256": "b1dbbce8119f675d221d3a13ec1e82c3b97dab5c65f69b28c092bed9f37c87cc",
+  "reason": "会话模型未达冻结精度门槛：2—3 句达标率 0.0000 未达门槛 0.75；new_critical 11 超门槛",
+  "finished_at": "2026-12-05T00:04:42+08:00"
+}

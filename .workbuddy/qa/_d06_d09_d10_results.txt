@@ -1,0 +1,204 @@
+test_01_relevant_vs_full_size (test_d06_context.D06ContextPack.test_01_relevant_vs_full_size) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d06_context.py:52: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Workbuddy\\写作库\\engine\\demo\\outline.md' mode='r' encoding='utf-8'>
+  self.outline = open(DEMO_OUTLINE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_02_cast_parsing_variants (test_d06_context.D06ContextPack.test_02_cast_parsing_variants) ... ok
+test_03_body_scan_full_text (test_d06_context.D06ContextPack.test_03_body_scan_full_text) ... ok
+test_04_absent_cast_reduced_to_index (test_d06_context.D06ContextPack.test_04_absent_cast_reduced_to_index) ... ok
+test_05_naming_person_category_removed (test_d06_context.D06ContextPack.test_05_naming_person_category_removed) ... ok
+test_06_budget_trim_and_outline_exempt (test_d06_context.D06ContextPack.test_06_budget_trim_and_outline_exempt) ... ok
+test_07_cache_friendly_order (test_d06_context.D06ContextPack.test_07_cache_friendly_order) ... ok
+test_08_outline_never_trimmed (test_d06_context.D06ContextPack.test_08_outline_never_trimmed) ... ok
+test_09_sections_json_valid (test_d06_context.D06ContextPack.test_09_sections_json_valid) ... ok
+test_10_pack_to_text_complete (test_d06_context.D06ContextPack.test_10_pack_to_text_complete) ... ok
+test_11_report_repeatable (test_d09_idempotent.D09Idempotent.test_11_report_repeatable) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_7nmqg_dc\\out1\\report_C008.md' mode='r' encoding='utf-8'>
+  texts.append(open(rp, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_7nmqg_dc\\out2\\report_C008.md' mode='r' encoding='utf-8'>
+  texts.append(open(rp, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_12_load_no_mtime_no_hash (test_d09_idempotent.D09Idempotent.test_12_load_no_mtime_no_hash) ... ok
+test_13_ledger_sync_dry_run (test_d09_idempotent.D09Idempotent.test_13_ledger_sync_dry_run) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_7b_my9a7\\03_正文\\第0008章.md' mode='r' encoding='utf-8'>
+  changes = plan_updates(led, open(body, encoding="utf-8").read(), 9)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_14_critical_blocks_writeback (test_d09_idempotent.D09Idempotent.test_14_critical_blocks_writeback) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:100: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tmh1pnqf\\03_正文\\第0008章.md' mode='r' encoding='utf-8'>
+  text = open(body, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_15_rollback_auto_backup (test_d09_idempotent.D09Idempotent.test_15_rollback_auto_backup) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_smwsxk35\\versioned.txt' mode='r' encoding='utf-8'>
+  self.assertEqual(open(fp, encoding="utf-8").read(), "ORIGINAL",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:129: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_smwsxk35\\.versions\\versioned.txt\\001_初版.txt' mode='r' encoding='utf-8'>
+  backed.append((fn, open(os.path.join(vdir, fn), encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py:129: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_smwsxk35\\.versions\\versioned.txt\\002_回退前自动备份.txt' mode='r' encoding='utf-8'>
+  backed.append((fn, open(os.path.join(vdir, fn), encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_16_alias_miner_dry_run (test_d09_idempotent.D09Idempotent.test_16_alias_miner_dry_run) ... ok
+test_17_naming_tool_apply_idempotent (test_d09_idempotent.D09Idempotent.test_17_naming_tool_apply_idempotent) ... FAIL
+test_18_migrate_ids_dry_run (test_d09_idempotent.D09Idempotent.test_18_migrate_ids_dry_run) ... ok
+test_19_empty_body (test_d10_robust.D10Robust.test_19_empty_body) ... ok
+test_20_empty_outline (test_d10_robust.D10Robust.test_20_empty_outline) ... ok
+test_21_all_empty_ledger_tables (test_d10_robust.D10Robust.test_21_all_empty_ledger_tables) ... ok
+test_22_ragged_csv_columns (test_d10_robust.D10Robust.test_22_ragged_csv_columns) ... ok
+test_23_gbk_csv_must_error_loudly (test_d10_robust.D10Robust.test_23_gbk_csv_must_error_loudly) ... D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\foreshadow.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\state.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\naming.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\timeline.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\character.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\growth.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\ensemble.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\04_台账\\cp.csv' mode='r' encoding='utf-8-sig'>
+  text = open(fp, encoding="utf-8-sig").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py:98: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_tab65sui\\out\\report_C001.md' mode='r' encoding='utf-8'>
+  report = open(rp, encoding="utf-8").read() if os.path.exists(rp) else ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_24_utf8_bom_read (test_d10_robust.D10Robust.test_24_utf8_bom_read) ... ok
+test_25_gb18030_body (test_d10_robust.D10Robust.test_25_gb18030_body) ... FAIL
+test_26_out_dir_is_existing_file (test_d10_robust.D10Robust.test_26_out_dir_is_existing_file) ... FAIL
+test_27_chapter_is_a_directory (test_d10_robust.D10Robust.test_27_chapter_is_a_directory) ... FAIL
+test_28_chapter_no_string (test_d10_robust.D10Robust.test_28_chapter_no_string) ... ok
+test_29_very_long_single_line (test_d10_robust.D10Robust.test_29_very_long_single_line) ... ok
+test_30_formula_injection_not_executed (test_d10_robust.D10Robust.test_30_formula_injection_not_executed) ... ok
+test_31_emoji_cjk_space_path (test_d10_robust.D10Robust.test_31_emoji_cjk_space_path) ... ok
+
+======================================================================
+FAIL: test_17_naming_tool_apply_idempotent (test_d09_idempotent.D09Idempotent.test_17_naming_tool_apply_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d09_idempotent.py", line 161, in test_17_naming_tool_apply_idempotent
+    self.assertEqual(fp1, fp2,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+                     "【缺陷】naming_tool 重复 apply 不幂等：首次后 %s，二次后 %s；"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                     "load_known 永远读不到已登记名而反复追加"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     % (fp1, fp2))
+                     ^^^^^^^^^^^^^
+AssertionError: Tuples differ: (363, 'ed6d7be5dfc2f34f96062d58e9559c71db5de68d00ebf5ee6ef380f00d15e88c') != (419, 'a3876a2f87ef73c204aa1642ab20411c4ff8db7a065c5eea40e238c559a33fa5')
+
+First differing element 0:
+363
+419
+
+- (363, 'ed6d7be5dfc2f34f96062d58e9559c71db5de68d00ebf5ee6ef380f00d15e88c')
++ (419, 'a3876a2f87ef73c204aa1642ab20411c4ff8db7a065c5eea40e238c559a33fa5') : 【缺陷】naming_tool 重复 apply 不幂等：首次后 (363, 'ed6d7be5dfc2f34f96062d58e9559c71db5de68d00ebf5ee6ef380f00d15e88c')，二次后 (419, 'a3876a2f87ef73c204aa1642ab20411c4ff8db7a065c5eea40e238c559a33fa5')；疑似写入列与表头错位（naming_tool.py:283-289 用 LEDGER_FIELDS['naming']含 ID 列，而实际 naming.csv 无 ID 列），导致正名写入禁用变体列、load_known 永远读不到已登记名而反复追加
+
+======================================================================
+FAIL: test_23_gbk_csv_must_error_loudly (test_d10_robust.D10Robust.test_23_gbk_csv_must_error_loudly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py", line 109, in test_23_gbk_csv_must_error_loudly
+    self.assertTrue(console_explicit or rc not in (0, 2),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "【缺陷】GBK 台账编码错误只在报告里以「专家执行异常 / 检测不完整」"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "暴露：stdout 无编码提示，且 rc=%s 显示「暂缓发布（存在拦截项）」，"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "而报告拦截项实为 0、只是 4 个专家降级。应明确报出编码错误并给"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "语义正确的退出码。stdout:\n%s" % (rc, so[:400]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 【缺陷】GBK 台账编码错误只在报告里以「专家执行异常 / 检测不完整」暴露：stdout 无编码提示，且 rc=2 显示「暂缓发布（存在拦截项）」，而报告拦截项实为 0、只是 4 个专家降级。应明确报出编码错误并给语义正确的退出码。stdout:
+[规则] 项目规则：未加载（使用通用层）
+[路由] 基线 ['E1', 'E2', 'E4', 'E5'] + 路由 ['E3'] → 激活专家 ['E1', 'E2', 'E4', 'E5', 'E3'] | 生成专家 无
+[路由] 命中规则组 1 个
+[专家] 激活 5 个，产生发现 4 条
+[报告] C:\Users\wumeng\AppData\Local\Temp\qa_proj_tab65sui\out\report_C001.md
+[结论] ⛔ 暂缓发布（存在拦截项）
+
+
+======================================================================
+FAIL: test_25_gb18030_body (test_d10_robust.D10Robust.test_25_gb18030_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py", line 143, in test_25_gb18030_body
+    self.assertNotIn(TRACEBACK, se,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+                     "【缺陷】GB18030 正文直接抛 UnicodeDecodeError traceback，"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "应识别编码或给中文友好提示：%s" % se[-600:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback (most recent call last)' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 71, in main\n    body = open(args.chapter, encoding="utf-8").read()\n  File "<frozen codecs>", line 325, in decode\nUnicodeDecodeError: \'utf-8\' codec can\'t decode byte 0xb3 in position 2: invalid start byte\n' : 【缺陷】GB18030 正文直接抛 UnicodeDecodeError traceback，应识别编码或给中文友好提示：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 234, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 71, in main
+    body = open(args.chapter, encoding="utf-8").read()
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb3 in position 2: invalid start byte
+
+
+======================================================================
+FAIL: test_26_out_dir_is_existing_file (test_d10_robust.D10Robust.test_26_out_dir_is_existing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py", line 157, in test_26_out_dir_is_existing_file
+    self.assertNotIn(TRACEBACK, se,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+                     "【缺陷】--out 指向已存在文件时抛 traceback（os.makedirs 未捕获），"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "应给中文友好提示：%s" % se[-600:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback (most recent call last)' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 111, in main\n    llm = LLMClient(cfg, out_dir=args.out or os.path.join(HERE, "output"))\n  File "D:\\Workbuddy\\写作库\\engine\\llm.py", line 60, in __init__\n    os.makedirs(self.out_dir, exist_ok=True)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<frozen os>", line 228, in makedirs\nFileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: \'C:\\\\Users\\\\wumeng\\\\AppData\\\\Local\\\\Temp\\\\qa_proj_fli30_8c\\\\out_is_a_file.txt\'\n' : 【缺陷】--out 指向已存在文件时抛 traceback（os.makedirs 未捕获），应给中文友好提示：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 234, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 111, in main
+    llm = LLMClient(cfg, out_dir=args.out or os.path.join(HERE, "output"))
+  File "D:\Workbuddy\写作库\engine\llm.py", line 60, in __init__
+    os.makedirs(self.out_dir, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 228, in makedirs
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_fli30_8c\\out_is_a_file.txt'
+
+
+======================================================================
+FAIL: test_27_chapter_is_a_directory (test_d10_robust.D10Robust.test_27_chapter_is_a_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\.workbuddy\qa\test_d10_robust.py", line 167, in test_27_chapter_is_a_directory
+    self.assertNotIn(TRACEBACK, se,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+                     "【缺陷】--chapter 传目录时抛 traceback（open(目录) 未预检），"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "应给中文友好提示：%s" % se[-600:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback (most recent call last)' unexpectedly found in 'Traceback (most recent call last):\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 234, in <module>\n    main()\n    ~~~~^^\n  File "D:\\Workbuddy\\写作库\\engine\\run_pipeline.py", line 71, in main\n    body = open(args.chapter, encoding="utf-8").read()\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: \'C:\\\\Users\\\\wumeng\\\\AppData\\\\Local\\\\Temp\\\\qa_proj_totws_7a\\\\03_正文\'\n' : 【缺陷】--chapter 传目录时抛 traceback（open(目录) 未预检），应给中文友好提示：Traceback (most recent call last):
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 234, in <module>
+    main()
+    ~~~~^^
+  File "D:\Workbuddy\写作库\engine\run_pipeline.py", line 71, in main
+    body = open(args.chapter, encoding="utf-8").read()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\wumeng\\AppData\\Local\\Temp\\qa_proj_totws_7a\\03_正文'
+
+
+----------------------------------------------------------------------
+Ran 31 tests in 7.866s
+
+FAILED (failures=5)
+
+[D6-1] full=3011  relevant=2802  relevant/full=0.9306  削减=6.9% （demo 3 人夹具；FROZEN 的约 47% 针对生产 20 人语料，需另行核实）
+
+[D6-6] 总预算裁剪 195311 → 79110（cap=80000，配置驱动）

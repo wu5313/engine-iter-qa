@@ -1,0 +1,13 @@
+{
+  "_comment": "D12 性能回归基线：D:\\MoE-AI\\engine（交付目标）实测，非旧 engine 副本。门禁口径 = 当前实测 <= 2x 本基线。旧 engine 的 77.8s 回放 / 14.42rps 并发不可再用。",
+  "engine": "D:\\MoE-AI\\engine",
+  "captured_at": "2026-12-03",
+  "regression_factor": 2.0,
+  "metrics": {
+    "demo_pipeline_median_s": 0.596,
+    "body_10k_s": 0.7687,
+    "body_100k_s": 1.6578,
+    "big_ledger_pipeline_s": 24.0908,
+    "build_pack_s": 0.3787
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "change_id": "C119-ITER",
+  "title": "冻结链原地全量重冻：安全 URL + 可移植路径 + retries=3",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "user_decision": "原地全量重冻",
+  "supersedes_state_of": "C103/C110/C116/C118 中记录的冻结链有意保留状态",
+  "scope": "engine_iter 当前工作区；不改 engine/ 与 engine_PROD1_备份/；不改 config、路由、账单、R1—R15；不调用外部模型或联网",
+  "first_principles": [
+    "原地重冻必须先冻结规则再改文件，禁止事后改判据",
+    "只改真正以 D:/ 开头的路径值和 retries 字段，不改自然语言中的相同文本",
+    "criteria_hash 与脚本内嵌 EXPECTED_CRITERIA_SHA256 必须同步传播，不得留下自证绿",
+    "历史 verdict 只有在受影响实验重跑后才可改写；端点不可用时 fail-closed，不沿用旧结论",
+    "llm.py:415 的 nosec 调用属于已校验 scheme 的生产资产，不在本次实验脚本重冻范围"
+  ],
+  "inventory": {
+    "bare_urlopen_current": 15,
+    "bare_urlopen_in_scope": 14,
+    "bare_urlopen_out_of_scope": ["llm.py:415 已 nosec 且 scheme 已校验"],
+    "retries_zero_criteria": 17,
+    "absolute_path_criteria_current": 27,
+    "note": "历史报告中的 11 处绝对路径为旧时点计数，当前以 27 份为准"
+  },
+  "rewrite_rules": {
+    "path_prefix": {
+      "D:/MoE-AI/engine_iter/": "相对 engine_iter 根目录",
+      "D:/MoE-AI/": "../ 相对 engine_iter 根目录的父级"
+    },
+    "retries": {
+      "from": 0,
+      "to": 3
+    },
+    "criteria_hash": "重算排除 criteria_hash 与 superseded_by 的规范化 SHA256",
+    "chain_hash_propagation": "精确 64 位十六进制值若等于旧 criteria_hash，则替换为新 criteria_hash",
+    "raw_hash_propagation": "脚本内嵌 EXPECTED_CRITERIA_SHA256 若等于被改判据的旧原始文件 SHA256，则替换为新原始文件 SHA256",
+    "forbidden": [
+      "不替换自然语言句子中出现的 D:/MoE-AI",
+      "不替换 HTTP URL",
+      "不改 output/ 既有报告内容",
+      "不改用户签字与日期"
+    ]
+  },
+  "experiments_to_rerun": [
+    "C071 基础 tokenizer 回环",
+    "C072 输出格式诊断",
+    "C073 no-think 诊断",
+    "C074 no-think 静态 bias A/B",
+    "C075 no-think 无 bias 基线",
+    "C076 MiniCPM5 专用 bias A/B",
+    "C077 推理确定性 A/A 门禁",
+    "C078 正向锚点提示 A/B",
+    "C079 降幅静态 bias A/B",
+    "C082 段落级 bias A/B",
+    "C083 Nanbeige4.2-3B 门禁",
+    "C084 Qwen2.5-7B 门禁",
+    "C085 Qwen2.5-7B 段落级 A/B",
+    "C092H 真实语料复测",
+    "C093 画像 schema 修复复测",
+    "C094 短场景锚点复测"
+  ],
+  "rerun_policy": {
+    "endpoint_unavailable": "NOT_RUN_FAIL_CLOSED",
+    "model_asset_missing": "NOT_RUN_FAIL_CLOSED",
+    "old_verdict_reuse": false,
+    "allow_partial_sample": false
+  },
+  "qa_expectations": {
+    "full_regression_pass": true,
+    "skip_count": 0,
+    "stderr_empty": true,
+    "frozen_baseline_common_diff": 0,
+    "no_remaining_retries_zero_in_scope": true,
+    "no_remaining_d_drive_path_values_in_scope": true,
+    "no_old_raw_hash_in_py_constants": true
+  },
+  "decision": {
+    "pass_verdict": "INPLACE_REFREEZE_COMPLETE",
+    "partial_verdict": "INPLACE_REFREEZE_CODE_DONE_EXPERIMENTS_NOT_RUN",
+    "fail_verdict": "INPLACE_REFREEZE_INCONSISTENT",
+    "meaning": "通过要求代码与哈希链一致且受影响实验重跑完成；仅代码完成不得写成历史 verdict 已重冻"
+  }
+}

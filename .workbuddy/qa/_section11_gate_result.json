@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "verdict": "有条件通过",
+  "reasons": [
+    "1 个维度为「待核实」：安全测试；这些维度尚未核查完成，不得视为通过，需补齐材料后复评"
+  ],
+  "counts": {
+    "通过": 0,
+    "有条件通过": 4,
+    "不通过": 0,
+    "待核实": 1
+  },
+  "blocking": [],
+  "missing_dimensions": [],
+  "dimensions": [
+    "流程·度量·代码审查",
+    "性能·可靠性",
+    "安全测试",
+    "系统·验收级",
+    "测试保障级"
+  ],
+  "excluded_dimensions": [
+    "单元·组件级",
+    "集成·接口级",
+    "兼容性·体验",
+    "真实用户 UAT",
+    "无障碍",
+    "云外 SLO/演练/CI"
+  ],
+  "thresholds_used": {
+    "min_dimensions": 7,
+    "blocking_severities": [
+      "blocker",
+      "critical",
+      "阻断"
+    ]
+  }
+}

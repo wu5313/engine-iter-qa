@@ -1,0 +1,958 @@
+{
+  "source": "D:\\Workbuddy\\写作库\\原著小说\\绝世武神.md",
+  "config_version": "A/1.3",
+  "method": {
+    "chapter_split": "^## 第(\\d+)章 标题",
+    "char_count": "去空白后码点（含标点），与 wordcount.count_chars 同口径",
+    "han_count": "[\\u4e00-\\u9fff] 码点，与 wordcount.count_han 同口径",
+    "ngram": 8,
+    "ngram_stride": 4,
+    "ngram_note": "每隔 4 个汉字取一个 8 字窗口，跨章重复为抽样下界，不是全量精确值"
+  },
+  "chapters": {
+    "count": 2500,
+    "min_no": 1,
+    "max_no": 2500,
+    "duplicate_numbers": [],
+    "missing_numbers": [],
+    "titles_sample": [
+      "觉醒的武魂",
+      "连续突破",
+      "狂放霸道",
+      "仗剑行",
+      "拔剑术"
+    ]
+  },
+  "length": {
+    "n": 2500,
+    "min": 1854,
+    "p05": 2500.0,
+    "p25": 2550.75,
+    "p50": 2728.0,
+    "p75": 2970.0,
+    "p90": 3060.1,
+    "p95": 3129.0,
+    "p99": 3285.07,
+    "max": 6267,
+    "mean": 2766.86
+  },
+  "han_length": {
+    "n": 2500,
+    "min": 1618,
+    "p05": 2146.0,
+    "p25": 2223.0,
+    "p50": 2380.5,
+    "p75": 2597.0,
+    "p90": 2682.0,
+    "p95": 2735.1,
+    "p99": 2865.0,
+    "max": 5398,
+    "mean": 2412.31
+  },
+  "han_ratio": {
+    "n": 2500,
+    "min": 0.8255,
+    "p05": 0.85,
+    "p25": 0.86,
+    "p50": 0.87,
+    "p75": 0.88,
+    "p90": 0.89,
+    "p95": 0.89,
+    "p99": 0.9,
+    "max": 0.908,
+    "mean": 0.87
+  },
+  "paragraphs": {
+    "per_chapter": {
+      "n": 2500,
+      "min": 22,
+      "p05": 34.0,
+      "p25": 40.0,
+      "p50": 45.0,
+      "p75": 53.0,
+      "p90": 63.0,
+      "p95": 69.0,
+      "p99": 84.01,
+      "max": 171,
+      "mean": 47.63
+    },
+    "max_par_len_in_chapter": {
+      "n": 2500,
+      "min": 72,
+      "p05": 100.0,
+      "p25": 124.0,
+      "p50": 143.0,
+      "p75": 169.0,
+      "p90": 193.0,
+      "p95": 206.0,
+      "p99": 242.0,
+      "max": 355,
+      "mean": 148.11
+    },
+    "over_220_count_per_chapter": {
+      "n": 2500,
+      "min": 0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 1.0,
+      "max": 2,
+      "mean": 0.03
+    },
+    "pct_chapters_with_any_over_220": 2.52,
+    "configured_max_par_len": 220,
+    "dialogue_open_per_paragraph": {
+      "n": 2500,
+      "min": 0.0,
+      "p05": 0.26,
+      "p25": 0.42,
+      "p50": 0.56,
+      "p75": 0.69,
+      "p90": 0.8,
+      "p95": 0.88,
+      "p99": 1.0,
+      "max": 1.12,
+      "mean": 0.56
+    }
+  },
+  "length_by_chapter_range": [
+    {
+      "range": "1-50",
+      "n": 50,
+      "p10": 2228.9,
+      "p50": 2509.0,
+      "p90": 2727.6
+    },
+    {
+      "range": "51-100",
+      "n": 50,
+      "p10": 2428.8,
+      "p50": 2706.0,
+      "p90": 3256.7
+    },
+    {
+      "range": "101-150",
+      "n": 50,
+      "p10": 2507.8,
+      "p50": 2544.0,
+      "p90": 2995.0
+    },
+    {
+      "range": "151-200",
+      "n": 50,
+      "p10": 2499.0,
+      "p50": 2548.5,
+      "p90": 2675.9
+    },
+    {
+      "range": "201-300",
+      "n": 100,
+      "p10": 2499.7,
+      "p50": 2567.0,
+      "p90": 2909.5
+    },
+    {
+      "range": "301-500",
+      "n": 200,
+      "p10": 2465.9,
+      "p50": 2527.0,
+      "p90": 2597.0
+    },
+    {
+      "range": "501-800",
+      "n": 300,
+      "p10": 2504.0,
+      "p50": 2546.5,
+      "p90": 2667.4
+    },
+    {
+      "range": "801-1200",
+      "n": 400,
+      "p10": 2513.0,
+      "p50": 2580.5,
+      "p90": 2850.5
+    },
+    {
+      "range": "1201-1800",
+      "n": 600,
+      "p10": 2635.3,
+      "p50": 2954.0,
+      "p90": 3106.1
+    },
+    {
+      "range": "1801-2600",
+      "n": 700,
+      "p10": 2707.0,
+      "p50": 2942.5,
+      "p90": 3124.1
+    }
+  ],
+  "ban_words": {
+    "仿佛": {
+      "threshold": 1,
+      "chapters_over_threshold": 1780,
+      "pct_chapters_over": 71.2,
+      "max_in_chapter": 23,
+      "total": 9920,
+      "per_10k_chars": 14.341,
+      "count_distribution": {
+        "p50": 3.0,
+        "p75": 6.0,
+        "p90": 9.0,
+        "p95": 11.0,
+        "p99": 15.01
+      },
+      "density_per_10k_distribution": {
+        "p50": 11.55,
+        "p75": 20.16,
+        "p90": 31.78,
+        "p95": 39.12,
+        "p99": 54.13
+      }
+    },
+    "宛如": {
+      "threshold": 1,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 1,
+      "total": 3,
+      "per_10k_chars": 0.004,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "瞬间": {
+      "threshold": 2,
+      "chapters_over_threshold": 280,
+      "pct_chapters_over": 11.2,
+      "max_in_chapter": 10,
+      "total": 2449,
+      "per_10k_chars": 3.54,
+      "count_distribution": {
+        "p50": 1.0,
+        "p75": 2.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 5.01
+      },
+      "density_per_10k_distribution": {
+        "p50": 3.23,
+        "p75": 6.18,
+        "p90": 10.0,
+        "p95": 12.9,
+        "p99": 19.88
+      }
+    },
+    "深深地": {
+      "threshold": 1,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 0,
+      "total": 0,
+      "per_10k_chars": 0.0,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "缓缓地": {
+      "threshold": 1,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 0,
+      "total": 0,
+      "per_10k_chars": 0.0,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "静静地": {
+      "threshold": 1,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 0,
+      "total": 0,
+      "per_10k_chars": 0.0,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "不禁": {
+      "threshold": 1,
+      "chapters_over_threshold": 1,
+      "pct_chapters_over": 0.04,
+      "max_in_chapter": 2,
+      "total": 13,
+      "per_10k_chars": 0.019,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "莫名": {
+      "threshold": 2,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 2,
+      "total": 108,
+      "per_10k_chars": 0.156,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 1.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 3.96
+      }
+    },
+    "一丝": {
+      "threshold": 2,
+      "chapters_over_threshold": 107,
+      "pct_chapters_over": 4.28,
+      "max_in_chapter": 8,
+      "total": 1319,
+      "per_10k_chars": 1.907,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 4.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 3.75,
+        "p90": 7.34,
+        "p95": 7.98,
+        "p99": 15.62
+      }
+    },
+    "似乎": {
+      "threshold": 3,
+      "chapters_over_threshold": 376,
+      "pct_chapters_over": 15.04,
+      "max_in_chapter": 11,
+      "total": 4611,
+      "per_10k_chars": 6.666,
+      "count_distribution": {
+        "p50": 1.0,
+        "p75": 3.0,
+        "p90": 4.0,
+        "p95": 5.0,
+        "p99": 8.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 3.99,
+        "p75": 10.2,
+        "p90": 15.63,
+        "p95": 19.51,
+        "p99": 27.6
+      }
+    },
+    "刹那": {
+      "threshold": 2,
+      "chapters_over_threshold": 56,
+      "pct_chapters_over": 2.24,
+      "max_in_chapter": 17,
+      "total": 715,
+      "per_10k_chars": 1.034,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 3.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 3.62,
+        "p95": 6.56,
+        "p99": 11.66
+      }
+    },
+    "霎时间": {
+      "threshold": 1,
+      "chapters_over_threshold": 0,
+      "pct_chapters_over": 0.0,
+      "max_in_chapter": 0,
+      "total": 0,
+      "per_10k_chars": 0.0,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "显然": {
+      "threshold": 2,
+      "chapters_over_threshold": 78,
+      "pct_chapters_over": 3.12,
+      "max_in_chapter": 8,
+      "total": 1279,
+      "per_10k_chars": 1.849,
+      "count_distribution": {
+        "p50": 0.0,
+        "p75": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 3.0
+      },
+      "density_per_10k_distribution": {
+        "p50": 0.0,
+        "p75": 3.49,
+        "p90": 6.37,
+        "p95": 7.78,
+        "p99": 11.9
+      }
+    }
+  },
+  "routing_contains_hits": {
+    "闭关": {
+      "chapters": 119,
+      "pct": 4.76
+    },
+    "三年后": {
+      "chapters": 8,
+      "pct": 0.32
+    },
+    "时过境迁": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "突破至": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "出关": {
+      "chapters": 23,
+      "pct": 0.92
+    },
+    "两月之后": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "半年后": {
+      "chapters": 2,
+      "pct": 0.08
+    },
+    "百年之后": {
+      "chapters": 11,
+      "pct": 0.44
+    },
+    "寿元": {
+      "chapters": 6,
+      "pct": 0.24
+    },
+    "回忆": {
+      "chapters": 35,
+      "pct": 1.4
+    },
+    "当年": {
+      "chapters": 77,
+      "pct": 3.08
+    },
+    "来历": {
+      "chapters": 31,
+      "pct": 1.24
+    },
+    "旧事重提": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "往事": {
+      "chapters": 5,
+      "pct": 0.2
+    },
+    "秘境旧事": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "新人物": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "新势力": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "新增": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "首次登场": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "新门派": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "初到": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "破境": {
+      "chapters": 13,
+      "pct": 0.52
+    },
+    "突破": {
+      "chapters": 345,
+      "pct": 13.8
+    },
+    "晋升": {
+      "chapters": 18,
+      "pct": 0.72
+    },
+    "进阶": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "陨落": {
+      "chapters": 283,
+      "pct": 11.32
+    },
+    "身亡": {
+      "chapters": 10,
+      "pct": 0.4
+    },
+    "重伤": {
+      "chapters": 81,
+      "pct": 3.24
+    },
+    "断臂": {
+      "chapters": 27,
+      "pct": 1.08
+    },
+    "身死": {
+      "chapters": 65,
+      "pct": 2.6
+    },
+    "拍卖会": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "坊市": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "交易": {
+      "chapters": 95,
+      "pct": 3.8
+    },
+    "购得": {
+      "chapters": 3,
+      "pct": 0.12
+    },
+    "战斗": {
+      "chapters": 1163,
+      "pct": 46.52
+    },
+    "对决": {
+      "chapters": 76,
+      "pct": 3.04
+    },
+    "生死斗": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "大比": {
+      "chapters": 218,
+      "pct": 8.72
+    },
+    "斩杀": {
+      "chapters": 419,
+      "pct": 16.76
+    },
+    "感情": {
+      "chapters": 87,
+      "pct": 3.48
+    },
+    "情义": {
+      "chapters": 6,
+      "pct": 0.24
+    },
+    "舍不得": {
+      "chapters": 31,
+      "pct": 1.24
+    },
+    "牵挂": {
+      "chapters": 21,
+      "pct": 0.84
+    },
+    "放心不下": {
+      "chapters": 17,
+      "pct": 0.68
+    },
+    "日常": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "闲聊": {
+      "chapters": 25,
+      "pct": 1.0
+    },
+    "过渡": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "填过往": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "童年": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "小时候": {
+      "chapters": 6,
+      "pct": 0.24
+    },
+    "过往": {
+      "chapters": 11,
+      "pct": 0.44
+    },
+    "幼年": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "少年时": {
+      "chapters": 8,
+      "pct": 0.32
+    },
+    "回忆起": {
+      "chapters": 7,
+      "pct": 0.28
+    },
+    "旧伤疤": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "人设": {
+      "chapters": 2,
+      "pct": 0.08
+    },
+    "底线": {
+      "chapters": 26,
+      "pct": 1.04
+    },
+    "口头禅": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "习惯": {
+      "chapters": 104,
+      "pct": 4.16
+    },
+    "行为逻辑": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "标签": {
+      "chapters": 2,
+      "pct": 0.08
+    },
+    "CP": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "心动": {
+      "chapters": 126,
+      "pct": 5.04
+    },
+    "柔情": {
+      "chapters": 28,
+      "pct": 1.12
+    },
+    "偏爱": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "暧昧": {
+      "chapters": 21,
+      "pct": 0.84
+    },
+    "暗恋": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "道侣": {
+      "chapters": 3,
+      "pct": 0.12
+    },
+    "情侣": {
+      "chapters": 5,
+      "pct": 0.2
+    }
+  },
+  "routing_category_word_hits": {
+    "爽": {
+      "chapters": 331,
+      "pct": 13.24
+    },
+    "打脸": {
+      "chapters": 15,
+      "pct": 0.6
+    },
+    "扬眉吐气": {
+      "chapters": 3,
+      "pct": 0.12
+    },
+    "震惊": {
+      "chapters": 382,
+      "pct": 15.28
+    },
+    "铺垫": {
+      "chapters": 8,
+      "pct": 0.32
+    },
+    "埋下": {
+      "chapters": 6,
+      "pct": 0.24
+    },
+    "伏笔": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "群像": {
+      "chapters": 1,
+      "pct": 0.04
+    },
+    "主角团": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "配角": {
+      "chapters": 3,
+      "pct": 0.12
+    },
+    "支线": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "席位": {
+      "chapters": 279,
+      "pct": 11.16
+    },
+    "小徒弟": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "成长": {
+      "chapters": 289,
+      "pct": 11.56
+    },
+    "蜕变": {
+      "chapters": 134,
+      "pct": 5.36
+    },
+    "顿悟": {
+      "chapters": 38,
+      "pct": 1.52
+    },
+    "醒悟": {
+      "chapters": 6,
+      "pct": 0.24
+    },
+    "黑化": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "弧光": {
+      "chapters": 2,
+      "pct": 0.08
+    },
+    "反向成长": {
+      "chapters": 0,
+      "pct": 0.0
+    },
+    "心魔": {
+      "chapters": 12,
+      "pct": 0.48
+    }
+  },
+  "state_conflict_cooccurrence": {
+    "左臂断+双手": 0,
+    "右臂断+双手": 0,
+    "双目失明+看见": 0,
+    "双腿断+大步": 0,
+    "重伤昏迷+纵身跃起": 0
+  },
+  "exact_sentence_repeat": {
+    "min_sentence_chars": 12,
+    "intra_chapter_dup_counts": {
+      "n": 2500,
+      "min": 0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 2,
+      "mean": 0.0
+    },
+    "pct_chapters_with_intra_dup": 0.28,
+    "unique_sentences": 122714,
+    "appearing_in_2plus_chapters": 20,
+    "appearing_in_3plus_chapters": 2,
+    "appearing_in_6plus_chapters": 0,
+    "top_examples": [
+      {
+        "sentence": "三十功名尘与土八千里路云和月",
+        "chapters": 3
+      },
+      {
+        "sentence": "壮志饥餐蛮人肉笑谈渴饮摩越血",
+        "chapters": 3
+      },
+      {
+        "sentence": "你自己滚下去吧别在这里丢人现眼了",
+        "chapters": 2
+      },
+      {
+        "sentence": "至少在外门弟子中我称第二无人敢称第一",
+        "chapters": 2
+      },
+      {
+        "sentence": "霸刀决修炼霸道刀元为地级下品功法修炼强大后浑身真元霸道如刀破灭一切",
+        "chapters": 2
+      },
+      {
+        "sentence": "公主地位尊崇能与公主相配之人无论是武道天资还是出生都需要无可挑剔那些地位身份卑鄙拥有一点实力就不知天高地厚的蝼蚁之辈还妄",
+        "chapters": 2
+      },
+      {
+        "sentence": "做人还是有点自知之明的好",
+        "chapters": 2
+      },
+      {
+        "sentence": "奈何天地多悲凉少年已逝空悲切唯独把酒忆往昔忆往昔",
+        "chapters": 2
+      }
+    ]
+  },
+  "cross_chapter_ngram": {
+    "unique_sampled": 1492078,
+    "appearing_in_2plus_chapters": 7937,
+    "appearing_in_3plus_chapters": 1741,
+    "appearing_in_6plus_chapters": 225,
+    "histogram_2to10": {
+      "2": 6196,
+      "3": 1053,
+      "4": 314,
+      "5": 149,
+      "6": 75,
+      "7": 39,
+      "8": 32,
+      "9": 20,
+      "10": 15
+    },
+    "examples_6plus": [
+      {
+        "gram": "的看着眼前的一幕",
+        "chapters": 6
+      },
+      {
+        "gram": "发出噼里啪啦的声",
+        "chapters": 6
+      },
+      {
+        "gram": "的看着林枫这家伙",
+        "chapters": 6
+      },
+      {
+        "gram": "音传入林枫的耳中",
+        "chapters": 6
+      },
+      {
+        "gram": "正如林枫所说的那",
+        "chapters": 6
+      },
+      {
+        "gram": "眼眸中闪过一道锋",
+        "chapters": 6
+      },
+      {
+        "gram": "了一声让林枫目光",
+        "chapters": 6
+      },
+      {
+        "gram": "天一学院十大弟子",
+        "chapters": 6
+      }
+    ]
+  }
+}

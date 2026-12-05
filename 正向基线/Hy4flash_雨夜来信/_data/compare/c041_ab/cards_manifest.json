@@ -1,0 +1,78 @@
+{
+  "source_card": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\cards\\第01章.md",
+  "wordcount_note": "1400—1600 字（含标点，按引擎 count_chars 口径）；目标 1500",
+  "rhythm_line": "- **句长节奏**：不要把所有句子写成同一长度。每 3—5 句安排 1 个短句（12—16 字，例如一个动作、一个判断、一个声响），再安排 1 个长句（35 字以上，把一个动作连同感官、心理或环境一口气连起来写）。短句不要短于 12 字；长句与短句交替出现，不要连续多句都是 15—25 字的中等长度。对白也要长短交错。",
+  "criteria": {
+    "pairs": 6,
+    "char_range": [
+      1400,
+      1600
+    ],
+    "char_basis": "wordcount.count_chars（去空白、含标点）",
+    "primary": "CV 靠近人类目标带，不监控 CV 单调上升",
+    "cv_target": 0.66,
+    "cv_band": [
+      0.61,
+      0.7
+    ],
+    "cv_safe": [
+      0.55,
+      0.78
+    ],
+    "cv_gain_min": 0.02,
+    "p25_band": [
+      12.0,
+      16.0
+    ],
+    "new_rules_allowed": 0,
+    "need_pairs": 4,
+    "diagnostic_only": [
+      "IQR",
+      "P50",
+      "P75"
+    ],
+    "note": "CV 是离散度，过高与过低都不是人类节奏；判据以距 0.66 的绝对距离缩小为准。"
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "order": "对照→实验",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair1\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair1\\实验卡.md"
+    },
+    {
+      "pair": 2,
+      "order": "实验→对照",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair2\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair2\\实验卡.md"
+    },
+    {
+      "pair": 3,
+      "order": "对照→实验",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair3\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair3\\实验卡.md"
+    },
+    {
+      "pair": 4,
+      "order": "实验→对照",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair4\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair4\\实验卡.md"
+    },
+    {
+      "pair": 5,
+      "order": "对照→实验",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair5\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair5\\实验卡.md"
+    },
+    {
+      "pair": 6,
+      "order": "实验→对照",
+      "control": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair6\\对照卡.md",
+      "experiment": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\compare\\c041_ab\\pair6\\实验卡.md"
+    }
+  ],
+  "hashes": {
+    "control": "31811e514d9ef3a5f6855ba47cd54c6eb3109344b4855ac0339c526322fe4307",
+    "experiment": "a44568a827e7258dc8dcdc89a71fefda7d8ba683e7df8709c4ef11731d194364"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C071-ITER-token-length-guide-llamacpp-minicpm5-1b",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-04T15:16:08+08:00",
+  "criteria_hash": "ae4cb7ceb1fd875163ab778c7a5b2ec608bddcca5372a2555ed7f3924659fd70",
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+  "scope": {
+    "experiment_only": true,
+    "main_chain_integration": false,
+    "gate_change": false,
+    "billing_change": false,
+    "training_or_finetune": false,
+    "token_claim": "static_request_level_logit_bias_not_per_token_processor",
+    "runtime_family": "llama.cpp server",
+    "not_comparable_to_c070": "model_runtime_and_tokenizer_changed"
+  },
+  "inputs": {
+    "profile_path": "../正向基线/Hy4flash_雨夜来信/04_台账/style_profile.json",
+    "cards_dir": "../正向基线/Hy4flash_雨夜来信/_data/cards",
+    "profile_required_fields": [
+      "sentence_chars.p25",
+      "sentence_chars.p50",
+      "sentence_chars.p75"
+    ],
+    "card_min_files": 8,
+    "prompt_template": "你正在写小说正文。请根据下面的真实章卡写一句话。\n章卡：\n{brief}\n本句目标：约{target_chars}字（中文字符）。只输出一句中文正文，不要标题、编号、解释、引号包裹或元数据；句子应在自然语义处结束。",
+    "buckets": [
+      {
+        "name": "lt_p25",
+        "source": "p25",
+        "factor": 0.8
+      },
+      {
+        "name": "at_p25",
+        "source": "p25",
+        "factor": 1.0
+      },
+      {
+        "name": "at_p50",
+        "source": "p50",
+        "factor": 1.0
+      },
+      {
+        "name": "at_p75",
+        "source": "p75",
+        "factor": 1.0
+      }
+    ]
+  },
+  "runtime": {
+    "endpoint": "http://127.0.0.1:8080/v1/completions",
+    "tokenize_endpoint": "http://127.0.0.1:8080/tokenize",
+    "detokenize_endpoint": "http://127.0.0.1:8080/detokenize",
+    "model": "MiniCPM5-1B",
+    "model_repo": "openbmb/MiniCPM5-1B-GGUF",
+    "model_filename": "MiniCPM5-1B-Q4_K_M.gguf",
+    "model_path": "_c071_runtime/models/MiniCPM5-1B-Q4_K_M.gguf",
+    "model_expected_size": 688065920,
+    "model_source_url": "https://hf-mirror.com/openbmb/MiniCPM5-1B-GGUF/resolve/main/MiniCPM5-1B-Q4_K_M.gguf?download=true",
+    "server_build": "b12974",
+    "server_asset": "llama-b12974-bin-win-cpu-x64.zip",
+    "server_asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12974/llama-b12974-bin-win-cpu-x64.zip",
+    "server_binary": "_c071_runtime/llama/bin/llama-server.exe",
+    "server_args_locked": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8080",
+      "-c",
+      "8192",
+      "-ngl",
+      "0",
+      "--jinja"
+    ],
+    "seed_rule": "1000 + pair_index",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens_rule": "ceil(target_chars * 1.6), clamped to [32, 160]",
+    "stop": [
+      "\n"
+    ],
+    "timeout_sec": 300,
+    "retries": 3,
+    "arm_order_rule": "pair_index even: A then B; odd: B then A"
+  },
+  "token_resolution": {
+    "eos_candidates": [
+      "<|end_of_text|>",
+      "<|endoftext|>",
+      "<|im_end|>",
+      "</s>",
+      "<|EOT|>"
+    ],
+    "punctuation_candidates": [
+      "。",
+      "！",
+      "？",
+      "；",
+      "…",
+      "\n"
+    ],
+    "tokenize_request_keys": [
+      "content"
+    ],
+    "tokenize_request_extra": {
+      "parse_special": true,
+      "add_special": false,
+      "with_pieces": false
+    },
+    "detokenize_request_extra": {},
+    "detokenize_response_keys": [
+      "content",
+      "text"
+    ],
+    "require_single_token": true,
+    "require_detokenize_roundtrip": true,
+    "min_punctuation_ids": 2,
+    "on_failure": "fail_closed"
+  },
+  "preflight_contract": {
+    "file": "output/token_length_guide_c071/c071_preflight.json",
+    "status_pass": "PASS",
+    "required_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "reason",
+      "server_binary_sha256",
+      "model_sha256",
+      "model_size",
+      "token_ids_sha256",
+      "resolved",
+      "checked_at"
+    ],
+    "on_missing_or_mismatch": "fail_closed_before_generation"
+  },
+  "bias_schedule": {
+    "lt_p25": {
+      "eos": -100,
+      "punct": -5
+    },
+    "at_p25": {
+      "eos": -100,
+      "punct": -5
+    },
+    "at_p50": {
+      "eos": -20,
+      "punct": 2
+    },
+    "at_p75": {
+      "eos": 0,
+      "punct": 6
+    }
+  },
+  "metrics": {
+    "text_scope": "first_sentence",
+    "count_mode": "char_after_punct_strip",
+    "band_tolerance": 0.35,
+    "primary": [
+      "hit_rate_delta",
+      "mean_abs_error_ratio"
+    ],
+    "secondary": [
+      "observed_p25",
+      "observed_p50",
+      "observed_p75",
+      "eval_count_ratio",
+      "elapsed_ratio"
+    ],
+    "critical_check": {
+      "module": "release_gate.check",
+      "profile_source": "inputs.profile_path copied into a temporary ledger directory",
+      "evidence_only": true
+    }
+  },
+  "pass_conditions": {
+    "min_pairs": 30,
+    "completion_rate": 1.0,
+    "api_error_rate_max": 0.0,
+    "artifact_completeness": 1.0,
+    "hit_rate_delta_min": 0.1,
+    "mean_abs_error_ratio_max": 0.9,
+    "new_critical_max": 0,
+    "not_adoption": "PASS_CANDIDATE only; adoption requires separate authorization and full regression"
+  },
+  "decision_labels": [
+    "PASS_CANDIDATE",
+    "INEFFECTIVE",
+    "INSUFFICIENT",
+    "NOT_RUN",
+    "ERROR"
+  ],
+  "artifact_contract": {
+    "dir": "output/token_length_guide_c071",
+    "manifest": "token_length_guide_manifest_<stamp>.json",
+    "rows": "token_length_guide_rows_<stamp>.jsonl",
+    "report": "token_length_guide_report_<stamp>.json",
+    "required_manifest_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "status",
+      "locked_at",
+      "endpoint",
+      "model",
+      "profile_sha256",
+      "cards_sha256",
+      "token_ids_sha256",
+      "server_binary_sha256",
+      "model_sha256",
+      "model_size",
+      "preflight_sha256",
+      "preflight_status",
+      "pair_count",
+      "artifacts",
+      "reason"
+    ],
+    "required_row_fields": [
+      "pair_index",
+      "arm",
+      "bucket",
+      "target_chars",
+      "prompt_sha256",
+      "seed",
+      "bias",
+      "token_ids",
+      "text",
+      "text_sha256",
+      "measured_chars",
+      "in_band",
+      "eval_count",
+      "prompt_eval_count",
+      "elapsed_sec",
+      "critical",
+      "error"
+    ],
+    "required_report_fields": [
+      "schema_version",
+      "criteria_id",
+      "criteria_hash",
+      "decision",
+      "pair_count",
+      "completion_rate",
+      "api_error_rate",
+      "hit_rate_A",
+      "hit_rate_B",
+      "hit_rate_delta",
+      "mean_abs_error_A",
+      "mean_abs_error_B",
+      "mean_abs_error_ratio",
+      "observed_p25_A",
+      "observed_p25_B",
+      "observed_p50_A",
+      "observed_p50_B",
+      "observed_p75_A",
+      "observed_p75_B",
+      "eval_count_ratio",
+      "elapsed_ratio",
+      "new_critical",
+      "pass_conditions",
+      "reason"
+    ],
+    "on_fail": "write manifest with decision=NOT_RUN or ERROR and empty rows/report"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "change_id": "C117-ITER",
+  "title": "R-012 新增复评记录的签字回填",
+  "status": "locked_before_running",
+  "date": "2026-12-05",
+  "supersedes_state_of": "C116-ITER R-012 signature_fields_blank=true",
+  "scope": "REVIEW_LOG.md R-012 签字状态同步；不改用户姓名/日期原文，不改 R-001—R-012 任何结论，不伪造 CI run_id",
+  "first_principles": [
+    "新增复评记录由本人签字后，待填写标记必须更新，但不能删掉签字或改历史结论",
+    "C116 判据与索引是签字前时间点快照，保留原样；C117 只登记签字后状态",
+    "R-001 历史不通过与 R-012 当前处置结论均不得改写",
+    "CI 无真实 Git remote/run_id 时仍为 pending_external_ci，整体门禁仍为有条件通过"
+  ],
+  "expected_signer": "吴猛",
+  "date_regex": "^2026-12[-.]0?5$",
+  "must_update": {
+    "file": "REVIEW_LOG.md",
+    "record": "R-012",
+    "from": "（R-012 新增，待本人填写）",
+    "to": "（本人已签，结论原文不变）"
+  },
+  "must_not_change": [
+    "R-001 结论「不通过」",
+    "R-001—R-011 已签姓名与日期",
+    "R-012 的逐项状态表与结论",
+    "C116 冻结判据与 c116_r001_current_state.json 原文"
+  ],
+  "qa_expectations": {
+    "review_signature_rows": 12,
+    "signed_rows": 12,
+    "blank_rows": 0
+  },
+  "decision": {
+    "pass_verdict": "R012_SIGNED_CI_PENDING",
+    "fail_verdict": "R012_SIGNATURE_INCONSISTENT",
+    "meaning": "通过只表示 R-012 签字状态已同步；R-001 历史结论、R-012 当前处置、CI pending 三层事实均不改写"
+  }
+}

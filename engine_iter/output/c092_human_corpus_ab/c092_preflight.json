@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C092-ITER-human-corpus-minicpm5-ab",
+  "criteria_hash": "274765379a45311b75eac39acf4737b53c5c0a72e72cf49f0f829d160508d9ce",
+  "status": "PASS",
+  "reason": "tokenizer roundtrip PASS；只校验人类语料/真实摘录/静态目标，未调用生成端点",
+  "server_binary_sha256": "3c410bc8e7f71b19d9734ea1eb4252bb8405f13d01ddeca3a2fa6cd21fed4607",
+  "model_sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+  "model_size": 688065920,
+  "token_ids_sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c",
+  "resolved": {
+    "eos_candidates": [
+      {
+        "text": "<|im_end|>",
+        "id": 130073
+      },
+      {
+        "text": "</s>",
+        "id": 1
+      }
+    ],
+    "punctuation": [
+      {
+        "text": "。",
+        "id": 396
+      },
+      {
+        "text": "！",
+        "id": 1398
+      },
+      {
+        "text": "？",
+        "id": 1253
+      },
+      {
+        "text": "；",
+        "id": 2239
+      },
+      {
+        "text": "…",
+        "id": 1291
+      },
+      {
+        "text": "\n",
+        "id": 220
+      }
+    ],
+    "unresolved": [
+      {
+        "text": "<|end_of_text|>",
+        "reason": "not_single_or_roundtrip"
+      },
+      {
+        "text": "<|endoftext|>",
+        "reason": "not_single_or_roundtrip"
+      },
+      {
+        "text": "<|EOT|>",
+        "reason": "not_single_or_roundtrip"
+      }
+    ],
+    "model": "MiniCPM5-1B",
+    "sha256": "539b228508afe66cd7d5ec0d612edb32793a41c807c645f235788e65e413aa4c"
+  },
+  "profile_sha256": "b1c1fcf9c3c01fde16a6c385efaf6cda646b4923a1d4f2fac3e6065ad023ed07",
+  "excerpts_sha256": "72f10569c76a1cf73ac96e714bf50e2a5527099d3593ea50088a4cc08207dd5b",
+  "spec_count": 32,
+  "checked_at": "2026-12-04T23:28:51+08:00"
+}

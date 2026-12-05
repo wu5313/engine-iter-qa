@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "name": "MoE-K8AI",
+    "version": "A/2.0",
+    "mode": "workbuddy",
+    "frozen_at": "2026-11-30",
+    "desc": "MoE-K8AI：专家混合架构(MoE)长篇小说治理流水线。运行模式=workbuddy：规则专家本地确定性执行，语义检查以任务包交 WorkBuddy 会话大模型执行回填；不训练、不微调、零第三方依赖。A/2.0 在 A/1.3 基线上融合立项建议书架构思想：新增零依赖语义向量路、三路混合检索、时序知识图谱、场景过渡约束与 Override 合同；拒绝照搬 Neo4j/向量库/SFT/RL 依赖。参数变更必须走《变更登记表》，禁止直接改本文件不留痕。"
+  },
+  "novel": {
+    "name": "",
+    "_comment": "新书须先跑 init_project.py 初始化，再把 ledger_dir 填为该项目 04_台账 的相对或绝对路径。留空则 run_pipeline 拒绝运行——防止隐式复用其他项目台账造成数据污染。",
+    "ledger_dir": ""
+  },
+  "repetition": {
+    "_comment": "重复表达检测。whitelist=有意复现的核心台词/意象（仍受 max_repeat_chapters 约束）；exclude_phrases=结构性套语不计入；warn_chapter_count=跨章告警阈值；ngram_size=短语长度。",
+    "ngram_size": 8,
+    "min_sentence_chars": 12,
+    "warn_chapter_count": 6,
+    "max_repeat_chapters": 3,
+    "whitelist": [],
+    "exclude_phrases": [
+      "的看着眼前的一幕",
+      "发出噼里啪啦的声",
+      "的看着林枫这家伙",
+      "音传入林枫的耳中",
+      "正如林枫所说的那"
+    ]
+  },
+  "context": {
+    "_comment": "full=全量注入；relevant=按章纲出场人物过滤+名词表去重（默认）。fallback_body_scan=true 表示章纲无出场人物字段时，从正文出现的人名兜底。body_scan_chars：>0 只扫前 N 字；0 表示扫全文（推荐——500 字只覆盖典型章的 25%，后半章出场的人物会漏掉，导致人物卡不注入）。",
+    "inject_mode": "relevant",
+    "fallback_body_scan": true,
+    "body_scan_chars": 0,
+    "absent_character_fields": [
+      "姓名",
+      "核心标签",
+      "席位等级"
+    ],
+    "dedup_naming_category": true
+  },
+  "model_tiers": {
+    "_comment": "workbuddy 模式下此表仅作为未来切换 api 模式的预留位。选型五维矩阵见 engine/README.md：有效窗口/多跳检索/指令跟随密度/中文压缩率/成本延迟。",
+    "light": {
+      "base_url": "",
+      "api_key": "",
+      "model": "",
+      "max_context_tokens": 1000000,
+      "prompt_price_per_1k": 0,
+      "completion_price_per_1k": 0,
+      "note": "轻量档：检查类专家（E1-E5 语义增强）。候选：各厂商 FLASH/迷你档"
+    },
+    "standard": {
+      "base_url": "",
+      "api_key": "",
+      "model": "",
+      "max_context_tokens": 1000000,
+      "prompt_price_per_1k": 0,
+      "completion_price_per_1k": 0,
+      "note": "中档：语义类专家（E6 人设/E7 节奏质感/E8 群像/E9 CP/E10 成长线）"
+    },
+    "reasoning": {
+      "base_url": "",
+      "api_key": "",
+      "model": "",
+      "max_context_tokens": 1000000,
+      "prompt_price_per_1k": 0,
+      "completion_price_per_1k": 0,
+      "note": "推理档：卷纲推演/伏笔长程规划/反事实推演/卷复盘归因（每卷 3-5 次低频高价值调用）"
+    }
+  },
+  "routing_rules": [
+    {
+      "when_contains": [
+        "闭关",
+        "三年后",
+        "时过境迁",
+        "突破至",
+        "出关",
+        "两月之后",
+        "半年后",
+        "百年之后",
+        "寿元"
+      ],
+      "activate": [
+        "E3"
+      ]
+    },
+    {
+      "when_contains": [
+        "回忆",
+        "当年",
+        "来历",
+        "旧事重提",
+        "往事",
+        "秘境旧事"
+      ],
+      "activate": [
+        "E4"
+      ]
+    },
+    {
+      "when_contains": [
+        "新人物",
+        "新势力",
+        "新增",
+        "首次登场",
+        "新门派",
+        "初到"
+      ],
+      "activate": [
+        "E5"
+      ]
+    },
+    {
+      "when_contains": [
+        "破境",
+        "突破",
+        "晋升",
+        "进阶"
+      ],
+      "activate": [
+        "E2"
+      ]
+    },
+    {
+      "when_contains": [
+        "陨落",
+        "身亡",
+        "重伤",
+        "断臂",
+        "身死"
+      ],
+      "activate": [
+        "E2"
+      ]
+    },
+    {
+      "when_contains": [
+        "拍卖会",
+        "坊市",
+        "交易",
+        "购得"
+      ],
+      "activate": [
+        "E5",
+        "E4"
+      ]
+    },
+    {
+      "when_contains": [
+        "战斗",
+        "对决",
+        "生死斗",
+        "大比",
+        "斩杀"
+      ],
+      "activate": [
+        "E7"
+      ],
+      "gen_expert": "G1"
+    },
+    {
+      "when_category": "情绪回报",
+      "default_words": [
+        "爽",
+        "打脸",
+        "扬眉吐气",
+        "震惊"
+      ],
+      "activate": [
+        "E7"
+      ],
+      "gen_expert": "G2",
+      "_note": "情绪回报是跨题材功能位；本书用词在 project_rules.beat_vocabulary 声明"
+    },
+    {
+      "when_category": "铺垫",
+      "default_words": [
+        "铺垫",
+        "埋下",
+        "伏笔"
+      ],
+      "activate": [
+        "E4"
+      ],
+      "gen_expert": "G3",
+      "_note": "若本书称线索/暗线/留白，在 beat_vocabulary.铺垫 里声明"
+    },
+    {
+      "when_contains": [
+        "感情",
+        "情义",
+        "舍不得",
+        "牵挂",
+        "放心不下"
+      ],
+      "activate": [
+        "E6"
+      ],
+      "_note": "人设层面的情感态度；CP 推进见第15组，两组不共用关键词"
+    },
+    {
+      "when_contains": [
+        "日常",
+        "闲聊",
+        "过渡"
+      ],
+      "activate": [
+        "E7"
+      ],
+      "gen_expert": "G4"
+    },
+    {
+      "when_contains": [
+        "填过往",
+        "童年",
+        "小时候",
+        "过往",
+        "幼年",
+        "少年时",
+        "回忆起",
+        "旧伤疤"
+      ],
+      "activate": [
+        "E6"
+      ]
+    },
+    {
+      "when_contains": [
+        "人设",
+        "底线",
+        "口头禅",
+        "习惯",
+        "行为逻辑",
+        "标签"
+      ],
+      "activate": [
+        "E6"
+      ]
+    },
+    {
+      "when_category": "群像",
+      "default_words": [
+        "群像",
+        "主角团",
+        "配角",
+        "支线",
+        "席位",
+        "小徒弟"
+      ],
+      "activate": [
+        "E8"
+      ],
+      "_note": "配角戏/群戏亦可作为本书用语"
+    },
+    {
+      "when_contains": [
+        "CP",
+        "心动",
+        "柔情",
+        "偏爱",
+        "暧昧",
+        "暗恋",
+        "道侣",
+        "情侣"
+      ],
+      "activate": [
+        "E9"
+      ]
+    },
+    {
+      "when_category": "成长",
+      "default_words": [
+        "成长",
+        "蜕变",
+        "顿悟",
+        "醒悟",
+        "黑化",
+        "弧光",
+        "反向成长",
+        "心魔"
+      ],
+      "activate": [
+        "E10"
+      ],
+      "_note": "弧光/转变/觉醒等按题材自定"
+    },
+    {
+      "when_contains": [
+        "场景转换",
+        "场景切换",
+        "进入秘境",
+        "离开秘境",
+        "初到秘境",
+        "回到秘境",
+        "秘境地图",
+        "新地图",
+        "地图变化",
+        "地点变化",
+        "空间转换",
+        "环顾四周",
+        "四下张望",
+        "此地地形"
+      ],
+      "activate": [
+        "E11"
+      ],
+      "_note": "C050 新增：场景/地图一致性；项目可在 project_rules.json 追加本书地名与场景词"
+    }
+  ],
+  "baseline_experts": [
+    "E1",
+    "E2",
+    "E4",
+    "E5",
+    "E11"
+  ],
+  "experts": {
+    "E1": {
+      "name": "硬伤专家",
+      "tier": "rule",
+      "ledger": []
+    },
+    "E2": {
+      "name": "状态专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "state"
+      ]
+    },
+    "E3": {
+      "name": "时间线专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "timeline"
+      ]
+    },
+    "E4": {
+      "name": "伏笔专家",
+      "tier": "rule",
+      "ledger": [
+        "foreshadow"
+      ]
+    },
+    "E5": {
+      "name": "名词专家",
+      "tier": "rule",
+      "ledger": [
+        "naming"
+      ]
+    },
+    "E6": {
+      "name": "人设专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "character",
+        "state"
+      ],
+      "prompt": "对照人物卡检查本章是否人设崩塌：行为是否违反底层逻辑与禁忌行为，是否只用标签直说而非通过事件展现反差。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出[]。\n\n本书台账数据（JSON，作为判定依据）：%s"
+    },
+    "E7": {
+      "name": "节奏质感专家",
+      "tier": "rule+llm",
+      "ledger": []
+    },
+    "E8": {
+      "name": "群像专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "ensemble"
+      ],
+      "prompt": "按群像席位表检查本章：新人物是否由事件引入、各角色反应是否可区分、是否有人抢主角风头、长期未出场角色是否需要提点。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出[]。\n\n本书台账数据（JSON，作为判定依据）：%s"
+    },
+    "E9": {
+      "name": "CP关系专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "cp"
+      ],
+      "prompt": "检查本章 CP 推进：天然冲突与致命吸引是否同时存在、偏爱是否落到具体动作、阶段推进是否有足够铺垫。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出[]。\n\n本书台账数据（JSON，作为判定依据）：%s"
+    },
+    "E10": {
+      "name": "成长线专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "growth"
+      ],
+      "prompt": "按困境→挣扎→改变→沉淀四段检查本章人物成长：是否无理由突变、是否跳过挣扎过程、反派是否强行洗白。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出[]。\n\n本书台账数据（JSON，作为判定依据）：%s"
+    },
+    "E11": {
+      "name": "场景地图专家",
+      "tier": "rule+llm",
+      "ledger": [
+        "naming",
+        "state",
+        "timeline"
+      ],
+      "prompt": "检查本章场景与地图一致性：地点切换是否有锚点、空间关系是否自洽、环境描写是否承担信息增量而非空铺陈。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出[]。\n\n本书地点与场景数据（JSON，作为判定依据）：%s"
+    }
+  },
+  "quality_rules": {
+    "_ban_note": "阶段1逆向校准：硬禁组仅保留完本语料命中率≈0 的词；风格词移入密度组，按每万字分位判定。",
+    "ban_words": {
+      "宛如": 1,
+      "深深地": 1,
+      "缓缓地": 1,
+      "静静地": 1,
+      "霎时间": 1,
+      "莫名": 1,
+      "不禁": 1
+    },
+    "ban_words_density": {
+      "仿佛": {"warn": 20.16, "critical": 39.12},
+      "似乎": {"warn": 10.20, "critical": 19.51},
+      "瞬间": {"warn": 6.18, "critical": 12.90},
+      "一丝": {"warn": 3.75, "critical": 7.98},
+      "显然": {"warn": 3.49, "critical": 7.78},
+      "刹那": {"warn": 0, "critical": 6.56}
+    },
+    "density_enforce": false,
+    "style_guard": {
+      "_comment": "A/2.2 逆向校准：目标值取项目 04_台账/style_profile.json（完本实测），不是通用题材常识。软判据只 warning；指纹缺失只 stderr 不进报告，保 demo 基线。",
+      "enabled": true,
+      "tolerance": 0.35,
+      "hook_signal_chars": 120
+    },
+    "ai_flavor_guard": {
+      "_comment": "A/2.3 多题材与AI味治理：消费 04_台账/slop_profile.json（Antislop 降级版），叠加番茄官方低质治理口径与 StoryScope/WebNovelBench 语义任务包。画像缺失只 stderr，不进报告。全部为 warning，不替代人工改稿。",
+      "enabled": true,
+      "phrase_per_10k_limit": 3.0,
+      "ratio_min": 2.0,
+      "burstiness_min": 0.55,
+      "theme_overexplain_per_10k": 2.0,
+      "template_connector_per_10k": 6.0,
+      "structure_scan_chars": 1200,
+      "semantic_task": true
+    },
+    "critical_par_len": 355,
+    "max_par_len": 220,
+  "wordcount": {
+    "_comment": "T6 第⑨项字数分解门禁。min_chars/max_chars=0 表示以章卡预算为准；tolerance 为允许偏差；han_min_ratio 防标点凑数；fail_closed=true 时无预算/解析失败即 critical，不得静默放行。本段不在 rules_loader.OVERRIDABLE 白名单内——组织级发布门禁不允许项目层覆盖。",
+    "enabled": true,
+    "min_chars": 0,
+    "max_chars": 0,
+    "tolerance": 0,
+    "han_min_ratio": 0.8,
+      "fail_closed": true
+    },
+    "release_gate": {
+      "_comment": "C030 发布前强制门禁：R1 字数复用 wordcount；R3/R4 通用强制；R5/R7 目标取项目 style_profile.json。C029 真盲测实测失败项为 R1/R3/R4/R5/R7，其余规则维持提示层。C050 起把 P25/CV/IQR 作为项目化节奏门禁 R13/R14/R15：判据来自 style_profile.sentence_cv，缺失只显式提示不回退硬编码。",
+      "enabled": true,
+      "tolerance": 0.35,
+      "single_sentence_min_chars": 25,
+      "dialogue_narration_min_chars": 10,
+      "dialogue_exception_ratio": 1.0,
+      "dialogue_exception_tolerance": 0.42,
+      "fail_closed": true,
+      "rhythm_gate": {
+        "_comment": "C050 节奏发布门禁。require_profile=true 时画像缺失即 critical；false 时显式提示未启用，兼容未建立 sentence_cv 的历史项目。cv_check=band 表示超出 CV 目标带即拦截；safe 仅作诊断。iqr_max=0 表示 IQR 只诊断不拦截。",
+        "enabled": true,
+        "require_profile": false,
+        "cv_check": "band",
+        "p25_band": [12.0, 16.0],
+        "iqr_max": 0,
+        "fail_closed": true
+      }
+    },
+    "foreshadow_due_window": 10,
+    "cp_due_window": 5,
+    "new_hook_per_reveal": 1,
+    "_expert_policy": "不变量检查永不路由化（E1/E4/E5）；语义检查默认路由；混合专家规则层进基线、语义层仅路由命中时启用",
+    "split_hybrid_experts": true,
+    "inject_budget_chars": 80000,
+    "state_conflict_pairs": [
+      {
+        "ledger_has": "左臂断",
+        "body_has": "双手"
+      },
+      {
+        "ledger_has": "右臂断",
+        "body_has": "双手"
+      },
+      {
+        "ledger_has": "双目失明",
+        "body_has": "看见"
+      },
+      {
+        "ledger_has": "双腿断",
+        "body_has": "大步"
+      },
+      {
+        "ledger_has": "重伤昏迷",
+        "body_has": "纵身跃起"
+      }
+    ]
+  },
+  "semantic_vector": {
+    "_comment": "零依赖语义向量路。不下载模型、不调API、不训练——用字符n-gram权重向量+余弦相似度提供语义召回。语义判定仍交会话大模型，本模块只做候选召回，绝不做唯一事实判定。",
+    "enabled": true,
+    "ngram": 2,
+    "top_k": 5,
+    "min_similarity": 0.02
+  },
+  "hybrid_retrieval": {
+    "_comment": "三路混合检索RRF融合。route_weights 按写作意图调整：动感(action)重图谱、内省(introspection)重摘要与向量。",
+    "enabled": true,
+    "rrf_k": 60,
+    "top_k": 8,
+    "route_weights": {
+      "action": {"bm25": 1.0, "vector": 0.7, "graph": 1.4},
+      "introspection": {"bm25": 0.8, "vector": 1.3, "graph": 0.6},
+      "default": {"bm25": 1.0, "vector": 1.0, "graph": 1.0}
+    },
+    "intent_keywords": {
+      "action": ["战斗", "对决", "斩杀", "追逐", "逃离", "突围"],
+      "introspection": ["回想", "沉思", "自问", "心魔", "顿悟", "独白"]
+    }
+  },
+  "temporal_kg": {
+    "_comment": "零依赖时序知识图谱。边带valid_at/invalid_at章号区间，查询只返回chapter-safe事实（不泄露未来信息）。抽取由会话大模型任务包完成，本模块只管存储与查询。",
+    "enabled": true,
+    "store": "temporal_kg.json",
+    "max_hop": 2
+  },
+  "transition": {
+    "_comment": "场景级过渡约束。写前校验前置/后置条件与禁止状态；软违规不阻断，写回灌提示。C050 起章级 run_pipeline 通过 --scenes 接入主链。",
+    "enabled": true,
+    "block_on_forbidden": true
+  },
+  "generation_sampling": {
+    "_comment": "C050 G1—G4 采样型生成专家。仅做本地提示/示例/策略采样，不调用外部模型；sample_count 次候选用 rubric 评分后择一。",
+    "enabled": true,
+    "sample_count": 3,
+    "seed": 20261203,
+    "example_source": "builtin",
+    "selection": "rubric"
+  },
+  "moe_scheduler": {
+    "_comment": "A/2.4 MoE 调度总线。gate.plan 只做确定性路由；调度器负责幂等、预算、成本代理、审校分流与派生缓存状态。不自动调用模型、不改规范事实。cost_limit_per_chapter=0 表示未配置限额，不伪造告警。",
+    "enabled": true,
+    "cost_limit_per_chapter": 0,
+    "context_reserve_ratio": 0.15,
+    "review_warn_limit": 30,
+    "downgrade_order": ["retrieval", "soft_guard", "route_expert", "segment"]
+  },
+  "model_router": {
+    "_comment": "API 模式多通道热备。backups 只列档位顺序，不自动验证外部端点；mode=workbuddy 时不调用任何外部模型。",
+    "enabled": true,
+    "max_retries": 3,
+    "backups": {
+      "light": ["standard", "reasoning"],
+      "standard": ["reasoning", "light"],
+      "reasoning": ["standard", "light"]
+    }
+  },
+  "workbuddy_billing": {
+    "_comment": "WorkBuddy 按积分扣费（购买口径：10 元 200 积分 = 0.05 元/积分）。会话未回传真实 token，故用字符/chars_per_token 估代理 token，再按 credits_per_1k_tokens 估积分，最后乘 cny_per_credit 折金额；status=proxy 明确区别 API usage。积分为 0 时只记用量不伪造金额；result_suffix 为回填结论文件后缀（task_C008_E3.result.md）。",
+    "enabled": true,
+    "currency": "CNY",
+    "cny_per_credit": 0.05,
+    "credits_per_1k_tokens": 1.0,
+    "prompt_chars_per_token": 1.5,
+    "completion_chars_per_token": 1.5,
+    "result_suffix": ".result.md"
+  }
+}

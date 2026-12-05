@@ -1,0 +1,103 @@
+{
+  "name": "雨夜来信",
+  "_comment": "本书专用规则。通用引擎不含任何作品专有词汇，本书语汇在这里登记。① beat_vocabulary：本场节拍的本书用词，非空即覆盖引擎默认（偏玄幻爽文），不填才用默认。② routing_rules：本书专有情节追加路由，格式 [{\"when_contains\":[\"换灯\",\"候灯\"],\"activate\":[\"E5\"]}]。③ quality_rules：仅覆盖白名单键（见 rules_loader.OVERRIDABLE）。留空即用通用层，不会造成路由组数虚高。",
+  "beat_vocabulary": {
+    "情绪回报": [
+      "和解",
+      "并肩",
+      "心动",
+      "偏爱",
+      "安心"
+    ],
+    "铺垫": [
+      "旧信",
+      "邮戳",
+      "图纸",
+      "剪痕",
+      "纸条"
+    ],
+    "群像": [
+      "闺蜜",
+      "同事",
+      "主编",
+      "维修工",
+      "邻居"
+    ],
+    "成长": [
+      "开口",
+      "坦白",
+      "选择",
+      "放下",
+      "共同承担"
+    ],
+    "转折": [
+      "可是",
+      "没想到",
+      "忽然",
+      "原来",
+      "却"
+    ],
+    "日常": [
+      "加班",
+      "整理",
+      "吃饭",
+      "散步",
+      "回家"
+    ]
+  },
+  "routing_rules": [
+    {
+      "when_contains": [
+        "旧信",
+        "邮戳",
+        "回信",
+        "写信人"
+      ],
+      "activate": [
+        "E4"
+      ]
+    },
+    {
+      "when_contains": [
+        "心动",
+        "偏爱",
+        "和解",
+        "并肩"
+      ],
+      "activate": [
+        "E6",
+        "E9"
+      ]
+    },
+    {
+      "when_contains": [
+        "危机",
+        "暴雨",
+        "锁上",
+        "救援"
+      ],
+      "activate": [
+        "E7"
+      ]
+    },
+    {
+      "when_contains": [
+        "坦白",
+        "选择",
+        "共同承担",
+        "放下"
+      ],
+      "activate": [
+        "E10"
+      ]
+    }
+  ],
+  "quality_rules": {
+    "_说明": "仅覆盖以下键：ban_words / max_par_len / foreshadow_due_window / cp_due_window / state_conflict_pairs / inject_budget_chars 等",
+    "state_conflict_pairs": []
+  },
+  "repetition": {
+    "_说明": "本书核心台词白名单，受 max_repeat_chapters 约束",
+    "whitelist": []
+  }
+}

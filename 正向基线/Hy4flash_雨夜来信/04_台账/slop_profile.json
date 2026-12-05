@@ -1,0 +1,32 @@
+{
+  "genre": "言情",
+  "source": {
+    "human": "target_only",
+    "ai": "",
+    "ngram": 6
+  },
+  "docs": {
+    "human": 0,
+    "ai": 0
+  },
+  "phrases": [],
+  "openers": [],
+  "closers": [],
+  "metrics": {
+    "human_sentence_cv": 0.78,
+    "ai_sentence_cv": 0.0,
+    "human_sentence_p50": 26,
+    "ai_sentence_p50": 0,
+    "human_paragraph_cv": 0.62,
+    "ai_paragraph_cv": 0.0,
+    "human_theme_per_10k": 0.0,
+    "ai_theme_per_10k": 0.0,
+    "human_connector_per_10k": 0.0,
+    "ai_connector_per_10k": 0.0
+  },
+  "thresholds": {
+    "ratio_min": 2.0,
+    "min_ai_per_10k": 1.0
+  },
+  "_note": "目标画像，非人类语料统计；只启用规则化 AI 味检查，不做作者身份判定。"
+}

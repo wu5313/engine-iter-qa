@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C072-ITER-output-format-diagnosis",
+  "criteria_hash": "5fdb7d531cbb3ebe55eba9192a592fb8779a908f712e1e46d48b52298a492d7d",
+  "decision": "FORMAT_MISMATCH_CONFIRMED",
+  "probe_count": 8,
+  "stage_count": 4,
+  "empty_rate_raw_stop": 1.0,
+  "stop_first_token_ratio": 0.875,
+  "empty_rate_chat_stop": 1.0,
+  "empty_rate_chat_bias": 1.0,
+  "metadata_prefix_rate_raw_stop": 0.0,
+  "metadata_prefix_rate_chat_stop": 0.0,
+  "stage_counts": {
+    "first_token": 8,
+    "raw_stop": 8,
+    "chat_stop": 8,
+    "chat_bias": 8
+  },
+  "error_rate": 0.0,
+  "thresholds": {
+    "raw_stop_empty_rate_min": 0.5,
+    "first_token_stop_ratio_min": 0.5,
+    "chat_stop_empty_rate_max_for_promising": 0.25,
+    "chat_empty_rate_improvement_min": 0.25
+  },
+  "reason": "格式错配成立，但 chat template 未达改善门槛",
+  "finished_at": "2026-12-04T18:36:33+08:00"
+}

@@ -1,0 +1,98 @@
+{
+  "criteria": {
+    "gain_min": 0.3,
+    "need_pairs": 2,
+    "char_range": [
+      1400,
+      1600
+    ]
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "control": {
+        "iqr": 20.75,
+        "cv": 0.587,
+        "chars": 1673,
+        "rules": [
+          "R3",
+          "R7",
+          "字数超标：1673 字（上限 1600，超 73）"
+        ]
+      },
+      "rhythm": {
+        "iqr": 25.25,
+        "cv": 0.833,
+        "chars": 1773,
+        "rules": [
+          "R3",
+          "R5",
+          "R7",
+          "字数超标：1773 字（上限 1600，超 173）"
+        ]
+      },
+      "gain": 0.2169,
+      "chars_ok": false,
+      "new_rules": [
+        "R5",
+        "字数超标：1773 字（上限 1600，超 173）"
+      ],
+      "ok": false
+    },
+    {
+      "pair": 2,
+      "control": {
+        "iqr": 35.0,
+        "cv": 0.665,
+        "chars": 1598,
+        "rules": [
+          "R3"
+        ]
+      },
+      "rhythm": {
+        "iqr": 34.0,
+        "cv": 0.796,
+        "chars": 1589,
+        "rules": [
+          "R3",
+          "R7"
+        ]
+      },
+      "gain": -0.0286,
+      "chars_ok": true,
+      "new_rules": [
+        "R7"
+      ],
+      "ok": false
+    },
+    {
+      "pair": 3,
+      "control": {
+        "iqr": 19.25,
+        "cv": 0.867,
+        "chars": 1595,
+        "rules": [
+          "R7"
+        ]
+      },
+      "rhythm": {
+        "iqr": 57.5,
+        "cv": 0.999,
+        "chars": 1586,
+        "rules": [
+          "R3",
+          "R5"
+        ]
+      },
+      "gain": 1.987,
+      "chars_ok": true,
+      "new_rules": [
+        "R3",
+        "R5"
+      ],
+      "ok": false
+    }
+  ],
+  "good_pairs": 0,
+  "verdict": "INEFFECTIVE"
+}

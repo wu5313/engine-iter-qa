@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "change": "C100-ITER",
+  "criteria_hash": "4af1b4105da0b0655fa1279c37a31374a475d3307f154b1cdc5fda6877a5b02d",
+  "chapters_requested": 30,
+  "chapters_with_report": 30,
+  "complete": true,
+  "elapsed_sec": 176.3,
+  "records": [
+    {
+      "chapter": 31,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 32,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 33,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 34,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 35,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 36,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 37,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 38,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 39,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 40,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 41,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 42,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 43,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 44,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 45,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 46,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 47,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 48,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 49,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 50,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 51,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 52,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 53,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 54,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 55,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 56,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 57,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 58,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 59,
+      "rc": 2,
+      "report": true
+    },
+    {
+      "chapter": 60,
+      "rc": 2,
+      "report": true
+    }
+  ]
+}

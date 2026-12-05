@@ -1,0 +1,88 @@
+{
+  "change_id": "C105-ITER",
+  "gaps": [
+    {
+      "cli": "run_pipeline.py",
+      "detail": "--help 未提供可复制命令示例；开发者需从 README 取示例",
+      "gap": "no_copyable_example_in_help"
+    },
+    {
+      "cli": "config_check.py",
+      "detail": "--help 未提供可复制命令示例；开发者需从 README 取示例",
+      "gap": "no_copyable_example_in_help"
+    },
+    {
+      "cli": "dashboard.py",
+      "detail": "--help 未提供可复制命令示例；开发者需从 README 取示例",
+      "gap": "no_copyable_example_in_help"
+    },
+    {
+      "cli": "quality_profile.py",
+      "detail": "--help 未提供可复制命令示例；开发者需从 README 取示例",
+      "gap": "no_copyable_example_in_help"
+    },
+    {
+      "cli": "wordcount.py",
+      "detail": "--help 返回 0 但无 usage/必填参数；模块仅提供纯函数",
+      "gap": "no_argparse_cli"
+    },
+    {
+      "cli": "wordcount.py",
+      "detail": "--help 未提供可复制命令示例；开发者需从 README 取示例",
+      "gap": "no_copyable_example_in_help"
+    }
+  ],
+  "note": "示例缺口只记录、不判失败；不伪造不存在的示例。",
+  "records": [
+    {
+      "cli": "run_pipeline.py",
+      "exit_code": 0,
+      "has_argparse": true,
+      "has_copyable_example": false,
+      "required": [
+        "--chapter"
+      ],
+      "usage_first_line": "usage: run_pipeline.py [-h] --chapter CHAPTER [--outline OUTLINE]\n                       [--chapter-no CHAPTER_NO] [--ledger-dir LEDGER_DIR]\n                       [--out OUT] [--pack-out] [--scenes SCENES]\n                       [--sync-ledger] [--fix] [--length-budget TARGET]\n                       [--session-precision SAMPLES_JSONL]"
+    },
+    {
+      "cli": "config_check.py",
+      "exit_code": 0,
+      "has_argparse": true,
+      "has_copyable_example": false,
+      "required": [],
+      "usage_first_line": "usage: config_check.py [-h] [--quiet]"
+    },
+    {
+      "cli": "dashboard.py",
+      "exit_code": 0,
+      "has_argparse": true,
+      "has_copyable_example": false,
+      "required": [
+        "--ledger-dir",
+        "--out"
+      ],
+      "usage_first_line": "usage: dashboard.py [-h] --ledger-dir LEDGER_DIR --out OUT\n                    [--chapter-no CHAPTER_NO] [--branch BRANCH]"
+    },
+    {
+      "cli": "quality_profile.py",
+      "exit_code": 0,
+      "has_argparse": true,
+      "has_copyable_example": false,
+      "required": [
+        "action",
+        "--chapter",
+        "--out"
+      ],
+      "usage_first_line": "usage: quality_profile.py [-h] --chapter CHAPTER --out OUT\n                          [--ledger-dir LEDGER_DIR] [--chapter-no CHAPTER_NO]\n                          [--card CARD]\n                          {build}"
+    },
+    {
+      "cli": "wordcount.py",
+      "exit_code": 0,
+      "has_argparse": false,
+      "has_copyable_example": false,
+      "required": [],
+      "usage_first_line": ""
+    }
+  ],
+  "status": "advisory_gaps_recorded"
+}

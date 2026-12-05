@@ -1,0 +1,31 @@
+{
+  "model": "qwen2.5:7b",
+  "chapters": [
+    1,
+    7
+  ],
+  "rows": [
+    {
+      "chapter": 1,
+      "model": "qwen2.5:7b",
+      "prompt_chars": 2359,
+      "elapsed_sec": 45.72,
+      "prompt_tokens": 1777,
+      "completion_tokens": 296,
+      "chars_out": 410,
+      "status": "ok",
+      "file": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\generated\\local_qwen2.5_7b\\第01章.md"
+    },
+    {
+      "chapter": 7,
+      "model": "qwen2.5:7b",
+      "prompt_chars": 2257,
+      "elapsed_sec": 78.39,
+      "prompt_tokens": 1681,
+      "completion_tokens": 385,
+      "chars_out": 589,
+      "status": "ok",
+      "file": "D:\\MoE-AI\\正向基线\\Hy4flash_雨夜来信\\_data\\generated\\local_qwen2.5_7b\\第07章.md"
+    }
+  ]
+}

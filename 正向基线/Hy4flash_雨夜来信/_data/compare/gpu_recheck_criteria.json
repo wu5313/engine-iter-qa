@@ -1,0 +1,19 @@
+{
+  "experiment": "C062 GPU100%复测：同8包/同模型qwen2.5:7b/同脚本/只换回GPU后端",
+  "purpose": "判定C031核显75%是稳定能力边界还是随机波动；与C061 CPU弃答形成三方对照",
+  "baseline_gpu": "C031核显8包：证据6/8=75%，JSON8/8，25.3s/包",
+  "criteria": {
+    "evidence_rate_min": 0.8,
+    "evidence_total_min": 1,
+    "json_valid_min": 0.9,
+    "finding_per_task_min": 0.5,
+    "batch_sec_per_task_max": 120,
+    "info_abstain_rate_max": 0.25
+  },
+  "decision": {
+    "PASS": "证据>=80%且evidence_total>0且弃答率<=25% → 本地具备备份通道能力",
+    "FAIL": "证据<80% 或 无证据 或 弃答率>25% → 不满足，转入项目交付审核"
+  },
+  "scope": "只判备份通道能力；默认通道95%门槛不在本次范围",
+  "no_posthoc_change": true
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:4b",
+  "chapters": [
+    1,
+    7
+  ],
+  "rows": [
+    {
+      "chapter": 1,
+      "model": "qwen3:4b",
+      "prompt_chars": 2359,
+      "status": "error",
+      "error": "timed out"
+    }
+  ]
+}

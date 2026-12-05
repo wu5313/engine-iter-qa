@@ -1,0 +1,44 @@
+{
+  "change_id": "C091-ITER",
+  "status": "locked_before_running",
+  "scope": {
+    "genre": "东方玄幻",
+    "target_project": "../正向基线/ZheTian_玄幻基线",
+    "no_touch_project": "../正向基线/Hy4flash_雨夜来信",
+    "supersedes": [
+      "C087-ITER",
+      "C088-ITER",
+      "C089-ITER",
+      "C090-ITER"
+    ],
+    "no_model_call": true,
+    "no_engine_gate_change": true,
+    "no_training_or_finetune": true,
+    "note": "只完成玄幻专用正式画像落盘；统计源来自 C090，规则来自新增 C091 项，不改历史判据"
+  },
+  "locked_inputs": {
+    "c090_report": "output/c090_xuanhuan_rhythm/report.json",
+    "c090_report_sha256": "a959f7dfc7cbb6da12fd930d42dbf006a8683ee18bd7af3452362f8cb59c1dd4",
+    "webnovel_reference_source": "output/init_sources/webnovel_reference_xuanhuan_c090.json",
+    "webnovel_reference_source_sha256": "c1e0267702ca1af1b94765ac1b2ea92735671b644badc3ca1e395433ffab972d",
+    "rhythm_source": "output/init_sources/sentence_rhythm_by_chapter_type_corpus_source_c090.json",
+    "rhythm_source_sha256": "aec9bdba3e492a586f8b30d2213aedf3fa17fab0270cd8c3bcbacbec7a1b135c"
+  },
+  "imports": {
+    "rules_hash": "4c4c490a3ef91e42db1b2c3eae09bbee85d427baab142e7fafcf2cda98928fea",
+    "webnovel_reference": {
+      "force_replace": true,
+      "note": "C091-ITER 玄幻双样本参考分布替换导入"
+    },
+    "xuanhuan_item": {
+      "name": "sentence_rhythm_by_chapter_type_xuanhuan",
+      "force_replace": true,
+      "note": "C091-ITER 玄幻专用三档句长画像落盘"
+    }
+  },
+  "products": {
+    "out_dir": "output/c091_xuanhuan_import",
+    "report": "output/c091_xuanhuan_import/report.json"
+  },
+  "criteria_hash": "286b9309ce1996bef0c5a4c97e72686856f32cd8bcdeeefb7f98504619db6165"
+}
