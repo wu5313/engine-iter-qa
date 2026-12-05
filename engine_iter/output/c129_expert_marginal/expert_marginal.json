@@ -1,0 +1,554 @@
+{
+ "schema_version": "1.0",
+ "mode": "read_only_real_vs_placeholder",
+ "unit": "chapter_count_real_finding（剔除任务包占位行后仍有≥1行的独立章数）",
+ "root": "output\\c100_expert_samples",
+ "report_count": 30,
+ "row_count": 171,
+ "placeholder_row_count": 36,
+ "real_row_count": 135,
+ "placeholder_markers": [
+  "语义检查已生成任务包",
+  "规则检查跳过",
+  "无发现",
+  "未登记",
+  "无法判定",
+  "未提供"
+ ],
+ "experts": [
+  {
+   "code": "E4",
+   "is_baseline": true,
+   "chapters_seen": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "chapter_count_real_finding": 30,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "real_rows": 90,
+   "placeholder_rows": 0,
+   "real_by_severity": {
+    "critical": 80,
+    "warning": 10
+   },
+   "placeholder_examples": [],
+   "status": "real_contributing"
+  },
+  {
+   "code": "RG",
+   "is_baseline": false,
+   "chapters_seen": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "chapter_count_real_finding": 30,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "real_rows": 30,
+   "placeholder_rows": 0,
+   "real_by_severity": {
+    "critical": 30
+   },
+   "placeholder_examples": [],
+   "status": "real_contributing"
+  },
+  {
+   "code": "E1",
+   "is_baseline": true,
+   "chapters_seen": [
+    31,
+    32,
+    35,
+    40,
+    41,
+    44,
+    46,
+    53,
+    54,
+    58
+   ],
+   "chapter_count_real_finding": 10,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [
+    31,
+    32,
+    35,
+    40,
+    41,
+    44,
+    46,
+    53,
+    54,
+    58
+   ],
+   "real_rows": 10,
+   "placeholder_rows": 0,
+   "real_by_severity": {
+    "warning": 10
+   },
+   "placeholder_examples": [],
+   "status": "real_contributing"
+  },
+  {
+   "code": "E5",
+   "is_baseline": true,
+   "chapters_seen": [
+    42,
+    44,
+    49,
+    59
+   ],
+   "chapter_count_real_finding": 4,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [
+    42,
+    44,
+    49,
+    59
+   ],
+   "real_rows": 4,
+   "placeholder_rows": 0,
+   "real_by_severity": {
+    "warning": 4
+   },
+   "placeholder_examples": [],
+   "status": "real_contributing"
+  },
+  {
+   "code": "E9",
+   "is_baseline": false,
+   "chapters_seen": [
+    56
+   ],
+   "chapter_count_real_finding": 1,
+   "chapter_count_placeholder_only": 1,
+   "chapters_real": [
+    56
+   ],
+   "real_rows": 1,
+   "placeholder_rows": 1,
+   "real_by_severity": {
+    "warning": 1
+   },
+   "placeholder_examples": [
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C056_E9.md 后回填结论"
+   ],
+   "status": "real_contributing"
+  },
+  {
+   "code": "E10",
+   "is_baseline": false,
+   "chapters_seen": [
+    32,
+    36,
+    46,
+    47,
+    49,
+    50,
+    52,
+    55
+   ],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 8,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 8,
+   "real_by_severity": {},
+   "placeholder_examples": [
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E10.md 后回填结论",
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C036_E10.md 后回填结论"
+   ],
+   "status": "placeholder_only"
+  },
+  {
+   "code": "E11",
+   "is_baseline": false,
+   "chapters_seen": [],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 0,
+   "real_by_severity": {},
+   "placeholder_examples": [],
+   "status": "absent_in_sample"
+  },
+  {
+   "code": "E2",
+   "is_baseline": true,
+   "chapters_seen": [
+    45,
+    57
+   ],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 2,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 2,
+   "real_by_severity": {},
+   "placeholder_examples": [
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C045_E2.md 后回填结论",
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C057_E2.md 后回填结论"
+   ],
+   "status": "placeholder_only"
+  },
+  {
+   "code": "E3",
+   "is_baseline": false,
+   "chapters_seen": [
+    48,
+    53
+   ],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 2,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 2,
+   "real_by_severity": {},
+   "placeholder_examples": [
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C048_E3.md 后回填结论",
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C053_E3.md 后回填结论"
+   ],
+   "status": "placeholder_only"
+  },
+  {
+   "code": "E6",
+   "is_baseline": false,
+   "chapters_seen": [
+    35,
+    41,
+    58
+   ],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 3,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 6,
+   "real_by_severity": {},
+   "placeholder_examples": [
+    "本章无台账人物出场，规则检查跳过；人物卡未登记时无法判定，先补 T4/T15",
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C035_E6.md 后回填结论"
+   ],
+   "status": "placeholder_only"
+  },
+  {
+   "code": "E7",
+   "is_baseline": false,
+   "chapters_seen": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    41,
+    42,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    54,
+    56,
+    57,
+    59
+   ],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 17,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 17,
+   "real_by_severity": {},
+   "placeholder_examples": [
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C032_E7.md 后回填结论",
+    "语义检查已生成任务包（WorkBuddy 会话执行）；由会话大模型执行 task_C033_E7.md 后回填结论"
+   ],
+   "status": "placeholder_only"
+  },
+  {
+   "code": "E8",
+   "is_baseline": false,
+   "chapters_seen": [],
+   "chapter_count_real_finding": 0,
+   "chapter_count_placeholder_only": 0,
+   "chapters_real": [],
+   "real_rows": 0,
+   "placeholder_rows": 0,
+   "real_by_severity": {},
+   "placeholder_examples": [],
+   "status": "absent_in_sample"
+  }
+ ],
+ "per_report": [
+  {
+   "file": "output\\c100_expert_samples\\report_C031.md",
+   "chapter": 31,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C032.md",
+   "chapter": 32,
+   "rows": 7
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C033.md",
+   "chapter": 33,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C034.md",
+   "chapter": 34,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C035.md",
+   "chapter": 35,
+   "rows": 8
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C036.md",
+   "chapter": 36,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C037.md",
+   "chapter": 37,
+   "rows": 4
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C038.md",
+   "chapter": 38,
+   "rows": 4
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C039.md",
+   "chapter": 39,
+   "rows": 4
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C040.md",
+   "chapter": 40,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C041.md",
+   "chapter": 41,
+   "rows": 8
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C042.md",
+   "chapter": 42,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C043.md",
+   "chapter": 43,
+   "rows": 4
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C044.md",
+   "chapter": 44,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C045.md",
+   "chapter": 45,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C046.md",
+   "chapter": 46,
+   "rows": 7
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C047.md",
+   "chapter": 47,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C048.md",
+   "chapter": 48,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C049.md",
+   "chapter": 49,
+   "rows": 7
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C050.md",
+   "chapter": 50,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C051.md",
+   "chapter": 51,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C052.md",
+   "chapter": 52,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C053.md",
+   "chapter": 53,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C054.md",
+   "chapter": 54,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C055.md",
+   "chapter": 55,
+   "rows": 5
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C056.md",
+   "chapter": 56,
+   "rows": 7
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C057.md",
+   "chapter": 57,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C058.md",
+   "chapter": 58,
+   "rows": 7
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C059.md",
+   "chapter": 59,
+   "rows": 6
+  },
+  {
+   "file": "output\\c100_expert_samples\\report_C060.md",
+   "chapter": 60,
+   "rows": 4
+  }
+ ],
+ "note": "占位行不是检出。据此判断专家价值时还须剔除夹具噪音（如 demo 台账与正文题材错配导致的恒定误报）；本工具不做该判断。"
+}

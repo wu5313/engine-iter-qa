@@ -18,6 +18,7 @@
 import copy
 import json
 import os
+import sys
 
 from genre_profile import load as load_genre_profile, merge_profile_rules
 
@@ -85,6 +86,24 @@ def load_project_rules(ledger_dir):
         return {}
 
 
+def unconsumed_beat_categories(rules, beat_vocab):
+    """返回「项目层声明了本书用词、但没有任何规则消费」的节拍类别。
+
+    C129：BEAT_CATEGORIES 声明 6 个类别，而通用 config 只给 4 个写了
+    when_category 规则（情绪回报/铺垫/群像/成长）；「日常」被写成字面
+    when_contains（规则 #10），「转折」则完全无规则。项目层据此在
+    beat_vocabulary 里为这两类填词，会被静默忽略——正是 E3 注释里批评的
+    「配置说一套、实现做一套」，只是发生在词表层。
+
+    本函数只做检测，不改任何规则；供 merge_config 输出显式告警。
+    """
+    used = {r.get("when_category") for r in (rules or [])
+            if isinstance(r, dict) and r.get("when_category")}
+    declared = {k for k, v in (beat_vocab or {}).items()
+                if isinstance(v, (list, tuple)) and [w for w in v if w]}
+    return sorted(declared - used)
+
+
 def merge_config(base_cfg, ledger_dir):
     """返回合并后的配置副本。不改动入参。"""
     cfg = copy.deepcopy(base_cfg)
@@ -116,6 +135,14 @@ def merge_config(base_cfg, ledger_dir):
     beat_vocab = proj.get("beat_vocabulary") or {}
     cfg["routing_rules"] = expand_beat_rules(
         cfg.get("routing_rules") or [], beat_vocab)
+    # C129：声明了词却无规则消费 → 显式告警，不让它静默失效
+    _unc = unconsumed_beat_categories(cfg["routing_rules"], beat_vocab)
+    if _unc:
+        sys.stderr.write(
+            "[rules_loader] 警告：beat_vocabulary 中以下类别无任何路由规则消费，"
+            "已填用词不会生效：%s（通用 config 仅对 情绪回报/铺垫/群像/成长 写了 "
+            "when_category 规则）\n" % "、".join(_unc))
+    cfg["_unconsumed_beat_categories"] = _unc
     extra = proj.get("routing_rules") or []
     if isinstance(extra, list) and extra:
         cfg["routing_rules"] = list(cfg["routing_rules"]) + [

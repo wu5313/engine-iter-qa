@@ -126,7 +126,15 @@ class T128(unittest.TestCase):
         c = _criteria()
         nums = c["infeasibility_proof"]["numbers"]
         crit_files = [f for f in os.listdir(HERE) if f.endswith("_criteria.json")]
-        pre = [f for f in crit_files if not re.search(r"c12[5-8]", f)]
+        # 按变更号数值比较，不用文件名子串枚举——后者每新增一个变更号就会漏判，
+        # 与 C124/C128 那类「把当下状态写死成判据」是同型错误。
+        def _change_no(name):
+            m = re.match(r"c(\d{3})", name)
+            # 无变更号前缀者（如 token_length_guide_criteria.json）属更早期历史资产，
+            # 一律计入 pre-C125，不得因解析失败被当成新资产排除。
+            return int(m.group(1)) if m else 0
+
+        pre = [f for f in crit_files if _change_no(f) < 125]
         self.assertEqual(len(pre), nums["pre_c125_historical_criteria_files"])
         with_sha = 0
         for f in pre:
