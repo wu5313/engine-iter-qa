@@ -2404,3 +2404,11 @@ V1（33/33 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，size 4 
 三条要点：**7B 能产合法三态信封（0.9697）、能逐字引文（28/69），但证据可核验率不到准入线的一半；弃答通道仍被约束挤没（与 1B 同型）；V4 在一个包上抓到了 4 次逐字相同的畸形输出，按预写规则即 INVALID**。下一步优先级：①必修装置——`evidence` 加 `minLength: 8`、V4 复跑改走 `call_full`，两项都不动阈值；②必修口径——「严格子串」与「章号+行号定位」分开计，新增并列指标但**门槛仍用严格口径**；③待用户决策——V4「33/33 全一致」是否过严，若改须另立判据并声明这是**放宽**。**不做的**：继续调 1B 参数（C132 已证天花板）；也不因 0.4058 宣布「换模型失败」——它已越过 1B 那条 0/32 的线，差的 0.40→0.80 要靠任务形态而非参数。
 
 边界：**不得把本轮与 C062 直接比较或宣称解封**（C062 是 8 包旧契约、100% 弃答的终裁，本轮 33 包新契约，样本与装置均不同，解封须另立判据并满足原有四条）；不得声称判定准确率（无金标准）；不得外推到其他 7B 模型或量化等级；不得声称约束增益（B 臂未跑）。判据 `c133_7b_probe_criteria.json`（`6bcbc306…`，14 项风险 + 5 门 + 预写决策树），执行器 `c133_l1_probe_7b.py`（`run`／`analyze`／`diag`），守卫 `qa_c133.py` 16 测（**不调用模型**），报告 `output/c133_l1_probe_7b/c133_7b_probe_report.md`，工件 `run_log.json`／`probe_summary.json`／`v4_diag.json`。
+
+### 132.8 CI 真实结果与一处本机口径漂移（2026-12-05）
+
+`8e8150f` 的 `qa` run **`47526460447`**：`engine_iter QA (C102-ITER)`、`full`、`smoke` 三 job 全 **success**，无失败 step；`CodeQL Advanced` run **`47526460458`** **success**。首轮即绿，原因与前两轮同：提交前按 CI 同参预跑 bandit（`c133_l1_probe_7b.py` 只走 `safe_url.safe_urlopen`，哈希用 `sha256`）。run_id 只回填本节与变更登记表，**不进判据、不进工件断言**。
+
+本机同轮实测：`engine_iter` 侧 `pytest qa_*.py` **594 passed / 0 failed**、bandit（仓库根同参 `-ll`）medium **0**；`.workbuddy/qa` 为 **612 passed / 9 skipped / 1 failed**。唯一失败项 `test_d47_c043_crosswork.py::TestC043Crosswork::test_01_c041_baseline_reproduced`（`2500 != 516`）**与本变更号零因果关系**：该测试只读 `正向基线/Hy4flash_雨夜来信/_tools/c043_cv_crosswork.py` 与 `D:/Workbuddy/写作库/原著小说/绝世武神.md`，两者均未被本轮触碰（`git status` 对该路径为 0 行改动），且该项在 CI 中已由 C124 显式 deselect。根因是外部语料已由 516 章变为 2500 章，而测试冻结的基线仍是 516——**属独立的语料漂移，须另立变更号处理，不得在本变更号内改测试或改基线**。
+
+同一处诚实记录：**先前记录的「本机 578 passed / 0 failed」今日无法复现**（当前 `.workbuddy/qa` 收集 622 项），差异来源未判定。故**旧的本机全量数字不得继续沿用**，此后一律报当次实测的三段读数（`.workbuddy/qa`、`engine_iter qa_*.py`、bandit），并逐项注明失败归属。
