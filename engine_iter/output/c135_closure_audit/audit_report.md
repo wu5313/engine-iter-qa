@@ -131,6 +131,12 @@
 | bandit（仓库根 `python -m bandit -r engine_iter -x 'qa_*,c0*,_*,tests/*' -ll`） | High **0** / Medium **0**，Low 598（非阻断） | 本变更号无新增告警 |
 | 仓库根 `.workbuddy/qa` | **612 passed / 9 skipped / 1 failed / 174 subtests passed** | 唯一失败为 `test_d47_c043_crosswork.py::TestC043Crosswork::test_01_c041_baseline_reproduced`（`2500 != 516`）：外部语料 2500 章 vs 冻结的 516 基线，与本变更号零因果，CI 已由 C124 deselect，另立变更号处理 |
 
+## 九之一、CI 首轮失败与同变更号修正（2026-12-06）
+
+首轮提交 `47dd886` 的 `qa` run `47544219499`：`smoke`／`full` success，`engine_iter QA (C102-ITER)` 的 `pytest qa_*.py` step 失败。按纪律未猜原因，用纯净克隆 + `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1` 复现，失败点为 `qa_c135_closure.py::T135Closure::test_12_deterministic_rerun`：纯净克隆不含未入库的 30 章辅助语料（`output/c087_xuanhuan_corpus/chapters`），`chapters_read` 为 0 而非本机 30，逐字比较整份 JSON 因此失配；**判据门槛字段（33 包）与裁决在两种环境都一致**。
+
+定性与修正：这是守卫把「非门槛辅助口径」纳入确定性比较的装置问题，与 C128「工作区字节哈希绑到纯净克隆」同型，不是引擎行为缺陷、不是判据放宽。修正 `test_12` 只比较环境无关的门槛起见字段（排除 `generated_at`、`chapters_read`、`chapters_with_hit`、V3 detail 中的辅助章数），并在归一化后另行断言 `packs_read=33`、结构问题空、`verdict=OPEN_DEFECT`、五门全过——门槛真值不因归一化被掩盖。判据、审计产物、阈值、裁决零改动。修正后纯净克隆 CI 同参复跑 **563 passed / 70 skipped**；本机 `qa_c135_closure.py` + `qa_c135.py` **25 passed**，bandit High 0 / Medium 0。首轮 failure 记录保留不回改。
+
 ## 十、复核命令
 
 ```bash

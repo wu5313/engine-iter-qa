@@ -159,15 +159,38 @@ class T135Closure(unittest.TestCase):
         self.assertNotIn("routing_rules\", \"w\"", src)
 
     def test_12_deterministic_rerun(self):
+        """确定性只比环境无关的门槛起见字段。
+
+        CI 纯净克隆不含未入库的 30 章辅助语料（output/c087_xuanhuan_corpus/
+        chapters），辅助口径 chapters_read 会是 0 而非本机 30。判据 V3 只要求
+        33 包质检正文，辅助 30 章明确不进门槛；把辅助字段纳入逐字比较会让
+        「同环境确定性」误变成「跨环境资产一致性」（C128 已裁决过的同型错误）。
+        """
         out = tempfile.mkdtemp(prefix="c135_closure_")
         r = subprocess.run([sys.executable, _path("c135_closure_audit.py"),
                             "--out-root", out], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         a = _read_json(_path(RESULT))
         b = _read_json(os.path.join(out, "audit_result.json"))
-        a.pop("generated_at", None)
-        b.pop("generated_at", None)
-        self.assertEqual(a, b)
+
+        def normalized(d):
+            d = json.loads(json.dumps(d, ensure_ascii=False))
+            d.pop("generated_at", None)
+            c = d["C_rules_idle"]
+            c.pop("chapters_read", None)
+            for row in c.get("zero_hit", []) + c.get("hit", []):
+                row.pop("chapters_with_hit", None)
+            for g in d["validity_gates"]:
+                if g["id"] == "V3":
+                    g["detail"] = "V3 normalized"
+            return d
+
+        self.assertEqual(normalized(a), normalized(b))
+        # 门槛相关字段必须在两种环境都保持真值，不得因归一化被掩盖。
+        self.assertEqual(b["C_rules_idle"]["packs_read"], 33)
+        self.assertEqual(b["C_rules_idle"]["structural_problems"], [])
+        self.assertEqual(b["verdict"], "OPEN_DEFECT")
+        self.assertTrue(all(g["ok"] for g in b["validity_gates"]))
 
     def test_13_existing_qa_c135_not_clobbered(self):
         with io.open(_path("qa_c135.py"), encoding="utf-8") as f:

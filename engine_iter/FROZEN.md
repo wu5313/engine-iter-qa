@@ -2488,3 +2488,18 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 **本轮只登记不修**：`hard_rules` 明确 `no_engine_change`／`no_config_change`／`no_routing_rule_change`／`read_only`。DEF-C135-01/02/03（改词表会动 `criteria_hash` 链）、DEF-C135-04/05（改 `k8_config.load()` 或生产消费点）均须另立变更号、运行前重新冻结判据并跑全量回归，不得在本轮回填。**本地模型探针线同步收口**：C134 已证 minLength 真被强制、V4 首次 33/33、格式 1.0，但可核验证据绝对条数 28→28 三轮不动，schema 路到头；无模型调用、无联网、无账单。
 
 **边界**：不能据本轮宣称引擎行为经 CI 验证（CI 只跑可移植子集）；不能把「样本未覆盖」写成已验证能力；不能把审计当作代码正确性证明；不能因 `candidate_defect=0` 取消后续回归；不能重启本地模型探针。同变更号已有章级节奏探针线（`qa_c135.py`），闭环审计守卫另用 `qa_c135_closure.py` 13 测，两者互不覆盖。报告 `output/c135_closure_audit/audit_report.md`，产物 `audit_result.json`。
+
+**CI 首轮失败与修正**：首轮提交 `47dd886` 的 `qa` run `47544219499` 中 `engine_iter QA` 的 pytest step 失败，`smoke`／`full` success。日志 API 403（无 admin），按纪律用纯净克隆 + CI 同参复现，定位到 `qa_c135_closure.py::test_12_deterministic_rerun`——纯净克隆不含未入库的 30 章辅助语料，`chapters_read` 为 0 而非本机 30，整份 JSON 逐字比较失配；**33 包门槛字段与 `OPEN_DEFECT` 裁决两环境一致**。定性为守卫装置问题（与 C128 同型），非引擎行为缺陷、非判据放宽：把非门槛辅助字段排除出确定性比较，并在归一化后另断言门槛真值不丢。判据、审计产物、阈值零改动。修正后纯净克隆 CI 同参 **563 passed / 70 skipped**，本机两守卫 **25 passed**，bandit High0/Medium0。首轮 failure 记录保留不回改；green run_id 只回填本节与变更登记表，**不进判据、不进工件断言**。
+
+
+## 第一百三十六节：人类完本《遮天》正文贡献度审计（C136-ITER，2026-12-06）
+
+**依据**：用户指令「用遮天原文」，并明确五个项目（灯下无谱／九州剑台／魔都风少／雨夜来信／绝世武神逆向工程）均为 AI 生成、不得用于无污染审计；台账找不到，数据源改由用户提供的人工完本《遮天》原文承担。
+
+**数据源与判据**：辰东《遮天》人类完本原文（C087 冻结切章 1819 章，无 AI 改写），`webnovel_reference.json._verification` 标 `human_authored=true`／`ai_generated_ratio=0`／`source_type=human_completed`／`corpus_chapters=4319`。样本第 31—60 章共 30 章，沿用 C100/C129/C135 同区间以保证可比。判据 `c136_xuanhuan_contribution_audit_criteria.json`（`criteria_hash` `a8894adf…`，文件 `sha256_lf` `9b08e840…`，`eol_policy=lf_normalized`）在跑任何章节前冻结。
+
+**实测**：30/30 章成功产出 `report_C*.md`，共 167 行。`mode=workbuddy` 零外部模型调用；`cost_ledger.csv` 有 55 条 `status=proxy` 任务包代理账目（165 credits／估算 ¥8.85），按 chars 估算、非真实 API 支出，符合 README 既定口径。**判据 `cost_ledger_expected=0` 的原意是「零真实 API 调用」，与 proxy 账目不矛盾但字面易误读，按冻结纪律不回改判据，登记为表述偏差。**
+
+**核心结论（方法验证，非贡献度终裁）**：C100「E4=30/30」确为台账夹具噪音——同样是人类完本《遮天》正文、但**无配套伏笔台账**时，E4 检出为 **0 出现（absent_in_sample）**。逐行重判（原 `expert_marginal_audit.py` 的 marker 不含「XX 表为空」，会把台账缺失提示误计为真实检出，本轮在其之上分类、原工件不改）：**正文级真实检出仅 RG(30，R3 单句成段)／E1(10，风格词密度 shadow)／E5(4，名词表外专名)**；**E2(30)／E8(21)／E10(13)／E6(3)／E9(1) 全为台账空表提示，记不可判定**；E7(15)／E3(2) 为语义任务包占位；E4 零出现（无 foreshadow.csv）；E11 未路由命中。
+
+**对抗式审查边界**：E4=0 与 C100 的 30/30 同样不能证明真实贡献，两者只证明「检出完全由台账有无决定」。E2/E8/E10/E6/E9 的不可判定是数据缺口、非零贡献。**禁止据本报告对任何专家降级或删除**；须等人工配套台账到位后另起变更号重跑。不得把方法验证写成真实贡献度结论。守卫 `qa_c136.py` 12 测（判据/文件双哈希、人类完本验证、空台账实况、漂移 fail-closed、不接主链、零计费行、四分类、既有工件保留），bandit High/Medium 0、compileall rc=0。报告 `output/c136_xuanhuan_contribution/audit_report.md`。
