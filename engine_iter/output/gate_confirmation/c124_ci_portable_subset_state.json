@@ -75,10 +75,23 @@
  "criteria_hash": "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5",
  "criteria_sha256": "5d0ccbb1b3e1a5212fab7d1927b688e3d5c90933c1bd26faab452034574975e0",
  "defect_006": {
-  "facts": "qa #7 与 CodeQL #6 均为 success；engine_iter 402 passed / 70 skipped、smoke 3 passed、full 603 passed / 10 deselected",
+  "boundary": "CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。",
+  "closed_at": "2026-12-05T16:16:54+08:00",
+  "closed_by": "用户本人指令（原文：DEF-006：关），工程侧仅客观转录，不代签",
+  "closure_basis": "commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。",
+  "not_changed": "状态汇总表与缺陷关闭确认签字表中的历史行不回改（含 8 条 `| 吴猛` 签字行），只在文末追加关闭登记",
+  "recorded_in": [
+   "DEFECT_LOG.md（C124 关闭登记，追加）",
+   "变更登记表.md（C124-ITER 行）",
+   "FROZEN.md 第一百二十五节",
+   "README.md",
+   "长河v4 第 62 节",
+   "ITER_WORKFLOW.md",
+   ".workbuddy/memory/MEMORY.md",
+   ".workbuddy/memory/2026-12-05.md"
+  ],
   "status_before": "pending_external_ci",
-  "status_now": "pending_external_ci（事实条件已满足，关闭判定权归用户）",
-  "why_not_closed_by_ai": "CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径，门禁升级不得由 AI 自行判定"
+  "status_now": "closed"
  },
  "discipline_notes": {
   "anti_fake_green": "允许清单哈希冻结在判据里，qa_c124 第 2/3 测断言清单与判据哈希一致；扩充清单必须另起变更号，不得为变绿而扩充。",

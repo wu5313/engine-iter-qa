@@ -53,7 +53,12 @@
 - **严重度**：中
 - **复现**：`qa.yml` 的 `engine_iter` job（Py3.13.14）已配置 pytest 与 config_check，本轮新增 bandit step；本地验证不能替代 GitHub runner 上的 `ubuntu-latest` + Py3.13.14 实跑，尚无 CI run_id 回填 `变更登记表.md`。
 - **影响**：CI 覆盖是否真正指向 engine_iter、依赖安装与步骤顺序是否成立，尚无远端证据；发布门禁的 CI 环节不可信。
-- **状态**：**待 push 实跑**——本地 PY 解析与命令已验证，远端未验证，不得写成已关闭。
+- **状态**：**已关闭（C124 收口，2026-12-05 16:16，用户本人指令「DEF-006：关」）**
+  - **关闭前状态原文（保留，不回改）**：待 push 实跑——本地 PY 解析与命令已验证，远端未验证，不得写成已关闭。
+  - **关闭依据（真实 CI 事实，非推断）**：commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。
+  - **run_id 回填**：`变更登记表.md`（C124-ITER 行）、`output/gate_confirmation/c124_ci_portable_subset_state.json`（`ci_run` 字段）。
+  - **边界（必须与「已关闭」同时呈现）**：CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。
+  - **记录性质**：本条为状态更新与用户指令的客观转录，不代签；如需正式签字行，仍由作者本人填写签字与日期。
 
 ### DEF-007 · 约 140 个实验脚本未逐行审查
 
@@ -107,3 +112,16 @@
 | DEF-009 · QA 流程三件套              | 文档已补建并更正状态，待签字与 CI              | 吴猛     | 2026-12-5 |
 | DEF-006 · CI job 待 push 实跑      | 保持待push实跑                       | 吴猛     | 2026-12-5 |
 | DEF-003 / DEF-004 · 冻结链有意保留     | 知悉保留                            | 吴猛     | 2026-12-5 |
+
+### C124 关闭登记（DEF-006，2026-12-05 16:16）
+
+| 项 | 内容 |
+|---|---|
+| 决定 | 关闭 DEF-006（用户本人指令原文：「DEF-006：关」） |
+| 决定时间 | 2026-12-05 16:16:54 +08:00 |
+| 关闭前状态 | pending_external_ci（待 push 实跑，未关闭） |
+| 真实 CI 事实 | commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。 |
+| 口径边界 | CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。 |
+| 签字 | 未代签。本行为用户指令的客观转录；若需本人手填签字行，由作者本人补填 |
+
+> 上表状态汇总与缺陷关闭确认签字表保留关闭前快照（2026-12-05 之前的登记），本登记为**追加**，不回改历史行。

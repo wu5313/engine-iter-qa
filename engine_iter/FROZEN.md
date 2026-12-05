@@ -2014,3 +2014,4 @@ python config_check.py --quiet                          # 配置键有效性（0
 
 **边界**：不改任何断言、不放宽任何业务门槛、不回改任何历史结论、零冻结常数改动；「哈希归一化 + 全链重冻」的结构性整改属后续独立变更号，本轮不做；CodeQL 两个 Analyze job 失败独立于 QA，本轮未处置；DEF-006 维持 `pending_external_ci`，不因 CI 转绿而关闭；CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证，本机单用户 CLI 仍是唯一权威门禁口径；**作者不得随意重新克隆权威工作区**，重新克隆会使工作区变为纯 LF 并复现同类哈希断言失败。
 
+**DEF-006 已关闭（2026-12-05 16:16，用户本人指令「DEF-006：关」）**：关闭依据为 commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。 边界不变——CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。 关闭登记追加于 `DEFECT_LOG.md` 文末，状态汇总表与 8 条签字行保留关闭前快照，不回改。

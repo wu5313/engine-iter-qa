@@ -74,6 +74,8 @@
 - **真实 CI 结果（C124 收口）**：commit `b761b84` 的 `qa #7` run `47497419394` 与 `CodeQL #6` run `47497419330` 均 **success**；engine_iter `402 passed / 70 skipped`、smoke `3 passed`、full `603 passed / 10 deselected`；`config_check` 与 `bandit` 首次真正执行并通过。迭代过程：qa #4 YAML 未解析(0 job) → #5 cp1252 打印中文 INTERNALERROR → #6 两项本机路径未登记 → #7 绿。DEF-006 事实条件满足，但关闭判定权归用户（CI 绿 ≠ 引擎经 CI 验证）。
 - **口径诚实**：CI 转绿只代表「可移植子集通过」，**不等于引擎行为经 CI 验证**；本机单用户 CLI 仍是唯一权威门禁；DEF-006 维持 `pending_external_ci`，不因 CI 转绿关闭；CodeQL 两个 Analyze job 失败独立于 QA，未处置。
 
+**DEF-006 已关闭（2026-12-05 16:16，用户本人指令「DEF-006：关」）**：关闭依据为 commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。 边界不变——CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。 关闭登记追加于 `DEFECT_LOG.md` 文末，状态汇总表与 8 条签字行保留关闭前快照，不回改。
+
 ## 工程纪律（保持不变）
 
 - 零第三方依赖、Python 标准库可跑；`engine/` 与 `engine_PROD1_备份/` 为 PROD-1 冻结基线，所有迭代只在 `D:/MoE-AI/engine_iter`。
