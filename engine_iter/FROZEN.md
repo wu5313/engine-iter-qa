@@ -1973,3 +1973,38 @@ python config_check.py --quiet                          # 配置键有效性（0
 **结果**：全量 `pytest qa_*.py` 由 **25 failed / 399 passed** 变为 **0 failed / 454 passed**，`skip 0`，`config_check` 160 键零死参。新增 `qa_c123.py` 15/15、`output/gate_confirmation/c123_chain_resync_state.json`（verdict `C123_CHAIN_RESYNC_GREEN_25_FAILED_TO_ZERO`）。
 
 **边界**：不改 `pass_conditions`、不改历史报告、不复用历史 batch 名、不删/跳过测试；不改主链/门禁/账单/prompt/bias；C077 判据文件零改动；`PASS_CANDIDATE` 仅授权下一个 prompt/bias A/B，非生产接入；DEF-006 维持 `pending_external_ci`；真实 CI run `47481267774` 仍为 `failure`，C123 未重新 push、未取新 run_id。
+
+> **上句「C123 未重新 push、未取新 run_id」已被后续事实取代**：C123 的提交最终以 `1ec5638..ab77967` 推送成功，并取得真实 run `47490370090`（qa #3）与 `47490370226`（CodeQL #2），两个结论均为 `failure`。该失败的真实根因见第一百二十五节，此处不回改原文，仅追加更正。
+
+## 第一百二十五节：CI 三个 job 失败根因定位与门禁收窄为可移植子集（C124-ITER，2026-12-05）
+
+**触发**：用户提供 CI 截图（`qa #3 ab77967 failure`、`CodeQL #2 failure`）并告知「仓库已公开」，要求查清为何本机 `454 passed` 而 CI 全红。
+
+**日志此前取不到的真实原因**：`actions/jobs/<id>/logs` 先 302 到 Azure Blob 的 SAS 签名 URL，而 urllib 跟随跨域重定向时会把 `Authorization` 头一并带给 Azure Blob，签名 URL 带鉴权头即返回 **401**；匿名访问才 **403**。改为两段请求（先取 `Location`，再不带任何头下载）后，三份 job 日志一次取得：engine_iter 27559 字节、smoke 37713 字节、full 38185 字节。
+
+**三个 job 的根因（逐条由日志原文确证，非推断）**：
+
+| Job | 失败步骤 | 日志原文 | 根因 | 类别 |
+|---|---|---|---|---|
+| `engine_iter QA (C102-ITER)` | `pytest qa_*.py (engine_iter)` | `ERROR: file or directory not found: qa_*.py` / `no tests ran in 0.00s` | Windows runner 默认 shell 不展开通配符，pytest 收到字面量 `qa_*.py`，**一个测试都没跑** | CI 脚本缺陷 |
+| `smoke` | `pytest .workbuddy/qa -q -m smoke` | `ModuleNotFoundError: No module named 'ledger'/'gate'/'llm'/'report'`；`Interrupted: 12 errors during collection` | `.workbuddy/qa/_common.py` 的 `ENGINE` 缺省值为作者本机绝对路径 `r"D:\MoE-AI\engine"`，异地机器无此目录，12 个模块收集期即导入失败 | 本机绝对路径绑定 |
+| `full` | `pytest .workbuddy/qa -q` | 同上 12 个 collection errors | 同 smoke；修好路径后仍有 7 项依赖 `.gitignore` 刻意排除的资产（`方法论/` 报告、c087—c090 玄幻语料产物） | 路径绑定 + 仓库排除资产 |
+
+**engine_iter 残余 69 项的分类（纯净 LF 克隆 `C:/Users/wumeng/ci_sim/repo2` 复现：69 failed / 385 passed）**：`eol_byte_repr` 63、`machine_abs_path` 3、`runtime_asset_absent` 1、`upstream_cascade` 2。**无一例由引擎行为导致**。
+
+**决定性证据**：`c077_report_20261204T191559.json` 在仓库 blob 中为 LF/1364 字节/`sha256=7ac36a2250ab33d3…`，在作者工作区为 CRLF/1403 字节/`sha256=facf2d355dfe26ae…`，而 `qa_c123` 冻结常数是后者——**本机重新克隆该仓库，这条断言也永远不成立**。作者工作区换行为混合态（`reliability_kill_drill.py` CRLF=208、`uat_evidence_consistency.py` CRLF=329、`report.py` CRLF=156，而 `prepare_uat.py` CRLF=0、c114/c115 判据 CRLF=0），git 只有单一 eol 策略，无法同时匹配全部冻结哈希——这是「内容哈希建在工作区字节表示上」的判据设计缺陷。逐文件比对：543 个 output 产物中 477 个仅差换行、内容相同，2 个为内容差异（1 项未提交状态报告、1 项已知 pytest 幂等噪声）。
+
+**处置（用户选择「收窄为可移植子集」）**：
+
+1. **CI 脚本缺陷**：`qa.yml` 的 engine_iter pytest step 改用 `shell: bash`，恢复 glob 展开。
+2. **路径绑定**：`smoke`/`full` 注入 `QA_ENGINE=${{ github.workspace }}\engine`；该缺省值本就支持环境变量覆盖，**测试文件零改动**。
+3. **可移植子集**：新增 `engine_iter/conftest.py`（仅当 `CI_PORTABLE_SUBSET=1` 生效，不设变量时立即返回、零行为变化）与 `c124_ci_portable_allowlist.json`（69 条逐条登记 `category` + `reason`，哈希冻结在判据里）；`.workbuddy/qa` 一个字节未改，其 7 项用逐条 `--deselect` 显式排除并打印说明。
+4. **换行兜底**：新增 `.gitattributes` 固定 `* text=auto eol=lf`，让任意机器检出与对象库字节一致，消掉「检出策略」这一变量。
+5. **判据**：运行前冻结 `c124_ci_portable_subset_criteria.json`（`criteria_hash` `a248c634…`，`batch_id` 20261205T155200），明写本轮跳过授权仅限「CI + 清单内 69 项 + 可移植性理由」，且 `not_authorized` 明确禁止为变绿扩充清单、禁止宣称引擎经 CI 验证。
+
+**结果**：本机权威全量 `pytest qa_*.py` = **469 passed / 0 failed / 0 skipped**（C124 前 454 + 新增 15 项自检）；CI 等价态（`CI_PORTABLE_SUBSET=1`，纯净 LF 克隆）= **400 passed / 69 skipped / 0 failed**；基线 `smoke` 3 passed、`full` 606 passed / 7 deselected / 0 failed；`bandit -ll` 0 high/0 medium；`config_check` 160 键 0 死参。新增 `qa_c124.py` 15/15 与 `output/gate_confirmation/c124_ci_portable_subset_state.json`（verdict `C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED`）。
+
+**踩到的坑（已修正，登记以免重犯）**：`--deselect` 的 nodeid 以 rootdir 为基准——`.workbuddy/qa` 自带 `pytest.ini`，rootdir 即该目录，故须写 `test_xxx.py::Class::test` 短形式；带 `.workbuddy/qa/` 前缀会**静默不生效**（首轮实测 7 项照旧失败）。
+
+**边界**：不改任何断言、不放宽任何业务门槛、不回改任何历史结论、零冻结常数改动；「哈希归一化 + 全链重冻」的结构性整改属后续独立变更号，本轮不做；CodeQL 两个 Analyze job 失败独立于 QA，本轮未处置；DEF-006 维持 `pending_external_ci`，不因 CI 转绿而关闭；CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证，本机单用户 CLI 仍是唯一权威门禁口径；**作者不得随意重新克隆权威工作区**，重新克隆会使工作区变为纯 LF 并复现同类哈希断言失败。
+

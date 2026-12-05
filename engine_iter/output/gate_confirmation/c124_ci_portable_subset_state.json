@@ -1,0 +1,130 @@
+{
+ "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
+ "boundaries": {
+  "ci_scope": "CI 的可移植子集通过不外推为高并发服务或跨机复现通过。",
+  "not_a_defect": "本轮未发现任何可归因于引擎行为的 CI 失败。",
+  "reclone_warning": "作者若重新克隆本仓库，工作区将变为纯 LF，本机也会出现同类哈希断言失败；权威工作区不得随意重新克隆。"
+ },
+ "change_id": "C124-ITER",
+ "change_name": "CI 门禁收窄为可移植子集 + 三个 job 失败根因定位",
+ "ci_run": null,
+ "criteria_hash": "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5",
+ "criteria_sha256": "5d0ccbb1b3e1a5212fab7d1927b688e3d5c90933c1bd26faab452034574975e0",
+ "discipline_notes": {
+  "anti_fake_green": "允许清单哈希冻结在判据里，qa_c124 第 2/3 测断言清单与判据哈希一致；扩充清单必须另起变更号，不得为变绿而扩充。",
+  "honest_label": "CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。",
+  "no_assertion_change": "本轮未修改任何断言、未放宽任何业务门槛、未回改任何历史结论。",
+  "skip_authorization": "C123 判据的 not_authorized.delete_or_skip_tests 继续有效；本变更的跳过授权严格限定为「仅 CI、仅清单内 69 项、仅可移植性理由」，由用户本轮显式选择『收窄为可移植子集』授予，已写入 C124 判据 user_authorization。"
+ },
+ "engine_iter_residual_taxonomy": {
+  "decisive_case": "C077 历史报告：仓库 blob 为 LF/1364 字节/sha256=7ac36a2250ab33d3…；作者工作区为 CRLF/1403 字节/sha256=facf2d355dfe26ae…。qa_c123 冻结常数是后者，故本机重新克隆该仓库这条断言也永远不成立。",
+  "eol_byte_repr": 63,
+  "file_level_cross_check": "543 个 output 产物中 477 个仅差换行、内容相同；2 个内容差异（1 项为本轮未提交状态报告、1 项为已知 pytest 幂等噪声 uat_proxy_report.json）",
+  "machine_abs_path": 3,
+  "mixed_eol_evidence": "作者工作区换行为混合态：reliability_kill_drill.py CRLF=208、uat_evidence_consistency.py CRLF=329、report.py CRLF=156；prepare_uat.py CRLF=0、c114/c115 判据 CRLF=0。git 只有单一 eol 策略，无法同时匹配全部冻结哈希。",
+  "runtime_asset_absent": 1,
+  "total_failing_in_fresh_clone": 69,
+  "upstream_cascade": 2
+ },
+ "job_root_causes": {
+  "engine_iter QA (C102-ITER)": {
+   "cause": "Windows runner 的默认 shell 是 pwsh，不展开通配符，pytest 收到字面量 qa_*.py，一个测试都没跑",
+   "class": "CI 脚本缺陷",
+   "failed_step": "pytest qa_*.py (engine_iter)",
+   "fix": "该 step 改用 shell: bash，恢复 glob 展开",
+   "log_quote": "ERROR: file or directory not found: qa_*.py / no tests ran in 0.00s"
+  },
+  "full": {
+   "cause": "同 smoke；修复后仍有 7 项依赖 .gitignore 刻意排除的资产（方法论/ 报告、c087—c090 玄幻语料产物）",
+   "class": "本机绝对路径绑定 + 仓库排除资产",
+   "failed_step": "python -m pytest .workbuddy/qa -q",
+   "fix": "QA_ENGINE 注入 + 7 项逐条 --deselect（rootdir 相对短 nodeid），并打印排除说明",
+   "log_quote": "同 smoke：12 个 collection errors"
+  },
+  "smoke": {
+   "cause": ".workbuddy/qa/_common.py 的 ENGINE 缺省值是作者本机绝对路径 r\"D:\\MoE-AI\\engine\"，异地机器无此目录，12 个模块收集期即导入失败",
+   "class": "本机绝对路径绑定",
+   "failed_step": "python -m pytest .workbuddy/qa -q -m smoke",
+   "fix": "workflow 注入 QA_ENGINE=github.workspace\\engine（该缺省值本就支持环境变量覆盖，测试文件零改动）",
+   "log_quote": "ModuleNotFoundError: No module named 'ledger'/'gate'/'llm'/'report'；Interrupted: 12 errors during collection"
+  }
+ },
+ "log_retrieval_root_cause": {
+  "cause": "urllib 跟随跨域重定向时把 Authorization 头一并带给 Azure Blob，SAS 签名 URL 带鉴权头即拒绝（401）；匿名访问才 403",
+  "fix": "分两段请求：先取 302 的 Location，再不带任何头下载",
+  "result": "三份日志全部取得：engine_iter 27559 字节、smoke 37713 字节、full 38185 字节",
+  "symptom": "actions/jobs/<id>/logs 先 302 到 Azure Blob，跟随重定向后 401；仓库公开后仍 403"
+ },
+ "prior_belief_corrected": {
+  "belief": "CI 三个 job 失败＝引擎或测试存在真实缺陷待修",
+  "evidence": "job 级 steps API + 三份 job 日志原文 + 纯净 LF 克隆复现 + 逐文件字节比对",
+  "fact": "三个 job 无一例由引擎行为导致；全部落在 CI 脚本缺陷、本机绝对路径绑定、换行字节口径、仓库排除资产四类"
+ },
+ "recorded_at": "2026-12-05T16:05:00+08:00",
+ "schema_version": "1.0",
+ "verdict": "C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED",
+ "verification": {
+  "bandit": {
+   "command": "python -m bandit -r engine_iter -x ... -ll",
+   "high": 0,
+   "low": 22,
+   "medium": 0
+  },
+  "baseline_full": {
+   "command": "... + 7 项 --deselect",
+   "deselected": 7,
+   "failed": 0,
+   "passed": 606,
+   "skipped": 9
+  },
+  "baseline_smoke": {
+   "command": "python -m pytest .workbuddy/qa -q -m smoke",
+   "failed": 0,
+   "passed": 3
+  },
+  "ci_equivalent_run": {
+   "env": "CI_PORTABLE_SUBSET=1，纯净 LF 克隆（commit ab77967 + 本轮改动）",
+   "failed": 0,
+   "hook_output": "[C124] CI 可移植子集：清单 69 项，命中跳过 69 项，分类 eol_byte_repr=63, machine_abs_path=3, runtime_asset_absent=1, upstream_cascade=2",
+   "passed": 400,
+   "skipped": 69
+  },
+  "config_check": {
+   "command": "python engine_iter/config_check.py --quiet",
+   "dead": 0,
+   "keys": 160
+  },
+  "local_authoritative_run": {
+   "command": "python -m pytest qa_*.py -q",
+   "failed": 0,
+   "note": "C124 之前为 454 passed；新增 15 项自检后为 469，skip 必须为 0（不设 CI_PORTABLE_SUBSET 时钩子不生效）",
+   "passed": 469,
+   "skipped": 0
+  }
+ },
+ "what_changed": {
+  "modified": [
+   ".github/workflows/qa.yml"
+  ],
+  "new": [
+   "engine_iter/conftest.py",
+   "engine_iter/c124_ci_portable_allowlist.json",
+   "engine_iter/c124_ci_portable_subset_criteria.json",
+   "engine_iter/qa_c124.py",
+   ".gitattributes"
+  ],
+  "untouched": [
+   "任何 qa_*.py 的断言内容",
+   "任何 *_criteria.json 的 pass_conditions",
+   "任何历史报告与判据文件",
+   ".workbuddy/qa/ 基线 QA 目录一个字节未改",
+   "engine/ 与 engine_PROD1_备份/ 冻结基线"
+  ]
+ },
+ "what_was_not_done": {
+  "baseline_7": "基线 7 项被排除的测试未修复，只被显式排除；根本处置需决定是否把 方法论/ 与玄幻语料产物纳入仓库。",
+  "codeql": "CodeQL Advanced 的 Analyze (actions)/Analyze (python) 失败独立于 QA，本轮未处置、未登记为已修。",
+  "def_006": "DEF-006 维持 pending_external_ci，本轮不以任何理由关闭；须待真实 CI 结论与口径标注后再评估。",
+  "hash_normalization": "『内容哈希建在工作区字节表示上』的结构性整改（哈希归一化 + 全链重冻）未做，属后续独立变更号；本轮零冻结常数改动。"
+ }
+}

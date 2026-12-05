@@ -64,6 +64,15 @@
 - **C123 结果**：C077 真实切换重跑得 `PASS_CANDIDATE`（delta 0.125 ≥ 0.1，历史报告保留）；修正 11 份下游指针（`pass_conditions` 零改动）+ qa_c087 路径后缀匹配 → **25 failed/399 passed 变为 0 failed/454 passed**，skip 0，config 160 键零死参。
 - **报告 decision 是过去判据内容的密码学指纹**：任何判据内容变更都使报告与判据脱钩；只有「还原判据」或「重新生成报告」两条路，没有第三条。恢复判据原件只能解决判据侧，不能解决报告侧。
 
+## CI 门禁与环境可移植性（C124 后，强制）
+
+- **CI 三个 job 的失败从未由引擎行为导致**：①`qa_*.py` 在 Windows runner 默认 shell 下不展开通配符，pytest 收到字面量 → `file or directory not found`，**0 个测试被执行**（改 `shell: bash` 即可）；②`.workbuddy/qa/_common.py` 的 `ENGINE` 缺省值为 `r"D:\MoE-AI\engine"`，异地机器收集期 `ModuleNotFoundError: ledger/gate/llm/report`，该值**本就支持 `QA_ENGINE` 覆盖**，workflow 注入即可、测试文件零改动。
+- **job 日志 401/403 不等于权限不足**：`actions/jobs/<id>/logs` 302 到 Azure Blob 的 SAS URL，urllib 跟随重定向时仍带 `Authorization` 头，签名 URL 带鉴权头即 **401**（匿名才 403）。改为**两段请求**（先取 `Location`、再不带任何头下载）即可取得。此前把 401/403 当权限问题并放弃取日志是误判。
+- **冻结哈希建在「工作区字节」上是判据设计缺陷**：仓库 blob 一律 LF，但作者工作区是 **CRLF/LF 混合态**（`reliability_kill_drill.py` CRLF=208 而 `prepare_uat.py` CRLF=0），git 只有单一 eol 策略，**无法同时匹配全部冻结哈希**。实证：C077 历史报告 blob 为 LF/1364 字节/`7ac36a22…`，工作区为 CRLF/1403 字节/`facf2d35…`，冻结常数是后者 → **本机重新克隆也永远不成立**。故：**权威工作区不得随意重新克隆**；结构性整改（哈希归一化 + 全链重冻）须另起变更号，零冻结常数改动。
+- **C124 的处置与结果**：新增 `engine_iter/conftest.py`（仅 `CI_PORTABLE_SUBSET=1` 生效，不设变量时零行为变化）+ `c124_ci_portable_allowlist.json`（69 条逐条登记类别与理由，**哈希冻结进判据**防扩充换绿灯）+ `.gitattributes`（`* text=auto eol=lf` 固定检出）；`.workbuddy/qa` 一字节未改，其 7 项用**短 nodeid** `--deselect`。本机权威 **469 passed / 0 skipped**；CI 等价态 **400 passed / 69 skipped / 0 failed**；基线 smoke 3 passed、full 606 passed / 7 deselected。
+- **`--deselect` 的 nodeid 以 rootdir 为基准**：`.workbuddy/qa` 自带 `pytest.ini` → rootdir 即该目录，必须写 `test_xxx.py::Class::test`；带 `.workbuddy/qa/` 前缀会**静默不生效**（已实测踩到）。
+- **口径诚实**：CI 转绿只代表「可移植子集通过」，**不等于引擎行为经 CI 验证**；本机单用户 CLI 仍是唯一权威门禁；DEF-006 维持 `pending_external_ci`，不因 CI 转绿关闭；CodeQL 两个 Analyze job 失败独立于 QA，未处置。
+
 ## 工程纪律（保持不变）
 
 - 零第三方依赖、Python 标准库可跑；`engine/` 与 `engine_PROD1_备份/` 为 PROD-1 冻结基线，所有迭代只在 `D:/MoE-AI/engine_iter`。

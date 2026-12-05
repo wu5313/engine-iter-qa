@@ -1,0 +1,435 @@
+{
+ "category_counts": {
+  "eol_byte_repr": 63,
+  "machine_abs_path": 3,
+  "runtime_asset_absent": 1,
+  "upstream_cascade": 2
+ },
+ "change_id": "C124-ITER",
+ "entries": [
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c074.py",
+   "node_id": "qa_c074.py::C074Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c075.py",
+   "node_id": "qa_c075.py::C075Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c076.py",
+   "node_id": "qa_c076.py::C076Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c077.py",
+   "node_id": "qa_c077.py::C077Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c077.py",
+   "node_id": "qa_c077.py::C077Tests::test_06_compare_requires_all_four_artifacts",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c078.py",
+   "node_id": "qa_c078.py::C078Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c079.py",
+   "node_id": "qa_c079.py::C079Tests::test_02_dual_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c080.py",
+   "node_id": "qa_c080.py::C080Tests::test_01_criteria_locked_read_only_scope",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c080.py",
+   "node_id": "qa_c080.py::C080Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c080.py",
+   "node_id": "qa_c080.py::C080Tests::test_04_diagnosis_uses_locked_thresholds",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c082.py",
+   "node_id": "qa_c082.py::C082Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c083.py",
+   "node_id": "qa_c083.py::C083Tests::test_02_prerequisite_hash_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c083.py",
+   "node_id": "qa_c083.py::C083Tests::test_05_gate_fail_stops_ab",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c083.py",
+   "node_id": "qa_c083.py::C083Tests::test_06_dry_run_does_not_generate",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_01_criteria_locked_human_corpus_contract",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_02_source_hash_and_holdout_assets_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_03_build_specs_use_human_excerpts_only",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_04_measure_contract_and_excerpt_overlap",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_05_call_carries_nothink_and_bias",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_06_gate_requires_content_and_identical",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_07_decision_uses_locked_pass_conditions",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c092.py",
+   "node_id": "qa_c092.py::C092Tests::test_08_missing_gate_does_not_generate",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_01_criteria_locked_schema_fix_contract",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_02_top_level_profile_enables_r5_r7",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_03_source_hash_and_holdout_assets_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_04_prerequisite_c092h_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_05_build_specs_use_human_excerpts_only",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_06_call_carries_nothink_and_bias",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_07_gate_and_decision_contract",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c093.py",
+   "node_id": "qa_c093.py::C093Tests::test_08_missing_gate_does_not_generate",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_01_criteria_locked_single_variable_contract",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_02_anchors_not_copyable_and_no_proper_nouns",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_03_bad_anchor_run_fails_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_04_prerequisite_c093_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_05_source_hash_and_holdout_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_06_build_specs_use_anchors_not_source_text",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_07_call_carries_nothink_and_bias",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_08_gate_decision_and_decision_tree",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c094.py",
+   "node_id": "qa_c094.py::C094Tests::test_09_missing_gate_does_not_generate",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c095.py",
+   "node_id": "qa_c095.py::C095Tests::test_01_criteria_locked",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c095.py",
+   "node_id": "qa_c095.py::C095Tests::test_04_measure_and_aggregate",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c095.py",
+   "node_id": "qa_c095.py::C095Tests::test_06_missing_samples_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c096.py",
+   "node_id": "qa_c096.py::C096Tests::test_01_criteria_locked",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c096.py",
+   "node_id": "qa_c096.py::C096Tests::test_05_measure_and_decide",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c096.py",
+   "node_id": "qa_c096.py::C096Tests::test_06_missing_samples_fail_closed",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097CriteriaTests::test_05_samples_arg_matching_passes",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097MainChainTests::test_12_tool_artifact_fail_closed_on_bad_samples",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097ReplayTests::test_06_preflight_pass",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097ReplayTests::test_08_dry_run_is_not_run",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c114_four_dimension_confirmation.py",
+   "node_id": "qa_c114_four_dimension_confirmation.py::FourDimensionConfirmationTests::test_02_performance_evidence_hash",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c122.py",
+   "node_id": "qa_c122.py::TestC122CriteriaFrozen::test_03_c077_history_report_untouched",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c123.py",
+   "node_id": "qa_c123.py::TestC077Rerun::test_05_history_report_not_overwritten",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c123.py",
+   "node_id": "qa_c123.py::TestChainSelfConsistency::test_10_all_report_sha256_match_files",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_c123.py",
+   "node_id": "qa_c123.py::TestNoRelaxation::test_13_history_reports_untouched",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_mutation_probe.py",
+   "node_id": "qa_mutation_probe.py::test_02_original_sources_sha256_unchanged",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_mutation_probe.py",
+   "node_id": "qa_mutation_probe.py::test_07_live_strong_control_is_killed_in_sandbox",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_mutation_probe.py",
+   "node_id": "qa_mutation_probe.py::test_08_live_weak_control_survives_in_sandbox",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_reliability_kill_drill.py",
+   "node_id": "qa_reliability_kill_drill.py::ReliabilityKillDrillTests::test_02_dry_run_precheck_passes",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_reliability_kill_drill.py",
+   "node_id": "qa_reliability_kill_drill.py::ReliabilityKillDrillTests::test_03_full_drill_passes",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_uat_evidence_consistency.py",
+   "node_id": "qa_uat_evidence_consistency.py::UatEvidenceConsistencyTests::test_02_dry_run_all_checks_pass",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_uat_evidence_consistency.py",
+   "node_id": "qa_uat_evidence_consistency.py::UatEvidenceConsistencyTests::test_05_locked_artifact_hashes_unchanged",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_uat_evidence_consistency.py",
+   "node_id": "qa_uat_evidence_consistency.py::UatEvidenceConsistencyTests::test_08_run_writes_report_without_source_mutation",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "eol_byte_repr",
+   "module": "qa_uat_evidence_consistency.py",
+   "node_id": "qa_uat_evidence_consistency.py::UatEvidenceConsistencyTests::test_09_dry_run_does_not_write_default_report",
+   "reason": "冻结 SHA256 是作者本机混合换行（CRLF/LF 并存）工作区的字节哈希；异地检出（含 GitHub Actions）无法复现该字节序列，断言必然不符。根因为「内容哈希建在工作区字节表示上」的判据设计缺陷，非引擎缺陷。"
+  },
+  {
+   "category": "machine_abs_path",
+   "module": "qa_c118_legacy_risk_review.py",
+   "node_id": "qa_c118_legacy_risk_review.py::C118LegacyRiskReviewTests::test_05_incremental_review_appended",
+   "reason": "断言作者本机绝对路径 d://MoE-AI//engine_iter（与当前目录 normcase 相等），异地机器必然不等。"
+  },
+  {
+   "category": "machine_abs_path",
+   "module": "qa_mutation_probe.py",
+   "node_id": "qa_mutation_probe.py::test_03_report_attribution_and_method_fields_complete",
+   "reason": "断言作者本机绝对路径 d://MoE-AI//engine_iter（与当前目录 normcase 相等），异地机器必然不等。"
+  },
+  {
+   "category": "machine_abs_path",
+   "module": "qa_perf_baseline.py",
+   "node_id": "qa_perf_baseline.py::test_01_baseline_file_has_full_attribution",
+   "reason": "断言作者本机绝对路径 d://MoE-AI//engine_iter（与当前目录 normcase 相等），异地机器必然不等。"
+  },
+  {
+   "category": "runtime_asset_absent",
+   "module": "qa_c071.py",
+   "node_id": "qa_c071.py::C071Tests::test_05_valid_preflight_allows_generation_stage",
+   "reason": "依赖 .gitignore 排除的运行时资产（_c0*_runtime：llama-server 与本地模型），CI 不具备该前置条件。"
+  },
+  {
+   "category": "upstream_cascade",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097MainChainTests::test_11_tool_artifact_status_is_pass_candidate",
+   "reason": "状态推演断言 NOT_RUN/ERROR，根因是上游链上述不可移植断言失败，非本测试自身缺陷。"
+  },
+  {
+   "category": "upstream_cascade",
+   "module": "qa_c097.py",
+   "node_id": "qa_c097.py::C097ReplayTests::test_07_replay_matches_c096_verdict",
+   "reason": "状态推演断言 NOT_RUN/ERROR，根因是上游链上述不可移植断言失败，非本测试自身缺陷。"
+  }
+ ],
+ "measurement": {
+  "cross_check": "同一 commit 逐文件比对作者工作区与克隆：543 个 output 产物中 477 个仅差换行、内容相同；2 个内容差异（1 项为本轮未提交的状态报告、1 项为已知 pytest 幂等噪声 uat_proxy_report.json）。",
+  "failing": 69,
+  "mixed_eol_evidence": "作者工作区换行为混合态：reliability_kill_drill.py CRLF=208/LF 基准，prepare_uat.py CRLF=0；冻结哈希记录的正是该混合态，任何 git 检出策略都无法复现。",
+  "passing": 385,
+  "source": "commit ab77967 的纯净 LF 克隆（C:/Users/wumeng/ci_sim/repo2）上运行 pytest qa_*.py 的 JUnit XML",
+  "total_tests": 454
+ },
+ "purpose": "登记 engine_iter 全量套件中「只能在作者本机成立」的断言，供 CI 可移植子集门禁判定；本机权威全量运行不读取本清单。",
+ "schema_version": "1.0"
+}

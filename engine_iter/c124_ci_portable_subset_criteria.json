@@ -1,0 +1,105 @@
+{
+ "batch_id": "20261205T155200",
+ "boundaries": {
+  "ci_scope": "CI 的可移植子集通过不等于本机单用户 CLI 章节级流水线通过；门禁口径仍按用户确认的「本机单用户」执行。",
+  "codeql": "CodeQL Advanced 的 Analyze (actions)/Analyze (python) 失败与本变更无关，独立登记，不在本判据范围内处置。",
+  "def_006": "DEF-006 只有在真实 CI 结论转为 success 且类别口径如实标注后方可评估关闭；本轮不关闭。",
+  "not_fixed_in_this_change": "「内容哈希建在工作区字节表示上」的结构性整改（哈希归一化 + 全链重冻）属后续独立变更号；本变更不触碰任何冻结常数。"
+ },
+ "change_id": "C124-ITER",
+ "criteria_hash": "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5",
+ "criteria_id": "C124-ITER-ci-portable-subset",
+ "hard_rules": {
+  "allowlist_entries_frozen": "允许清单条目数与分类计数由本判据冻结；增删条目必须另起变更号，不得为了让 CI 变绿而扩充清单。",
+  "assertions_and_thresholds_untouched": "不修改、不弱化任何断言与业务门槛；不放宽任何命中率/误差比/完成率要求。",
+  "deselect_nodeid_form": "deselect 的 nodeid 以 rootdir 为基准：.workbuddy/qa 自带 pytest.ini，rootdir 即该目录，故必须写 test_xxx.py::Class::test 短形式；带 .workbuddy/qa/ 前缀会静默不生效（本轮已实测踩到并修正）。",
+  "honest_label_on_ci_green": "CI 转绿只代表可移植子集通过；状态报告与文档中不得写成「引擎行为经 CI 验证通过」。",
+  "local_authoritative_run_unchanged": "不设 CI_PORTABLE_SUBSET 时本钩子立即返回；作者本机 pytest qa_*.py 必须仍为 0 failed 且 skip=0（C124 之前为 454 passed）。",
+  "no_silent_skip": "跳过必须打印总数与分类计数；清单未命中项必须打印警告。",
+  "skip_only_in_ci_and_only_listed": "跳过仅在 CI_PORTABLE_SUBSET=1 时生效，且只能命中允许清单内的 node_id。",
+  "workflow_fixes_are_infra_only": "workflow 改动只允许两类：①用 shell: bash 让 qa_*.py 正常展开（修 PowerShell 不展开通配符）；②为 smoke/full 注入 QA_ENGINE 指向 checkout 出来的 engine 目录。不改变被测对象。"
+ },
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
+ "locked_at": "2026-12-05T15:52:00+08:00",
+ "not_authorized": {
+  "claim_engine_verified_by_ci": true,
+  "delete_ci_jobs": true,
+  "expand_allowlist_to_make_ci_green": true,
+  "hash_normalization_refreeze_without_new_change_id": true,
+  "modify_any_assertion": true,
+  "relax_pass_conditions": true,
+  "rewrite_historical_reports_or_criteria": true,
+  "skip_tests_in_local_authoritative_run": true
+ },
+ "pass_conditions": {
+  "allowlist_category_counts": {
+   "eol_byte_repr": 63,
+   "machine_abs_path": 3,
+   "runtime_asset_absent": 1,
+   "upstream_cascade": 2
+  },
+  "allowlist_entries_total": 69,
+  "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
+  "baseline_full_deselected_expected": 7,
+  "baseline_full_passed_expected": 606,
+  "baseline_smoke_passed_expected": 3,
+  "ci_portable_total_tests": 469,
+  "ci_subset_failed_max": 0,
+  "ci_subset_passed_expected": 400,
+  "ci_subset_skipped_expected": 69,
+  "local_suite_failed_max": 0,
+  "local_suite_skipped_max": 0,
+  "local_suite_total_tests": 469
+ },
+ "purpose": "查清 GitHub Actions 三个 job 的真实失败根因，并把 CI 门禁定位收窄为「可移植子集」：CI 只对与换行字节表示、本机绝对路径、运行时资产无关的断言负责；作者本机的全量运行仍是唯一权威验收。",
+ "root_cause_evidence_locked_before_running": {
+  "decisive_case": "C077 历史报告 c077_report_20261204T191559.json：仓库 blob 为 LF、1364 字节、sha256=7ac36a2250ab33d3…；作者工作区为 CRLF、1403 字节、sha256=facf2d355dfe26ae…。qa_c123 冻结常数是后者。即本机重新克隆该仓库，这条断言也永远不成立。",
+  "engine_iter_job_root_cause": "日志原文：ERROR: file or directory not found: qa_*.py / no tests ran in 0.00s。CI 的 shell 是 pwsh，不展开通配符，pytest 收到字面量 qa_*.py，一个测试都没跑。纯 CI 脚本缺陷。",
+  "engine_iter_residual_root_cause": "用 commit ab77967 的纯净 LF 克隆（C:/Users/wumeng/ci_sim/repo2）复现：69 failed / 385 passed。逐文件比对作者工作区与克隆：543 个 output 产物中 477 个仅差换行、内容完全相同；仅 2 个为内容差异（1 项是本轮未提交的状态报告，1 项是已知的 pytest 幂等噪声 uat_proxy_report.json）。",
+  "failure_taxonomy": {
+   "eol_byte_repr": 63,
+   "machine_abs_path": 3,
+   "runtime_asset_absent": 1,
+   "total": 69,
+   "upstream_cascade": 2
+  },
+  "job_logs_obtained": "job 日志此前取不到是因为 302 到 Azure Blob 的 SAS URL 后再带 Authorization 头会返回 401；改为「先取 Location、再不带任何头下载」两段请求后三份日志全部取得（27559/37713/38185 字节）。",
+  "mixed_eol_evidence": "作者工作区的换行是混合态，不是统一的 CRLF 或 LF：reliability_kill_drill.py CRLF=208、uat_evidence_consistency.py CRLF=329、report.py CRLF=156，而 prepare_uat.py CRLF=0、c114/c115 判据 CRLF=0。冻结 SHA256 记录的正是这个混合态；git 只有单一 eol 策略，因此任何异地检出都无法同时匹配全部冻结哈希——这是判据设计缺陷。",
+  "not_a_defect": "本轮未发现任何可归因于引擎行为的 CI 失败：bandit -ll 为 0 high/0 medium，config_check.py 为 160 键/0 死参，385 项在纯净克隆上自然通过。",
+  "smoke_and_full_root_cause": "日志原文：ModuleNotFoundError: No module named 'ledger'/'gate'/'llm'/'report'，12 个模块收集期即失败，Interrupted: 12 errors during collection。原因是 .workbuddy/qa/_common.py 的 ENGINE 缺省值为作者本机绝对路径 r\"D:\\MoE-AI\\engine\"；其余模块从 _common 取 ENGINE 后 engine_on_path()。该缺省值已支持 QA_ENGINE 环境变量覆盖，故可在 workflow 侧零文件改动修复。",
+  "source_of_job_level_facts": "GitHub Actions REST API：run 47490370090（qa #3）、47490370226（CodeQL #2），均为 failure；三个 QA job 的失败步骤经 steps 级 API 确认分别为pytest qa_*.py (engine_iter) / pytest .workbuddy/qa -m smoke / pytest .workbuddy/qa。"
+ },
+ "schema_version": "1.0",
+ "scope": {
+  "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
+  "modified_files": [
+   ".github/workflows/qa.yml"
+  ],
+  "new_files": [
+   "engine_iter/conftest.py",
+   "engine_iter/c124_ci_portable_allowlist.json",
+   "engine_iter/qa_c124.py",
+   ".gitattributes"
+  ],
+  "untouched": [
+   "任何 qa_*.py 的断言内容",
+   "任何 *_criteria.json 的 pass_conditions",
+   "任何历史报告与判据文件",
+   "engine/ 与 engine_PROD1_备份/ 冻结基线",
+   ".workbuddy/qa/ 基线 QA 目录（不改一个字节）"
+  ]
+ },
+ "status": "locked_before_running",
+ "stop_conditions": {
+  "on_allowlist_hash_drift": "停止，不得继续跑，先查清清单被谁改动。",
+  "on_ci_subset_still_red_outside_allowlist": "如实登记新失败项，另行分类；不得把它塞进允许清单来换取绿灯。",
+  "on_local_suite_regression": "停止，本变更不得以牺牲本机权威门禁为代价。"
+ },
+ "user_authorization": {
+  "conflict_resolution": "C123 判据的 not_authorized.delete_or_skip_tests 继续有效，不因本变更而废止。本变更获得的授权严格限定为：仅 CI 环境、仅允许清单内逐条登记的 69 项、且必须在 CI 输出中打印跳过总数与分类计数。作者本机（不设 CI_PORTABLE_SUBSET）的全量运行不得跳过任何一项，skip 必须为 0。",
+  "decided_at": "2026-12-05T15:52:00+08:00",
+  "decision_1": "CI 门禁的定位 → 收窄为可移植子集（用户选择项原文）",
+  "decision_2": "本轮取证结论以什么形式落地 → 重写状态报告并提交（用户选择项原文）",
+  "not_interpreting_as": "不得据此宣称 engine_iter 引擎行为通过 CI 验证；CI 转绿只表示「可移植部分在异地机器上通过」。"
+ }
+}

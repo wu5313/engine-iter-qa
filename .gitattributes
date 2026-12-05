@@ -1,0 +1,12 @@
+# C124-ITER：统一「检出」的换行表示，让异地机器（含 GitHub Actions
+# windows-latest，其 Git 默认 core.autocrlf=true）不会把工作区变成 CRLF。
+#
+# 背景：本仓库大量断言直接比对文件字节 SHA256，而检出表示会改变字节。
+# 实测同一 commit：对象库一律为 LF，但 Windows 检出一律为 CRLF，
+# 导致 63 项哈希断言在异地机器必然不符（详见 c124_ci_portable_subset_criteria.json）。
+# 固定为 LF 后，任意机器上的检出与对象库字节一致，至少消掉「检出策略」这一个变量。
+#
+# 边界：本文件只约束今后的 checkout/checkout-index 行为，
+# 不改写仓库内已存的 blob，也不回写作者既有工作区
+# （作者工作区当前为 CRLF/LF 混合态，冻结哈希即按该混合态计算）。
+* text=auto eol=lf
