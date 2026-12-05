@@ -24,6 +24,9 @@ import rules_loader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join("output", "c135_closure_audit")
+# 缺省读生产 config.json；C137 历史守卫重跑时可用 --config-snapshot 指向
+# 改前快照，以复现 C135 冻结产物。缺省路径零行为变化。
+CONFIG_PATH = "config.json"
 # 判据 C.corpus 指定 C130 的 33 个质检任务包为语料。任务包同时含检查指令与
 # 正文，若整包统计会让「场景切换」这类词从 E7 指令里假命中；因此只取
 # 「## 正文」之后的正文段——这才是生产 Gate.route(outline, body) 的输入。
@@ -73,7 +76,7 @@ def _production_closure():
 
 
 def _config_keys():
-    with io.open(os.path.join(HERE, "config.json"), encoding="utf-8") as f:
+    with io.open(os.path.join(HERE, CONFIG_PATH), encoding="utf-8") as f:
         cfg = json.load(f)
     declared = set()
 
@@ -206,8 +209,8 @@ def audit_b_keys(closure, files, declared):
 
 
 def _config_key_lines(key):
-    """config.json 中字面键所在行号（V5 证据位置要求）。"""
-    fp = os.path.join(HERE, "config.json")
+    """config 中字面键所在行号（V5 证据位置要求）。"""
+    fp = os.path.join(HERE, CONFIG_PATH)
     return [i for i, line in enumerate(_read(fp).splitlines(), 1)
             if '"%s"' % key in line]
 
@@ -398,7 +401,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--criteria", default="c135_closure_criteria.json")
     ap.add_argument("--out-root", default=OUT_DIR)
+    ap.add_argument("--config-snapshot", default=None,
+                    help="只读历史 config 快照，供 C135 冻结产物复现；缺省用生产 config.json")
     args = ap.parse_args()
+    global CONFIG_PATH
+    if args.config_snapshot:
+        CONFIG_PATH = args.config_snapshot
     with io.open(os.path.join(HERE, args.criteria), encoding="utf-8") as f:
         crit = json.load(f)
     cfg, declared = _config_keys()

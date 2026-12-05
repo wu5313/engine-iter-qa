@@ -2505,3 +2505,16 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 **核心结论（方法验证，非贡献度终裁）**：C100「E4=30/30」确为台账夹具噪音——同样是人类完本《遮天》正文、但**无配套伏笔台账**时，E4 检出为 **0 出现（absent_in_sample）**。逐行重判（原 `expert_marginal_audit.py` 的 marker 不含「XX 表为空」，会把台账缺失提示误计为真实检出，本轮在其之上分类、原工件不改）：**正文级真实检出仅 RG(30，R3 单句成段)／E1(10，风格词密度 shadow)／E5(4，名词表外专名)**；**E2(30)／E8(21)／E10(13)／E6(3)／E9(1) 全为台账空表提示，记不可判定**；E7(15)／E3(2) 为语义任务包占位；E4 零出现（无 foreshadow.csv）；E11 未路由命中。
 
 **对抗式审查边界**：E4=0 与 C100 的 30/30 同样不能证明真实贡献，两者只证明「检出完全由台账有无决定」。E2/E8/E10/E6/E9 的不可判定是数据缺口、非零贡献。**禁止据本报告对任何专家降级或删除**；须等人工配套台账到位后另起变更号重跑。不得把方法验证写成真实贡献度结论。守卫 `qa_c136.py` 12 测（判据/文件双哈希、人类完本验证、空台账实况、漂移 fail-closed、不接主链、零计费行、四分类、既有工件保留），bandit High/Medium 0、compileall rc=0。报告 `output/c136_xuanhuan_contribution/audit_report.md`。
+
+
+## 第一百三十七节：五条闭环缺陷修复（C137-ITER，2026-12-06）
+
+**依据**：用户指令「请你修复上述5条缺陷，我睡觉了」。判据 `c137_closure_defect_fix_criteria.json`（`criteria_hash` `94411964…`，`sha256_lf` `4ed45d12…`）在改动前冻结，文件哈希写在守卫常量避免自引用。**裁决 `FIX_CLOSED`**：G1—G7 全过。
+
+**冻结链影响评估**：全 47 份判据中 0 份冻结 config.json 哈希、0 份内嵌具体路由词表；受影响 QA 仅 `qa_c135_closure.py` 的 test_06/07/12。处置：C135 五份产物字节不改；改前 config、k8_config、run_pipeline 三份快照入隔离目录，`qa_c135_closure.py::test_12` 用快照沙箱复现历史产物（13 测绿）。
+
+**五条修复与证据**：①第 9 组（E4/G3）默认词 `铺垫/埋下/伏笔` → `原来/隐秘/后果/迟迟`，33 包命中 0→**7**；②第 11 组（E7/G4）`日常/闲聊/过渡` → `片刻/寻常/静了下来/安宁`，0→**21**；③第 13 组（E6）`人设/底线/口头禅/习惯/行为逻辑/标签` → `向来/行事/从来`，0→**14**。三组均 >0 且 <0.9（不过宽），17 组数、`activate`/`gen_expert`/`when_category` 逐项零漂移，跨规则重复词 0；词面经 33 包逐词实测与重复检查。④`run_pipeline.auto_retrieve()` 新增 `k8["temporal_enabled"]` 显式消费：缺省 true 原路径逐字不变，false 时输出「时序图谱路未启用：config.temporal_kg.enabled=false（不是检查通过）」并把 `kg_path` 置 None；双臂实测 true → `graph_route_skipped`、false → 图路不进入。⑤`k8_config.load()` 删除冗余键 `transition_enabled`，输出 16→15，原始 `config.transition.enabled` 仍是单一真相源（`run_pipeline.py:753` 未动）。
+
+**回归**：engine_iter `qa_*.py` **646 passed**；bandit High/Medium **0/0**；内置 QA **612 passed/9 skipped/1 failed**（`test_d47_c043_crosswork` 的 2500≠516，与本变更零因果、CI 已 deselect）；config_check 160 键 / 0 死参；demo 9 发现/4 拦截/rc=2 不变；`qa_c137.py` 13 测 + `qa_c135_closure.py` 13 测。守卫 `qa_c137.py` 13 测；执行器 `c137_closure_defect_fix.py`；报告 `output/c137_closure_defect_fix/fix_report.md`。
+
+**硬边界**：本轮只修「词面与正文语域不匹配」与「配置键无消费」，**不宣称路由边际提升或正文检出增加**——C130 已裁决路由正文级可核验增量 0；命中是必要非充分条件；C136 因缺人工台账搁浅，E4/E6 检出仍不可判定。不改 R1—R15、不改门禁阈值、不改历史判据/报告、不写正文、冻结基线 `engine/` 零改动。

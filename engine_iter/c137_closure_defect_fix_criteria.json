@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C137-ITER-closure-defect-fix",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-06T01:20:00+08:00",
+  "change_id": "C137-ITER",
+  "eol_policy": "lf_normalized",
+  "hash_rule": "criteria_hash = sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str)); 文件级冻结另记 sha256_lf（C128 前瞻规则）",
+  "user_request": "请你修复上述5条缺陷，我睡觉了。",
+  "scope": {
+    "what": "修复 C135-ITER 审计登记的 5 条真缺陷（DEF-C135-01 至 05），只改必要的 config 词面与 k8 消费/输出，不改专家逻辑、不改门禁阈值、不改任何历史判据或报告。",
+    "why_new_change_id": "C135 判据 hard_rules 明确 read_only / no_config_change / no_routing_rule_change；修复须另立变更号并在运行前重新冻结判据。",
+    "frozen_chain_assessment": {
+      "criteria_with_config_hash_frozen": 0,
+      "criteria_with_literal_routing_words_frozen": 0,
+      "qa_hard_assertions_affected": ["qa_c135_closure.py::test_06", "qa_c135_closure.py::test_07", "qa_c135_closure.py::test_12"],
+      "historical_reports": "C135 audit_result.json 与 audit_report.md 原样保留，不重写；qa_c135_closure 的确定性重跑改用改前 config 快照，保持历史断言完整。"
+    },
+    "honest_limit": "本轮只修复「词面与正文语域不匹配」导致的结构性零命中；不承诺路由边际提升。C130 已裁决路由正文级可核验增量为 0，且 C136 证明缺人工台账时 E4/E6 的检出仍为不可判定。修复后若仍无真实检出，须如实报告，不得宣称质量提升。"
+  },
+  "defects": {
+    "DEF-C135-01": {
+      "rule_index": 9,
+      "cause": "when_category=铺垫 的通用 default_words=['铺垫','埋下','伏笔'] 全是作者视角元叙述词，故事正文不会自然使用。",
+      "fix": "default_words 改为 ['原来','隐秘','后果','迟迟']（揭示/隐藏/因果/悬置四类正文可观察词面）。",
+      "measured_baseline": "33 包质检正文：原词 0 命中；新词 原来 3 包 / 隐秘 2 包 / 后果 2 包 / 迟迟 0 包。",
+      "constraint": "when_category、activate=[E4]、gen_expert=G3、_note 均不变；组数仍为 17。"
+    },
+    "DEF-C135-02": {
+      "rule_index": 11,
+      "cause": "when_contains=['日常','闲聊','过渡'] 全是章节结构标签，不是故事文本用字。",
+      "fix": "when_contains 改为 ['片刻','寻常','静了下来','安宁']（停顿/如常/安静/平和的正文用字）。",
+      "measured_baseline": "33 包质检正文：原词 0 命中；新词 片刻 8 / 寻常 8 / 静了下来 7 / 安宁 6 包。",
+      "constraint": "activate=[E7]、gen_expert=G4 不变；不得引入跨规则重复词。"
+    },
+    "DEF-C135-03": {
+      "rule_index": 13,
+      "cause": "when_contains=['人设','底线','口头禅','习惯','行为逻辑','标签'] 全为分析术语。",
+      "fix": "when_contains 改为 ['向来','行事','从来']（一贯行为/行事方式/始终如一的正文用字）。",
+      "measured_baseline": "33 包质检正文：原词 0 命中；新词 向来 6 / 行事 3 / 从来 8 包。",
+      "constraint": "activate=[E6] 不变；不得引入跨规则重复词。"
+    },
+    "DEF-C135-04": {
+      "key": "temporal_enabled",
+      "cause": "k8_config.load() 输出该键，但生产闭包零读取；config.temporal_kg.enabled=false 不改变任何行为。",
+      "fix": "在 run_pipeline.auto_retrieve() 的图路前显式读取 k8['temporal_enabled']；false 时显式输出『时序图谱路未启用』并跳过图路，true 时行为与当前逐字一致。",
+      "constraint": "config 缺省 true；缺省路径的 findings/退出码/报告/台账/门禁/账单零变化。"
+    },
+    "DEF-C135-05": {
+      "key": "transition_enabled",
+      "cause": "k8_config.load() 输出冗余副本，无人消费；原始 config.transition.enabled 已在 run_pipeline.py:753 真实读取。",
+      "fix": "从 k8_config.load() 返回值删除该冗余键，并在模块 docstring 与 __main__ 自检同步移除；保留原始 config.transition.enabled 为单一真相源。",
+      "constraint": "k8 输出键 16→15；其余 14 键的键名、默认值、消费点一字不改；config.json 的 transition 段不动。"
+    }
+  },
+  "validity_gates": [
+    {"id": "G1", "rule": "本判据 status=locked_before_running 且 criteria_hash 复算一致；所有代码改动发生在本判据落盘之后"},
+    {"id": "G2", "rule": "第 9/11/13 组在 33 包质检正文上 packs_with_hit>0 且<0.9；17 组结构合法、无跨规则重复词、activate/gen_expert 不变"},
+    {"id": "G3", "rule": "k8_config.load() 输出键 15 个，temporal_enabled 有真实消费点，transition_enabled 已删除且无悬空引用；config 键集合与改前一致"},
+    {"id": "G4", "rule": "C135 三份产物（audit_result/audit_result_v1/audit_result_v2 与 audit_report）字节不变；qa_c135_closure 用改前 config 快照重跑仍全绿"},
+    {"id": "G5", "rule": "demo 基线 9 发现/4 拦截/rc=2 不变；R1—R15 判据与报告零写入；config 键数仍为 160、死参 0"},
+    {"id": "G6", "rule": "engine_iter qa_*.py 全绿；bandit -ll High/Medium 0；compileall rc=0；仓库根 .workbuddy/qa 失败项仍只有已知的 test_d47_c043_crosswork"},
+    {"id": "G7", "rule": "新增 qa_c137.py 逐条守护 5 条缺陷修复与 4 条约束；纯净克隆 CI 同参复跑通过"}
+  ],
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "FIX_CLOSED": "G1—G7 全过且五条缺陷逐条有可复算证据",
+    "FIX_PARTIAL": "G1—G7 全过但某条修复只降低严重度未消除根因——须如实登记剩余风险，不得写 FULL",
+    "FIX_INVALID": "任一门不过——修正只留报告并回退该条改动，不得宣称已修复"
+  },
+  "cannot_conclude": [
+    "不能据本轮宣称路由边际提升或正文检出增加（C130 已裁决边际≈0）",
+    "不能据本轮宣称专家贡献度已定论（C136 因缺人工台账搁浅）",
+    "不能把新词的命中等同于命中处必有真实 finding——命中是必要条件不是充分条件",
+    "不能改 C135 历史判据、产物与裁决；历史报告记录的是当时状态",
+    "不能把 config 快照或本判据写进生产路径；快照只供历史守卫重跑",
+    "不能宣称引擎行为经 CI 全量验证（CI 只跑可移植子集）"
+  ],
+  "hard_rules": {
+    "no_expert_logic_change": true,
+    "no_gate_threshold_change": true,
+    "no_historical_criteria_change": true,
+    "no_historical_report_rewrite": true,
+    "no_write_back_to_manuscript": true,
+    "frozen_baseline_untouched": "engine/ 与 engine_PROD1_备份/ 零改动"
+  },
+  "criteria_hash": "94411964321901475f974af5273d44d1cf3e0cd698e476bdc39d652cea528e49"
+}

@@ -559,6 +559,12 @@ def auto_retrieve(cfg, chapter_path, chapter_no, outline, body, ledger_dir, out_
         with open(bm_path, encoding="utf-8") as _bf:
             bm = json.load(_bf)
         kg_path = os.path.join(ledger_dir, k8["temporal_store"])
+        # C137 DEF-C135-04：temporal_kg.enabled 此前无任何消费点，设 false 不生效。
+        # true 时保留原路径逐字不变；false 时显式说明未启用并跳过图谱路，
+        # 不把「没查」伪装成「无相关前文」（与 hybrid_retrieval 的 graph_route_skipped 同口径）。
+        if not k8["temporal_enabled"]:
+            print("[三路检索] 时序图谱路未启用：config.temporal_kg.enabled=false（不是检查通过）")
+            kg_path = None
         # 查询词：章纲优先；无章纲则用正文前 800 字（与任务包口径一致）
         query = (outline or body[:800] or "").strip()
         if not query:

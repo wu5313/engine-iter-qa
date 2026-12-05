@@ -22,6 +22,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -159,16 +160,51 @@ class T135Closure(unittest.TestCase):
         self.assertNotIn("routing_rules\", \"w\"", src)
 
     def test_12_deterministic_rerun(self):
-        """确定性只比环境无关的门槛起见字段。
+        """确定性只比环境无关的门槛起见字段，且必须喂改前 config 快照。
 
-        CI 纯净克隆不含未入库的 30 章辅助语料（output/c087_xuanhuan_corpus/
-        chapters），辅助口径 chapters_read 会是 0 而非本机 30。判据 V3 只要求
-        33 包质检正文，辅助 30 章明确不进门槛；把辅助字段纳入逐字比较会让
-        「同环境确定性」误变成「跨环境资产一致性」（C128 已裁决过的同型错误）。
+        C137 修复了 C135 登记的词表与 k8 缺陷，config.json 已变；C135 产物
+        记录的是当时状态，须用 output/c137_closure_defect_fix/config_before_C137.json
+        快照重跑才能复现，不能拿改后 config 去比历史产物（那会得到不同的
+        零命中组数，属跨版本比较，不是确定性失败）。
+        CI 纯净克隆另不含未入库的 30 章辅助语料，chapters_read 会是 0 而非
+        本机 30；该辅助口径不进判据门槛，与 C128 同型，不纳入逐字比较。
         """
         out = tempfile.mkdtemp(prefix="c135_closure_")
-        r = subprocess.run([sys.executable, _path("c135_closure_audit.py"),
-                            "--out-root", out], capture_output=True, text=True)
+        sandbox = tempfile.mkdtemp(prefix="c135_legacy_")
+        try:
+            # 复制全部生产 .py（闭包需要），再用 C137 改前快照覆盖关键三件。
+            for fn in os.listdir(HERE):
+                if fn.endswith(".py") or fn in ("config.json", CRITERIA):
+                    shutil.copy(_path(fn), os.path.join(sandbox, fn))
+            snap_dir = _path("output", "c137_closure_defect_fix")
+            for fn in ("config_before_C137.json", "k8_config_before_C137.py",
+                       "run_pipeline_before_C137.py"):
+                self.assertTrue(os.path.isfile(os.path.join(snap_dir, fn)),
+                                "C137 改前快照缺失：" + fn)
+            shutil.copy(os.path.join(snap_dir, "config_before_C137.json"),
+                        os.path.join(sandbox, "config.json"))
+            shutil.copy(os.path.join(snap_dir, "k8_config_before_C137.py"),
+                        os.path.join(sandbox, "k8_config.py"))
+            shutil.copy(os.path.join(snap_dir, "run_pipeline_before_C137.py"),
+                        os.path.join(sandbox, "run_pipeline.py"))
+            # 33 包语料按相对路径复制（与 HERE 下同构）
+            src_packs = _path("output", "c130_route_ab", "on", "质检任务")
+            dst_packs = os.path.join(sandbox, "output", "c130_route_ab", "on", "质检任务")
+            os.makedirs(dst_packs, exist_ok=True)
+            for fn in os.listdir(src_packs):
+                if fn.endswith(".md"):
+                    shutil.copy(os.path.join(src_packs, fn), os.path.join(dst_packs, fn))
+            reg_src = _path("output", "gate_confirmation",
+                            "c125_diagnostic_wiring_status.json")
+            reg_dst = os.path.join(sandbox, "output", "gate_confirmation")
+            os.makedirs(reg_dst, exist_ok=True)
+            shutil.copy(reg_src, os.path.join(
+                reg_dst, "c125_diagnostic_wiring_status.json"))
+            r = subprocess.run([sys.executable, os.path.join(
+                sandbox, "c135_closure_audit.py"), "--out-root", out],
+                cwd=sandbox, capture_output=True, text=True)
+        finally:
+            shutil.rmtree(sandbox, ignore_errors=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         a = _read_json(_path(RESULT))
         b = _read_json(os.path.join(out, "audit_result.json"))

@@ -57,7 +57,9 @@ def load(config_path=None):
         "temporal_enabled": bool(temporal.get("enabled", True)),
         "temporal_store": str(temporal.get("store", "temporal_kg.json")),
         "temporal_max_hop": int(temporal.get("max_hop", 2)),
-        "transition_enabled": bool(transition.get("enabled", True)),
+        # C137 DEF-C135-05：删除 transition_enabled 冗余副本——该键从未被任何
+        # 生产模块消费，而原始 config.transition.enabled 已由 run_pipeline.py
+        # 直接读取（单一真相源）。保留副本只会制造「设了不生效」的假象。
         "transition_block_on_forbidden": bool(transition.get("block_on_forbidden", True)),
     }
 

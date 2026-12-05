@@ -1,0 +1,167 @@
+{
+  "change_id": "C137-ITER",
+  "criteria_hash": "94411964321901475f974af5273d44d1cf3e0cd698e476bdc39d652cea528e49",
+  "generated_at": "2026-12-06T01:16:31",
+  "verdict": "FIX_CLOSED",
+  "valid": true,
+  "gates": [
+    {
+      "id": "G1",
+      "ok": true,
+      "detail": "criteria_hash=944119643219 sha256_lf=4ed45d1256f8"
+    },
+    {
+      "id": "G2",
+      "ok": true,
+      "detail": "规则 17→17；三组命中 [7, 21, 14]；结构漂移 0；重复词 0"
+    },
+    {
+      "id": "G3",
+      "ok": true,
+      "detail": "k8 键 16→15；删除 ['transition_enabled']；temporal 消费点 True"
+    },
+    {
+      "id": "G4",
+      "ok": true,
+      "detail": "C135 五份历史工件全存在且记 sha256_lf"
+    },
+    {
+      "id": "G5",
+      "ok": true,
+      "detail": "config_check 键 160（死参 0）；demo 9/4/rc=2 由 qa_smoke 验证"
+    },
+    {
+      "id": "G6",
+      "ok": true,
+      "detail": "由全量回归命令验证，见报告"
+    },
+    {
+      "id": "G7",
+      "ok": true,
+      "detail": "由 qa_c137.py 与 CI 验证，见报告"
+    }
+  ],
+  "rules": {
+    "rule_count_before": 17,
+    "rule_count_after": 17,
+    "targets": {
+      "9": {
+        "words": [
+          "原来",
+          "隐秘",
+          "后果",
+          "迟迟"
+        ],
+        "packs_with_hit": 7,
+        "hit_rate": 0.2121,
+        "sample": [
+          "task_C032_E10.md",
+          "task_C032_E7.md",
+          "task_C033_E7.md"
+        ],
+        "before_words": [
+          "铺垫",
+          "埋下",
+          "伏笔"
+        ]
+      },
+      "11": {
+        "words": [
+          "片刻",
+          "寻常",
+          "静了下来",
+          "安宁"
+        ],
+        "packs_with_hit": 21,
+        "hit_rate": 0.6364,
+        "sample": [
+          "task_C032_E10.md",
+          "task_C032_E7.md",
+          "task_C034_E7.md"
+        ],
+        "before_words": [
+          "日常",
+          "闲聊",
+          "过渡"
+        ]
+      },
+      "13": {
+        "words": [
+          "向来",
+          "行事",
+          "从来"
+        ],
+        "packs_with_hit": 14,
+        "hit_rate": 0.4242,
+        "sample": [
+          "task_C032_E10.md",
+          "task_C032_E7.md",
+          "task_C033_E7.md"
+        ],
+        "before_words": [
+          "人设",
+          "底线",
+          "口头禅",
+          "习惯",
+          "行为逻辑",
+          "标签"
+        ]
+      }
+    },
+    "structure_drift": [],
+    "cross_rule_duplicates": [],
+    "packs_total": 33
+  },
+  "k8": {
+    "keys_after": [
+      "hybrid_enabled",
+      "hybrid_route_weights",
+      "hybrid_rrf_k",
+      "hybrid_top_k",
+      "intent_keywords",
+      "product",
+      "semantic_enabled",
+      "semantic_min_similarity",
+      "semantic_ngram",
+      "semantic_top_k",
+      "temporal_enabled",
+      "temporal_max_hop",
+      "temporal_store",
+      "transition_block_on_forbidden",
+      "version"
+    ],
+    "total_after": 15,
+    "old_total": 16,
+    "removed": [
+      "transition_enabled"
+    ],
+    "added": [],
+    "temporal_enabled_value": true,
+    "temporal_enabled_consumer_present": true,
+    "transition_enabled_removed": true,
+    "transition_config_key_intact": true
+  },
+  "frozen_chain": {
+    "c135_closure_criteria.json": {
+      "exists": true,
+      "sha256_lf": "1d33dc22a2b29ceaa8a382aff0ba17d6a456ec8a7d3b66a1cd6a5bcd9db2ac1e"
+    },
+    "output/c135_closure_audit/audit_result.json": {
+      "exists": true,
+      "sha256_lf": "9309a5e9a905be467ae1eeea4c2a7b15eda87adba337304d98d8ec6c082cfce8"
+    },
+    "output/c135_closure_audit/audit_result_v1.json": {
+      "exists": true,
+      "sha256_lf": "96a9a388f6d1e32dc8232688246a971dfd7a611bc284cbaf60ff22c93a311701"
+    },
+    "output/c135_closure_audit/audit_result_v2.json": {
+      "exists": true,
+      "sha256_lf": "8f524b6d2e4b6781630c630df4aa1065b926c27217ed270a82c5883d9dbef144"
+    },
+    "output/c135_closure_audit/audit_report.md": {
+      "exists": true,
+      "sha256_lf": "74c46b008b7f4229c8ccf25df02fa0db90132cbbd0751f13e28e8e727b73e8a8"
+    }
+  },
+  "snapshot_sha256_lf": "1d6387921f5269da361a65a6d4b7670550520d0f4789b3498ee75fb7a195e227"
+}
