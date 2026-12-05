@@ -1,0 +1,184 @@
+{
+  "change_id": "C131-ITER",
+  "criteria_hash": "8c50e353a12c17dbb4d73c941bc0d1f89fd33eaa47abd8a531de258868439e4d",
+  "pack_count": 33,
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "完成包数 33 / 期望 33，两臂齐全=True"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "api_error schema=0 raw=0"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "模型可见：[{'name': 'openbmb/minicpm5:latest', 'size': 688066595, 'digest': '08239e8f70e09fc079ff3b5c4f011fd846d452ae9ba4e4b4c40e526bd4950ded'}]"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "detail": "重跑一致 5/5"
+    },
+    {
+      "id": "V5",
+      "ok": false,
+      "detail": "schema 臂截断率 0.48"
+    }
+  ],
+  "valid": false,
+  "sample_gaps": {
+    "outline_empty_packs": 33,
+    "ledger_absent_packs": 0,
+    "instr_chars_min_max": [
+      149,
+      4018
+    ],
+    "body_chars_min_max": [
+      2545,
+      4544
+    ],
+    "note": "章纲为空 / 无台账 的包，模型弃答属正确行为，不得计入能力缺陷"
+  },
+  "arm_schema": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 17,
+    "self_consistent": 0,
+    "abstain": 10,
+    "no_finding": 7,
+    "findings": 0,
+    "truncated": 16,
+    "total_findings": 18,
+    "evidence_hits": 0,
+    "evidence_approx": 0,
+    "elapsed_sum": 348.09,
+    "eval_sum": 9757,
+    "evidence_empty_total": 0,
+    "evidence_source_mix": {
+      "body": 0,
+      "ledger": 0,
+      "instruction": 0,
+      "vacuous": 5,
+      "none": 13
+    },
+    "format_valid_rate": 0.5152,
+    "abstain_rate": 0.303,
+    "no_finding_rate": 0.2121,
+    "truncated_rate": 0.4848,
+    "self_consistent_rate": 0.0,
+    "evidence_hit_rate": 0.0,
+    "evidence_body_rate": 0.0,
+    "evidence_approx_rate": 0.0,
+    "evidence_vacuous_rate": 0.2778,
+    "elapsed_mean_sec": 10.55
+  },
+  "arm_raw": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 12,
+    "self_consistent": 0,
+    "abstain": 12,
+    "no_finding": 0,
+    "findings": 0,
+    "truncated": 3,
+    "total_findings": 12,
+    "evidence_hits": 0,
+    "evidence_approx": 0,
+    "elapsed_sum": 97.13,
+    "eval_sum": 4538,
+    "evidence_empty_total": 0,
+    "evidence_source_mix": {
+      "body": 0,
+      "ledger": 0,
+      "instruction": 0,
+      "vacuous": 7,
+      "none": 5
+    },
+    "format_valid_rate": 0.3636,
+    "abstain_rate": 0.3636,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.0909,
+    "self_consistent_rate": 0.0,
+    "evidence_hit_rate": 0.0,
+    "evidence_body_rate": 0.0,
+    "evidence_approx_rate": 0.0,
+    "evidence_vacuous_rate": 0.5833,
+    "elapsed_mean_sec": 2.94
+  },
+  "format_gain_from_constraint": 0.1516,
+  "verdict": "INVALID",
+  "verdict_reason_codes": [
+    "format_valid_rate<0.90",
+    "evidence_hit_rate<0.80",
+    "存在空证据/过短证据 5 条（如「无」），不计命中"
+  ],
+  "verdict_rule": {
+    "format_valid_rate_min": 0.9,
+    "evidence_hit_rate_min": 0.8,
+    "abstain_rate_range": "(0,1)",
+    "require_constraint_gain": true
+  },
+  "cost": {
+    "local_inference": true,
+    "billed_amount": 0,
+    "note": "本地推理无外部计费，不得伪造 usage"
+  },
+  "cannot_conclude": [
+    "不能声称 1B 的判定准确率——本轮无金标准，只测格式/弃答/可定位三项",
+    "不能声称语义层有价值或无价值——价值须由回填后的三臂对照（C130 同设计）回答",
+    "不能把本轮结果当作 C062 解封——C062 终裁「本地语义回填通道 FAIL 不接入」原样保留，解封须另立判据并满足原有四条条件",
+    "不能外推到 7B 或其他模型——本轮只测 MiniCPM5-1B",
+    "不能因证据命中率高而推断结论正确——命中只证明「引用可定位」，不证明「引用相关」"
+  ],
+  "determinism": {
+    "checked": 5,
+    "matched": 5,
+    "sample": [
+      {
+        "pack": "task_C032_E10.md",
+        "first": "no_finding",
+        "again": "no_finding",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      },
+      {
+        "pack": "task_C032_E7.md",
+        "first": null,
+        "again": null,
+        "first_n": 0,
+        "again_n": 0,
+        "same": true
+      },
+      {
+        "pack": "task_C033_E7.md",
+        "first": "insufficient",
+        "again": "insufficient",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      },
+      {
+        "pack": "task_C034_E7.md",
+        "first": null,
+        "again": null,
+        "first_n": 0,
+        "again_n": 0,
+        "same": true
+      },
+      {
+        "pack": "task_C035_E6.md",
+        "first": "insufficient",
+        "again": "insufficient",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      }
+    ],
+    "consistent": true
+  }
+}

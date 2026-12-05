@@ -1,0 +1,1774 @@
+{
+  "meta": {
+    "change_id": "C131-ITER",
+    "criteria_hash": "8c50e353a12c17dbb4d73c941bc0d1f89fd33eaa47abd8a531de258868439e4d",
+    "endpoint": "http://127.0.0.1:11435",
+    "model": "openbmb/minicpm5:latest",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 512,
+      "top_k": 1,
+      "top_p": 0.0,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0
+    },
+    "pack_count": 33,
+    "started_at": "2026-12-05T19:35:07",
+    "note_not_signature": "探针证据，非 UAT 签字；不回写正文、不进生成上下文",
+    "sample_gaps": {
+      "outline_empty_packs": 33,
+      "ledger_absent_packs": 0,
+      "instr_chars_min_max": [
+        149,
+        4018
+      ],
+      "body_chars_min_max": [
+        2545,
+        4544
+      ],
+      "note": "章纲为空 / 无台账 的包，模型弃答属正确行为，不得计入能力缺陷"
+    },
+    "models": [
+      {
+        "name": "openbmb/minicpm5:latest",
+        "size": 688066595,
+        "digest": "08239e8f70e09fc079ff3b5c4f011fd846d452ae9ba4e4b4c40e526bd4950ded"
+      }
+    ],
+    "finished_at": "2026-12-05T19:42:32"
+  },
+  "records": [
+    {
+      "pack": "task_C032_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 0.97,
+        "done_reason": "stop",
+        "eval_count": 32,
+        "prompt_eval_count": 3138,
+        "output_head": "{\"findings\":[{\"detail\":\"无问题\",\"evidence\":\"无\",\"severity\":\"info\",\"title\":\"无问题\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "35d8a1ffb9941910",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.72,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 3138,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "96ba78968d46bcff",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C032_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 11.72,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2727,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n\\nevidence:\\\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n\\nevidence:\\\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有",
+        "output_sha256": "092b58e339efae84",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 11.65,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2727,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"场景切换与段落长度分析\",\"detail\":\"检查指令：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。证据必须逐字复制【正文原句】或【台账行】（形如文件名行[ID]）\\n\\n**证据**：\\n1. 文本中提到“虎吼震天",
+        "output_sha256": "fae671f5467adb97",
+        "parse_error": "Unterminated string starting at: line 1 column 92 (char 91)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C033_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 5.28,
+        "done_reason": "stop",
+        "eval_count": 43,
+        "prompt_eval_count": 2698,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行情况\",\"evidence\":\"检查指令执行情况，无问题输出 []\",\"severity\":\"info\",\"title\":\"检查指令执行情况\"}],\"status\":\"insufficient\"}",
+        "output_sha256": "94687ef76e942ae3",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.83,
+        "done_reason": "stop",
+        "eval_count": 79,
+        "prompt_eval_count": 2698,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"场景切换与段落长度分析\",\"detail\":\"检查指令：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\"]",
+        "output_sha256": "accb98b20846e6c3",
+        "parse_error": "Expecting ',' delimiter: line 1 column 200 (char 199)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C034_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 15.16,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2421,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设",
+        "output_sha256": "20095d3c704a3595",
+        "parse_error": "Unterminated string starting at: line 1 column 1116 (char 1115)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.61,
+        "done_reason": "stop",
+        "eval_count": 73,
+        "prompt_eval_count": 2421,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令执行情况\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令执行情况，无问题输出 []。\"}",
+        "output_sha256": "5854bfee08e1be52",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C035_E6.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 5.02,
+        "done_reason": "stop",
+        "eval_count": 108,
+        "prompt_eval_count": 2010,
+        "output_head": "{\"findings\":[{\"detail\":\"文本中存在明显的逻辑矛盾和事实错误，例如叶凡等人声称来自星空彼岸，但实际上他们来自东荒，地域描述与人物设定不符。\",\"evidence\":\"文本中提到“来自星空的彼岸，相距数十、上百光年，飞行成百上千万年也无法达到这一端”，而叶凡等人实际来自东荒，地域描述与人物设定不符。\",\"severity\":\"critical\",\"title\":\"逻辑矛盾与事实",
+        "output_sha256": "f20774739e7369b8",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 3.21,
+        "done_reason": "stop",
+        "eval_count": 156,
+        "prompt_eval_count": 2010,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"人设专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组[{severity,title,detail,evidence}]，无问题输出 []。\"},{\"severity\":\"warning\",\"title\":\"人设专家\"",
+        "output_sha256": "abd96d7e7fef818f",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C035_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 13.09,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2008,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令是否符合要求，证据是否完整复制原文位置或台账行（形如文件名行[ID]），“文本”是否逐字复制【正文原句】或【台账行】（形如文件名行[ID]），“证据”是否逐字复制【正文原句】或【台账行】（形如文件名行[ID]），“证据”是否逐字复制【正文原句】或【台账行】（形如文件名行[ID]），“证据”是否逐字复制【正文原句】或【台账行】（形如文件名行[I",
+        "output_sha256": "af1b5da7992e05e1",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.1,
+        "done_reason": "stop",
+        "eval_count": 103,
+        "prompt_eval_count": 2008,
+        "output_head": "{\"status\":\"findings|no_finding|insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"场景切换与段落长度分析\",\"detail\":\"检查场景切换是否有锚点，段落长度是否有起伏，讨论说明文式倾倒设定，以及对话与动作比例是否失衡。\",\"evidence\":\"检查文本中是否有明显的场景切换标志（如“场景切换”、“",
+        "output_sha256": "b644c1d2f219894b",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C036_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 8.68,
+        "done_reason": "stop",
+        "eval_count": 172,
+        "prompt_eval_count": 3033,
+        "output_head": "{\"findings\":[{\"detail\":\"无理由突变，挣扎过程未改变，反派强行洗白，成长线终点状态为苍生倾尽一切，阶段序号为1，不可逆点为玉佩真相揭晓，可见性为hidden，状态为进行中，ID为CHR-0001\",\"evidence\":\"成长线终点状态为苍生倾尽一切，阶段序号为1，不可逆点为玉佩真相揭晓，可见性为hidden，状态为进行中，ID为CHR-0001\",\"severity\":\"c",
+        "output_sha256": "612f8e83f02f219a",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.12,
+        "done_reason": "stop",
+        "eval_count": 93,
+        "prompt_eval_count": 3033,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"无理由突变\",\"detail\":\"叶凡在挣扎过程中突然改变目标，从寻找灵墟洞天转向寻找盖世圣体，违背了成长线专家原则。\",\"evidence\":\"成长线专家数据中提到叶凡的起点状态为\"趋利避害/只顾自身\"，但在此过程中并未明确说明是否因外界因素而改变目标。\"}]",
+        "output_sha256": "644420f8a6ef0209",
+        "parse_error": "Expecting ',' delimiter: line 1 column 162 (char 161)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C036_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 6.09,
+        "done_reason": "stop",
+        "eval_count": 96,
+        "prompt_eval_count": 2622,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令是否符合要求，逐字复制原文或台账行，不得改写、不得概括、不得引用本任务包的检查指令或格式说明。\",\"evidence\":\"检查指令是否符合要求，逐字复制原文或台账行，不得改写、不得概括、不得引用本任务包的检查指令或格式说明。\",\"severity\":\"info\",\"title\":\"检查指令是否符合要求\" }],\"status\":\"insuff",
+        "output_sha256": "845156dde5e33867",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.73,
+        "done_reason": "stop",
+        "eval_count": 82,
+        "prompt_eval_count": 2622,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令\",\"detail\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []",
+        "output_sha256": "2089bc6fece9d75f",
+        "parse_error": "Expecting ',' delimiter: line 1 column 203 (char 202)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C041_E6.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 13.13,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2042,
+        "output_head": "{\"findings\":[{\"detail\":\"严重违反人设逻辑，行为不真实，拒绝使用真实人物卡信息，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡事件描述，拒绝使用真实人物卡",
+        "output_sha256": "5a406ee5167abd4f",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.38,
+        "done_reason": "stop",
+        "eval_count": 117,
+        "prompt_eval_count": 2042,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"违背人设逻辑\",\"detail\":\"吴清风老人教导叶凡与庞博如何开辟苦海，但两人仅用标签直说而非通过事件展现反差，如‘仙路艰险，唯有心志坚定，持之以恒，才能有所成就’。”,\"evidence\":\"【正文原文】'仙路艰险，唯有心志坚定，持之以恒，才能有所成就'。【",
+        "output_sha256": "ce0dd1ba14372b2e",
+        "parse_error": "Expecting ',' delimiter: line 1 column 157 (char 156)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C041_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.31,
+        "done_reason": "stop",
+        "eval_count": 66,
+        "prompt_eval_count": 2040,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行情况，文本中存在明显的语法错误和逻辑矛盾，建议修改以确保文本的连贯性和准确性。\",\"evidence\":\"文本中存在多个语法错误，如\",\"severity\":\"critical\",\"title\":\"检查指令执行情况\" }],\"status\":\"insufficient\"}",
+        "output_sha256": "4605695c694e1f5e",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.28,
+        "done_reason": "stop",
+        "eval_count": 111,
+        "prompt_eval_count": 2040,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"节奏质感专家\",\"detail\":\"检查指令中提到的场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\",\"evidence\":\"检查指令中提到的“仙路艰险，唯有心志坚定，持之以恒，才能有所成就。”和“人有悲欢离合，月有阴晴",
+        "output_sha256": "a777ab3261080be4",
+        "parse_error": "Expecting ',' delimiter: line 1 column 231 (char 230)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C042_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 6.41,
+        "done_reason": "stop",
+        "eval_count": 72,
+        "prompt_eval_count": 3001,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行情况，文本分析完成，证据齐全，状态良好。\",\"evidence\":\"检查指令执行情况，文本分析完成，证据齐全，状态良好。\",\"severity\":\"info\",\"title\":\"检查指令执行情况，文本分析完成，证据齐全，状态良好。\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "4769ae3ec14f29a2",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.96,
+        "done_reason": "stop",
+        "eval_count": 135,
+        "prompt_eval_count": 3001,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"倒栽葱\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。证据必须逐字复制【正文原句】或【台账行】（形如 文件名 行[ID]），不得改写",
+        "output_sha256": "10d82a3f29409082",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C045_E2.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 21.04,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 4351,
+        "output_head": "{\"findings\":[{\"detail\":\"第045章 百草液\\n　　叶凡与庞博力压韩飞羽，惊掉一地下巴，在众人看来这两个十一二岁的少年生猛地“一塌糊涂”，明明没有修出神力源泉，却将一位长老的子孙打到发懵，险些被废，让在场围观的很多人都瞠目结舌。\\n　　“这两人太生猛了！”\\n　　“不过十一二岁的年龄，怎么会有如此神力？”\\n　　“徒手对敌，力压韩飞羽，将韩长老赐下的青木宝印都生生震飞，真是让",
+        "output_sha256": "d96764d2d4342a4f",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.76,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 4351,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "96ba78968d46bcff",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C046_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 14.37,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2419,
+        "output_head": "{\"findings\":[{\"detail\":\"无理由突变，挣扎过程正常，反派不强行洗白，成长线清晰可见，阶段有序推进，剧情发展合理，证据充分，文本无剧透，逻辑自洽，情节连贯，角色成长明确，成长线符合人物设定，成长线有明确阶段，阶段序号合理，阶段不可逆点明确，阶段状态明确，阶段序号为1，阶段阶段序号为1，阶段阶段序号为1，阶段阶段序号为1，阶段阶段序号为1，阶段阶段序号为1，阶段阶段序号为1，阶段",
+        "output_sha256": "b60e19d2b02d82f3",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 4.31,
+        "done_reason": "stop",
+        "eval_count": 202,
+        "prompt_eval_count": 2419,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"成长线专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。建议档位：standard（会话默认），上下文预算 1000000 tok",
+        "output_sha256": "cb863ef9f28c8479",
+        "parse_error": "Expecting ',' delimiter: line 1 column 250 (char 249)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C046_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 13.71,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2008,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令是否符合要求，证据是否完整复制原文行和台账行，逐字复制【正文原句】或【台账行】（形如文件名行[ID]），“evidence”是否为空或包含必要信息，“status”是否正确，“severity”是否为critical、warning或info，“title”是否正确，“title”是否正确，“title”是否正确，“title”是否正确，“t",
+        "output_sha256": "9fd3b91133c6b871",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 4.49,
+        "done_reason": "stop",
+        "eval_count": 217,
+        "prompt_eval_count": 2008,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令执行情况\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。建议档位：standard（会话默认），上下文预算 1000000 ",
+        "output_sha256": "017e450c5c797071",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C047_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.21,
+        "done_reason": "stop",
+        "eval_count": 32,
+        "prompt_eval_count": 2373,
+        "output_head": "{\"findings\":[{\"detail\":\"无问题\",\"evidence\":\"无\",\"severity\":\"info\",\"title\":\"无问题\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "35d8a1ffb9941910",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.78,
+        "done_reason": "stop",
+        "eval_count": 134,
+        "prompt_eval_count": 2373,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"成长线专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。建议档位：standard（会话默认），上下文预算 1000000 toke",
+        "output_sha256": "3507985841e8750b",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C047_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.71,
+        "done_reason": "stop",
+        "eval_count": 98,
+        "prompt_eval_count": 1962,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令是否符合要求，输出格式正确，证据引用原文位置或台账行，无需改写、概括或引用任务包检查指令或格式说明。\",\"evidence\":\"检查指令是否符合要求，输出格式正确，证据引用原文位置或台账行，无需改写、概括或引用任务包检查指令或格式说明。\",\"severity\":\"info\",\"title\":\"检查指令是否符合要求\" }],\"status\":\"",
+        "output_sha256": "8814450947d1f832",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.16,
+        "done_reason": "stop",
+        "eval_count": 57,
+        "prompt_eval_count": 1962,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"执行者\",\"detail\":\"WorkBuddy 会话大模型 ｜ 输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []\"}]}",
+        "output_sha256": "6ecd0795e619276a",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C048_E3.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 14.44,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2368,
+        "output_head": "{\"findings\":[{\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"[正文原文]（形如文件名行[ID]）\\n\\n**严重性**：critical\\n**标题**：第048章 不存于世间的古经\\n**细节**：\\n- 执行者：WorkBud",
+        "output_sha256": "8fc2926d87a3c1a6",
+        "parse_error": "Unterminated string starting at: line 1 column 115 (char 114)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 3.59,
+        "done_reason": "stop",
+        "eval_count": 174,
+        "prompt_eval_count": 2368,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"时间线专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：时间跳跃处是否有明确锚点（如「三年后",
+        "output_sha256": "f3c21d47b6759985",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C048_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 14.12,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2287,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设",
+        "output_sha256": "20095d3c704a3595",
+        "parse_error": "Unterminated string starting at: line 1 column 1116 (char 1115)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 10.66,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2287,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令执行情况\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。建议档位：**standard**（会话默认）｜ 上下文预算 100",
+        "output_sha256": "ff25eadaa64edb42",
+        "parse_error": "Unterminated string starting at: line 1 column 89 (char 88)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C049_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 9.72,
+        "done_reason": "stop",
+        "eval_count": 172,
+        "prompt_eval_count": 3406,
+        "output_head": "{\"findings\":[{\"detail\":\"无理由突变，挣扎过程未改变，反派强行洗白，成长线终点状态为苍生倾尽一切，阶段序号为1，不可逆点为玉佩真相揭晓，可见性为hidden，状态为进行中，ID为CHR-0001\",\"evidence\":\"成长线终点状态为苍生倾尽一切，阶段序号为1，不可逆点为玉佩真相揭晓，可见性为hidden，状态为进行中，ID为CHR-0001\",\"severity\":\"i",
+        "output_sha256": "a4bef845b62f3611",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.68,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 3406,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "96ba78968d46bcff",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C049_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 6.24,
+        "done_reason": "stop",
+        "eval_count": 55,
+        "prompt_eval_count": 2995,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行情况，文本符合要求，无问题输出 []\",\"evidence\":\"检查指令执行情况，文本符合要求，无问题输出 []\",\"severity\":\"info\",\"title\":\"检查指令执行情况\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "f4ccf8cee5b90a0b",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.65,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 2995,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"warning\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "96ba78968d46bcff",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C050_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 8.54,
+        "done_reason": "stop",
+        "eval_count": 77,
+        "prompt_eval_count": 3575,
+        "output_head": "{\"findings\":[{\"detail\":\"无理由突变，挣扎过程未改变，反派是否强行洗白未明确说明，证据不足，状态为信息，证据为空}],\",\"evidence\":\"【正文原文】\",\"severity\":\"warning\",\"title\":\"无理由突变，挣扎过程未改变，反派是否强行洗白\" }],\"status\":\"insufficient\"}",
+        "output_sha256": "444b18eea382ab3e",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.53,
+        "done_reason": "stop",
+        "eval_count": 111,
+        "prompt_eval_count": 3575,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"无理由突变\",\"detail\":\"叶凡与庞博在经历多次尝试后仍无法突破困境，显示出对当前局势缺乏判断力。\"},{\"severity\":\"warning\",\"title\":\"挣扎过程\",\"detail\":\"叶凡在面对凶禽猛兽时仍保持冷静，但未能有效应对危机。\"},",
+        "output_sha256": "393c3d29440f8f9d",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C051_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 16.1,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2951,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话",
+        "output_sha256": "cd9240c8b7730cb8",
+        "parse_error": "Unterminated string starting at: line 1 column 1100 (char 1099)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.69,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 2951,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "8a8fdcabd6fd9f18",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C052_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 17.71,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 3544,
+        "output_head": "{\"findings\":[{\"detail\":\"无理由突变，挣扎过程未改变，反派未强行洗白，成长线符合预期，挣扎过程合理，反派行为合理，成长线未发生重大变化，挣扎过程合理，反派行为合理，成长线未发生重大变化，挣扎过程合理，反派行为合理，成长线未发生重大变化，挣扎过程合理，反派行为合理，成长线未发生重大变化，挣扎过程合理，反派行为合理，成长线未发生重大变化，挣扎过程合理，反派行为合理，成长线未发生重",
+        "output_sha256": "8fa972214739ebc9",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.31,
+        "done_reason": "stop",
+        "eval_count": 53,
+        "prompt_eval_count": 3544,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"无理由突变\",\"detail\":\"叶凡与庞博如狗皮膏药一样，彻底赖上他们了，速度极快，\"evidence\":\"【质检报告】\"})]}",
+        "output_sha256": "c5a4407fc3626bd0",
+        "parse_error": "Expecting ',' delimiter: line 1 column 114 (char 113)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C052_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 16.47,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 3133,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：检查本章节奏与质感：场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设",
+        "output_sha256": "20095d3c704a3595",
+        "parse_error": "Unterminated string starting at: line 1 column 1116 (char 1115)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.3,
+        "done_reason": "stop",
+        "eval_count": 103,
+        "prompt_eval_count": 3133,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"场景切换与段落长度分析\",\"detail\":\"场景切换存在明显的锚点，缺乏段落起伏，段落长度过长，增加了说明文式的倾倒设定。\",\"evidence\":\"1. 检查文本中是否有明显的段落结构变化，如使用“然而”、“但是”等转折词。2. 检查是否有段落长度过长的情况",
+        "output_sha256": "ff2f81f5545f3216",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C053_E3.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.09,
+        "done_reason": "stop",
+        "eval_count": 57,
+        "prompt_eval_count": 2015,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行完毕，输出无问题结果。\",\"evidence\":\"检查指令执行完毕，输出无问题结果。\",\"severity\":\"info\",\"title\":\"检查指令执行完毕，输出无问题结果。\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "7d64f0e0eede5eb4",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.36,
+        "done_reason": "stop",
+        "eval_count": 108,
+        "prompt_eval_count": 2015,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"时间线专家任务执行\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。建议档位：standard（会话默认），上下文预算 1000000",
+        "output_sha256": "5f4946724511d5e8",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C054_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 15.31,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2756,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n\\nevidence[]\\n\\n1. 严重性：critical\\n  标题：检查指令\\n  细节：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n  证据：检查指令：检查",
+        "output_sha256": "970827b83b2621c7",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.84,
+        "done_reason": "stop",
+        "eval_count": 86,
+        "prompt_eval_count": 2756,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"古殿的异常现象\",\"detail\":\"古殿内出现数十具尸体，地面湿滑且有血迹，内部结构松散，疑似被岩浆侵蚀。\"},{\"severity\":\"warning\",\"title\":\"古殿的内部结构\",\"detail\":\"古殿内部结构松散，存在大量裂缝和空洞，但未发现明",
+        "output_sha256": "009675b9069ac0fa",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C055_E10.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.72,
+        "done_reason": "stop",
+        "eval_count": 32,
+        "prompt_eval_count": 2603,
+        "output_head": "{\"findings\":[{\"detail\":\"无问题\",\"evidence\":\"无\",\"severity\":\"info\",\"title\":\"无问题\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "35d8a1ffb9941910",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 3.34,
+        "done_reason": "stop",
+        "eval_count": 156,
+        "prompt_eval_count": 2603,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"成长线专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组[{severity,title,detail,evidence}]，无问题输出 []。\"},{\"severity\":\"warning\",\"title\":\"成长线专",
+        "output_sha256": "bc324b65da489815",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C056_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 13.28,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2047,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。仅输出 JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话",
+        "output_sha256": "cd9240c8b7730cb8",
+        "parse_error": "Unterminated string starting at: line 1 column 1100 (char 1099)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 2.83,
+        "done_reason": "stop",
+        "eval_count": 138,
+        "prompt_eval_count": 2047,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令执行情况\",\"detail\":\"执行者：WorkBuddy 会话大模型 ｜ 输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。执行情况：检查指令执行完成，输出格式正确。\"},{\"severi",
+        "output_sha256": "1420148af00c921f",
+        "parse_error": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C056_E9.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 13.78,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2239,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查本章 CP 推进：天然冲突与致命吸引是否同时存在、偏爱是否落到具体动作、阶段推进是否有足够铺垫。仅输出 JSON 数组[{severity,title,detail,evidence}]，无问题输出 []。\\n\\n本书台账数据（JSON，作为判定依据）：{\\\"CP表\\\": [{\\\"关系编号\\\":\\\"CP001\\\",\\\"角色A\\\":\\\"叶",
+        "output_sha256": "ae0aa5429ba1a859",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 5.02,
+        "done_reason": "stop",
+        "eval_count": 239,
+        "prompt_eval_count": 2239,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"天然冲突与致命吸引\",\"detail\":\"天然冲突：正道守护vs魔道追缉；致命吸引：三观之上的相互理解。\\n\\n证据：\\n1. 工作Buddy 文本中提到“天然冲突vs魔道追缉”，\\n2. 文本中提到“致命吸引：三观之上的相互理解”，\\n3. 文本中提到“正道守",
+        "output_sha256": "97ea30281fd2bf66",
+        "parse_error": "Unterminated string starting at: line 1 column 90 (char 89)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C057_E2.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 19.88,
+        "done_reason": "stop",
+        "eval_count": 318,
+        "prompt_eval_count": 4921,
+        "output_head": "{\"findings\":[{\"detail\":\"严重性：严重性：信息：细节：文本中描述了古殿由五色神玉祭炼而成，文字具有神秘力量，能够震飞众人，无法推开大门。证据：文本中提到“这些文字具有神秘的力量，众人几次冲击，都被它们流转出的五色神光震飞，难以接近，不能推开古殿的大门。”\\n\",\"evidence\":\"文本中提到\\\"这些文字具有神秘的力量，众人几次冲击，都被它们流转出的五色神光震飞，难以接近，",
+        "output_sha256": "a9e8fb087ae39865",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 2,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.78,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 4921,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "8a8fdcabd6fd9f18",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C057_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 14.78,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2520,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n\\nevidence:\\\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有起伏、是否存在说明文式倾倒设定、对话与动作比例是否失衡。\\n\\nevidence:\\\"检查指令：检查节奏与质感，场景切换是否有锚点、段落长度是否有",
+        "output_sha256": "092b58e339efae84",
+        "parse_error": "Unterminated string starting at: line 1 column 24 (char 23)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 0.61,
+        "done_reason": "stop",
+        "eval_count": 29,
+        "prompt_eval_count": 2520,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"...\",\"detail\":\"...\",\"evidence\":\"...\"}]}",
+        "output_sha256": "8a8fdcabd6fd9f18",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C058_E6.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 4.75,
+        "done_reason": "stop",
+        "eval_count": 74,
+        "prompt_eval_count": 2266,
+        "output_head": "{\"findings\":[{\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"[正文原文]\",\"severity\":\"critical\",\"title\":\"第058章 金书镇苦海\" }],\"status\":\"insufficient\"}",
+        "output_sha256": "945e05521ba05f58",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 0
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 10.28,
+        "done_reason": "length",
+        "eval_count": 512,
+        "prompt_eval_count": 2266,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"人设专家\",\"detail\":\"执行者：WorkBuddy 会话大模型，输出格式：JSON 数组 [{severity,title,detail,evidence}]，无问题输出 []。\",\"evidence\":\"[文本]\",\"evidence_text\":\"第",
+        "output_sha256": "e67aa9011104f01f",
+        "parse_error": "Unterminated string starting at: line 1 column 199 (char 198)",
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_empty": 0
+      }
+    },
+    {
+      "pack": "task_C059_E7.md",
+      "schema": {
+        "api_error": null,
+        "elapsed_sec": 6.26,
+        "done_reason": "stop",
+        "eval_count": 61,
+        "prompt_eval_count": 3212,
+        "output_head": "{\"findings\":[{\"detail\":\"检查指令执行情况，文本内容完整，格式正确，无问题输出 []\",\"evidence\":\"检查指令执行情况，文本内容完整，格式正确，无问题输出 []\",\"severity\":\"info\",\"title\":\"检查指令执行情况\"}],\"status\":\"no_finding\"}",
+        "output_sha256": "fbc36aa021da4ee6",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "no_finding",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      },
+      "raw": {
+        "api_error": null,
+        "elapsed_sec": 1.57,
+        "done_reason": "stop",
+        "eval_count": 72,
+        "prompt_eval_count": 3212,
+        "output_head": "{\"status\":\"insufficient\",\"findings\":[{\"severity\":\"critical\",\"title\":\"检查指令执行情况\",\"detail\":\"检查指令执行情况，任务要求检查本章节奏与质感，但未提供具体细节或证据。\",\"evidence\":\"检查指令执行情况，任务要求检查本章节奏与质感，但未提供具体细节或证据。\"}]}",
+        "output_sha256": "3f6264a4be814b26",
+        "parse_error": null,
+        "format_valid": true,
+        "self_consistent": false,
+        "status": "insufficient",
+        "n_findings": 1,
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_empty": 0
+      }
+    }
+  ],
+  "determinism": {
+    "checked": 5,
+    "matched": 5,
+    "sample": [
+      {
+        "pack": "task_C032_E10.md",
+        "first": "no_finding",
+        "again": "no_finding",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      },
+      {
+        "pack": "task_C032_E7.md",
+        "first": null,
+        "again": null,
+        "first_n": 0,
+        "again_n": 0,
+        "same": true
+      },
+      {
+        "pack": "task_C033_E7.md",
+        "first": "insufficient",
+        "again": "insufficient",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      },
+      {
+        "pack": "task_C034_E7.md",
+        "first": null,
+        "again": null,
+        "first_n": 0,
+        "again_n": 0,
+        "same": true
+      },
+      {
+        "pack": "task_C035_E6.md",
+        "first": "insufficient",
+        "again": "insufficient",
+        "first_n": 1,
+        "again_n": 1,
+        "same": true
+      }
+    ],
+    "consistent": true
+  }
+}

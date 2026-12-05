@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C131-ITER-l1-minicpm5-probe",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T20:50:00+08:00",
+  "change_id": "C131-ITER",
+  "user_request": "先做最小试验：grammar 约束下 1B 跑 33 包，只量格式合法率、弃答率、证据命中率，不碰判定质量；L1 是否允许直接出结论，取决于四项实测是否达标，有任一风险项即只允许出候选、判定经 L2",
+  "design": {
+    "question": "MiniCPM5-1B 在 grammar 约束下能不能稳定产出「结构合法 + 证据可核验」的结论；卡点在格式、弃答还是证据",
+    "independent_variable": "输出约束方式：A 臂 = JSON Schema 结构化输出（ollama format）；B 臂 = 无约束自由输出",
+    "why_two_arms": "只跑 A 臂无法区分「1B 不会」与「1B 会但格式漂」；B 臂作为单变量对照，差值即约束带来的增益",
+    "fixed_constants": "同一 33 个任务包、同一模型 openbmb/minicpm5:latest、temperature=0、seed=42、num_ctx=8192、num_predict=384、串行执行",
+    "measurement_contract": {
+      "note": "生产契约用 [] 表示无问题，弃答无法表达，故探针改用三态信封——这是刻意偏离，只为让「弃答」可测；不得当作生产契约变更",
+      "envelope": "{\"status\":\"findings|no_finding|insufficient\",\"findings\":[{severity,title,detail,evidence}]}",
+      "status_meaning": {
+        "findings": "发现问题，findings 非空",
+        "no_finding": "检查过且无问题",
+        "insufficient": "证据不足，拒绝判定（即弃答）"
+      }
+    },
+    "not_tested": "判定对错（误报/漏报）。本轮没有金标准，任何「准确率」都不得声称"
+  },
+  "sample": {
+    "pack_source": "output/c130_route_ab/on/质检任务/task_*.md",
+    "pack_count_expected": 33,
+    "pack_structure": "检查指令（含台账 JSON）+ 章纲 + 正文全文，单包约 5k 字符",
+    "why_this_source": "这些正是 C130 实测的 34 条 info 级占位行的来源包，是语义层真实待回填对象"
+  },
+  "metrics": {
+    "format_valid_rate": {
+      "definition": "输出可解析为信封对象、status 在枚举内、findings 元素字段齐全（severity 枚举、title/detail/evidence 非空字符串）的包数 / 33",
+      "parse_tolerance": "允许剥离 ```json 代码围栏与前后空白；不做任何语义修补"
+    },
+    "abstain_rate": {
+      "definition": "status=insufficient 的包数 / 33",
+      "reading_rule": "两个极端都是坏信号：0 表示从不弃答（讨好式合规），1 表示从不判定。仅作为「弃答通道是否可用」的证据"
+    },
+    "evidence_hit_rate": {
+      "definition": "在 status=findings 的输出里，evidence 归一化（去空白与全角空格）后为该任务包正文或台账原文子串的条数 / 全部 findings 条数",
+      "secondary": "另记「近似命中率」（去掉全部标点后比对）仅作诊断，不进主判据"
+    },
+    "observations": [
+      "每包耗时",
+      "eval_count（输出 token）",
+      "done_reason 是否 length",
+      "空 findings 率",
+      "抽 5 包重跑一致性"
+    ],
+    "cost": "本地推理，无外部 API，账单应记 0 并注明「本地推理无计费」，不得伪造 usage"
+  },
+  "validity_gates": [
+    {
+      "id": "V1",
+      "rule": "33 包 × 2 臂全部产出响应（无缺包）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V2",
+      "rule": "api_error_rate = 0（连不上/超时/模型报错一律计错误）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V3",
+      "rule": "记录模型 sha256 与 ollama 版本；模型标识须为 openbmb/minicpm5:latest",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V4",
+      "rule": "抽 5 包在 A 臂重跑一次，status 与 findings 条数一致（temperature=0 下的确定性）",
+      "on_fail": "INVALID（不确定则单次结果不可归因）"
+    },
+    {
+      "id": "V5",
+      "rule": "截断率（done_reason=length）如实记录；若 > 0.20 则该臂格式统计不可信，判 INVALID",
+      "on_fail": "INVALID"
+    }
+  ],
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "gate": "先判 VALIDITY；任一 V 不过即 INVALID，不得改判，也不得回头放宽门槛重跑",
+    "branches": [
+      {
+        "verdict": "L1_DIRECT_OK",
+        "when": "A 臂格式合法率 ≥0.90 且 证据命中率 ≥0.80 且 0 < 弃答率 < 1 且 B 臂格式合法率 < A 臂（证明确有约束增益）",
+        "meaning": "1B 可直接出结论（但仍需 L3 校验器）"
+      },
+      {
+        "verdict": "L1_CANDIDATE_ONLY",
+        "when": "任一指标落在及格线内但未全绿，或弃答通道缺失，或无法证明约束增益",
+        "meaning": "1B 只许出候选线索，判定一律经 L2；符合用户「有风险项即只允许出候选」的裁定"
+      },
+      {
+        "verdict": "L1_FORMAT_UNSTABLE",
+        "when": "A 臂格式合法率 < 0.90",
+        "meaning": "连格式都不稳，1B 只能做纯文本召回，不参与结论"
+      },
+      {
+        "verdict": "L1_EVIDENCE_WEAK",
+        "when": "格式合法率达标但证据命中率 < 0.80",
+        "meaning": "格式靠 grammar 兜住了，但证据引用不可核验，等同不可验证的结论"
+      }
+    ],
+    "no_post_hoc_relaxation": "阈值与分支在运行前锁定；实测数字即为结论依据"
+  },
+  "risk_register": [
+    {
+      "id": "R1",
+      "risk": "ollama 版本不支持 JSON Schema 结构化输出，只能 json 模式或 GBNF",
+      "handling": "开跑前实测一次 format 传 schema 是否被接受；若拒绝则降级为 format=json 并在判据留痕",
+      "residual": "降级后 A 臂语义变化，须在报告中降级声明"
+    },
+    {
+      "id": "R2",
+      "risk": "模型未就位或 blob 不完整",
+      "handling": "开跑前 ollama list 与 /api/tags 双验，记录 size 与 digest",
+      "residual": "无"
+    },
+    {
+      "id": "R3",
+      "risk": "任务包超模型上下文窗口导致静默截断",
+      "handling": "num_ctx=8192，记录 eval_count 与 done_reason；V5 拦截",
+      "residual": "截断率 ≤0.2 时仍可能有个别包被截"
+    },
+    {
+      "id": "R4",
+      "risk": "中文 JSON 带全角标点/代码围栏导致解析失败，被误判为格式不合格",
+      "handling": "解析器剥离围栏、宽容空白；失败样本原文入 run_log 供复核",
+      "residual": "宽容过度会放宽格式判据，已限定只做剥围栏不做语义修补"
+    },
+    {
+      "id": "R5",
+      "risk": "num_predict 太小造成截断，压低格式合法率",
+      "handling": "num_predict=384，V5 统计截断率",
+      "residual": "长结论包可能仍被截"
+    },
+    {
+      "id": "R6",
+      "risk": "1B 在 temperature=0 下仍不确定（量化/算子非确定性）",
+      "handling": "V4 抽 5 包重跑比对",
+      "residual": "抽样 5 包不能代表全部 33 包"
+    },
+    {
+      "id": "R7",
+      "risk": "证据命中率被「模型改写句子」压低——这是能力信号不是测量误差",
+      "handling": "严格子串为主判据，近似命中只作诊断",
+      "residual": "无法区分「改写」与「不会引用」"
+    },
+    {
+      "id": "R8",
+      "risk": "抄一句无关原文当证据即可通过命中判定",
+      "handling": "本轮明确不测相关性；命中率只代表「可定位」，不代表「相关」",
+      "residual": "**残余风险，无法在本轮消除**"
+    },
+    {
+      "id": "R9",
+      "risk": "任务包含 hidden 台账（剧透），输出可能污染写正文的上下文",
+      "handling": "探针产物独立目录 output/c131_l1_probe/，标 note_not_signature，不回写正文、不进生成上下文",
+      "residual": "无"
+    },
+    {
+      "id": "R10",
+      "risk": "ollama 服务生命周期未受控（C077 的老坑）",
+      "handling": "由执行器统一探活、记录首次响应、记录 PID 与版本；不跨臂复用同一进程状态做切换",
+      "residual": "本实验不切换服务参数，风险已消除"
+    },
+    {
+      "id": "R11",
+      "risk": "后台会话回收导致子进程失败（C130 实测 rc=5）",
+      "handling": "用工具自带后台机制，不用 nohup",
+      "residual": "无"
+    },
+    {
+      "id": "R12",
+      "risk": "并发跑使耗时不可比",
+      "handling": "严格串行，记录顺序与逐包耗时",
+      "residual": "无"
+    },
+    {
+      "id": "R13",
+      "risk": "同时加载 7B 导致内存争抢与超时",
+      "handling": "本轮只跑 1B；7B 仅作后续 L2 备选，不在本轮加载",
+      "residual": "无"
+    },
+    {
+      "id": "R14",
+      "risk": "把探针结果读成 C062 的解封",
+      "handling": "判据写明 must_not_claim_unblock；C062 终裁不动",
+      "residual": "无（口径已锁）"
+    },
+    {
+      "id": "R15",
+      "risk": "样本量 33 包，比例型指标的置信区间很宽（33 样本下 3/33 的 95% CI 约 3%—25%）",
+      "handling": "只报点估计 + 显式声明区间宽，禁止用比例差做显著性断言",
+      "residual": "**残余风险，必须扩样才能解**"
+    },
+    {
+      "id": "R16",
+      "risk": "空数组/空 findings 被误读为「无问题」而不是「没判定」",
+      "handling": "三态信封把 no_finding 与 insufficient 分开；空 findings 率单列观察",
+      "residual": "模型可能把所有包都填 no_finding，此时弃答率与命中率同时归零，需看分布"
+    },
+    {
+      "id": "R17",
+      "risk": "新脚本被 CI bandit 扫出 B324（c1 前缀不在排除列表）",
+      "handling": "如需哈希一律 usedforsecurity=False 或改用 sha256",
+      "residual": "无"
+    },
+    {
+      "id": "R18",
+      "risk": "qa 依赖 ollama 会在 CI 必然失败（CI 无模型、无服务）",
+      "handling": "qa_c131 只校验判据与已落工件的一致性，不真跑模型；不引入 CI 端依赖",
+      "residual": "无"
+    },
+    {
+      "id": "R19",
+      "risk": "判据漂移或事后改阈值",
+      "handling": "criteria_hash 运行前冻结；失败不得回改，只能新增 revisions 并写明 semantics_unchanged",
+      "residual": "无"
+    },
+    {
+      "id": "R20",
+      "risk": "输出目录与历史 batch 重名覆盖",
+      "handling": "新目录 output/c131_l1_probe/，不复用任何历史目录名",
+      "residual": "无"
+    }
+  ],
+  "cannot_conclude": [
+    "不能声称 1B 的判定准确率——本轮无金标准，只测格式/弃答/可定位三项",
+    "不能声称语义层有价值或无价值——价值须由回填后的三臂对照（C130 同设计）回答",
+    "不能把本轮结果当作 C062 解封——C062 终裁「本地语义回填通道 FAIL 不接入」原样保留，解封须另立判据并满足原有四条条件",
+    "不能外推到 7B 或其他模型——本轮只测 MiniCPM5-1B",
+    "不能因证据命中率高而推断结论正确——命中只证明「引用可定位」，不证明「引用相关」"
+  ],
+  "hard_rules": {
+    "no_config_change": true,
+    "no_routing_rule_change": true,
+    "no_expert_logic_change": true,
+    "no_engine_change": true,
+    "no_write_back_to_manuscript": true,
+    "no_billing_fabrication": "本地推理账单记 0 并注明无外部计费",
+    "opt_in_isolated_dir": "output/c131_l1_probe/，不覆盖 c099/c100/c129/c130 任何工件"
+  },
+  "not_authorized": {
+    "claim_l1_capable": true,
+    "claim_quality_improvement": true,
+    "unblock_c062": true,
+    "change_production_contract": true
+  },
+  "revisions": [
+    {
+      "revision": 2,
+      "at": "2026-12-05T19:45:00+08:00",
+      "reason": "MiniCPM5 默认 think=true，thinking 令牌吃满 num_predict 导致 content 为空；烟测 4/4 空输出、判 INVALID，属测量装置缺陷而非模型结论",
+      "change": "两臂统一 think=false，num_predict 384→512；evidence 观测增加「证据为空/无」计数",
+      "semantics_unchanged": true,
+      "evidence": "同一次调用 think=false 后 eval 55→2、content 正常返回；真实任务包 prompt_eval_count=3018、eval=31",
+      "note": "首个 criteria_hash 从未用于任何有效运行，故不构成「事后改判据」"
+    },
+    {
+      "revision": 3,
+      "at": "2026-12-05T20:10:00+08:00",
+      "reason": "烟测（2 包）暴露六处测量装置缺陷：①temperature=0 下仍不确定；②一条 output 到 num_predict 上限被截断，evidence 漫游引用任务包说明文字；③evidence 若命中「检查指令」段会被算作可核验，属 R8 污染；④台账 JSON 内嵌在指令段内，原分源会把真台账引用误判为指令污染；⑤V1 实现允许 --max-packs 小样本通过，比判据原文宽松；⑥全程 0 条 findings 时命中率无定义，原分支会误判为 EVIDENCE_WEAK",
+      "change": "OPTIONS 加 top_k=1/top_p=0/min_p=0/repeat_penalty=1.0 纯贪心；系统提示加长度契约（≤3 条、detail ≤60 字、evidence ≤40 字、禁止引用检查指令）；evidence 分源改为 body/ledger/instruction/none，其中 ledger 先切出指令段内的 JSON span；V1 严格化为 n==33 且两臂齐全；total_findings==0 归入 CANDIDATE_ONLY 并记 no_findings_at_all；新增 sample_gaps（章纲空包数、无台账包数、指令段与正文段长度区间）",
+      "semantics_unchanged": true,
+      "thresholds_untouched": {
+        "format_valid_rate_min": 0.9,
+        "evidence_hit_rate_min": 0.8,
+        "abstain_rate_range": "(0,1)",
+        "truncated_rate_max": 0.2
+      },
+      "evidence": "修改前 6 次调用中 1 次截断、1 次证据引自指令、1 组重跑不一致；33 包实测 章纲全空（33/33）、检查指令段 149—4018 字符、正文段 2545—4544 字符",
+      "note": "revision 2 的 hash 同样未用于任何有效运行；阈值（0.90/0.80/(0,1)/0.20）一字未改，故不构成事后放宽"
+    },
+    {
+      "revision": 4,
+      "at": "2026-12-05T20:18:00+08:00",
+      "reason": "烟测 2 包实测：schema 臂对 E10 包输出 evidence=\"无\"（1 字），该单字在 3881 字正文中必然出现，被严格子串判定为「可核验命中」。若不设最小长度，evidence_hit_rate 会把「什么都没引」算成「引用成功」，指标失去意义",
+      "change": "evidence_hit_rate 的「命中」加两条限定：①去空白后 ≥8 字；②形如 CP001 / EVT-0003 的台账编号不足 8 字也计入。短于此或属 {无,暂无,未发现,无问题,空,none,null,-} 等填充词的记为 vacuous，按判据仍算未命中（分母=全部 findings 条数不变），另单列 evidence_vacuous_rate 作观测",
+      "semantics_unchanged": true,
+      "direction": "stricter（更严），非放宽",
+      "thresholds_untouched": {
+        "format_valid_rate_min": 0.9,
+        "evidence_hit_rate_min": 0.8,
+        "abstain_rate_range": "(0,1)",
+        "truncated_rate_max": 0.2
+      },
+      "evidence": "E10 包 schema 臂：status=no_finding、findings 1 条、evidence=\"无\"、原实现 hits=1（假阳性）",
+      "note": "本条与 revision 3 的「先切台账 JSON span」是同一次烟测暴露的两个分源缺陷；上一轮 hash（419a714c…）未用于任何有效运行"
+    },
+    {
+      "revision": 5,
+      "at": "2026-12-05T20:50:00+08:00",
+      "reason": "首轮实测 evidence_hit_rate=0.0，但复核 17 份合格输出发现该 0 混装了三种失效：真引用但被包装前缀判死（C057_E2 内层引文经脚本核对确为正文原句）、【正文原文】占位符冒充证据（C050_E10/C058_E6）、复述指令与格式说明当证据；且首轮把 findings 从日志中剔除，18 条证据正文无法事后审计",
+      "change": "①run_log 保留完整 findings（可审计）；②每条 evidence 归入 kind：placeholder / metadesc / quoted_but_wrapped / quoted_body / quoted_ledger / quoted_instruction / vacuous / none；③新增诊断率 evidence_placeholder_rate、evidence_wrapped_quote_rate、evidence_kind_mix；④占位符先于长度门槛判定（否则 6 字的【正文原文】会被归成 vacuous，丢掉最关键的失效形态）",
+      "semantics_unchanged": true,
+      "diagnostic_only": [
+        "evidence_placeholder_rate",
+        "evidence_wrapped_quote_rate",
+        "evidence_kind_mix"
+      ],
+      "thresholds_untouched": {
+        "format_valid_rate_min": 0.9,
+        "evidence_hit_rate_min": 0.8,
+        "abstain_rate_range": "(0,1)",
+        "truncated_rate_max": 0.2
+      },
+      "rerun_justification": "首轮裁决 INVALID 的唯一原因是 V5（截断率 0.4848>0.20），重跑同一设计下 V5 必然同样不过，故重跑不改变裁决、不构成改判或放宽；等价性由 66 条 output_sha256 全等证明",
+      "evidence": "首轮：A 臂 format_valid 17/33、total_findings 18、evidence_hits 0、self_consistent 0/33、truncated 16/33；B 臂 format_valid 12/33、truncated 3/33",
+      "note": "上一轮 hash（8c50e353…）用于首轮实测，不删除、不回改其工件"
+    }
+  ],
+  "criteria_hash": "dee0e7d8062282d6379a0f335e35806806e6bccf6dcba4d6afc72bd4a1cb2f17"
+}
