@@ -35,8 +35,8 @@ import eol_hash  # noqa: E402
 
 CRITERIA = "c128_eol_hash_policy_criteria.json"
 ALLOWLIST = "c124_ci_portable_allowlist.json"
-EXPECTED_CRITERIA_HASH = "088cfdcbce5fc0d0a7d699c541150c79b92f28fbe8820863c7c1f7c93e1490f6"
-EXPECTED_CRITERIA_SHA256 = "e849e966432ea5e1d31b0d42937ee9ed56c25ca20247061f930d5c282a70ca4d"
+EXPECTED_CRITERIA_HASH = "766ae25c4e92248ff030a1a9318e4026d59aedff802e55145ac785462a3acab5"
+EXPECTED_CRITERIA_SHA256 = "37af5c549b437fcfa325febb7f79d88efb4e3680eecc3706e08653f99f9939d2"
 
 
 def _path(*parts):
@@ -145,7 +145,15 @@ class T128(unittest.TestCase):
                 continue
             if isinstance(d, dict) and "criteria_hash" in d:
                 counted += 1
-        self.assertEqual(counted, nums["reports_recording_criteria_hash"])
+        spec = nums["reports_recording_criteria_hash"]
+        lo, hi = spec["accepted_range"]
+        # 作者本机与纯净克隆相差 1（1 份未被 git 跟踪的报告），故只断言落在区间内。
+        # 不得把任一环境的具体值写成全局不变量——那正是 C124 那类错误的同型。
+        self.assertGreaterEqual(counted, lo, "报告数 %d 低于下界 %d" % (counted, lo))
+        self.assertLessEqual(counted, hi, "报告数 %d 高于上界 %d" % (counted, hi))
+        self.assertIn("author_machine", spec)
+        self.assertIn("lf_clone", spec)
+        self.assertIn("不得把本机值写成全局不变量", spec["note"])
 
     def test_07_historical_assets_zero_write(self):
         c = _criteria()

@@ -1,6 +1,6 @@
 {
  "change_id": "C128-ITER",
- "criteria_hash": "088cfdcbce5fc0d0a7d699c541150c79b92f28fbe8820863c7c1f7c93e1490f6",
+ "criteria_hash": "766ae25c4e92248ff030a1a9318e4026d59aedff802e55145ac785462a3acab5",
  "criteria_id": "C128-ITER-eol-hash-policy",
  "decision": "REFUSE_LITERAL_REFREEZE_IMPLEMENT_FORWARD_NORMALIZATION",
  "forward_policy": {
@@ -36,7 +36,7 @@
    "重跑该链需模型推理数小时至数十小时，且结论已被冻结判据判为 INEFFECTIVE/FAIL——重跑无业务价值。",
    "因此「改判据常数」与「保留历史报告」二者不可同时成立；项目纪律明确规定历史报告与历史结论不得回改。"
   ],
-  "claim": "对 20 个含字节哈希常量的历史判据（C125 之前共 43 份）重冻，会使最多 34 份报告记录的 criteria_hash 与实际判据脱钩，而这些报告无法在不重跑实验的前提下重新生成。",
+  "claim": "对 20 个含字节哈希常量的历史判据（C125 之前共 43 份）重冻，会使最多 30—40 份报告记录的 criteria_hash 与实际判据脱钩（作者本机 34 份、纯净克隆 33 份），而这些报告无法在不重跑实验的前提下重新生成。",
   "conclusion": "全链重冻在「历史报告不可回改 + 已终止实验不重跑」两条约束下逻辑上不可执行；这不是工作量问题。",
   "numbers": {
    "criteria_files_with_byte_hash_frozen": 20,
@@ -44,7 +44,15 @@
    "eol_bound_in_live_or_other_modules": 14,
    "eol_bound_in_terminated_chain_c070_c097": 49,
    "pre_c125_historical_criteria_files": 43,
-   "reports_recording_criteria_hash": 34
+   "reports_recording_criteria_hash": {
+    "accepted_range": [
+     30,
+     40
+    ],
+    "author_machine": 34,
+    "lf_clone": 33,
+    "note": "差 1 是因为作者本机有 1 份未被 git 跟踪的报告。断言只要求落在区间内，不得把本机值写成全局不变量——这正是 C124 那类『内容哈希绑定本机状态』错误的同型。"
+   }
   }
  },
  "locked_at": "2026-12-05T17:20:00+08:00",
