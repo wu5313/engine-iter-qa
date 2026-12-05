@@ -1,0 +1,171 @@
+{
+ "audit_method": "AST import 图求 run_pipeline 传递闭包；对每个模块统计生产侧导入方（排除 qa_*、c0NN 实验、run_c0NN、下划线脚本）与 qa_* 覆盖；formal 数据状态取自 init_data.py status 实测。",
+ "change_id": "C125-ITER",
+ "criteria_hash": "535f06e960a31878438da6f840e0e9e5bfdeb587e37e72a01bbe0ccdea19ee63",
+ "criteria_id": "C125-ITER-diagnostic-wiring-honesty",
+ "generated_at": "2026-12-05T16:47:00+08:00",
+ "guard": {
+  "invariant": "注册表 wired_to_main_chain 必须与代码真实接线状态一致；代码接线而注册表未标记，或注册表标记已接线而代码无调用点，均判失败。",
+  "purpose": "把「模块—文档同步性」变成可执行不变量，防止将来悄悄接线而不改文档，或改了文档而不接线。",
+  "test_file": "qa_c125.py"
+ },
+ "modules": [
+  {
+   "dead_importers": [],
+   "file": "arc_profile.py",
+   "formal_data_status": "所有正向基线项目 formal=absent（arc.jsonl 不存在）",
+   "frozen_decision_ref": "FROZEN.md 第一百一十节（C107-ITER）",
+   "has_main": false,
+   "honest_label": "已实现只读加载库并有 4 项专项测试；当前无生产调用点，软信号不产出；接入须导入正式 arc.jsonl 并另起变更号。",
+   "import_callers": [
+    "qa_arc_profile"
+   ],
+   "invoked_by": [
+    "qa_arc_profile"
+   ],
+   "invoked_in_chain": [],
+   "lines": 160,
+   "module": "arc_profile",
+   "preconditions_to_wire": [
+    "至少一个项目按初始化闭环显式 --confirm 导入 arc.jsonl",
+    "新变更号 + 用户显式授权",
+    "同步更新本注册表与 README/FROZEN"
+   ],
+   "production_callers": [],
+   "qa_tests": [
+    "qa_arc_profile"
+   ],
+   "self_declared_boundary": "只读正式 arc.jsonl，不读 _init；无档案 not_available；错位仅 warning，critical/blocking 恒 False；不写文件、不改 findings、不改退出码。",
+   "why_not_wired": "正式档案在所有项目均不存在；接线后只能永久输出 not_available，属以新失败面换零信息量。",
+   "wired_to_main_chain": false
+  },
+  {
+   "dead_importers": [],
+   "file": "economic_feedback.py",
+   "formal_data_status": "所有正向基线项目 formal=absent（economic_feedback.jsonl 不存在）",
+   "frozen_decision_ref": "FROZEN.md 第一百一十二节（C109-ITER）",
+   "has_main": false,
+   "honest_label": "已实现只读关联库并有 8 项专项测试；当前无生产调用点且正式文件不存在，status=not_available，软信号不产出。",
+   "import_callers": [
+    "qa_economic_feedback"
+   ],
+   "invoked_by": [
+    "qa_economic_feedback"
+   ],
+   "invoked_in_chain": [],
+   "lines": 209,
+   "module": "economic_feedback",
+   "preconditions_to_wire": [
+    "至少一个项目导入真实平台数据（≥1 行，含 chapter/platform_status/retention）",
+    "新变更号 + 用户显式授权",
+    "同步更新本注册表与 README/FROZEN"
+   ],
+   "production_callers": [],
+   "qa_tests": [
+    "qa_economic_feedback"
+   ],
+   "self_declared_boundary": "只读正式 economic_feedback.jsonl；no_causal_inference=true；软信号 warning，critical/blocking 恒 False，不进 release_gate。",
+   "why_not_wired": "仓库无真实平台过审/留存/收益数据；接线后共现统计样本恒为空，不产生任何观察。",
+   "wired_to_main_chain": false
+  },
+  {
+   "dead_importers": [],
+   "file": "path_resolver.py",
+   "formal_data_status": "不适用（工具型模块，无外部数据依赖）",
+   "frozen_decision_ref": "FROZEN.md 第一百零六节（C103-ITER）",
+   "has_main": false,
+   "honest_label": "已实现可移植路径解析工具并有 5 项专项测试；当前无生产调用点；接入会破坏冻结判据哈希链，须与全链重冻同批进行。",
+   "import_callers": [
+    "qa_naming_compat",
+    "qa_path_resolver"
+   ],
+   "invoked_by": [
+    "qa_naming_compat",
+    "qa_path_resolver"
+   ],
+   "invoked_in_chain": [],
+   "lines": 84,
+   "module": "path_resolver",
+   "preconditions_to_wire": [
+    "另起变更号做「哈希归一化 + 全链重冻」结构性整改",
+    "用户显式授权修改冻结判据",
+    "同步更新本注册表与 README/FROZEN"
+   ],
+   "production_callers": [],
+   "qa_tests": [
+    "qa_naming_compat",
+    "qa_path_resolver"
+   ],
+   "self_declared_boundary": "支持 ${ENGINE_ROOT}、${USER_HOME}、相对路径解析；绝对路径只规范化不猜测改写；非破坏性工具，不触碰冻结判据。",
+   "why_not_wired": "它是工具而非诊断。接入点应是 15 处实验脚本裸 urlopen 与 11 处 criteria 绝对路径，改写会破坏 criteria_hash 与脚本 SHA256 冻结链，C103 已明确「是否切换由主理人裁决」且至今未裁决。",
+   "wired_to_main_chain": false
+  },
+  {
+   "dead_importers": [
+    "c095_session_model",
+    "c096_sentence_force"
+   ],
+   "file": "sentence_rhythm_profile.py",
+   "formal_data_status": "Hy4flash_雨夜来信 formal=present imports=1；其余项目 formal=absent",
+   "frozen_decision_ref": "FROZEN.md 第八十九节（C086-ITER）/ 第一百一十八节（C091）",
+   "has_main": false,
+   "honest_label": "已实现分档句长节奏诊断库并有 9 项专项测试；被 2 个 c0NN 模块死导入但从未调用，主链内无生产调用点，诊断结论不产出。",
+   "import_callers": [
+    "c087_xuanhuan_corpus",
+    "c088_xuanhuan_dual_corpus",
+    "c089_xuanhuan_rhythm",
+    "c090_xuanhuan_rhythm",
+    "c091_xuanhuan_import",
+    "c095_session_model",
+    "c096_sentence_force",
+    "qa_c087",
+    "qa_c091",
+    "qa_sentence_rhythm_profile"
+   ],
+   "invoked_by": [
+    "c087_xuanhuan_corpus",
+    "c088_xuanhuan_dual_corpus",
+    "c089_xuanhuan_rhythm",
+    "c090_xuanhuan_rhythm",
+    "c091_xuanhuan_import",
+    "qa_c087",
+    "qa_c091",
+    "qa_sentence_rhythm_profile"
+   ],
+   "invoked_in_chain": [],
+   "lines": 202,
+   "module": "sentence_rhythm_profile",
+   "preconditions_to_wire": [
+    "新变更号明确定义调用位置与工件路径（并先清理上述死导入）",
+    "用户显式授权覆盖 C086「不自动启用」裁决",
+    "同步更新本注册表与 README/FROZEN"
+   ],
+   "production_callers": [],
+   "qa_tests": [
+    "qa_sentence_rhythm_profile",
+    "qa_c087",
+    "qa_c091"
+   ],
+   "self_declared_boundary": "只从 04_台账/sentence_rhythm_by_chapter_type.json 精确读取；<55 句返回 insufficient；只诊断，不改 R1—R15、不进账单、不参与门禁、不因导入自动启用。",
+   "why_not_wired": "被调用方全部是 c087—c091/xuanhuan 实验脚本与 qa 测试，主链内零实际调用；更需指出 c096_sentence_force.py 第 26 行 import sentence_rhythm_profile as srp 后全文 srp 只出现这一次、从未调用（死导入），c095_session_model.py 同。C086「只诊断、不自动启用」为已冻结裁决，且 <55 句门槛对单段样本恒不裁决。",
+   "wired_to_main_chain": false
+  }
+ ],
+ "scale_facts": {
+  "orphans_cli_tools": 28,
+  "orphans_readonly_libs": 4,
+  "orphans_total": 32,
+  "production_modules": 102,
+  "run_pipeline_transitive_closure": 57,
+  "top_level_py_files_including_qa": 202
+ },
+ "schema_version": "1.0",
+ "summary": {
+  "claim": "4 个只读库模块已实现、有专项测试，但生产侧零调用点，因此其「软信号 warning」在当前代码下永不产出。",
+  "classification": "文档口径与实现口径不一致，属表述夸大，不是行为缺陷。另发现 2 处死导入（c095_session_model、c096_sentence_force 导入 sentence_rhythm_profile 后从未调用），其中 c096 位于主链导入路径上，故「可导入到达」曾被误读为「已接入」。",
+  "dead_imports_not_fixed": "c096_sentence_force.py 的 SHA256 被 session_precision.py 记录为 checker_sha256，c095_session_model 属已终止实验；清理死导入会破坏证据链，须另起变更号，本变更只登记。",
+  "not_a_capability_gap": "这 4 项不计入「设计功能未达成」；它们的设计定位本身即为旁路只读诊断，达成的是「库与测试可用」，未达成的是「生产可见」。",
+  "resolution": "本变更只做口径修正与一致性守卫，不接线、不改行为。"
+ },
+ "wiring_definition": "wired_to_main_chain 为真，当且仅当存在至少一个位于 run_pipeline 传递闭包内的模块，以别名属性调用或 from-import 具名调用真实使用该模块。仅 import 而从未调用不计入接线。"
+}

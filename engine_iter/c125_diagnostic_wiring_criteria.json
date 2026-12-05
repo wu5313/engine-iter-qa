@@ -1,0 +1,54 @@
+{
+ "boundaries": {
+  "dead_imports_recorded_not_fixed": "sentence_rhythm_profile 被 c096_sentence_force.py 与 c095_session_model.py 死导入（import 后从未调用）。本变更只登记不修：前者 SHA256 被 session_precision.py 记录为 checker_sha256，后者属已终止实验，改动会破坏证据链。清理死导入须另起变更号并同步证据。",
+  "no_capability_gain": "本变更不新增任何可观测输出、不提升任何能力；它只消除文档对能力的夸大表述。不得写成「能力补强」或「功能达成」。",
+  "no_history_rewrite": "FROZEN 既有各节原文（第一百零六、一百一十、一百一十二节等）保留不改；只在文末追加第一百二十六节并加索引，符合「历史结论不回改、只追加当前状态」纪律。",
+  "not_fixed_in_this_change": "不接生产调用。本变更只做口径修正与一致性守卫；给任一模块接生产调用须另起变更号并显式取得用户授权。",
+  "why_not_wire": "economic_feedback 与 arc_profile 的正式文件在所有项目均为 formal=absent，接线只能永久输出 not_available，以新失败面换零信息量；sentence_rhythm_profile 的「只诊断、不自动启用」是 C086 已冻结裁决；path_resolver 的「是否切换由主理人裁决」是 C103 已冻结口径，切换会破坏冻结判据哈希链。推翻上述任一裁决均须独立授权。"
+ },
+ "change_id": "C125-ITER",
+ "criteria_hash": "535f06e960a31878438da6f840e0e9e5bfdeb587e37e72a01bbe0ccdea19ee63",
+ "criteria_id": "C125-ITER-diagnostic-wiring-honesty",
+ "hard_rules": {
+  "docs_must_state_unwired": "README 索引行必须显式出现「无生产调用点」与「软信号不产出」两处限定，不得只写「软信号 warning」这类会让人误读为已生效的表述。",
+  "no_behavior_change": "不修改 run_pipeline.py 及各检测器行为；demo 基线必须仍为 9 发现 / 4 拦截 / rc=2，报告文本、台账、门禁、账单零变化。",
+  "no_new_config_key": "不新增 config.json 键。给无消费方的诊断加配置开关会立即制造死参，违反「config 0 死参」硬约束。",
+  "no_production_call_sites_added": "本变更不得为 arc_profile / economic_feedback / path_resolver / sentence_rhythm_profile 增加任何生产调用点；接线状态一律按「实际调用」口径复算，只有 import 而从未以别名做出属性调用，判定为未接线（死导入）。由 qa_c125 第 4/5 测用 AST 复算守护。",
+  "no_temp_tools_left": "审计脚本用完即删；qa_c125 运行时以 AST 与常量表复算，不依赖任何临时文件。",
+  "registry_must_match_code": "注册表 wired_to_main_chain 字段必须与代码真实接线状态一致：注册表说 false 而代码已接线，或反之，均判定失败。此不变量即「模块—文档同步性」的可执行形式。",
+  "wiring_definition": "wired_to_main_chain 的定义是：存在至少一个位于 run_pipeline 传递闭包内的模块，以别名属性调用或 from-import 具名调用的方式真实使用该模块。仅被 import 而从未调用，不计入接线——此定义用于防止「死导入被读成已接入」。",
+  "wiring_requires_new_change_id": "任一模块将来接线，必须同时满足：新变更号、用户显式授权、同步更新本注册表、同步更新 README/FROZEN。四者缺一即视为违规。"
+ },
+ "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+ "locked_at": "2026-12-05T16:46:00+08:00",
+ "not_authorized": {
+  "add_production_call_site_for_any_listed_module": true,
+  "change_any_detector_behavior_or_findings": true,
+  "claim_capability_upgrade": true,
+  "delete_or_weaken_existing_qa_assertions": true,
+  "override_c086_or_c103_frozen_decisions": true,
+  "relax_config_zero_dead_key_rule": true,
+  "rewrite_frozen_historical_sections": true
+ },
+ "pass_conditions": {
+  "config_dead_keys": 0,
+  "config_keys": 160,
+  "demo_baseline": {
+   "blocked": 4,
+   "exit_code": 2,
+   "findings": 9
+  },
+  "local_authoritative_run": {
+   "failed": 0,
+   "skipped": 0
+  },
+  "registry_consistency_tests": "all_green"
+ },
+ "registry_file": "output/gate_confirmation/c125_diagnostic_wiring_status.json",
+ "schema_version": "1.0",
+ "status": "locked_before_running",
+ "user_authorization": {
+  "basis": "用户原话「按照行业经验和实际项目落地建议执行」。该授权解释为：按行业通行做法处置「已实现未接线」问题，即先做口径诚实化与一致性守卫，不为无数据的诊断构建无收益接线。",
+  "explicitly_not_covered": "该授权不包含推翻 C086 / C103 冻结裁决，也不包含为任一模块接生产调用。"
+ }
+}

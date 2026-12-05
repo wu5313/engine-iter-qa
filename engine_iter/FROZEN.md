@@ -2015,3 +2015,19 @@ python config_check.py --quiet                          # 配置键有效性（0
 **边界**：不改任何断言、不放宽任何业务门槛、不回改任何历史结论、零冻结常数改动；「哈希归一化 + 全链重冻」的结构性整改属后续独立变更号，本轮不做；CodeQL 两个 Analyze job 失败独立于 QA，本轮未处置；DEF-006 维持 `pending_external_ci`，不因 CI 转绿而关闭；CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证，本机单用户 CLI 仍是唯一权威门禁口径；**作者不得随意重新克隆权威工作区**，重新克隆会使工作区变为纯 LF 并复现同类哈希断言失败。
 
 **DEF-006 已关闭（2026-12-05 16:16，用户本人指令「DEF-006：关」）**：关闭依据为 commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。 边界不变——CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。 关闭登记追加于 `DEFECT_LOG.md` 文末，状态汇总表与 8 条签字行保留关闭前快照，不回改。
+
+## 第一百二十六节：只读诊断库接线状态口径修正与一致性守卫（C125-ITER，2026-12-05）
+
+**依据**：用户原话「现在项目设计功能都全部达成了吗，哪些还未实现，现有模块、规则、路由、门控等是否经迭代同步，还能满足现有能力？」以及随后的「按照行业经验和实际项目落地建议执行」。判据 `c125_diagnostic_wiring_criteria.json`（`status=locked_before_running`，`criteria_hash` `c4b7904f47c9a600f0041e22033ef1136d49abbc788fb9d839e21a1564868985`，文件 SHA256 `f8b60a63863a6365144b882ae2a53e81346aed2166116b3018093cbcf97b2561`）。
+
+**事实（AST 复算，非估计）**：顶层 `.py` 202 个；生产模块（排除 `qa_*`、`c0NN` 实验、`run_c0NN`、下划线脚本）**102** 个；`run_pipeline` 直接+传递依赖闭包 **57** 个；生产侧无引用者（孤儿）**32** 个，其中 **28** 个带 `__main__`、按设计为独立 CLI 入口，剩余 **4** 个为无入口只读库：`arc_profile`（160 行）、`economic_feedback`（209 行）、`path_resolver`（84 行）、`sentence_rhythm_profile`（202 行）。四者均有专项测试覆盖（`qa_arc_profile`、`qa_economic_feedback`、`qa_path_resolver`+`qa_naming_compat`、`qa_sentence_rhythm_profile`+`qa_c087`+`qa_c091`），但**主链内零实际调用**。
+
+**补充事实（死导入）**：按「实际调用」口径复算（仅 import 而从未以别名做出属性调用即判未接线）发现两处死导入——`c096_sentence_force.py` 第 26 行 `import sentence_rhythm_profile as srp` 之后全文 `srp` 只出现这一次、从未调用，而该文件本身通过 `run_pipeline → session_precision → c096_sentence_force` 位于主链导入路径上；`c095_session_model.py` 同病。这正是「可导入到达」被误读为「已接入」的成因。四处死导入只登记不修：`c096_sentence_force.py` 的 SHA256 被 `session_precision.py` 记录为 `checker_sha256`，`c095_session_model` 属已终止实验，清理会破坏证据链，须另起变更号。
+
+**判定**：这 4 项的实质是**文档口径与实现口径不一致**——既有各节写「软信号 warning」，而零调用点意味着软信号在当前代码下永不产出。此属**表述夸大，不是行为缺陷**。据此更正 C124 后对外表述中的一处口径：不得再把「只读诊断库已实现」读作「诊断结论已生效」。
+
+**为什么不接线**（第一性，逐项）：①`arc_profile` / `economic_feedback` 的正式文件在所有正向基线项目均为 `formal=absent`（`init_data.py status` 实测），接线只能永久输出 `not_available`，是用一条新代码路径与一个新失败面换零信息量；②`sentence_rhythm_profile` 的「只诊断、不自动启用、不参与 R1—R15」是第八十九节（C086）已冻结裁决，且 `<55 句 insufficient` 门槛对单段样本恒不裁决，接通到章节级流水线须先定「哪一步调用、产到哪个工件」的判据；③`path_resolver` 是工具不是诊断，其接入点应是 15 处裸 `urlopen` 与 11 处 criteria 绝对路径，改写会破坏 `criteria_hash` 与脚本 SHA256 冻结链，第一百零六节（C103）已明确「是否切换由主理人裁决」且至今未裁决。推翻任一条均须独立授权，不得以「顺手补齐」方式绕过。
+
+**落地**：①机器可读注册表 `output/gate_confirmation/c125_diagnostic_wiring_status.json`，逐模块记录 `has_main` / `wired_to_main_chain` / `production_callers` / `qa_tests` / `frozen_decision_ref` / `formal_data_status` / `why_not_wired` / `preconditions_to_wire` / `honest_label`；②守卫 `qa_c125.py` 15 测，核心不变量为**注册表接线状态必须与代码真实接线状态一致**——代码已接线而注册表记 false、或注册表记 true 而代码无调用点，两者任一即失败；同时守护「不得在未授权下新增调用点」「README 索引必须写明无生产调用点与软信号不产出」「历史各节不回改只追加本节」「不得新增 config 键」「demo 基线三不变」；③README 增 C125 索引段。
+
+**验证与边界**：`config_check.py --quiet` 报**配置键 160 个 / 已引用 160 / 疑似死参数 0**，本变更不新增任何 config 键（给无消费方的诊断加开关会立即制造死参，与「config 0 死参」硬约束直接冲突）；demo 基线 9 发现 / 4 拦截 / rc=2 与报告文本、台账、门禁、账单零变化；第一百零六、一百一十、一百一十二、八十九节原文保留不回改。**边界**：本变更不提升任何能力，只有消除一处夸大表述并新增一条同步性不变量；4 个模块在注册表中一律标 `wired_to_main_chain=false`，任何未来接线须同时满足「新变更号 + 用户显式授权 + 同步更新注册表 + 同步更新 README/FROZEN」四条，缺一即违规。「哈希归一化 + 全链重冻」结构性整改仍属后续独立变更号，本轮不触碰任何冻结常数。
