@@ -70,17 +70,20 @@ def invalid_reason(msg, env):
     return "unknown"
 
 
-def call_full(endpoint, pack_text, options=None):
+def call_full(endpoint, pack_text, options=None, schema=None):
     """与 base.one_call 完全同参同判定，只多记完整原文与解析结果。
 
     为什么要这一层：base.one_call 只存 output_head(240 字符)，一旦出现
     「能解析但被 validate 拒」，事后无法复核是哪一项不合格（C131 的 R22 同型）。
     本函数的 parse/validate/detect_loop 全部调用 base，判定口径与 1B 轮逐字同一。
+
+    C134 起 `schema` 为可选参数：缺省 `base.SCHEMA`（行为与 C133 完全一致），
+    供 A/B 两臂各自传入不同 schema，避免复制一份编排逻辑造成两侧脱钩。
     """
     body = {"model": base.MODEL, "stream": False, "think": base.THINK,
             "messages": [{"role": "system", "content": base.SYS},
                          {"role": "user", "content": pack_text}],
-            "options": options or base.OPTIONS, "format": base.SCHEMA}
+            "options": options or base.OPTIONS, "format": schema or base.SCHEMA}
     t0 = time.time()
     try:
         d = base.post(endpoint, "/api/chat", body)

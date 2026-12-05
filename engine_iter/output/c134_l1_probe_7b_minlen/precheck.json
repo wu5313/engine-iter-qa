@@ -1,0 +1,50 @@
+{
+  "note_not_signature": "预检，不产出工件",
+  "pack": "task_C048_E3.md",
+  "runs": [
+    {
+      "id": "P5a",
+      "minLength": 8,
+      "done_reason": "stop",
+      "eval_count": 160,
+      "status": "findings",
+      "n": 3,
+      "lens": [
+        10,
+        13,
+        12
+      ],
+      "min_len": 10
+    },
+    {
+      "id": "P5b",
+      "minLength": 8,
+      "done_reason": "stop",
+      "eval_count": 180,
+      "status": "findings",
+      "n": 3,
+      "lens": [
+        20,
+        20,
+        12
+      ],
+      "min_len": 12
+    },
+    {
+      "id": "P5c",
+      "minLength": 40,
+      "done_reason": "stop",
+      "eval_count": 265,
+      "status": "findings",
+      "n": 3,
+      "lens": [
+        46,
+        41,
+        46
+      ],
+      "min_len": 41
+    }
+  ],
+  "enforced_minlen8": true,
+  "enforced_minlen40": true
+}

@@ -1,0 +1,230 @@
+{
+  "change_id": "C134-ITER",
+  "criteria_hash": "325a3968e8980916064102df637468117b1912b66568b27869aaf5d94e98e841",
+  "model": "qwen2.5:7b",
+  "pack_count": 33,
+  "arms": [
+    "schema_minlen8",
+    "schema_c133"
+  ],
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "两臂齐全：A 33 包 / B 33 包（应 33）"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "api_error A=0 B=0"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "模型：[{'name': 'qwen2.5:7b', 'size': 4683088190, 'digest': '156bcbf71df68f7a6581fb4ab306ed921b8114d82b6eaeab5c0442785ea9b4c3'}]"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "detail": "A 臂全量 33/33 一致（status+条数），sha256 30/33"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "detail": "A 臂截断率 0.0000（B 臂 0.0000）"
+    }
+  ],
+  "valid": true,
+  "arm_schema_minlen8": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 33,
+    "self_consistent": 33,
+    "abstain": 0,
+    "no_finding": 0,
+    "findings": 33,
+    "truncated": 0,
+    "looping": 0,
+    "total_findings": 72,
+    "evidence_hits": 28,
+    "evidence_approx": 37,
+    "located": 24,
+    "no_problem": 8,
+    "elapsed_sum": 1484.65,
+    "eval_sum": 4389,
+    "prompt_sum": 103053,
+    "invalid_reason_mix": {},
+    "evidence_source_mix": {
+      "body": 26,
+      "ledger": 2,
+      "instruction": 0,
+      "vacuous": 0,
+      "none": 44
+    },
+    "evidence_kind_mix": {
+      "quoted_but_wrapped": 16,
+      "none": 27,
+      "quoted_body": 26,
+      "placeholder": 1,
+      "quoted_ledger": 2
+    },
+    "format_valid_rate": 1.0,
+    "self_consistent_rate": 1.0,
+    "abstain_rate": 0.0,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.0,
+    "looping_rate": 0.0,
+    "evidence_hit_rate": 0.3889,
+    "evidence_body_rate": 0.3611,
+    "evidence_approx_rate": 0.5139,
+    "located_rate": 0.3333,
+    "no_problem_finding_rate": 0.1111,
+    "elapsed_mean_sec": 44.99,
+    "evidence_len_stats": {
+      "min": 8,
+      "median": 20,
+      "max": 91,
+      "under_minlen_packs_findings": 0
+    },
+    "self_consistent_rate_all_packs": 1.0,
+    "self_consistent_rate_among_valid": 1.0
+  },
+  "arm_schema_c133": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 31,
+    "self_consistent": 31,
+    "abstain": 0,
+    "no_finding": 0,
+    "findings": 31,
+    "truncated": 0,
+    "looping": 0,
+    "total_findings": 66,
+    "evidence_hits": 28,
+    "evidence_approx": 37,
+    "located": 20,
+    "no_problem": 6,
+    "elapsed_sum": 512.4200000000001,
+    "eval_sum": 4368,
+    "prompt_sum": 103053,
+    "invalid_reason_mix": {
+      "item2_empty_evidence": 2
+    },
+    "evidence_source_mix": {
+      "body": 26,
+      "ledger": 2,
+      "instruction": 0,
+      "vacuous": 1,
+      "none": 37
+    },
+    "evidence_kind_mix": {
+      "quoted_body": 26,
+      "quoted_but_wrapped": 14,
+      "none": 22,
+      "placeholder": 1,
+      "vacuous": 1,
+      "quoted_ledger": 2
+    },
+    "format_valid_rate": 0.9394,
+    "self_consistent_rate": 0.9394,
+    "abstain_rate": 0.0,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.0,
+    "looping_rate": 0.0,
+    "evidence_hit_rate": 0.4242,
+    "evidence_body_rate": 0.3939,
+    "evidence_approx_rate": 0.5606,
+    "located_rate": 0.303,
+    "no_problem_finding_rate": 0.0909,
+    "elapsed_mean_sec": 15.53,
+    "evidence_len_stats": {
+      "min": 5,
+      "median": 19,
+      "max": 91,
+      "under_minlen_packs_findings": 1
+    },
+    "self_consistent_rate_all_packs": 0.9394,
+    "self_consistent_rate_among_valid": 1.0
+  },
+  "arms_same_output": {
+    "identical_packs": 28,
+    "identical_rate": 0.8485,
+    "divergent_packs": [
+      "task_C032_E10.md",
+      "task_C045_E2.md",
+      "task_C048_E3.md",
+      "task_C053_E3.md",
+      "task_C057_E2.md"
+    ]
+  },
+  "delta_A_minus_B": {
+    "format_valid_rate": 0.0606,
+    "abstain_rate": 0.0,
+    "no_finding_rate": 0.0,
+    "findings_rate": null,
+    "evidence_hit_rate": -0.0353,
+    "located_rate": 0.0303,
+    "no_problem_finding_rate": 0.0202,
+    "truncated_rate": 0.0,
+    "elapsed_mean_sec": 29.46
+  },
+  "constraint_enforced_among_valid": true,
+  "verdict": "L1_EVIDENCE_WEAK",
+  "verdict_reason_codes": [
+    "evidence_hit_rate<0.80",
+    "abstain_rate 不在 (0,1)"
+  ],
+  "backend": {
+    "size": 5148633988,
+    "size_vram": 5148633988,
+    "vram_ratio": 1.0,
+    "context_length": 8192,
+    "note": "size_vram=0 即纯 CPU 回退"
+  },
+  "sample_gaps": {
+    "outline_empty_packs": 33,
+    "ledger_absent_packs": 0
+  },
+  "determinism": {
+    "checked": 33,
+    "matched_status_n": 33,
+    "matched_sha": 30,
+    "sample": [],
+    "all_consistent": true
+  },
+  "verdict_rule": {
+    "format_valid_rate_min": 0.9,
+    "evidence_hit_rate_min": 0.8,
+    "abstain_rate_range": "(0,1)",
+    "truncated_rate_max": 0.2,
+    "located_rate": "不进门槛",
+    "no_problem_finding_rate": "纯观测，不进门槛",
+    "v4": "全量 33/33，不改"
+  },
+  "cost": {
+    "local_inference": true,
+    "billed_amount": 0,
+    "note": "本地推理无外部计费，不得伪造 usage"
+  },
+  "cannot_conclude": [
+    "不能声称 7B 的判定准确率——本轮无金标准",
+    "不能把本轮与 C062 直接比较或宣称解封——C062 为 8 包旧契约、100% 弃答的终裁；本轮 33 包新契约，须另立判据并满足原有四条",
+    "不能因本轮结果推翻或修正 C131/C132/C133 的结论",
+    "不能外推到其他 7B 模型或其他量化等级——本轮只测 qwen2.5:7b",
+    "不能把 A 优于 B 说成「约束增益」——C132 的约束增益是「有无跨字段约束」，本轮是「有无 minLength」，变量不同",
+    "不能声称定位坐标是对的——located_rate 只说明「给了坐标」，不说明坐标指向正确位置",
+    "不能把 evidence_hit_rate 上升当作语义改善——必须同列 no_problem_finding_rate",
+    "不能把速度数字当跨机结论——本机 i7-1165G7 + 16GB + Iris Xe，无独显"
+  ],
+  "predicted_outcome": {
+    "pre_registered": true,
+    "note": "运行前写死预期，与实测不符时必须解释",
+    "expect": [
+      "A 臂格式合法率高于 B 臂：B 臂已知有 1 包因空 evidence 不合格，加 minLength 后该通道被封死",
+      "A 臂弃答率仍可能为 0：P5c 已显示模型会造出「带真引文的无问题条目」而不是走 no_finding 分支",
+      "证据严格命中率不降，可能小幅上升；到 0.80 不预期（C133 为 0.4058，缺的是相关性而不是长度）",
+      "no_problem_finding_rate 会明显大于 0：这是 minLength 的副作用形态，也是本轮最重要的观测",
+      "截断可能上升：每条 evidence 变长，512 预算更紧，留意 V5"
+    ]
+  }
+}

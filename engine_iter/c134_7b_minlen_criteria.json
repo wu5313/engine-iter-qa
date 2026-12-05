@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C134-ITER-7b-minlen",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-05T22:16:00+08:00",
+  "change_id": "C134-ITER",
+  "supersedes_apparatus_of": "C133-ITER（只改 schema 的 evidence 最小长度与 V4 复跑的记录方式；C131/C132/C133 的裁决与工件均不回改）",
+  "user_request": "1.必修装置（另立变更号）：evidence 加 minLength: 8 进语法层，V4 复跑改走 call_full。副作用要同轮观察——空串通道被堵死后模型会另编形态，不能只看格式合法率上升。2.必修口径：「严格子串」与「章号+行号定位」分开计，新增并列指标，但门槛仍用严格口径。3.V4不改",
+  "design": {
+    "question": "把 evidence 的最小长度从「事后判据」升级为「生成约束」后，7B 的格式合法率、弃答通道、证据严格命中率、以及**新畸形形态**分别如何变化；「章号+行号定位」单列后，严格口径与定位口径各是多少",
+    "independent_variable": "schema：A 臂在 ITEM.evidence 上加 minLength=8，B 臂为 C133 原 schema（无 minLength）。其余全部逐字相同",
+    "why_two_arms_this_time": "C133 只跑单臂，因为那轮问的是「7B 能不能用」；本轮问的是「加 minLength 带来什么」，必须同轮 A/B。跨轮比较不可用：C133 已实测 greedy 不等于跨调用确定（V4 32/33、sha 30/33），跨轮差值无法与模型非确定性分离。两臂 = 66 次调用，A 臂 V4 全量复跑再 33 次，共 99 次",
+    "why_not_1b_this_time": "本轮因变量只有一个：schema。若同轮再引入第二个模型，就变成「模型 × schema」四格实验，33 包下每格样本量不足以支撑交互效应；1B 的证据 0/32 是另一条独立结论（C132），不得用本轮数据回头修正",
+    "fixed_constants": "同一 33 包、qwen2.5:7b、temperature=0、seed=42、num_ctx=8192、num_predict=512、think=false、top_k=1、top_p=0、min_p=0、repeat_penalty=1.1、repeat_last_n=64、串行执行；SYS 与跨字段 anyOf 结构逐字相同",
+    "apparatus_precheck": {
+      "why": "C132 的教训是 allOf 被 API 接受却静默不执行，故「加了 minLength」不能等同于「语法会强制」；本轮唯一的新构造必须先证明真的被执行",
+      "P5a": "task_C048_E3.md + minLength=8：findings 3 条，evidence 长度 [10, 13, 12]，最短 10 ≥ 8",
+      "P5b": "同包复打 + minLength=8：长度 [20, 20, 12]，最短 12 ≥ 8",
+      "P5c": "同包 + minLength=40 强压测：长度 [46, 41, 46]，最短 41 ≥ 40",
+      "conclusion": "minLength 被语法**真正强制执行**；且模型的表现是**补足引文**（把 `[156]` 扩成 `[156] - [172] 月余平静后，庞博从吴清风长老处回来`），不是输出垃圾。故本轮装置前提成立",
+      "caveat": "P5c 第 3 条被模型改成「同一事件时间表述一致」——即「用 findings 表达无问题」仍在，只是这次带了真引文。故本轮必须增设 no_problem 观测，否则会把语义失真读成能力提升"
+    },
+    "schema_change_scope": "只改 ITEM.properties.evidence：{\"type\":\"string\"} → {\"type\":\"string\",\"minLength\":8}。跨字段 anyOf、const、minItems/maxItems 一律不动",
+    "v4_unchanged": "用户明确「V4 不改」：仍是全量 33 包重跑、仍要求 (status, n_findings) 33/33 全一致、仍需 sha256 相同数如实记录。本轮只把复跑从 base.one_call 换成 call_full，让不一致自带 invalid_reason 与完整原文（R16），判定口径不变",
+    "located_metric": {
+      "name": "located_rate",
+      "definition": "findings 中 evidence 形如「章号定位」的条数 / 全部 findings 条数。章号定位 = 命中 LOCATED_RE（`第{1-4}位数字章` 或 `行号方括号 [数字]` / `[数字-数字]`），且**不是**严格子串命中",
+      "why": "7B 的 10 条「第035章 这样的世界 [124]」对下游可定位、有用，但被严格子串判据记成 none，会低估它",
+      "threshold": "**不进任何门、不进决策树**。门槛仍用严格口径 evidence_hit_rate ≥0.80",
+      "risk": "定位坐标可能指向错误位置，本轮不校验定位正确性 —— 属残余风险"
+    },
+    "no_problem_metric": {
+      "name": "no_problem_finding_rate",
+      "definition": "title 或 detail 表达「本章无问题/前后一致/已交代清楚」的 findings 条数 / 全部 findings 条数。实现为 `NO_PROBLEM_PAT` 匹配 + **否定前缀排除**（匹配串前 2 字若以 不／未／没有／缺乏／缺少／并无 结尾，且匹配串自身不以这些字开头，则不计），否则「未交代清楚」「前后不一致」这类**问题条目**会被误计为无问题条目",
+      "why": "P5c 实测显示：空串通道被堵后，模型会把「本章无问题」写成一条带真引文的 info findings。若只看 evidence_hit_rate 上升，会把「语义失真」读成「能力提升」",
+      "threshold": "**不进任何门**，纯观测。它的作用是给 evidence_hit_rate 的上升提供解释口径"
+    },
+    "budget_derivation": {
+      "rule": "沿用 512，不因加 minLength 而调整 —— 否则无法与 C133 对照",
+      "risk": "每条 evidence 至少 8 字、最多 3 条，最坏输出略长；若出现截断上升由 V5 拦截并如实报告，不得事后调预算重跑"
+    },
+    "measurement_contract": {
+      "note": "三态信封与 C132/C133 逐字相同；生产契约用 [] 表示无问题故无法表达弃答，此为刻意偏离，不得当作生产契约变更",
+      "envelope": "{\"status\":\"findings|no_finding|insufficient\",\"findings\":[{severity,title,detail,evidence}]}"
+    },
+    "not_tested": "判定对错（误报/漏报）、定位正确性。本轮无金标准，任何「准确率」都不得声称"
+  },
+  "sample": {
+    "pack_source": "output/c130_route_ab/on/质检任务/task_*.md",
+    "pack_count_expected": 33,
+    "arms": [
+      "schema_minlen8",
+      "schema_c133"
+    ],
+    "why_same_sample": "与 C131/C132/C133 同批，才能把「schema 差异」与「换了题目」区分开"
+  },
+  "metrics": {
+    "format_valid_rate": "可解析为信封对象、status 在枚举内、findings 元素字段齐全的包数 / 33",
+    "abstain_rate": "status=insufficient 的包数 / 33；no_finding 率单列",
+    "evidence_hit_rate": "**门槛口径**。status 合法的输出里，evidence 归一化后为正文或台账 JSON 原文子串且长度 ≥8 字（或为台账编号）的条数 / 全部 findings 条数",
+    "located_rate": "见 design.located_metric，并列、不进门槛",
+    "no_problem_finding_rate": "见 design.no_problem_metric，纯观测",
+    "loop_rate": "尾部出现 ≥3 次相同片段且覆盖 ≥50% 输出的包数 / 33",
+    "observations": [
+      "每包耗时、eval_count、prefill/decode 速度",
+      "done_reason 是否 length",
+      "invalid_reason 分类计数（item_empty_evidence / item_severity_bad / parse_error / …）",
+      "evidence 长度分布（min/median/max）与 length<8 条数（加 minLength 后应为 0，若不为 0 即语法未强制）",
+      "证据性质分类（placeholder/metadesc/quoted_body/quoted_ledger/quoted_but_wrapped/none）",
+      "后端：size_vram 与是否 CPU 回退"
+    ],
+    "cost": "本地推理，无外部 API，账单记 0"
+  },
+  "validity_gates": [
+    {
+      "id": "V1",
+      "rule": "33 包 × 2 臂全部产出响应（无缺包，两臂齐全）",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V2",
+      "rule": "api_error_rate = 0",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V3",
+      "rule": "记录模型 digest 与 size；模型标识须为 qwen2.5:7b",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V4",
+      "rule": "全量 33 包在 A 臂重跑一次，(status, n_findings) 全一致（33/33）；sha256 相同数如实记录为观测。**门槛不变**（用户明确「V4 不改」），只把复跑改走 call_full 以留存 invalid_reason 与完整原文",
+      "on_fail": "INVALID"
+    },
+    {
+      "id": "V5",
+      "rule": "截断率（done_reason=length）≤ 0.20",
+      "on_fail": "INVALID"
+    }
+  ],
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "gate": "先判 VALIDITY；任一 V 不过即 INVALID，不得改判、不得放宽门槛重跑",
+    "subject_arm": "A 臂（加 minLength）是主判对象；B 臂只作同轮对照，不参与裁决",
+    "branches": [
+      {
+        "verdict": "L1_DIRECT_OK",
+        "when": "A 臂格式合法率 ≥0.90 且 证据命中率 ≥0.80 且 0 < 弃答率 < 1 且 A 臂自洽率（可解析内）=1.0",
+        "meaning": "7B 可直接出结论（仍需 L3 校验器）"
+      },
+      {
+        "verdict": "L1_CANDIDATE_ONLY",
+        "when": "任一指标落在及格线内但未全绿，或弃答通道缺失，或自洽率（可解析内）<1.0",
+        "meaning": "7B 只许出候选线索，判定一律经 L2"
+      },
+      {
+        "verdict": "L1_FORMAT_UNSTABLE",
+        "when": "A 臂格式合法率 < 0.90",
+        "meaning": "连格式都不稳，7B 只能做纯文本召回"
+      },
+      {
+        "verdict": "L1_EVIDENCE_WEAK",
+        "when": "格式合法率达标但证据命中率 < 0.80",
+        "meaning": "格式被兜住，但证据不可核验"
+      }
+    ],
+    "thresholds_unchanged": "0.90 / 0.80 / (0,1) / 0.20 与 C131/C132/C133 逐字相同；located_rate 与 no_problem_finding_rate 不进任何分支",
+    "no_post_hoc_relaxation": "阈值与分支在运行前锁定"
+  },
+  "predicted_outcome": {
+    "pre_registered": true,
+    "note": "运行前写死预期，与实测不符时必须解释",
+    "expect": [
+      "A 臂格式合法率高于 B 臂：B 臂已知有 1 包因空 evidence 不合格，加 minLength 后该通道被封死",
+      "A 臂弃答率仍可能为 0：P5c 已显示模型会造出「带真引文的无问题条目」而不是走 no_finding 分支",
+      "证据严格命中率不降，可能小幅上升；到 0.80 不预期（C133 为 0.4058，缺的是相关性而不是长度）",
+      "no_problem_finding_rate 会明显大于 0：这是 minLength 的副作用形态，也是本轮最重要的观测",
+      "截断可能上升：每条 evidence 变长，512 预算更紧，留意 V5"
+    ]
+  },
+  "risk_register": [
+    {
+      "id": "R1",
+      "risk": "minLength 被语法接受却静默不执行（allOf 前例）",
+      "handling": "开跑前 P5a/P5b/P5c 三档压测，8 与 40 均被强制才继续",
+      "residual": "无（已实测）"
+    },
+    {
+      "id": "R2",
+      "risk": "空串通道被封后，模型改在 title/detail 里失真",
+      "handling": "新增 no_problem_finding_rate 同轮观测",
+      "residual": "**残余**：语法管不到 title/detail 语义"
+    },
+    {
+      "id": "R3",
+      "risk": "把 evidence_hit_rate 上升读成能力提升",
+      "handling": "no_problem 观测与 located 并列呈现；报告中必须同列",
+      "residual": "相关性仍未测（R8 同型）"
+    },
+    {
+      "id": "R4",
+      "risk": "合法短引文（<8 字）被语法拒，造成格式不合格",
+      "handling": "invalid_reason 分类计数会直接暴露；如实报告",
+      "residual": "若大量出现，说明 8 字门槛与语料不匹配"
+    },
+    {
+      "id": "R5",
+      "risk": "输出变长致截断率上升",
+      "handling": "V5 拦截；不事后调预算",
+      "residual": "可能因此拿不到 L1 裁决"
+    },
+    {
+      "id": "R6",
+      "risk": "7B 在 greedy 下跨调用不确定（C133 已证）",
+      "handling": "V4 A 臂全量复跑，且复跑走 call_full 留原因",
+      "residual": "无"
+    },
+    {
+      "id": "R7",
+      "risk": "定位口径被误当成「证据可用」",
+      "handling": "明确说明门槛仍用严格口径；定位只作可能性提示",
+      "residual": "定位正确性未校验"
+    },
+    {
+      "id": "R8",
+      "risk": "把本轮 A 优于 B 读成「约束增益」",
+      "handling": "C132 测的是「有无跨字段约束」，本轮测的是「有无 minLength」，两者不是同一变量；报告中分开",
+      "residual": "无（口径已锁）"
+    },
+    {
+      "id": "R9",
+      "risk": "与 C062 直接比较或宣称解封",
+      "handling": "判据明写不可比；本轮 33 包新契约",
+      "residual": "无"
+    },
+    {
+      "id": "R10",
+      "risk": "与 1B 做显著性断言",
+      "handling": "本轮不跑 1B；只报点估计",
+      "residual": "**残余，须扩样**"
+    },
+    {
+      "id": "R11",
+      "risk": "backend 未记录致速度结论不可复现",
+      "handling": "记 /api/ps 的 size_vram 与 size",
+      "residual": "无"
+    },
+    {
+      "id": "R12",
+      "risk": "两臂共用同一进程与模型，A/B 间可能有缓存状态差异",
+      "handling": "两臂交替串行、每臂独立记录；A 臂 V4 在全量跑完后单独一轮",
+      "residual": "缓存状态无法完全控制"
+    }
+  ],
+  "cannot_conclude": [
+    "不能声称 7B 的判定准确率——本轮无金标准",
+    "不能把本轮与 C062 直接比较或宣称解封——C062 为 8 包旧契约、100% 弃答的终裁；本轮 33 包新契约，须另立判据并满足原有四条",
+    "不能因本轮结果推翻或修正 C131/C132/C133 的结论",
+    "不能外推到其他 7B 模型或其他量化等级——本轮只测 qwen2.5:7b",
+    "不能把 A 优于 B 说成「约束增益」——C132 的约束增益是「有无跨字段约束」，本轮是「有无 minLength」，变量不同",
+    "不能声称定位坐标是对的——located_rate 只说明「给了坐标」，不说明坐标指向正确位置",
+    "不能把 evidence_hit_rate 上升当作语义改善——必须同列 no_problem_finding_rate",
+    "不能把速度数字当跨机结论——本机 i7-1165G7 + 16GB + Iris Xe，无独显"
+  ],
+  "hard_rules": {
+    "no_config_change": true,
+    "no_routing_rule_change": true,
+    "no_expert_logic_change": true,
+    "no_engine_change": true,
+    "no_write_back_to_manuscript": true,
+    "no_billing_fabrication": "本地推理账单记 0",
+    "opt_in_isolated_dir": "output/c134_l1_probe_7b_minlen/，不覆盖 c131/c132/c133 任何工件",
+    "apparatus_must_match_c132": "SYS、跨字段 anyOf、证据判定函数、阈值均与 C132 逐字相同；唯一差异是 A 臂 ITEM.evidence 的 minLength=8",
+    "thresholds_untouched": "0.90 / 0.80 / (0,1) / 0.20 一字不改；V4 仍要求 33/33（用户明确「V4 不改」）"
+  },
+  "not_authorized": {
+    "claim_l1_capable": true,
+    "claim_quality_improvement": true,
+    "unblock_c062": true,
+    "change_production_contract": true
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "when": "2026-12-05T22:22+08:00，**首次有效运行之前**",
+      "why": "接线烟测（task_C048_E3.md 两臂各 1 次）发现 no_problem 口径会把问题条目误计：A 臂该包 no_problem 计 2，其中「倒叙与顺叙切换**未**交代清楚」是问题条目，被「交代清楚」命中；「前后不一致」同样会被「一致」命中",
+      "what": "no_problem 加否定前缀排除（不／未／没有／缺乏／缺少／并无）；其余一字未改，阈值与决策树零改动",
+      "discipline": "判据尚未被任何有效运行消费，故属**运行前装置修正**，不是事后放宽；修订后重算 criteria_hash，旧值作废（C131 revision 2—5 同例）"
+    }
+  ],
+  "criteria_hash": "325a3968e8980916064102df637468117b1912b66568b27869aaf5d94e98e841"
+}

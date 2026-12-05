@@ -1,0 +1,3492 @@
+{
+  "meta": {
+    "change_id": "C134-ITER",
+    "criteria_hash": "325a3968e8980916064102df637468117b1912b66568b27869aaf5d94e98e841",
+    "endpoint": "http://127.0.0.1:11435",
+    "model": "qwen2.5:7b",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 512,
+      "top_k": 1,
+      "top_p": 0.0,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64
+    },
+    "arms": [
+      "schema_minlen8",
+      "schema_c133"
+    ],
+    "arms_note": "A=schema_minlen8（主判对象），B=schema_c133（同轮对照，不参与裁决）",
+    "apparatus_from": "C132-ITER（判定函数全部 import；唯一差异是 A 臂 evidence 加 minLength=8）",
+    "precheck": {
+      "why": "C132 的教训是 allOf 被 API 接受却静默不执行，故「加了 minLength」不能等同于「语法会强制」；本轮唯一的新构造必须先证明真的被执行",
+      "P5a": "task_C048_E3.md + minLength=8：findings 3 条，evidence 长度 [10, 13, 12]，最短 10 ≥ 8",
+      "P5b": "同包复打 + minLength=8：长度 [20, 20, 12]，最短 12 ≥ 8",
+      "P5c": "同包 + minLength=40 强压测：长度 [46, 41, 46]，最短 41 ≥ 40",
+      "conclusion": "minLength 被语法**真正强制执行**；且模型的表现是**补足引文**（把 `[156]` 扩成 `[156] - [172] 月余平静后，庞博从吴清风长老处回来`），不是输出垃圾。故本轮装置前提成立",
+      "caveat": "P5c 第 3 条被模型改成「同一事件时间表述一致」——即「用 findings 表达无问题」仍在，只是这次带了真引文。故本轮必须增设 no_problem 观测，否则会把语义失真读成能力提升"
+    },
+    "pack_count": 33,
+    "started_at": "2026-12-05T22:13:26",
+    "note_not_signature": "探针证据，非 UAT 签字；不回写正文、不进生成上下文",
+    "models": [
+      {
+        "name": "qwen2.5:7b",
+        "size": 4683088190,
+        "digest": "156bcbf71df68f7a6581fb4ab306ed921b8114d82b6eaeab5c0442785ea9b4c3"
+      }
+    ],
+    "sample_gaps": {
+      "outline_empty_packs": 33,
+      "ledger_absent_packs": 0
+    },
+    "backend": {
+      "size": 5148633988,
+      "size_vram": 5148633988,
+      "vram_ratio": 1.0,
+      "context_length": 8192,
+      "note": "size_vram=0 即纯 CPU 回退"
+    },
+    "finished_at": "2026-12-05T22:56:04"
+  },
+  "records": [
+    {
+      "pack": "task_C032_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 56.03,
+        "done_reason": "stop",
+        "eval_count": 172,
+        "prompt_eval_count": 3584,
+        "output_sha256": "f4e06567c5487a8c",
+        "output_chars": 375,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"critical\",\"title\":\"角色突变无理由\",\"detail\":\"叶凡和庞博突然返老还童，没有合理解释。\",\"evidence\":\"第32章 弹指红颜老 \\\"但并非衣服变大了，而是他的身体变小了\\\"\"},{\"severity\":\"warning\",\"title\":\"跳过挣扎过程\",\"detail\":\"角色从剧痛中醒来后直接恢复正常，缺少挣扎沉淀的过程。\",\"evidence\"",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "角色突变无理由",
+            "detail": "叶凡和庞博突然返老还童，没有合理解释。",
+            "evidence": "第32章 弹指红颜老 \"但并非衣服变大了，而是他的身体变小了\""
+          },
+          {
+            "severity": "warning",
+            "title": "跳过挣扎过程",
+            "detail": "角色从剧痛中醒来后直接恢复正常，缺少挣扎沉淀的过程。",
+            "evidence": "第32章 弹指红颜老 \"两个小时后，仰天躺在杂草丛中的叶凡第一个醒来，天空中一片湛蓝\""
+          },
+          {
+            "severity": "info",
+            "title": "反派未洗白",
+            "detail": "本章无明显反派洗白情节。",
+            "evidence": "暂无证据发现反派洗白"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 2,
+          "none": 1
+        },
+        "located": 2,
+        "no_problem": 1,
+        "evidence_lens": [
+          31,
+          43,
+          10
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 18.99,
+        "done_reason": "stop",
+        "eval_count": 163,
+        "prompt_eval_count": 3584,
+        "output_sha256": "8b3632d6d77cabb9",
+        "output_chars": 361,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"critical\",\"title\":\"角色突变无理由\",\"detail\":\"叶凡和庞博突然返老还童，缺乏合理背景解释。\",\"evidence\":\"第32章 弹指红颜老 \\\"但并非衣服变大了，而是他的身体变小了\\\"\"},{\"severity\":\"warning\",\"title\":\"跳过挣扎过程\",\"detail\":\"角色从剧痛到恢复状态过渡过于直接，缺少挣扎细节。\",\"evidence\"",
+        "findings": [],
+        "invalid_reason": "item2_empty_evidence:''",
+        "output_full": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"critical\",\"title\":\"角色突变无理由\",\"detail\":\"叶凡和庞博突然返老还童，缺乏合理背景解释。\",\"evidence\":\"第32章 弹指红颜老 \\\"但并非衣服变大了，而是他的身体变小了\\\"\"},{\"severity\":\"warning\",\"title\":\"跳过挣扎过程\",\"detail\":\"角色从剧痛到恢复状态过渡过于直接，缺少挣扎细节。\",\"evidence\":\"第32章 弹指红颜老 \\\"叶凡快速站起身来...他感觉可以活生生撕裂一头剑齿虎\\\"\"},{\"severity\":\"info\",\"title\":\"反派未洗白\",\"detail\":\"本章无明显反派洗白情节。\",\"evidence\":\"\"}]}"
+      }
+    },
+    {
+      "pack": "task_C032_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 44.57,
+        "done_reason": "stop",
+        "eval_count": 136,
+        "prompt_eval_count": 3156,
+        "output_sha256": "8a87c48bacaf1f9a",
+        "output_chars": 330,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度不均\",\"detail\":\"部分段落过长，缺乏自然停顿。\",\"evidence\":\"向前走了大概能有两千多米\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对恶兽的描写较为冗余，可能影响阅读流畅性。\",\"evidence\":\"它长不足三米，像是一个乌黑的大铁块\"},{\"severity\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度不均",
+            "detail": "部分段落过长，缺乏自然停顿。",
+            "evidence": "向前走了大概能有两千多米"
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对恶兽的描写较为冗余，可能影响阅读流畅性。",
+            "evidence": "它长不足三米，像是一个乌黑的大铁块"
+          },
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "大量内心独白和叙述占据篇幅，对话较少。",
+            "evidence": "“我怎么感觉身体发热……”"
+          }
+        ],
+        "evidence_hits": 3,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 3,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          12,
+          17,
+          13
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 15.7,
+        "done_reason": "stop",
+        "eval_count": 136,
+        "prompt_eval_count": 3156,
+        "output_sha256": "8a87c48bacaf1f9a",
+        "output_chars": 330,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度不均\",\"detail\":\"部分段落过长，缺乏自然停顿。\",\"evidence\":\"向前走了大概能有两千多米\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对恶兽的描写较为冗余，可能影响阅读流畅性。\",\"evidence\":\"它长不足三米，像是一个乌黑的大铁块\"},{\"severity\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度不均",
+            "detail": "部分段落过长，缺乏自然停顿。",
+            "evidence": "向前走了大概能有两千多米"
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对恶兽的描写较为冗余，可能影响阅读流畅性。",
+            "evidence": "它长不足三米，像是一个乌黑的大铁块"
+          },
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "大量内心独白和叙述占据篇幅，对话较少。",
+            "evidence": "“我怎么感觉身体发热……”"
+          }
+        ],
+        "evidence_hits": 3,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 3,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          12,
+          17,
+          13
+        ]
+      }
+    },
+    {
+      "pack": "task_C033_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 44.91,
+        "done_reason": "stop",
+        "eval_count": 137,
+        "prompt_eval_count": 3132,
+        "output_sha256": "b42c1452d81b41e3",
+        "output_chars": 294,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"叶凡和庞博的对话过多，影响了叙事节奏。\",\"evidence\":\"\\\"帅气得子陵变成了大叔。\\\" \\\"总比变成子陵大爷好吧。\\\"\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对凶兽的描写较为冗长，可能拖慢故事进展。\",\"evidence\":\"“在场绝大多",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "叶凡和庞博的对话过多，影响了叙事节奏。",
+            "evidence": "\"帅气得子陵变成了大叔。\" \"总比变成子陵大爷好吧。\""
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对凶兽的描写较为冗长，可能拖慢故事进展。",
+            "evidence": "“在场绝大多数人立时胆寒，甚至有两人直接软倒在了地上，这样一个狰狞的庞然大物扑来，如果被它抓住，必然会被撕裂。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          27,
+          56
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 16.32,
+        "done_reason": "stop",
+        "eval_count": 137,
+        "prompt_eval_count": 3132,
+        "output_sha256": "b42c1452d81b41e3",
+        "output_chars": 294,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"叶凡和庞博的对话过多，影响了叙事节奏。\",\"evidence\":\"\\\"帅气得子陵变成了大叔。\\\" \\\"总比变成子陵大爷好吧。\\\"\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对凶兽的描写较为冗长，可能拖慢故事进展。\",\"evidence\":\"“在场绝大多",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "叶凡和庞博的对话过多，影响了叙事节奏。",
+            "evidence": "\"帅气得子陵变成了大叔。\" \"总比变成子陵大爷好吧。\""
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对凶兽的描写较为冗长，可能拖慢故事进展。",
+            "evidence": "“在场绝大多数人立时胆寒，甚至有两人直接软倒在了地上，这样一个狰狞的庞然大物扑来，如果被它抓住，必然会被撕裂。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          27,
+          56
+        ]
+      }
+    },
+    {
+      "pack": "task_C034_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 39.29,
+        "done_reason": "stop",
+        "eval_count": 113,
+        "prompt_eval_count": 2796,
+        "output_sha256": "214b3db4e2aafb39",
+        "output_chars": 263,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"\\\"半空中光辉点点...带着丝丝雾气，肌肤雪白晶莹，闪烁着点点光泽，非常出尘与美丽。\\\"\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述过于详细，有说明文倾向。\",\"evidence\":\"“我们是一群",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "\"半空中光辉点点...带着丝丝雾气，肌肤雪白晶莹，闪烁着点点光泽，非常出尘与美丽。\""
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述过于详细，有说明文倾向。",
+            "evidence": "“我们是一群落难的人...真比杀了她们还要难受。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          42,
+          25
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 13.22,
+        "done_reason": "stop",
+        "eval_count": 113,
+        "prompt_eval_count": 2796,
+        "output_sha256": "214b3db4e2aafb39",
+        "output_chars": 263,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"\\\"半空中光辉点点...带着丝丝雾气，肌肤雪白晶莹，闪烁着点点光泽，非常出尘与美丽。\\\"\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述过于详细，有说明文倾向。\",\"evidence\":\"“我们是一群",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "\"半空中光辉点点...带着丝丝雾气，肌肤雪白晶莹，闪烁着点点光泽，非常出尘与美丽。\""
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述过于详细，有说明文倾向。",
+            "evidence": "“我们是一群落难的人...真比杀了她们还要难受。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          42,
+          25
+        ]
+      }
+    },
+    {
+      "pack": "task_C035_E6.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 37.05,
+        "done_reason": "stop",
+        "eval_count": 148,
+        "prompt_eval_count": 2272,
+        "output_sha256": "335471a4d0bcdbeb",
+        "output_chars": 324,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"人物行为与设定不符\",\"detail\":\"叶凡等人面对老人询问时的反应显得过于镇定和滴水不漏，不符合其普通人的身份。\",\"evidence\":\"“我们的家乡距离这里很遥远，仅仅是因为登山一座古山，便来到了天地的另一边，不知身在何方，不能回首遥望。”\"},{\"severity\":\"warning\",\"title\":\"信息透露过多\",\"detail\":\"",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "人物行为与设定不符",
+            "detail": "叶凡等人面对老人询问时的反应显得过于镇定和滴水不漏，不符合其普通人的身份。",
+            "evidence": "“我们的家乡距离这里很遥远，仅仅是因为登山一座古山，便来到了天地的另一边，不知身在何方，不能回首遥望。”"
+          },
+          {
+            "severity": "warning",
+            "title": "信息透露过多",
+            "detail": "老人询问叶凡等人来自何处时，叶凡等人回答得过于详细，透露了大量关于星空彼岸的信息。",
+            "evidence": "“西部地域？这样说来你们来自那广袤无边的西漠……”"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          52,
+          25
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 17.04,
+        "done_reason": "stop",
+        "eval_count": 148,
+        "prompt_eval_count": 2272,
+        "output_sha256": "335471a4d0bcdbeb",
+        "output_chars": 324,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"人物行为与设定不符\",\"detail\":\"叶凡等人面对老人询问时的反应显得过于镇定和滴水不漏，不符合其普通人的身份。\",\"evidence\":\"“我们的家乡距离这里很遥远，仅仅是因为登山一座古山，便来到了天地的另一边，不知身在何方，不能回首遥望。”\"},{\"severity\":\"warning\",\"title\":\"信息透露过多\",\"detail\":\"",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "人物行为与设定不符",
+            "detail": "叶凡等人面对老人询问时的反应显得过于镇定和滴水不漏，不符合其普通人的身份。",
+            "evidence": "“我们的家乡距离这里很遥远，仅仅是因为登山一座古山，便来到了天地的另一边，不知身在何方，不能回首遥望。”"
+          },
+          {
+            "severity": "warning",
+            "title": "信息透露过多",
+            "detail": "老人询问叶凡等人来自何处时，叶凡等人回答得过于详细，透露了大量关于星空彼岸的信息。",
+            "evidence": "“西部地域？这样说来你们来自那广袤无边的西漠……”"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          52,
+          25
+        ]
+      }
+    },
+    {
+      "pack": "task_C035_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 30.2,
+        "done_reason": "stop",
+        "eval_count": 93,
+        "prompt_eval_count": 2269,
+        "output_sha256": "3558109e628d2fc3",
+        "output_chars": 228,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第035章 这样的世界 [124]\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"章节中未见明显的场景切换描述。\",\"evidence\":\"第035章 这样的世界 [89]\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第035章 这样的世界 [124]"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏锚点",
+            "detail": "章节中未见明显的场景切换描述。",
+            "evidence": "第035章 这样的世界 [89]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          17,
+          16
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 10.63,
+        "done_reason": "stop",
+        "eval_count": 93,
+        "prompt_eval_count": 2269,
+        "output_sha256": "3558109e628d2fc3",
+        "output_chars": 228,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第035章 这样的世界 [124]\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"章节中未见明显的场景切换描述。\",\"evidence\":\"第035章 这样的世界 [89]\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第035章 这样的世界 [124]"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏锚点",
+            "detail": "章节中未见明显的场景切换描述。",
+            "evidence": "第035章 这样的世界 [89]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          17,
+          16
+        ]
+      }
+    },
+    {
+      "pack": "task_C036_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 42.7,
+        "done_reason": "stop",
+        "eval_count": 87,
+        "prompt_eval_count": 3432,
+        "output_sha256": "c0429547ce248c95",
+        "output_chars": 187,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长突变\",\"detail\":\"叶凡由普通苗子直接成为荒古圣体，缺乏挣扎过程。\",\"evidence\":\"第36章 荒古圣体 \\\"事实上是，这种体质不知道为何在后荒古时代渐渐泯然众生，根本不再适合修行，再也没有一个人可以修炼有成。\\\"\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长突变",
+            "detail": "叶凡由普通苗子直接成为荒古圣体，缺乏挣扎过程。",
+            "evidence": "第36章 荒古圣体 \"事实上是，这种体质不知道为何在后荒古时代渐渐泯然众生，根本不再适合修行，再也没有一个人可以修炼有成。\""
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1
+        },
+        "located": 1,
+        "no_problem": 0,
+        "evidence_lens": [
+          62
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 10.37,
+        "done_reason": "stop",
+        "eval_count": 87,
+        "prompt_eval_count": 3432,
+        "output_sha256": "c0429547ce248c95",
+        "output_chars": 187,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长突变\",\"detail\":\"叶凡由普通苗子直接成为荒古圣体，缺乏挣扎过程。\",\"evidence\":\"第36章 荒古圣体 \\\"事实上是，这种体质不知道为何在后荒古时代渐渐泯然众生，根本不再适合修行，再也没有一个人可以修炼有成。\\\"\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长突变",
+            "detail": "叶凡由普通苗子直接成为荒古圣体，缺乏挣扎过程。",
+            "evidence": "第36章 荒古圣体 \"事实上是，这种体质不知道为何在后荒古时代渐渐泯然众生，根本不再适合修行，再也没有一个人可以修炼有成。\""
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1
+        },
+        "located": 1,
+        "no_problem": 0,
+        "evidence_lens": [
+          62
+        ]
+      }
+    },
+    {
+      "pack": "task_C036_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 38.0,
+        "done_reason": "stop",
+        "eval_count": 91,
+        "prompt_eval_count": 3004,
+        "output_sha256": "490a7ef007271b7e",
+        "output_chars": 217,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第036章 荒古圣体\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"大量背景信息堆砌，影响阅读流畅性。\",\"evidence\":\"第036章 荒古圣体\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第036章 荒古圣体"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "大量背景信息堆砌，影响阅读流畅性。",
+            "evidence": "第036章 荒古圣体"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          10
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 10.59,
+        "done_reason": "stop",
+        "eval_count": 91,
+        "prompt_eval_count": 3004,
+        "output_sha256": "490a7ef007271b7e",
+        "output_chars": 217,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第036章 荒古圣体\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"大量背景信息堆砌，影响阅读流畅性。\",\"evidence\":\"第036章 荒古圣体\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第036章 荒古圣体"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "大量背景信息堆砌，影响阅读流畅性。",
+            "evidence": "第036章 荒古圣体"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "pack": "task_C041_E6.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 35.09,
+        "done_reason": "stop",
+        "eval_count": 132,
+        "prompt_eval_count": 2296,
+        "output_sha256": "54212fcf66574925",
+        "output_chars": 294,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"人物行为与设定相符\",\"detail\":\"庞博和叶凡的行为符合其修行状态。\",\"evidence\":\"“尽管感觉很无趣，但每日都坚持到此，最后终于慢慢发现了好处”[正文原句]\"},{\"severity\":\"info\",\"title\":\"角色对话自然\",\"detail\":\"角色间的对话展现了合理的反差与互动。\",\"evidence\":\"“我就这样慢慢修炼吧…",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "人物行为与设定相符",
+            "detail": "庞博和叶凡的行为符合其修行状态。",
+            "evidence": "“尽管感觉很无趣，但每日都坚持到此，最后终于慢慢发现了好处”[正文原句]"
+          },
+          {
+            "severity": "info",
+            "title": "角色对话自然",
+            "detail": "角色间的对话展现了合理的反差与互动。",
+            "evidence": "“我就这样慢慢修炼吧……你整天修苦海，也没有见力量增长、速度提升，更不能施展玄法，真不知道这样修行有什么用。”[正文原句]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          36,
+          61
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 15.34,
+        "done_reason": "stop",
+        "eval_count": 132,
+        "prompt_eval_count": 2296,
+        "output_sha256": "54212fcf66574925",
+        "output_chars": 294,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"人物行为与设定相符\",\"detail\":\"庞博和叶凡的行为符合其修行状态。\",\"evidence\":\"“尽管感觉很无趣，但每日都坚持到此，最后终于慢慢发现了好处”[正文原句]\"},{\"severity\":\"info\",\"title\":\"角色对话自然\",\"detail\":\"角色间的对话展现了合理的反差与互动。\",\"evidence\":\"“我就这样慢慢修炼吧…",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "人物行为与设定相符",
+            "detail": "庞博和叶凡的行为符合其修行状态。",
+            "evidence": "“尽管感觉很无趣，但每日都坚持到此，最后终于慢慢发现了好处”[正文原句]"
+          },
+          {
+            "severity": "info",
+            "title": "角色对话自然",
+            "detail": "角色间的对话展现了合理的反差与互动。",
+            "evidence": "“我就这样慢慢修炼吧……你整天修苦海，也没有见力量增长、速度提升，更不能施展玄法，真不知道这样修行有什么用。”[正文原句]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          36,
+          61
+        ]
+      }
+    },
+    {
+      "pack": "task_C041_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 33.61,
+        "done_reason": "stop",
+        "eval_count": 113,
+        "prompt_eval_count": 2293,
+        "output_sha256": "39b2c6315278977e",
+        "output_chars": 242,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"章节中多处段落长度一致，缺乏变化。\",\"evidence\":\"第041章 开辟苦海 25-30 行\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述叶凡与庞博的修行进展时，语言较为冗长且详细。\",\"evidence\":\"第041章 开辟苦海 6-15 行\"}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "章节中多处段落长度一致，缺乏变化。",
+            "evidence": "第041章 开辟苦海 25-30 行"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述叶凡与庞博的修行进展时，语言较为冗长且详细。",
+            "evidence": "第041章 开辟苦海 6-15 行"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 1,
+        "evidence_lens": [
+          18,
+          17
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 13.01,
+        "done_reason": "stop",
+        "eval_count": 113,
+        "prompt_eval_count": 2293,
+        "output_sha256": "39b2c6315278977e",
+        "output_chars": 242,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"章节中多处段落长度一致，缺乏变化。\",\"evidence\":\"第041章 开辟苦海 25-30 行\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述叶凡与庞博的修行进展时，语言较为冗长且详细。\",\"evidence\":\"第041章 开辟苦海 6-15 行\"}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "章节中多处段落长度一致，缺乏变化。",
+            "evidence": "第041章 开辟苦海 25-30 行"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述叶凡与庞博的修行进展时，语言较为冗长且详细。",
+            "evidence": "第041章 开辟苦海 6-15 行"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 1,
+        "evidence_lens": [
+          18,
+          17
+        ]
+      }
+    },
+    {
+      "pack": "task_C042_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 47.5,
+        "done_reason": "stop",
+        "eval_count": 126,
+        "prompt_eval_count": 3463,
+        "output_sha256": "30d4535dd3e6131d",
+        "output_chars": 275,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"“你们当灵墟洞天是什么地方，当众行凶，无所顾忌，真当自己是执法长老吗？”\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述修士力量时使用了大量说明性语言。\",\"evidence\":\"叶凡抓住那只手掌后，",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "“你们当灵墟洞天是什么地方，当众行凶，无所顾忌，真当自己是执法长老吗？”"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述修士力量时使用了大量说明性语言。",
+            "evidence": "叶凡抓住那只手掌后，像是挥舞稻草人一般，猛地将对方抡动了起来，而后重重地砸在地上。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          36,
+          41
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 14.89,
+        "done_reason": "stop",
+        "eval_count": 126,
+        "prompt_eval_count": 3463,
+        "output_sha256": "30d4535dd3e6131d",
+        "output_chars": 275,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"“你们当灵墟洞天是什么地方，当众行凶，无所顾忌，真当自己是执法长老吗？”\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"描述修士力量时使用了大量说明性语言。\",\"evidence\":\"叶凡抓住那只手掌后，",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "“你们当灵墟洞天是什么地方，当众行凶，无所顾忌，真当自己是执法长老吗？”"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "描述修士力量时使用了大量说明性语言。",
+            "evidence": "叶凡抓住那只手掌后，像是挥舞稻草人一般，猛地将对方抡动了起来，而后重重地砸在地上。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          36,
+          41
+        ]
+      }
+    },
+    {
+      "pack": "task_C045_E2.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 71.57,
+        "done_reason": "stop",
+        "eval_count": 151,
+        "prompt_eval_count": 4948,
+        "output_sha256": "fca9b5a386112f30",
+        "output_chars": 301,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"百草液数量与状态表不符\",\"detail\":\"叶凡与庞博共得六十六瓶百草液，与状态表中记载的中品灵石x24不一致。\",\"evidence\":\"正文：两人间无需客套与见外，开始大量的服用百草液。一瓶、两瓶、三瓶……叶凡与庞博总共收获了六十六瓶百草液。\"},{\"severity\":\"warning\",\"title\":\"叶孤鸿真实修为未体现\",\"detai",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "百草液数量与状态表不符",
+            "detail": "叶凡与庞博共得六十六瓶百草液，与状态表中记载的中品灵石x24不一致。",
+            "evidence": "正文：两人间无需客套与见外，开始大量的服用百草液。一瓶、两瓶、三瓶……叶凡与庞博总共收获了六十六瓶百草液。"
+          },
+          {
+            "severity": "warning",
+            "title": "叶孤鸿真实修为未体现",
+            "detail": "状态表中记载叶孤鸿的真实修为是金丹一层，但正文未提及此信息。",
+            "evidence": "状态表：[...]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "placeholder": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          53,
+          9
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 18.45,
+        "done_reason": "stop",
+        "eval_count": 150,
+        "prompt_eval_count": 4948,
+        "output_sha256": "e02e5a345239928a",
+        "output_chars": 297,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"百草液数量与状态表不符\",\"detail\":\"叶凡与庞博共得六十六瓶百草液，与状态表中记载的中品灵石x24不一致。\",\"evidence\":\"正文：两人间无需客套与见外，开始大量的服用百草液。一瓶、两瓶、三瓶……叶凡与庞博总共收获了六十六瓶百草液。\"},{\"severity\":\"warning\",\"title\":\"叶孤鸿真实修为未体现\",\"detai",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "百草液数量与状态表不符",
+            "detail": "叶凡与庞博共得六十六瓶百草液，与状态表中记载的中品灵石x24不一致。",
+            "evidence": "正文：两人间无需客套与见外，开始大量的服用百草液。一瓶、两瓶、三瓶……叶凡与庞博总共收获了六十六瓶百草液。"
+          },
+          {
+            "severity": "warning",
+            "title": "叶孤鸿真实修为未体现",
+            "detail": "状态表中记载叶孤鸿的真实修为是金丹一层，但正文未提及此信息。",
+            "evidence": "状态表：{"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 1,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "placeholder": 1,
+          "vacuous": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          53,
+          5
+        ]
+      }
+    },
+    {
+      "pack": "task_C046_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 35.48,
+        "done_reason": "stop",
+        "eval_count": 88,
+        "prompt_eval_count": 2711,
+        "output_sha256": "3cd13866d91efee7",
+        "output_chars": 219,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶孤鸿角色发展缺失\",\"detail\":\"叶孤鸿未进入挣扎阶段，成长线停滞。\",\"evidence\":\"CHR-0002\"},{\"severity\":\"info\",\"title\":\"反派寂尘无明显变化\",\"detail\":\"寂尘仍处于挣扎状态，未见明显改变。\",\"evidence\":\"CHR-0004\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶孤鸿角色发展缺失",
+            "detail": "叶孤鸿未进入挣扎阶段，成长线停滞。",
+            "evidence": "CHR-0002"
+          },
+          {
+            "severity": "info",
+            "title": "反派寂尘无明显变化",
+            "detail": "寂尘仍处于挣扎状态，未见明显改变。",
+            "evidence": "CHR-0004"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 2,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_ledger": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          8,
+          8
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 10.18,
+        "done_reason": "stop",
+        "eval_count": 88,
+        "prompt_eval_count": 2711,
+        "output_sha256": "3cd13866d91efee7",
+        "output_chars": 219,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶孤鸿角色发展缺失\",\"detail\":\"叶孤鸿未进入挣扎阶段，成长线停滞。\",\"evidence\":\"CHR-0002\"},{\"severity\":\"info\",\"title\":\"反派寂尘无明显变化\",\"detail\":\"寂尘仍处于挣扎状态，未见明显改变。\",\"evidence\":\"CHR-0004\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶孤鸿角色发展缺失",
+            "detail": "叶孤鸿未进入挣扎阶段，成长线停滞。",
+            "evidence": "CHR-0002"
+          },
+          {
+            "severity": "info",
+            "title": "反派寂尘无明显变化",
+            "detail": "寂尘仍处于挣扎状态，未见明显改变。",
+            "evidence": "CHR-0004"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 2,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_ledger": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "pack": "task_C046_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 26.21,
+        "done_reason": "stop",
+        "eval_count": 52,
+        "prompt_eval_count": 2283,
+        "output_sha256": "558211dc13c33727",
+        "output_chars": 128,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度过长\",\"detail\":\"部分段落信息量过大，缺乏自然停顿。\",\"evidence\":\"第046章 金色的苦海\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度过长",
+            "detail": "部分段落信息量过大，缺乏自然停顿。",
+            "evidence": "第046章 金色的苦海"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          11
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 5.98,
+        "done_reason": "stop",
+        "eval_count": 52,
+        "prompt_eval_count": 2283,
+        "output_sha256": "558211dc13c33727",
+        "output_chars": 128,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度过长\",\"detail\":\"部分段落信息量过大，缺乏自然停顿。\",\"evidence\":\"第046章 金色的苦海\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度过长",
+            "detail": "部分段落信息量过大，缺乏自然停顿。",
+            "evidence": "第046章 金色的苦海"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          11
+        ]
+      }
+    },
+    {
+      "pack": "task_C047_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 37.99,
+        "done_reason": "stop",
+        "eval_count": 127,
+        "prompt_eval_count": 2635,
+        "output_sha256": "297440eaa11d5eb9",
+        "output_chars": 256,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶凡成长突变\",\"detail\":\"叶凡从无底洞到初步开辟苦海仅需数十瓶百草液，与台账中消耗巨大不符。\",\"evidence\":\"第47章 艰难 125-130行\"},{\"severity\":\"info\",\"title\":\"庞博建议透露\",\"detail\":\"庞博建议将叶凡修行消息告知吴清风长老，可能泄露重要信息。\",\"evidence\":\"第47章",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶凡成长突变",
+            "detail": "叶凡从无底洞到初步开辟苦海仅需数十瓶百草液，与台账中消耗巨大不符。",
+            "evidence": "第47章 艰难 125-130行"
+          },
+          {
+            "severity": "info",
+            "title": "庞博建议透露",
+            "detail": "庞博建议将叶凡修行消息告知吴清风长老，可能泄露重要信息。",
+            "evidence": "第47章 艰难 168-172行"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          16,
+          16
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 15.06,
+        "done_reason": "stop",
+        "eval_count": 127,
+        "prompt_eval_count": 2635,
+        "output_sha256": "297440eaa11d5eb9",
+        "output_chars": 256,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶凡成长突变\",\"detail\":\"叶凡从无底洞到初步开辟苦海仅需数十瓶百草液，与台账中消耗巨大不符。\",\"evidence\":\"第47章 艰难 125-130行\"},{\"severity\":\"info\",\"title\":\"庞博建议透露\",\"detail\":\"庞博建议将叶凡修行消息告知吴清风长老，可能泄露重要信息。\",\"evidence\":\"第47章",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶凡成长突变",
+            "detail": "叶凡从无底洞到初步开辟苦海仅需数十瓶百草液，与台账中消耗巨大不符。",
+            "evidence": "第47章 艰难 125-130行"
+          },
+          {
+            "severity": "info",
+            "title": "庞博建议透露",
+            "detail": "庞博建议将叶凡修行消息告知吴清风长老，可能泄露重要信息。",
+            "evidence": "第47章 艰难 168-172行"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "pack": "task_C047_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 30.94,
+        "done_reason": "stop",
+        "eval_count": 105,
+        "prompt_eval_count": 2207,
+        "output_sha256": "8f224d7f706f9725",
+        "output_chars": 235,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，缺乏具体行动描写。\",\"evidence\":\"第047章 艰难 [156-182]\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"大量描述背景信息，影响叙事流畅性。\",\"evidence\":\"第047章 艰难 [391-410]\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，缺乏具体行动描写。",
+            "evidence": "第047章 艰难 [156-182]"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "大量描述背景信息，影响叙事流畅性。",
+            "evidence": "第047章 艰难 [391-410]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          18,
+          18
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 12.03,
+        "done_reason": "stop",
+        "eval_count": 105,
+        "prompt_eval_count": 2207,
+        "output_sha256": "8f224d7f706f9725",
+        "output_chars": 235,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，缺乏具体行动描写。\",\"evidence\":\"第047章 艰难 [156-182]\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"大量描述背景信息，影响叙事流畅性。\",\"evidence\":\"第047章 艰难 [391-410]\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，缺乏具体行动描写。",
+            "evidence": "第047章 艰难 [156-182]"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "大量描述背景信息，影响叙事流畅性。",
+            "evidence": "第047章 艰难 [391-410]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "pack": "task_C048_E3.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 21.84,
+        "done_reason": "stop",
+        "eval_count": 180,
+        "prompt_eval_count": 2706,
+        "output_sha256": "fedb63fdc4d02e14",
+        "output_chars": 391,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "时间跳跃未明确锚点",
+            "detail": "第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。",
+            "evidence": "第048章 不存于世间的古经 [156]"
+          },
+          {
+            "severity": "warning",
+            "title": "倒叙与顺叙切换未交代清楚",
+            "detail": "从叶凡与庞博讨论韩飞羽事件到一个月后的情节跳跃，读者难以清晰理解时间线的转换。",
+            "evidence": "第048章 不存于世间的古经 [156]"
+          },
+          {
+            "severity": "info",
+            "title": "证据不足",
+            "detail": "后续情节中未发现明显的时间跳跃或倒叙问题。",
+            "evidence": "无明确证据支持进一步判定"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "none": 3
+        },
+        "located": 2,
+        "no_problem": 1,
+        "evidence_lens": [
+          20,
+          20,
+          12
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 20.18,
+        "done_reason": "stop",
+        "eval_count": 174,
+        "prompt_eval_count": 2706,
+        "output_sha256": "dc3f70192d9d0d57",
+        "output_chars": 379,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": false,
+        "self_consistent": false,
+        "status": null,
+        "n_findings": 0,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情",
+        "findings": [],
+        "invalid_reason": "item2_empty_evidence:''",
+        "output_full": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间跳跃未明确锚点\",\"detail\":\"第48章中叶凡与庞博讨论韩飞羽事件后，直接跳至一个月后的场景，缺乏明确的时间过渡说明。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"warning\",\"title\":\"倒叙与顺叙切换未交代清楚\",\"detail\":\"从叶凡与庞博讨论韩飞羽事件到一个月后的情节跳跃，读者难以清晰理解时间线的转换。\",\"evidence\":\"第048章 不存于世间的古经 [156]\"},{\"severity\":\"info\",\"title\":\"证据不足\",\"detail\":\"后续情节中未发现明显的时间跳跃或倒叙问题。\",\"evidence\":\"\"}]}"
+      }
+    },
+    {
+      "pack": "task_C048_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 37.5,
+        "done_reason": "stop",
+        "eval_count": 109,
+        "prompt_eval_count": 2614,
+        "output_sha256": "4b9c2f2c0c2e53d8",
+        "output_chars": 248,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"章节中多处段落长度一致，缺乏变化。\",\"evidence\":\"第048章 不存于世间的古经\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分描述过于详细，影响阅读流畅性。\",\"evidence\":\"庞博听到这些话后，皱起了眉头，他不再阻拦叶凡离去，但是却坚持",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "章节中多处段落长度一致，缺乏变化。",
+            "evidence": "第048章 不存于世间的古经"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分描述过于详细，影响阅读流畅性。",
+            "evidence": "庞博听到这些话后，皱起了眉头，他不再阻拦叶凡离去，但是却坚持要同行。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          14,
+          34
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 12.7,
+        "done_reason": "stop",
+        "eval_count": 109,
+        "prompt_eval_count": 2614,
+        "output_sha256": "4b9c2f2c0c2e53d8",
+        "output_chars": 248,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"章节中多处段落长度一致，缺乏变化。\",\"evidence\":\"第048章 不存于世间的古经\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分描述过于详细，影响阅读流畅性。\",\"evidence\":\"庞博听到这些话后，皱起了眉头，他不再阻拦叶凡离去，但是却坚持",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "章节中多处段落长度一致，缺乏变化。",
+            "evidence": "第048章 不存于世间的古经"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分描述过于详细，影响阅读流畅性。",
+            "evidence": "庞博听到这些话后，皱起了眉头，他不再阻拦叶凡离去，但是却坚持要同行。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          14,
+          34
+        ]
+      }
+    },
+    {
+      "pack": "task_C049_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 59.34,
+        "done_reason": "stop",
+        "eval_count": 171,
+        "prompt_eval_count": 3898,
+        "output_sha256": "7b4770dea0e65785",
+        "output_chars": 372,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"角色成长线描述不完整\",\"detail\":\"叶孤鸿的成长阶段未明确说明是否经历挣扎过程。\",\"evidence\":\"第049章 良莠不齐 CHR-0002\"},{\"severity\":\"warning\",\"title\":\"反派行为不合理\",\"detail\":\"寂尘在挣扎过程中表现出的凶残程度与后续剧情不符，可能跳过挣扎过程。\",\"evidence\":\"第0",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "角色成长线描述不完整",
+            "detail": "叶孤鸿的成长阶段未明确说明是否经历挣扎过程。",
+            "evidence": "第049章 良莠不齐 CHR-0002"
+          },
+          {
+            "severity": "warning",
+            "title": "反派行为不合理",
+            "detail": "寂尘在挣扎过程中表现出的凶残程度与后续剧情不符，可能跳过挣扎过程。",
+            "evidence": "第049章 良莠不齐 CHR-0004"
+          },
+          {
+            "severity": "info",
+            "title": "角色发展逻辑需调整",
+            "detail": "叶凡和庞博在经历多次历练后仍未显著提升实力，成长线描述与实际表现不符。",
+            "evidence": "第049章 良莠不齐"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2,
+          "quoted_body": 1
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          19,
+          19,
+          10
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 20.4,
+        "done_reason": "stop",
+        "eval_count": 171,
+        "prompt_eval_count": 3898,
+        "output_sha256": "7b4770dea0e65785",
+        "output_chars": 372,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"角色成长线描述不完整\",\"detail\":\"叶孤鸿的成长阶段未明确说明是否经历挣扎过程。\",\"evidence\":\"第049章 良莠不齐 CHR-0002\"},{\"severity\":\"warning\",\"title\":\"反派行为不合理\",\"detail\":\"寂尘在挣扎过程中表现出的凶残程度与后续剧情不符，可能跳过挣扎过程。\",\"evidence\":\"第0",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "角色成长线描述不完整",
+            "detail": "叶孤鸿的成长阶段未明确说明是否经历挣扎过程。",
+            "evidence": "第049章 良莠不齐 CHR-0002"
+          },
+          {
+            "severity": "warning",
+            "title": "反派行为不合理",
+            "detail": "寂尘在挣扎过程中表现出的凶残程度与后续剧情不符，可能跳过挣扎过程。",
+            "evidence": "第049章 良莠不齐 CHR-0004"
+          },
+          {
+            "severity": "info",
+            "title": "角色发展逻辑需调整",
+            "detail": "叶凡和庞博在经历多次历练后仍未显著提升实力，成长线描述与实际表现不符。",
+            "evidence": "第049章 良莠不齐"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2,
+          "quoted_body": 1
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          19,
+          19,
+          10
+        ]
+      }
+    },
+    {
+      "pack": "task_C049_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 50.88,
+        "done_reason": "stop",
+        "eval_count": 146,
+        "prompt_eval_count": 3470,
+        "output_sha256": "97d4dfa742f4328f",
+        "output_chars": 330,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"多处段落长度一致，缺乏变化。\",\"evidence\":\"第049章 良莠不齐\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分描述过于详细，如毒蟒的细节描写。\",\"evidence\":\"“那条浑身生有彩色斑点的大蟒张嘴喷出一片雾气”\"},{\"severity",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "多处段落长度一致，缺乏变化。",
+            "evidence": "第049章 良莠不齐"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分描述过于详细，如毒蟒的细节描写。",
+            "evidence": "“那条浑身生有彩色斑点的大蟒张嘴喷出一片雾气”"
+          },
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作场景较少。",
+            "evidence": "庞博听的火气上涌，这两人太肆无忌惮了"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_body": 2,
+          "quoted_but_wrapped": 1
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          10,
+          23,
+          18
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 17.61,
+        "done_reason": "stop",
+        "eval_count": 146,
+        "prompt_eval_count": 3470,
+        "output_sha256": "97d4dfa742f4328f",
+        "output_chars": 330,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度无起伏\",\"detail\":\"多处段落长度一致，缺乏变化。\",\"evidence\":\"第049章 良莠不齐\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分描述过于详细，如毒蟒的细节描写。\",\"evidence\":\"“那条浑身生有彩色斑点的大蟒张嘴喷出一片雾气”\"},{\"severity",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度无起伏",
+            "detail": "多处段落长度一致，缺乏变化。",
+            "evidence": "第049章 良莠不齐"
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分描述过于详细，如毒蟒的细节描写。",
+            "evidence": "“那条浑身生有彩色斑点的大蟒张嘴喷出一片雾气”"
+          },
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作场景较少。",
+            "evidence": "庞博听的火气上涌，这两人太肆无忌惮了"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_body": 2,
+          "quoted_but_wrapped": 1
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          10,
+          23,
+          18
+        ]
+      }
+    },
+    {
+      "pack": "task_C050_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 56.44,
+        "done_reason": "stop",
+        "eval_count": 130,
+        "prompt_eval_count": 4077,
+        "output_sha256": "ea40fe6cbe7360a6",
+        "output_chars": 278,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶凡突变速度过快\",\"detail\":\"叶凡苦海在短时间内大幅扩展，疑似无理由突变。\",\"evidence\":\"“苦海那里顿时亮起一点金光，芝麻粒大的苦海变成了黄豆粒那么大”\"},{\"severity\":\"info\",\"title\":\"庞博对叶凡变化反应强烈\",\"detail\":\"庞博对叶凡使用神纹攻击表现出极大惊讶，暗示叶凡变化超乎寻常。\",\"ev",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶凡突变速度过快",
+            "detail": "叶凡苦海在短时间内大幅扩展，疑似无理由突变。",
+            "evidence": "“苦海那里顿时亮起一点金光，芝麻粒大的苦海变成了黄豆粒那么大”"
+          },
+          {
+            "severity": "info",
+            "title": "庞博对叶凡变化反应强烈",
+            "detail": "庞博对叶凡使用神纹攻击表现出极大惊讶，暗示叶凡变化超乎寻常。",
+            "evidence": "“你……居然可以施展出……类似‘神纹’的攻击了！”"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "quoted_body": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          31,
+          25
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 15.51,
+        "done_reason": "stop",
+        "eval_count": 130,
+        "prompt_eval_count": 4077,
+        "output_sha256": "ea40fe6cbe7360a6",
+        "output_chars": 278,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶凡突变速度过快\",\"detail\":\"叶凡苦海在短时间内大幅扩展，疑似无理由突变。\",\"evidence\":\"“苦海那里顿时亮起一点金光，芝麻粒大的苦海变成了黄豆粒那么大”\"},{\"severity\":\"info\",\"title\":\"庞博对叶凡变化反应强烈\",\"detail\":\"庞博对叶凡使用神纹攻击表现出极大惊讶，暗示叶凡变化超乎寻常。\",\"ev",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶凡突变速度过快",
+            "detail": "叶凡苦海在短时间内大幅扩展，疑似无理由突变。",
+            "evidence": "“苦海那里顿时亮起一点金光，芝麻粒大的苦海变成了黄豆粒那么大”"
+          },
+          {
+            "severity": "info",
+            "title": "庞博对叶凡变化反应强烈",
+            "detail": "庞博对叶凡使用神纹攻击表现出极大惊讶，暗示叶凡变化超乎寻常。",
+            "evidence": "“你……居然可以施展出……类似‘神纹’的攻击了！”"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "quoted_body": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          31,
+          25
+        ]
+      }
+    },
+    {
+      "pack": "task_C051_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 49.15,
+        "done_reason": "stop",
+        "eval_count": 141,
+        "prompt_eval_count": 3416,
+        "output_sha256": "f6e179270fc60ad9",
+        "output_chars": 300,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"“快食一片玉蛇兰的花瓣！”叶凡也很焦急，老蛇速度惊人，越来越近，眼看就要追上来了，如果庞博出现意外，那真是悔之晚矣。\"},{\"severity\":\"warning\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"章节结尾处突然转向对话，缺少过渡。",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "“快食一片玉蛇兰的花瓣！”叶凡也很焦急，老蛇速度惊人，越来越近，眼看就要追上来了，如果庞博出现意外，那真是悔之晚矣。"
+          },
+          {
+            "severity": "warning",
+            "title": "场景切换缺乏锚点",
+            "detail": "章节结尾处突然转向对话，缺少过渡。",
+            "evidence": "“韩飞羽你们真是好人啊……”叶凡与庞博一边逃之夭夭，一边对身后的韩飞羽等人这样说道。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          58,
+          42
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 16.49,
+        "done_reason": "stop",
+        "eval_count": 141,
+        "prompt_eval_count": 3416,
+        "output_sha256": "f6e179270fc60ad9",
+        "output_chars": 300,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"“快食一片玉蛇兰的花瓣！”叶凡也很焦急，老蛇速度惊人，越来越近，眼看就要追上来了，如果庞博出现意外，那真是悔之晚矣。\"},{\"severity\":\"warning\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"章节结尾处突然转向对话，缺少过渡。",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "“快食一片玉蛇兰的花瓣！”叶凡也很焦急，老蛇速度惊人，越来越近，眼看就要追上来了，如果庞博出现意外，那真是悔之晚矣。"
+          },
+          {
+            "severity": "warning",
+            "title": "场景切换缺乏锚点",
+            "detail": "章节结尾处突然转向对话，缺少过渡。",
+            "evidence": "“韩飞羽你们真是好人啊……”叶凡与庞博一边逃之夭夭，一边对身后的韩飞羽等人这样说道。"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          58,
+          42
+        ]
+      }
+    },
+    {
+      "pack": "task_C052_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 54.39,
+        "done_reason": "stop",
+        "eval_count": 99,
+        "prompt_eval_count": 4036,
+        "output_sha256": "550d72886633aa71",
+        "output_chars": 227,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长线未体现挣扎过程\",\"detail\":\"叶凡与庞博在困境中无明显挣扎表现。\",\"evidence\":\"第052章 深不可测\"},{\"severity\":\"info\",\"title\":\"反派行为未洗白\",\"detail\":\"蛇妖未表现出任何正面转变或被感化的情节。\",\"evidence\":\"第052章 深不可测\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长线未体现挣扎过程",
+            "detail": "叶凡与庞博在困境中无明显挣扎表现。",
+            "evidence": "第052章 深不可测"
+          },
+          {
+            "severity": "info",
+            "title": "反派行为未洗白",
+            "detail": "蛇妖未表现出任何正面转变或被感化的情节。",
+            "evidence": "第052章 深不可测"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          10,
+          10
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 12.44,
+        "done_reason": "stop",
+        "eval_count": 99,
+        "prompt_eval_count": 4036,
+        "output_sha256": "550d72886633aa71",
+        "output_chars": 227,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长线未体现挣扎过程\",\"detail\":\"叶凡与庞博在困境中无明显挣扎表现。\",\"evidence\":\"第052章 深不可测\"},{\"severity\":\"info\",\"title\":\"反派行为未洗白\",\"detail\":\"蛇妖未表现出任何正面转变或被感化的情节。\",\"evidence\":\"第052章 深不可测\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长线未体现挣扎过程",
+            "detail": "叶凡与庞博在困境中无明显挣扎表现。",
+            "evidence": "第052章 深不可测"
+          },
+          {
+            "severity": "info",
+            "title": "反派行为未洗白",
+            "detail": "蛇妖未表现出任何正面转变或被感化的情节。",
+            "evidence": "第052章 深不可测"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "pack": "task_C052_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 48.54,
+        "done_reason": "stop",
+        "eval_count": 115,
+        "prompt_eval_count": 3608,
+        "output_sha256": "89350aa2c9edaa42",
+        "output_chars": 262,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少，导致节奏拖沓。\",\"evidence\":\"\\\"你们两个混蛋，太缺德了，我诅咒你们不得好死！\\\"\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分段落描述过于详细，缺乏必要的场景切换锚点。\",\"evidence\":\"“扑通！”黎琳几",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少，导致节奏拖沓。",
+            "evidence": "\"你们两个混蛋，太缺德了，我诅咒你们不得好死！\""
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分段落描述过于详细，缺乏必要的场景切换锚点。",
+            "evidence": "“扑通！”黎琳几人当中，最后面那个修士脸色灰暗..."
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          24,
+          26
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 13.46,
+        "done_reason": "stop",
+        "eval_count": 115,
+        "prompt_eval_count": 3608,
+        "output_sha256": "89350aa2c9edaa42",
+        "output_chars": 262,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少，导致节奏拖沓。\",\"evidence\":\"\\\"你们两个混蛋，太缺德了，我诅咒你们不得好死！\\\"\"},{\"severity\":\"info\",\"title\":\"说明文式倾倒设定\",\"detail\":\"部分段落描述过于详细，缺乏必要的场景切换锚点。\",\"evidence\":\"“扑通！”黎琳几",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少，导致节奏拖沓。",
+            "evidence": "\"你们两个混蛋，太缺德了，我诅咒你们不得好死！\""
+          },
+          {
+            "severity": "info",
+            "title": "说明文式倾倒设定",
+            "detail": "部分段落描述过于详细，缺乏必要的场景切换锚点。",
+            "evidence": "“扑通！”黎琳几人当中，最后面那个修士脸色灰暗..."
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          24,
+          26
+        ]
+      }
+    },
+    {
+      "pack": "task_C053_E3.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 35.79,
+        "done_reason": "stop",
+        "eval_count": 133,
+        "prompt_eval_count": 2345,
+        "output_sha256": "7a5f362cad0a8249",
+        "output_chars": 290,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间切换未明确锚点\",\"detail\":\"第53章中韩长老的行动与对话未使用明确的时间标记（如「三年后」「次年春」），读者难以判断其行为发生在何种时间背景下。\",\"evidence\":\"第053章 韩长老\"},{\"severity\":\"info\",\"title\":\"倒叙与顺叙切换交代清楚\",\"detail\":\"文中通过韩长老的叙述和行动，清晰地展示了",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "时间切换未明确锚点",
+            "detail": "第53章中韩长老的行动与对话未使用明确的时间标记（如「三年后」「次年春」），读者难以判断其行为发生在何种时间背景下。",
+            "evidence": "第053章 韩长老"
+          },
+          {
+            "severity": "info",
+            "title": "倒叙与顺叙切换交代清楚",
+            "detail": "文中通过韩长老的叙述和行动，清晰地展示了事件的发展过程，没有明显的倒叙或混乱的时间线。",
+            "evidence": "第053章 韩长老"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          9,
+          9
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 15.29,
+        "done_reason": "stop",
+        "eval_count": 131,
+        "prompt_eval_count": 2345,
+        "output_sha256": "57cdf481e9192b45",
+        "output_chars": 286,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"时间切换未明确锚点\",\"detail\":\"第53章中韩长老的行动与对话未使用明确的时间标记（如「三年后」「次年春」），读者难以判断其行为发生在何种时间背景下。\",\"evidence\":\"第053章 韩长老\"},{\"severity\":\"info\",\"title\":\"倒叙与顺叙切换交代清楚\",\"detail\":\"文中通过韩长老的叙述和行动，清晰地展示了",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "时间切换未明确锚点",
+            "detail": "第53章中韩长老的行动与对话未使用明确的时间标记（如「三年后」「次年春」），读者难以判断其行为发生在何种时间背景下。",
+            "evidence": "第053章 韩长老"
+          },
+          {
+            "severity": "info",
+            "title": "倒叙与顺叙切换交代清楚",
+            "detail": "文中通过韩长老的叙述和行动，清晰地展示了事件的发展过程，没有明显的倒叙或混淆。",
+            "evidence": "第053章 韩长老"
+          }
+        ],
+        "evidence_hits": 2,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 2,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 2
+        },
+        "located": 0,
+        "no_problem": 1,
+        "evidence_lens": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "pack": "task_C054_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 48.63,
+        "done_reason": "stop",
+        "eval_count": 141,
+        "prompt_eval_count": 3258,
+        "output_sha256": "ba0c0ca8a0444275",
+        "output_chars": 325,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第054章 古殿 [123]\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"多次突然出现干尸和古尸，缺少合理解释或过渡。\",\"evidence\":\"第054章 古殿 [456]\"},{\"severity\"",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第054章 古殿 [123]"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏锚点",
+            "detail": "多次突然出现干尸和古尸，缺少合理解释或过渡。",
+            "evidence": "第054章 古殿 [456]"
+          },
+          {
+            "severity": "warning",
+            "title": "段落长度不均",
+            "detail": "部分段落过长，影响阅读流畅性。",
+            "evidence": "第054章 古殿 [789]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "none": 3
+        },
+        "located": 3,
+        "no_problem": 0,
+        "evidence_lens": [
+          14,
+          14,
+          14
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 16.7,
+        "done_reason": "stop",
+        "eval_count": 141,
+        "prompt_eval_count": 3258,
+        "output_sha256": "ba0c0ca8a0444275",
+        "output_chars": 325,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第054章 古殿 [123]\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏锚点\",\"detail\":\"多次突然出现干尸和古尸，缺少合理解释或过渡。\",\"evidence\":\"第054章 古殿 [456]\"},{\"severity\"",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第054章 古殿 [123]"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏锚点",
+            "detail": "多次突然出现干尸和古尸，缺少合理解释或过渡。",
+            "evidence": "第054章 古殿 [456]"
+          },
+          {
+            "severity": "warning",
+            "title": "段落长度不均",
+            "detail": "部分段落过长，影响阅读流畅性。",
+            "evidence": "第054章 古殿 [789]"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "none": 3
+        },
+        "located": 3,
+        "no_problem": 0,
+        "evidence_lens": [
+          14,
+          14,
+          14
+        ]
+      }
+    },
+    {
+      "pack": "task_C055_E10.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 48.86,
+        "done_reason": "stop",
+        "eval_count": 181,
+        "prompt_eval_count": 2999,
+        "output_sha256": "566fe53def337117",
+        "output_chars": 348,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长突变\",\"detail\":\"叶凡未经历挣扎直接改变状态，与台账不符。\",\"evidence\":\"第055章 妖帝坟冢,叶凡最担心的就是庞博,看到几位长老将他拿下,且那位老人都很从容,最后更是露出了一丝笑意,顿时让他松出了一口气,料想不会有大问题。\"},{\"severity\":\"warning\",\"title\":\"反派洗白\",\"detail\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长突变",
+            "detail": "叶凡未经历挣扎直接改变状态，与台账不符。",
+            "evidence": "第055章 妖帝坟冢,叶凡最担心的就是庞博,看到几位长老将他拿下,且那位老人都很从容,最后更是露出了一丝笑意,顿时让他松出了一口气,料想不会有大问题。"
+          },
+          {
+            "severity": "warning",
+            "title": "反派洗白",
+            "detail": "寂尘的挣扎过程被跳过，直接进入改变阶段。",
+            "evidence": "第055章 妖帝坟冢,那条头生独角、腹生利爪的老蛟，虽然没有化成人形，但是却能口吐人言，其实力并不比其他人弱，只不过是不善于蜕变兽体而已。"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          75,
+          69
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 21.03,
+        "done_reason": "stop",
+        "eval_count": 181,
+        "prompt_eval_count": 2999,
+        "output_sha256": "566fe53def337117",
+        "output_chars": 348,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"角色成长突变\",\"detail\":\"叶凡未经历挣扎直接改变状态，与台账不符。\",\"evidence\":\"第055章 妖帝坟冢,叶凡最担心的就是庞博,看到几位长老将他拿下,且那位老人都很从容,最后更是露出了一丝笑意,顿时让他松出了一口气,料想不会有大问题。\"},{\"severity\":\"warning\",\"title\":\"反派洗白\",\"detail\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "角色成长突变",
+            "detail": "叶凡未经历挣扎直接改变状态，与台账不符。",
+            "evidence": "第055章 妖帝坟冢,叶凡最担心的就是庞博,看到几位长老将他拿下,且那位老人都很从容,最后更是露出了一丝笑意,顿时让他松出了一口气,料想不会有大问题。"
+          },
+          {
+            "severity": "warning",
+            "title": "反派洗白",
+            "detail": "寂尘的挣扎过程被跳过，直接进入改变阶段。",
+            "evidence": "第055章 妖帝坟冢,那条头生独角、腹生利爪的老蛟，虽然没有化成人形，但是却能口吐人言，其实力并不比其他人弱，只不过是不善于蜕变兽体而已。"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "none": 2
+        },
+        "located": 2,
+        "no_problem": 0,
+        "evidence_lens": [
+          75,
+          69
+        ]
+      }
+    },
+    {
+      "pack": "task_C056_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 33.59,
+        "done_reason": "stop",
+        "eval_count": 110,
+        "prompt_eval_count": 2388,
+        "output_sha256": "eaa80d8685b7b4fd",
+        "output_chars": 209,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第056章 心动\\n灵墟洞天的掌门态度坚决，再次主动向前迈了一步。\\n'这是你逼我们出手！'\\n那个满头金发的美丽少女双翼一展，成千上万道金色神羽像是黄金神箭一般向灵墟洞天的掌门洞穿而去。\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第056章 心动\n灵墟洞天的掌门态度坚决，再次主动向前迈了一步。\n'这是你逼我们出手！'\n那个满头金发的美丽少女双翼一展，成千上万道金色神羽像是黄金神箭一般向灵墟洞天的掌门洞穿而去。"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1
+        },
+        "located": 1,
+        "no_problem": 0,
+        "evidence_lens": [
+          91
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 12.48,
+        "done_reason": "stop",
+        "eval_count": 110,
+        "prompt_eval_count": 2388,
+        "output_sha256": "eaa80d8685b7b4fd",
+        "output_chars": 209,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 1,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少。\",\"evidence\":\"第056章 心动\\n灵墟洞天的掌门态度坚决，再次主动向前迈了一步。\\n'这是你逼我们出手！'\\n那个满头金发的美丽少女双翼一展，成千上万道金色神羽像是黄金神箭一般向灵墟洞天的掌门洞穿而去。\"}]}",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少。",
+            "evidence": "第056章 心动\n灵墟洞天的掌门态度坚决，再次主动向前迈了一步。\n'这是你逼我们出手！'\n那个满头金发的美丽少女双翼一展，成千上万道金色神羽像是黄金神箭一般向灵墟洞天的掌门洞穿而去。"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 1
+        },
+        "located": 1,
+        "no_problem": 0,
+        "evidence_lens": [
+          91
+        ]
+      }
+    },
+    {
+      "pack": "task_C056_E9.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 39.39,
+        "done_reason": "stop",
+        "eval_count": 143,
+        "prompt_eval_count": 2587,
+        "output_sha256": "1f9d5a34f3331975",
+        "output_chars": 305,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"CP推进细节不足\",\"detail\":\"叶凡对《道经》渴望但未见具体行动\",\"evidence\":\"“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”\"},{\"severity\":\"info\",\"title\":\"天然冲突体现不足\",\"detail\":\"火山口大战场景中未明显展现正道与魔道的对立\",\"ev",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "CP推进细节不足",
+            "detail": "叶凡对《道经》渴望但未见具体行动",
+            "evidence": "“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”"
+          },
+          {
+            "severity": "info",
+            "title": "天然冲突体现不足",
+            "detail": "火山口大战场景中未明显展现正道与魔道的对立",
+            "evidence": "“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          52,
+          52
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 16.31,
+        "done_reason": "stop",
+        "eval_count": 143,
+        "prompt_eval_count": 2587,
+        "output_sha256": "1f9d5a34f3331975",
+        "output_chars": 305,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"info\",\"title\":\"CP推进细节不足\",\"detail\":\"叶凡对《道经》渴望但未见具体行动\",\"evidence\":\"“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”\"},{\"severity\":\"info\",\"title\":\"天然冲突体现不足\",\"detail\":\"火山口大战场景中未明显展现正道与魔道的对立\",\"ev",
+        "findings": [
+          {
+            "severity": "info",
+            "title": "CP推进细节不足",
+            "detail": "叶凡对《道经》渴望但未见具体行动",
+            "evidence": "“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”"
+          },
+          {
+            "severity": "info",
+            "title": "天然冲突体现不足",
+            "detail": "火山口大战场景中未明显展现正道与魔道的对立",
+            "evidence": "“至于所谓的东荒人族重宝，叶凡并不了解，根本没有什么感觉，所以不怎么心动，唯有《道经》让他无比地渴望。”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 2,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 2
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 2
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          52,
+          52
+        ]
+      }
+    },
+    {
+      "pack": "task_C057_E2.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 99.96,
+        "done_reason": "stop",
+        "eval_count": 247,
+        "prompt_eval_count": 5801,
+        "output_sha256": "f990c511ad00bb2a",
+        "output_chars": 462,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶尘法宝与状态表不符\",\"detail\":\"文中叶尘持有‘青云剑诀/半块玉佩’，但状态表显示其应持有‘中品灵石x24’。\",\"evidence\":\"第057章 一页金书 '法宝：青云剑诀/半块玉佩'\"},{\"severity\":\"warning\",\"title\":\"叶孤鸿修为与状态表不符\",\"detail\":\"文中叶孤鸿未提及具体境界，但状态表显示其",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶尘法宝与状态表不符",
+            "detail": "文中叶尘持有‘青云剑诀/半块玉佩’，但状态表显示其应持有‘中品灵石x24’。",
+            "evidence": "第057章 一页金书 '法宝：青云剑诀/半块玉佩'"
+          },
+          {
+            "severity": "warning",
+            "title": "叶孤鸿修为与状态表不符",
+            "detail": "文中叶孤鸿未提及具体境界，但状态表显示其应为‘筑基九层’。",
+            "evidence": "第057章 一页金书 '叶孤鸿真实修为：金丹一层'"
+          },
+          {
+            "severity": "info",
+            "title": "叶凡发现的金色纸张与状态表无关",
+            "detail": "文中提到叶凡在蛮兽尸体上发现了金色纸张，但状态表未提及此物品。",
+            "evidence": "第057章 一页金书 '叶凡将几具尸体翻了过来，仔细观察，而后在一名蛮兽的尸体上发现了异常，竟有点点极其微弱的金光在其伤口处流转而出'"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "none": 2,
+          "quoted_but_wrapped": 1
+        },
+        "located": 3,
+        "no_problem": 0,
+        "evidence_lens": [
+          25,
+          25,
+          67
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 27.5,
+        "done_reason": "stop",
+        "eval_count": 244,
+        "prompt_eval_count": 5801,
+        "output_sha256": "08e88037ab509d99",
+        "output_chars": 457,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"叶尘法宝与状态表不符\",\"detail\":\"文中叶尘持有‘青云剑诀/半块玉佩’，但状态表显示其应持有‘中品灵石x24’。\",\"evidence\":\"第057章 一页金书 '法宝：青云剑诀/半块玉佩'\"},{\"severity\":\"warning\",\"title\":\"叶孤鸿修为与状态表不符\",\"detail\":\"文中叶孤鸿未提及具体境界，但状态表显示其",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "叶尘法宝与状态表不符",
+            "detail": "文中叶尘持有‘青云剑诀/半块玉佩’，但状态表显示其应持有‘中品灵石x24’。",
+            "evidence": "第057章 一页金书 '法宝：青云剑诀/半块玉佩'"
+          },
+          {
+            "severity": "warning",
+            "title": "叶孤鸿修为与状态表不符",
+            "detail": "文中叶孤鸿未提及具体境界，但状态表显示其应为‘筑基九层’。",
+            "evidence": "第057章 一页金书 '叶孤鸿真实修为：金丹一层'"
+          },
+          {
+            "severity": "info",
+            "title": "叶凡发现的金色纸张与状态表无关",
+            "detail": "文中叶凡发现了一张金色纸张，但状态表中未提及此物品。",
+            "evidence": "第057章 一页金书 '叶凡将几具尸体翻了过来，仔细观察，而后在一名蛮兽的尸体上发现了异常，竟有点点极其微弱的金光在其伤口处流转而出'"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 0,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "none": 2,
+          "quoted_but_wrapped": 1
+        },
+        "located": 3,
+        "no_problem": 0,
+        "evidence_lens": [
+          25,
+          25,
+          67
+        ]
+      }
+    },
+    {
+      "pack": "task_C057_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 43.75,
+        "done_reason": "stop",
+        "eval_count": 109,
+        "prompt_eval_count": 2950,
+        "output_sha256": "83a3ab54774ecc4a",
+        "output_chars": 246,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度过长\",\"detail\":\"部分段落信息量过大，难以快速理解关键内容。\",\"evidence\":\"第057章 一页金书\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对战斗过程的描写较为冗余，可能影响阅读流畅性。\",\"evidence\":\"庞博腾空而起，化成一道绿光，冲向火山口上方的那座古",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度过长",
+            "detail": "部分段落信息量过大，难以快速理解关键内容。",
+            "evidence": "第057章 一页金书"
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对战斗过程的描写较为冗余，可能影响阅读流畅性。",
+            "evidence": "庞博腾空而起，化成一道绿光，冲向火山口上方的那座古殿。"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_body": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          27
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 12.97,
+        "done_reason": "stop",
+        "eval_count": 109,
+        "prompt_eval_count": 2950,
+        "output_sha256": "83a3ab54774ecc4a",
+        "output_chars": 246,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 2,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"段落长度过长\",\"detail\":\"部分段落信息量过大，难以快速理解关键内容。\",\"evidence\":\"第057章 一页金书\"},{\"severity\":\"info\",\"title\":\"场景描述过于详细\",\"detail\":\"对战斗过程的描写较为冗余，可能影响阅读流畅性。\",\"evidence\":\"庞博腾空而起，化成一道绿光，冲向火山口上方的那座古",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "段落长度过长",
+            "detail": "部分段落信息量过大，难以快速理解关键内容。",
+            "evidence": "第057章 一页金书"
+          },
+          {
+            "severity": "info",
+            "title": "场景描述过于详细",
+            "detail": "对战斗过程的描写较为冗余，可能影响阅读流畅性。",
+            "evidence": "庞博腾空而起，化成一道绿光，冲向火山口上方的那座古殿。"
+          }
+        ],
+        "evidence_hits": 1,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 1,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 1
+        },
+        "evidence_kinds": {
+          "quoted_body": 1,
+          "none": 1
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          27
+        ]
+      }
+    },
+    {
+      "pack": "task_C058_E6.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 51.98,
+        "done_reason": "stop",
+        "eval_count": 225,
+        "prompt_eval_count": 2628,
+        "output_sha256": "d02647011ef5e33a",
+        "output_chars": 480,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"人物行为与底层逻辑不符\",\"detail\":\"叶凡在得到《道经》后并未展示出应有的谨慎态度，反而急于离开。\",\"evidence\":\"“得到一页金书足矣，已经是天大的惊喜，叶凡不想在此久留下去了，眼下他没有实力出手去争夺什么，只有远走才是上策。”\"},{\"severity\":\"warning\",\"title\":\"人物动机突兀转变\",\"detail\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "人物行为与底层逻辑不符",
+            "detail": "叶凡在得到《道经》后并未展示出应有的谨慎态度，反而急于离开。",
+            "evidence": "“得到一页金书足矣，已经是天大的惊喜，叶凡不想在此久留下去了，眼下他没有实力出手去争夺什么，只有远走才是上策。”"
+          },
+          {
+            "severity": "warning",
+            "title": "人物动机突兀转变",
+            "detail": "叶凡对庞博的态度前后矛盾，从担心到放弃救援。",
+            "evidence": "“不行，我不能离开！”叶凡实在放心不下庞博……但是，他过不去心中那一关，不能亲眼见到庞博安然无恙的脱困。”}]}<tool_call>\nassistant {"
+          },
+          {
+            "severity": "info",
+            "title": "人物行为细节描述不一致",
+            "detail": "叶凡对《道经》的态度前后不一。",
+            "evidence": "“得到一页金书足矣，已经是天大的惊喜”与“他心中难安，没有办法离去”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          56,
+          79,
+          34
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 27.3,
+        "done_reason": "stop",
+        "eval_count": 225,
+        "prompt_eval_count": 2628,
+        "output_sha256": "d02647011ef5e33a",
+        "output_chars": 480,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"人物行为与底层逻辑不符\",\"detail\":\"叶凡在得到《道经》后并未展示出应有的谨慎态度，反而急于离开。\",\"evidence\":\"“得到一页金书足矣，已经是天大的惊喜，叶凡不想在此久留下去了，眼下他没有实力出手去争夺什么，只有远走才是上策。”\"},{\"severity\":\"warning\",\"title\":\"人物动机突兀转变\",\"detail\":",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "人物行为与底层逻辑不符",
+            "detail": "叶凡在得到《道经》后并未展示出应有的谨慎态度，反而急于离开。",
+            "evidence": "“得到一页金书足矣，已经是天大的惊喜，叶凡不想在此久留下去了，眼下他没有实力出手去争夺什么，只有远走才是上策。”"
+          },
+          {
+            "severity": "warning",
+            "title": "人物动机突兀转变",
+            "detail": "叶凡对庞博的态度前后矛盾，从担心到放弃救援。",
+            "evidence": "“不行，我不能离开！”叶凡实在放心不下庞博……但是，他过不去心中那一关，不能亲眼见到庞博安然无恙的脱困。”}]}<tool_call>\nassistant {"
+          },
+          {
+            "severity": "info",
+            "title": "人物行为细节描述不一致",
+            "detail": "叶凡对《道经》的态度前后不一。",
+            "evidence": "“得到一页金书足矣，已经是天大的惊喜”与“他心中难安，没有办法离去”"
+          }
+        ],
+        "evidence_hits": 0,
+        "evidence_approx": 1,
+        "evidence_sources": {
+          "body": 0,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 3
+        },
+        "evidence_kinds": {
+          "quoted_but_wrapped": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          56,
+          79,
+          34
+        ]
+      }
+    },
+    {
+      "pack": "task_C059_E7.md",
+      "schema_minlen8": {
+        "api_error": null,
+        "elapsed_sec": 53.48,
+        "done_reason": "stop",
+        "eval_count": 138,
+        "prompt_eval_count": 3791,
+        "output_sha256": "150234ca4f7e1ea2",
+        "output_chars": 329,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少，导致节奏感减弱。\",\"evidence\":\"第059章 妖帝之心\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏明确锚点\",\"detail\":\"部分场景转换未提供清晰的过渡，可能影响读者理解。\",\"evidence\":\"第059章 妖帝之心\"},{\"sever",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少，导致节奏感减弱。",
+            "evidence": "第059章 妖帝之心"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏明确锚点",
+            "detail": "部分场景转换未提供清晰的过渡，可能影响读者理解。",
+            "evidence": "第059章 妖帝之心"
+          },
+          {
+            "severity": "warning",
+            "title": "说明文式倾倒设定",
+            "detail": "过多背景信息堆砌，影响叙事流畅性。",
+            "evidence": "第059章 妖帝之心"
+          }
+        ],
+        "evidence_hits": 3,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 3,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          10,
+          10
+        ]
+      },
+      "schema_c133": {
+        "api_error": null,
+        "elapsed_sec": 16.25,
+        "done_reason": "stop",
+        "eval_count": 138,
+        "prompt_eval_count": 3791,
+        "output_sha256": "150234ca4f7e1ea2",
+        "output_chars": 329,
+        "parse_error": null,
+        "loop_detected": false,
+        "loop_period": null,
+        "loop_repeats": null,
+        "format_valid": true,
+        "self_consistent": true,
+        "status": "findings",
+        "n_findings": 3,
+        "output_head": "{\"status\":\"findings\",\"findings\":[{\"severity\":\"warning\",\"title\":\"对话与动作比例失衡\",\"detail\":\"对话过多，动作描写较少，导致节奏感减弱。\",\"evidence\":\"第059章 妖帝之心\"},{\"severity\":\"info\",\"title\":\"场景切换缺乏明确锚点\",\"detail\":\"部分场景转换未提供清晰的过渡，可能影响读者理解。\",\"evidence\":\"第059章 妖帝之心\"},{\"sever",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "对话与动作比例失衡",
+            "detail": "对话过多，动作描写较少，导致节奏感减弱。",
+            "evidence": "第059章 妖帝之心"
+          },
+          {
+            "severity": "info",
+            "title": "场景切换缺乏明确锚点",
+            "detail": "部分场景转换未提供清晰的过渡，可能影响读者理解。",
+            "evidence": "第059章 妖帝之心"
+          },
+          {
+            "severity": "warning",
+            "title": "说明文式倾倒设定",
+            "detail": "过多背景信息堆砌，影响叙事流畅性。",
+            "evidence": "第059章 妖帝之心"
+          }
+        ],
+        "evidence_hits": 3,
+        "evidence_approx": 3,
+        "evidence_sources": {
+          "body": 3,
+          "ledger": 0,
+          "instruction": 0,
+          "vacuous": 0,
+          "none": 0
+        },
+        "evidence_kinds": {
+          "quoted_body": 3
+        },
+        "located": 0,
+        "no_problem": 0,
+        "evidence_lens": [
+          10,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "determinism": {
+    "checked": 33,
+    "matched_status_n": 33,
+    "matched_sha": 30,
+    "sample": [],
+    "all_consistent": true
+  }
+}
