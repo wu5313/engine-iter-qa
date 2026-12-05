@@ -1,185 +1,215 @@
 {
- "change_id": "C129-ITER",
- "core_finding": {
-  "methodological_defect": "audit_expert_contribution.py 把「报告里出现该专家编号的行」一律计为产生 finding。而语义层专家每章都写一条 info 级任务包占位行（语义检查已生成任务包…后回填结论）或跳过提示，这些行不是检出却被计成贡献。",
-  "not_a_claim": "本条不主张 E2/E3/E6/E7/E10 无用。它们的语义层在 workbuddy 模式下确实只产任务包，需要外部模型回填才有结论；「未回填」与「无能力」是两件事，不得混同。",
-  "reverse_bias": "后果是反向偏差：不伪造占位行的专家（E11，语义层受 routed 门控故未命中即不产占位）看起来「零贡献」，而每章伪造占位行的专家（E7 17/30、E10 8/30）看起来「有贡献」。C100 把 E11 降为按需路由的决策，正是在这套被污染的口径下作出的——方向或许正确，但依据不可采信。",
-  "statement": "11 个专家中，30 章样本内只有 4 个（E1/E4/E5/E9）产生过非占位的真实检出；其中 E4 的 90 行全部是 demo 台账与玄幻正文错配造成的恒定误报，故真正有信息量的只有 E1（风格词密度 shadow 警告）/E5（名表外专名）/E9（CP 超期）。E2/E3/E6/E7/E10 的「贡献」100% 是任务包占位行；E8/E11 零出现。"
- },
- "criteria_hash": "24cf644982147023fc214689ead85b8fd028c727970239046c7a9dff2e1751a8",
- "criteria_id": "C129-ITER-moe-sparse-and-expert-marginal-audit",
- "gate_audit": {
-  "beat_categories_consumed_by_rules": [
-   "情绪回报",
-   "铺垫",
-   "群像",
-   "成长"
-  ],
-  "beat_categories_declared": [
-   "情绪回报",
-   "铺垫",
-   "群像",
-   "成长",
-   "转折",
-   "日常"
-  ],
-  "beat_categories_unconsumed": [
-   "日常",
-   "转折"
-  ],
-  "category_vs_literal_mix": "「日常」在 BEAT_CATEGORIES 中声明为节拍类别，却被规则 #10 以字面 when_contains 实现，绕过项目层 beat_vocabulary 覆盖；「转折」完全无规则。项目层为这两类填词会被静默忽略。",
-  "cross_rule_duplicate_keywords": [],
-  "dangling_rule_refs": [],
-  "e1_no_routing_gain": "E1 是唯一无路由规则的基线专家（C098 标记），C129 30 章实测其 10/30 章有真实 warning → 保留合理。",
-  "experts_reachable": 11,
-  "gen_expert_first_wins": "gen_expert 只在第一个命中规则处赋值（gate.py:74 if not gen）；同章既命中 战斗(G1) 又命中 情绪回报(G2) 时只产 G1，属顺序依赖，已登记为已知边界。",
-  "rule_count": 17,
-  "single_char_keywords": [],
-  "unreachable_experts": []
- },
- "hard_rules": {
-  "no_config_key": "不新增 config.json 键；_unconsumed_beat_categories 是 merge_config 的运行期只读注入，不落盘。",
-  "no_downgrade_on_polluted_data": "禁止使用被占位行污染的口径做任何专家降级或删除决策。",
-  "no_gate_behavior_change": "不改任何路由判定、规则内容、专家检出逻辑与门禁阈值。",
-  "no_overclaim": "不得把「新增审计工具」写成「边际能力已满足」；不得把占位行当作检出；不得据未回填样本给专家降级。",
-  "no_overwrite_existing_artifacts": "不覆盖 output/c099_*/ 与 output/c100_*/ 的任何工件；新工件落 output/c129_expert_marginal/。"
- },
- "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
- "inheritance_and_param_audit": {
-  "consistency_conclusion": "E2/E3/E11 是「基线或混合专家」，必须门控；其余语义专家只在 routed 时被调用，无门控等价于路由即启用，逻辑自洽。唯一不符项是 E3 的缺省极性，已归一。",
-  "default_polarity_after": {
-   "E11SceneMap": true,
-   "E2State": true,
-   "E3Timeline": true
+  "change_id": "C129-ITER",
+  "core_finding": {
+    "methodological_defect": "audit_expert_contribution.py 把「报告里出现该专家编号的行」一律计为产生 finding。而语义层专家每章都写一条 info 级任务包占位行（语义检查已生成任务包…后回填结论）或跳过提示，这些行不是检出却被计成贡献。",
+    "not_a_claim": "本条不主张 E2/E3/E6/E7/E10 无用。它们的语义层在 workbuddy 模式下确实只产任务包，需要外部模型回填才有结论；「未回填」与「无能力」是两件事，不得混同。",
+    "reverse_bias": "后果是反向偏差：不伪造占位行的专家（E11，语义层受 routed 门控故未命中即不产占位）看起来「零贡献」，而每章伪造占位行的专家（E7 17/30、E10 8/30）看起来「有贡献」。C100 把 E11 降为按需路由的决策，正是在这套被污染的口径下作出的——方向或许正确，但依据不可采信。",
+    "statement": "11 个专家中，30 章样本内只有 4 个（E1/E4/E5/E9）产生过非占位的真实检出；其中 E4 的 90 行全部是 demo 台账与玄幻正文错配造成的恒定误报，故真正有信息量的只有 E1（风格词密度 shadow 警告）/E5（名表外专名）/E9（CP 超期）。E2/E3/E6/E7/E10 的「贡献」100% 是任务包占位行；E8/E11 零出现。"
   },
-  "default_polarity_before": {
-   "E11SceneMap": true,
-   "E2State": true,
-   "E3Timeline": false
+  "criteria_hash": "e3534c36a838a2956d6a0857b5415fb601e41d0fca3c14ff980562e40b2f25b4",
+  "criteria_id": "C129-ITER-moe-sparse-and-expert-marginal-audit",
+  "gate_audit": {
+    "beat_categories_consumed_by_rules": [
+      "情绪回报",
+      "铺垫",
+      "群像",
+      "成长"
+    ],
+    "beat_categories_declared": [
+      "情绪回报",
+      "铺垫",
+      "群像",
+      "成长",
+      "转折",
+      "日常"
+    ],
+    "beat_categories_unconsumed": [
+      "日常",
+      "转折"
+    ],
+    "category_vs_literal_mix": "「日常」在 BEAT_CATEGORIES 中声明为节拍类别，却被规则 #10 以字面 when_contains 实现，绕过项目层 beat_vocabulary 覆盖；「转折」完全无规则。项目层为这两类填词会被静默忽略。",
+    "cross_rule_duplicate_keywords": [],
+    "dangling_rule_refs": [],
+    "e1_no_routing_gain": "E1 是唯一无路由规则的基线专家（C098 标记），C129 30 章实测其 10/30 章有真实 warning → 保留合理。",
+    "experts_reachable": 11,
+    "gen_expert_first_wins": "gen_expert 只在第一个命中规则处赋值（gate.py:74 if not gen）；同章既命中 战斗(G1) 又命中 情绪回报(G2) 时只产 G1，属顺序依赖，已登记为已知边界。",
+    "rule_count": 17,
+    "single_char_keywords": [],
+    "unreachable_experts": []
   },
-  "production_effect": "run_pipeline.py:203 恒显式写入 run_ctx['routed'] = code in routed or code in hit_baseline，故缺省值在生产路径不生效；本次归一只是消除直接调用时的潜伏陷阱。",
-  "readers_of_routed": [
-   "E2State",
-   "E3Timeline",
-   "E11SceneMap"
+  "hard_rules": {
+    "no_config_key": "不新增 config.json 键；_unconsumed_beat_categories 是 merge_config 的运行期只读注入，不落盘。",
+    "no_downgrade_on_polluted_data": "禁止使用被占位行污染的口径做任何专家降级或删除决策。",
+    "no_gate_behavior_change": "不改任何路由判定、规则内容、专家检出逻辑与门禁阈值。",
+    "no_overclaim": "不得把「新增审计工具」写成「边际能力已满足」；不得把占位行当作检出；不得据未回填样本给专家降级。",
+    "no_overwrite_existing_artifacts": "不覆盖 output/c099_*/ 与 output/c100_*/ 的任何工件；新工件落 output/c129_expert_marginal/。"
+  },
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))",
+  "inheritance_and_param_audit": {
+    "consistency_conclusion": "E2/E3/E11 是「基线或混合专家」，必须门控；其余语义专家只在 routed 时被调用，无门控等价于路由即启用，逻辑自洽。唯一不符项是 E3 的缺省极性，已归一。",
+    "default_polarity_after": {
+      "E11SceneMap": true,
+      "E2State": true,
+      "E3Timeline": true
+    },
+    "default_polarity_before": {
+      "E11SceneMap": true,
+      "E2State": true,
+      "E3Timeline": false
+    },
+    "production_effect": "run_pipeline.py:203 恒显式写入 run_ctx['routed'] = code in routed or code in hit_baseline，故缺省值在生产路径不生效；本次归一只是消除直接调用时的潜伏陷阱。",
+    "readers_of_routed": [
+      "E2State",
+      "E3Timeline",
+      "E11SceneMap"
+    ],
+    "semantic_layer_gating_map": {
+      "无routed门控但仅路由时被调用": [
+        "E6Persona",
+        "E7(LLMOnlyExpert)",
+        "E8Ensemble",
+        "E9CP",
+        "E10Growth"
+      ],
+      "有routed门控": [
+        "E2State",
+        "E3Timeline",
+        "E11SceneMap"
+      ],
+      "纯规则层不调语义": [
+        "E1Hard",
+        "E4Foreshadow",
+        "E5Naming"
+      ]
+    }
+  },
+  "locked_at": "2026-12-05T17:52:00+08:00",
+  "locked_numbers": {
+    "absent_in_sample": [
+      "E8",
+      "E11"
+    ],
+    "placeholder_only": {
+      "E10": 8,
+      "E2": 2,
+      "E3": 2,
+      "E6": 3,
+      "E7": 17
+    },
+    "placeholder_row_count": 36,
+    "real_contributing": {
+      "E1": 10,
+      "E4": 30,
+      "E5": 4,
+      "E9": 1,
+      "RG": 30
+    },
+    "real_row_count": 135,
+    "routing_hit_chapters": 22,
+    "routing_hit_rate": 0.7333,
+    "routing_total_chapters": 30,
+    "row_count": 171,
+    "sample": "output/c100_expert_samples/report_C031..C060.md（30 份）",
+    "sparse_activation_note": "73.3% 的章有路由命中，说明默认节拍词表与玄幻正文本高度重合（题材偏置）；「稀疏」在结构上成立（无命中章只跑基线 4 个），在命中章上并不稀疏。"
+  },
+  "not_authorized": {
+    "add_config_key": true,
+    "change_expert_detection_logic": true,
+    "change_routing_rules": true,
+    "claim_expert_marginal_capability_satisfied": true,
+    "downgrade_experts_on_unbackfilled_sample": true,
+    "overwrite_c099_or_c100_artifacts": true
+  },
+  "not_done_and_why": [
+    {
+      "item": "给「日常/转折」补 when_category 规则",
+      "reason": "改路由规则会改变激活行为，须单独授权 + 新判据 + A/B；本轮只把静默失效变成可见告警。",
+      "status": "not_done"
+    },
+    {
+      "item": "按真实口径重做专家降级决策（E2/E3/E6/E7/E10 是否降为按需）",
+      "reason": "它们的真实检出为 0 是因为语义层未回填，而非能力为零；在未回填的样本上做降级会重犯 C100 的口径错误。须先有回填样本。",
+      "status": "not_done"
+    },
+    {
+      "item": "gen_expert 顺序依赖（首命中生效）",
+      "reason": "改为「多命中取全」会改变生成指导包数量与成本，须授权与新判据。",
+      "status": "recorded_only"
+    },
+    {
+      "item": "E4 的 80 条 critical 全部是夹具噪音",
+      "reason": "根因是 c100 样本用 demo 台账配玄幻正文；须以配套台账重跑样本才能评估 E4 真实边际能力。",
+      "status": "recorded_only"
+    }
   ],
-  "semantic_layer_gating_map": {
-   "无routed门控但仅路由时被调用": [
-    "E6Persona",
-    "E7(LLMOnlyExpert)",
-    "E8Ensemble",
-    "E9CP",
-    "E10Growth"
-   ],
-   "有routed门控": [
-    "E2State",
-    "E3Timeline",
-    "E11SceneMap"
-   ],
-   "纯规则层不调语义": [
-    "E1Hard",
-    "E4Foreshadow",
-    "E5Naming"
-   ]
+  "optimizations": [
+    {
+      "id": "OPT-1",
+      "risk": "零——新增 CLI 只读工具，不参与主链与门禁。",
+      "what": "新增只读工具 expert_marginal_audit.py，把「真实检出」与「任务包占位」分开统计，产出 output/c129_expert_marginal/expert_marginal.json。",
+      "why": "现有工具的口径把占位行计为贡献，导致反向偏差；新工具不覆盖旧工件、不改旧口径，只提供可判断的真实分布。"
+    },
+    {
+      "id": "OPT-2",
+      "risk": "生产路径零影响（该键恒显式写入）；仅影响不经 run_pipeline 的直接调用。",
+      "what": "experts.py 中 E3Timeline 的 routed 缺省由 False 归一为 True，与 E2State/E11SceneMap 一致。",
+      "why": "三个读同一参数的专家用了相反极性，直接调用 run(ctx) 时行为不一致，属潜伏陷阱。"
+    },
+    {
+      "id": "OPT-3",
+      "risk": "仅新增告警输出与一个运行期只读键，不改任何路由判定。",
+      "what": "rules_loader 新增 unconsumed_beat_categories() 并在 merge_config 输出 stderr 告警与 cfg['_unconsumed_beat_categories']。",
+      "why": "BEAT_CATEGORIES 声明 6 类而通用 config 只消费 4 类；项目层为「日常/转折」填词会静默失效，属「配置说一套、实现做一套」。"
+    }
+  ],
+  "pass_conditions": {
+    "config_dead_keys": 0,
+    "config_keys": 160,
+    "demo_baseline": {
+      "blocked": 4,
+      "exit_code": 2,
+      "findings": 9
+    },
+    "local_authoritative_run": {
+      "failed": 0,
+      "skipped": 0
+    },
+    "routed_default_consistent": true,
+    "existing_artifacts_untouched": {
+      "eol_policy": "lf_normalized",
+      "c099_lf_sha256": "4aad4e369914a80bc44ca447390d19c8571a868fb1df28b844e1e62ea62a2af7",
+      "c100_lf_sha256": "45c2f048ef5cc4b556a4ec49e0f8033d9a57787ae10f6563bfd2a68d940efde8",
+      "c099_raw_workspace_sha256": "b1544ab56dd5374399137baf2736bd622efc368c2874eea4809d9c627a73059b",
+      "c100_raw_workspace_sha256": "2f7dfc1a8ea0ce502e3c81be8454f6545dae32840408a7ce232252298b11fdd3",
+      "why": "C129 首轮把「作者工作区字节哈希」冻成断言，作者工作区为 CRLF、仓库 blob 为 LF，故纯净克隆上必然失配（首轮 CI run 47505063020 即因此失败）。按 C128 前瞻规则改为换行无关口径 sha256_lf，并保留原字节值以维持可追溯；历史判据与报告不回改。"
+    }
+  },
+  "schema_version": "1.0",
+  "status": "locked_before_running",
+  "user_request": "MoE调度（稀疏激活），全部专家边际能力是否满足、门控路由边际能力、门控路由设定逻辑符合性、门控规则约束设定，参数传递、继承关系等全面审查、优化。",
+  "verdict": "EXPERT_MARGINAL_CAPABILITY_NOT_SATISFIED",
+  "revisions": [
+    {
+      "revision": 2,
+      "at": "2026-12-05T17:45:00+08:00",
+      "reason": "首轮 CI 失败：工件哈希断言用了工作区字节口径（CRLF），跨环境不成立",
+      "change": "pass_conditions 两个字符串键合并为 existing_artifacts_untouched 对象，口径改 lf_normalized，原字节值保留为 *_raw_workspace_sha256",
+      "semantics_unchanged": true,
+      "note": "仅口径归一，未放宽任何判据阈值；verdict 与全部锁定数字不变"
+    }
+  ],
+  "ci_verification": {
+    "first_attempt": {
+      "commit": "7d2651c",
+      "workflow": "qa",
+      "run_id": 47505063020,
+      "run_number": 18,
+      "conclusion": "failure",
+      "failing_job": "engine_iter QA (C102-ITER)",
+      "failing_test": "qa_c129.py::T129::test_09_existing_artifacts_untouched",
+      "root_cause": "EXPECTED_C099_SHA/EXPECTED_C100_SHA 冻结的是作者工作区 CRLF 字节哈希",
+      "fixed_in_note": "口径更正在同一变更号内以 revisions[1] 记录（不新开变更号）；真实 CI 结果回填见 FROZEN.md 第 128.7 节，不回写本判据，以免「回填 run_id → 判据变 → 断言变」的循环"
+    },
+    "note": "job 日志匿名访问返回 403 且无 Location；用纯净 LF 克隆 + CI_PORTABLE_SUBSET=1 PYTHONUTF8=1 复现定位"
   }
- },
- "locked_at": "2026-12-05T17:52:00+08:00",
- "locked_numbers": {
-  "absent_in_sample": [
-   "E8",
-   "E11"
-  ],
-  "placeholder_only": {
-   "E10": 8,
-   "E2": 2,
-   "E3": 2,
-   "E6": 3,
-   "E7": 17
-  },
-  "placeholder_row_count": 36,
-  "real_contributing": {
-   "E1": 10,
-   "E4": 30,
-   "E5": 4,
-   "E9": 1,
-   "RG": 30
-  },
-  "real_row_count": 135,
-  "routing_hit_chapters": 22,
-  "routing_hit_rate": 0.7333,
-  "routing_total_chapters": 30,
-  "row_count": 171,
-  "sample": "output/c100_expert_samples/report_C031..C060.md（30 份）",
-  "sparse_activation_note": "73.3% 的章有路由命中，说明默认节拍词表与玄幻正文本高度重合（题材偏置）；「稀疏」在结构上成立（无命中章只跑基线 4 个），在命中章上并不稀疏。"
- },
- "not_authorized": {
-  "add_config_key": true,
-  "change_expert_detection_logic": true,
-  "change_routing_rules": true,
-  "claim_expert_marginal_capability_satisfied": true,
-  "downgrade_experts_on_unbackfilled_sample": true,
-  "overwrite_c099_or_c100_artifacts": true
- },
- "not_done_and_why": [
-  {
-   "item": "给「日常/转折」补 when_category 规则",
-   "reason": "改路由规则会改变激活行为，须单独授权 + 新判据 + A/B；本轮只把静默失效变成可见告警。",
-   "status": "not_done"
-  },
-  {
-   "item": "按真实口径重做专家降级决策（E2/E3/E6/E7/E10 是否降为按需）",
-   "reason": "它们的真实检出为 0 是因为语义层未回填，而非能力为零；在未回填的样本上做降级会重犯 C100 的口径错误。须先有回填样本。",
-   "status": "not_done"
-  },
-  {
-   "item": "gen_expert 顺序依赖（首命中生效）",
-   "reason": "改为「多命中取全」会改变生成指导包数量与成本，须授权与新判据。",
-   "status": "recorded_only"
-  },
-  {
-   "item": "E4 的 80 条 critical 全部是夹具噪音",
-   "reason": "根因是 c100 样本用 demo 台账配玄幻正文；须以配套台账重跑样本才能评估 E4 真实边际能力。",
-   "status": "recorded_only"
-  }
- ],
- "optimizations": [
-  {
-   "id": "OPT-1",
-   "risk": "零——新增 CLI 只读工具，不参与主链与门禁。",
-   "what": "新增只读工具 expert_marginal_audit.py，把「真实检出」与「任务包占位」分开统计，产出 output/c129_expert_marginal/expert_marginal.json。",
-   "why": "现有工具的口径把占位行计为贡献，导致反向偏差；新工具不覆盖旧工件、不改旧口径，只提供可判断的真实分布。"
-  },
-  {
-   "id": "OPT-2",
-   "risk": "生产路径零影响（该键恒显式写入）；仅影响不经 run_pipeline 的直接调用。",
-   "what": "experts.py 中 E3Timeline 的 routed 缺省由 False 归一为 True，与 E2State/E11SceneMap 一致。",
-   "why": "三个读同一参数的专家用了相反极性，直接调用 run(ctx) 时行为不一致，属潜伏陷阱。"
-  },
-  {
-   "id": "OPT-3",
-   "risk": "仅新增告警输出与一个运行期只读键，不改任何路由判定。",
-   "what": "rules_loader 新增 unconsumed_beat_categories() 并在 merge_config 输出 stderr 告警与 cfg['_unconsumed_beat_categories']。",
-   "why": "BEAT_CATEGORIES 声明 6 类而通用 config 只消费 4 类；项目层为「日常/转折」填词会静默失效，属「配置说一套、实现做一套」。"
-  }
- ],
- "pass_conditions": {
-  "c099_artifact_sha256_unchanged": "b1544ab56dd5374399137baf2736bd622efc368c2874eea4809d9c627a73059b",
-  "c100_artifact_sha256_unchanged": "2f7dfc1a8ea0ce502e3c81be8454f6545dae32840408a7ce232252298b11fdd3",
-  "config_dead_keys": 0,
-  "config_keys": 160,
-  "demo_baseline": {
-   "blocked": 4,
-   "exit_code": 2,
-   "findings": 9
-  },
-  "local_authoritative_run": {
-   "failed": 0,
-   "skipped": 0
-  },
-  "routed_default_consistent": true
- },
- "schema_version": "1.0",
- "status": "locked_before_running",
- "user_request": "MoE调度（稀疏激活），全部专家边际能力是否满足、门控路由边际能力、门控路由设定逻辑符合性、门控规则约束设定，参数传递、继承关系等全面审查、优化。",
- "verdict": "EXPERT_MARGINAL_CAPABILITY_NOT_SATISFIED"
 }

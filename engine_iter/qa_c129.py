@@ -35,10 +35,15 @@ MARGINAL = os.path.join("output", "c129_expert_marginal", "expert_marginal.json"
 C099 = os.path.join("output", "c099_expert_contribution", "expert_contribution.json")
 C100 = os.path.join("output", "c100_expert_contribution", "expert_contribution_30ch.json")
 
-EXPECTED_CRITERIA_HASH = "24cf644982147023fc214689ead85b8fd028c727970239046c7a9dff2e1751a8"
-EXPECTED_CRITERIA_SHA256 = "566389191fb1d6b05f21b2188f2cf80e1db0f175d8f705b6775f0b9c0daf018b"
-EXPECTED_C099_SHA = "b1544ab56dd5374399137baf2736bd622efc368c2874eea4809d9c627a73059b"
-EXPECTED_C100_SHA = "2f7dfc1a8ea0ce502e3c81be8454f6545dae32840408a7ce232252298b11fdd3"
+EXPECTED_CRITERIA_HASH = "e3534c36a838a2956d6a0857b5415fb601e41d0fca3c14ff980562e40b2f25b4"
+EXPECTED_CRITERIA_SHA256 = "4a005fd6d756a1560512aeaa7bf4507acc8fcdbe72f4857ec6d101bc57e84d48"
+
+# C129 修正（2026-12-05，首轮 CI run 47505063020 失败后）：工件哈希改用换行无关口径。
+# 首轮冻结的是作者工作区 CRLF 字节哈希，仓库 blob 为 LF，纯净克隆上必然失配——这正是
+# C128 已裁决过的「跨环境不成立」模式。按 C128 前瞻规则改用 sha256_lf，原字节值保留在
+# 判据 existing_artifacts_untouched.*_raw_workspace_sha256 中仅作追溯，不再参与断言。
+EXPECTED_C099_SHA_LF = "4aad4e369914a80bc44ca447390d19c8571a868fb1df28b844e1e62ea62a2af7"
+EXPECTED_C100_SHA_LF = "45c2f048ef5cc4b556a4ec49e0f8033d9a57787ae10f6563bfd2a68d940efde8"
 
 
 def _path(*parts):
@@ -53,6 +58,13 @@ def _load(p):
 def _sha(p):
     with open(_path(p), "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
+
+
+def _sha_lf(p):
+    """换行无关口径：CRLF 与 CR 一律归一为 LF 再求哈希（C128 前瞻规则）。"""
+    with open(_path(p), "rb") as f:
+        data = f.read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 class T129(unittest.TestCase):
@@ -160,12 +172,29 @@ class T129(unittest.TestCase):
                          ["E1", "E2", "E4", "E5"])
 
     def test_09_existing_artifacts_untouched(self):
-        self.assertEqual(_sha(C099), EXPECTED_C099_SHA, "c099 工件被改动")
-        self.assertEqual(_sha(C100), EXPECTED_C100_SHA, "c100 工件被改动")
+        self.assertEqual(_sha_lf(C099), EXPECTED_C099_SHA_LF, "c099 工件被改动")
+        self.assertEqual(_sha_lf(C100), EXPECTED_C100_SHA_LF, "c100 工件被改动")
         c = _load(CRITERIA)
-        self.assertEqual(c["pass_conditions"]["c099_artifact_sha256_unchanged"], EXPECTED_C099_SHA)
-        self.assertEqual(c["pass_conditions"]["c100_artifact_sha256_unchanged"], EXPECTED_C100_SHA)
+        blk = c["pass_conditions"]["existing_artifacts_untouched"]
+        self.assertEqual(blk["eol_policy"], "lf_normalized")
+        self.assertEqual(blk["c099_lf_sha256"], EXPECTED_C099_SHA_LF)
+        self.assertEqual(blk["c100_lf_sha256"], EXPECTED_C100_SHA_LF)
+        # 原字节口径仅作追溯，不参与判定；但必须仍在判据里，避免「悄悄删掉旧值」
+        self.assertTrue(blk["c099_raw_workspace_sha256"])
+        self.assertTrue(blk["c100_raw_workspace_sha256"])
         self.assertTrue(c["hard_rules"]["no_overwrite_existing_artifacts"])
+
+    def test_09b_eol_policy_follows_c128_forward_rule(self):
+        """自 C128 起新判据冻结文本内容哈希须声明换行无关口径，本判据不得例外。"""
+        c = _load(CRITERIA)
+        blk = c["pass_conditions"]["existing_artifacts_untouched"]
+        self.assertEqual(blk["eol_policy"], "lf_normalized")
+        rev = [r for r in c.get("revisions", []) if r.get("revision") == 2]
+        self.assertEqual(len(rev), 1, "口径更正必须留痕")
+        self.assertTrue(rev[0]["semantics_unchanged"], "更正不得放宽判据语义")
+        att = c.get("ci_verification", {}).get("first_attempt", {})
+        self.assertEqual(att.get("failing_test"),
+                         "qa_c129.py::T129::test_09_existing_artifacts_untouched")
 
     def test_10_no_downgrade_on_polluted_data(self):
         c = _load(CRITERIA)

@@ -2141,3 +2141,19 @@ python config_check.py --quiet                          # 配置键有效性（0
 ### 128.6 验证与边界
 
 `qa_c129.py` 14 测：判据哈希冻结；171/36/135 与逐专家数字可从报告复算；占位标记三类均被识别；三个 `routed` 读者缺省一致且 E3 为 True；`unconsumed_beat_categories` 返回 `['日常','转折']`；`merge_config` 真实路径触发告警；c099/c100 工件 SHA256 不变；config 160 键 0 死参。本机 **536 passed / 0 failed / 0 skipped**。**诚实边界**：本轮只产出审查结论与三项低风险优化，**不提升任何专家能力**；「边际能力不满足」是当前证据下的结论，不代表这些专家在设计上无用——语义层的价值须由回填后的样本判定。
+
+### 128.7 首轮 CI 失败与哈希口径更正（同变更号内更正，不回改 128.6）
+
+**首轮真实结果（不得改写成一次通过）**：`qa #18`（run `47505063020`，commit `7d2651c`）中 `smoke` **success**、`full` **success**、`engine_iter QA (C102-ITER)` **failure**，唯一失败项为 `qa_c129.py::T129::test_09_existing_artifacts_untouched`，报 `4aad4e36… != b1544ab5…`。
+
+**根因**：`EXPECTED_C099_SHA` / `EXPECTED_C100_SHA` 冻结的是**作者工作区 CRLF 字节哈希**，而仓库 blob 一律 LF，纯净克隆上必然失配。这与 C128 已裁决过的「冻结哈希建在工作区字节上跨环境不成立」是**同型复发**——方向判断早就写进记忆，落笔时仍然踩了。
+
+**定位手段**：GitHub job 日志匿名访问本轮仍返回 403 且无 `Location`（C124 的两段请求法失效）；改用 `git -c core.autocrlf=false clone --depth 1` + `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1` 精确复现，得 `1 failed / 465 passed / 70 skipped`，失败项完全一致。
+
+**更正内容**：按 C128 前瞻规则改用 `sha256_lf`。`pass_conditions` 的两个字符串键合并为 `existing_artifacts_untouched` 对象，含 `eol_policy=lf_normalized`、`c099_lf_sha256=4aad4e369914a80bc44ca447390d19c8571a868fb1df28b844e1e62ea62a2af7`、`c100_lf_sha256=45c2f048ef5cc4b556a4ec49e0f8033d9a57787ae10f6563bfd2a68d940efde8`，并保留原始字节值 `c099_raw_workspace_sha256=b1544ab56dd5374399137baf2736bd622efc368c2874eea4809d9c627a73059b` / `c100_raw_workspace_sha256=2f7dfc1a8ea0ce502e3c81be8454f6545dae32840408a7ce232252298b11fdd3` **仅作追溯、不参与断言**。`revisions[1]` 显式记录 `semantics_unchanged=true`。
+
+**判据变化**：`criteria_hash` 由 `24cf644982147023fc214689ead85b8fd028c727970239046c7a9dff2e1751a8` 变为 `e3534c36a838a2956d6a0857b5415fb601e41d0fca3c14ff980562e40b2f25b4`，文件 SHA256 `4a005fd6d756a1560512aeaa7bf4507acc8fcdbe72f4857ec6d101bc57e84d48`。`ci_verification.first_attempt` 只记首轮事实与 `fixed_in_note`，**不回写 green run_id**——否则「回填 run_id → 判据内容变 → 判据 hash 变 → 断言再变」构成循环，回填只落在本节与变更登记表。
+
+**验证**：本机 **544 passed / 0 failed / 0 skipped**；纯净克隆 **467 passed / 70 skipped / 0 failed**。`qa_c129.py` 由 14 测增至 **15 测**，新增 `test_09b_eol_policy_follows_c128_forward_rule` 锁定「口径声明 + 更正留痕 + 语义未放宽」三件事。
+
+**诚实边界**：本次只改哈希口径，**未放宽任何阈值**，`verdict=EXPERT_MARGINAL_CAPABILITY_NOT_SATISFIED` 与 128.1—128.3 的全部锁定数字不变；「专家边际能力不满足」的结论不受影响。跨环境哈希纪律因此追加一条：**新判据凡比对仓库内文本文件，一律用 `sha256_lf` 并以对象形式声明 `eol_policy`，禁止裸写工作区字节值。**
