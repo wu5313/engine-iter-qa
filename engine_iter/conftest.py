@@ -39,6 +39,17 @@ ALLOWED_CATEGORIES = (
     "upstream_cascade",       # 上游不可移植断言失败导致的状态推演
 )
 
+# C124：控制台安全标签。CI（windows-latest）的 stdout 编码可能是 cp1252，
+# 直接 print 中文会 UnicodeEncodeError 并让 pytest 以 INTERNALERROR 崩溃
+# （本轮实测踩到）。故凡是会写到控制台的字符串一律只用 ASCII；
+# 中文的完整理由保留在 c124_ci_portable_allowlist.json 里。
+LABEL_ASCII = {
+    "eol_byte_repr": "frozen sha256 depends on worktree EOL bytes",
+    "machine_abs_path": "asserts author-machine absolute path",
+    "runtime_asset_absent": "requires gitignored runtime asset",
+    "upstream_cascade": "status derived from upstream non-portable failure",
+}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALLOWLIST = os.path.join(HERE, "c124_ci_portable_allowlist.json")
 ENV_FLAG = "CI_PORTABLE_SUBSET"
@@ -63,7 +74,8 @@ def pytest_collection_modifyitems(config, items):
         return
     by_node, bad = _load_allowlist()
     if bad:
-        raise SystemExit("[C124] 允许清单存在非法条目（类别越界或缺 reason）：%s" % bad)
+        raise SystemExit("[C124] illegal allowlist entries (bad category or empty reason): %s"
+                         % ", ".join(str(b) for b in bad))
 
     counts = {}
     hit = set()
@@ -75,17 +87,19 @@ def pytest_collection_modifyitems(config, items):
         hit.add(node)
         cat = entry["category"]
         counts[cat] = counts.get(cat, 0) + 1
-        item.add_marker(_skip_marker(cat, entry["reason"]))
+        item.add_marker(_skip_marker(cat))
 
     missing = sorted(set(by_node) - hit)
-    print("[C124] CI 可移植子集：清单 %d 项，命中跳过 %d 项，分类 %s"
-          % (len(by_node), len(hit),
-             ", ".join("%s=%d" % (k, counts[k]) for k in sorted(counts)) or "无"))
+    summary = ", ".join("%s=%d" % (k, counts[k]) for k in sorted(counts)) or "none"
+    print("[C124] CI portable subset: allowlist=%d skipped=%d categories=%s"
+          % (len(by_node), len(hit), summary))
     if missing:
-        print("[C124] 警告：清单中 %d 项未在本轮收集中出现（用例改名/删除/文件缺失）：%s"
+        print("[C124] WARNING %d allowlist nodes not collected (renamed/removed/missing file): %s"
               % (len(missing), ", ".join(missing)))
 
 
-def _skip_marker(category, reason):
+def _skip_marker(category):
     import pytest
-    return pytest.mark.skip(reason="[C124][%s] %s" % (category, reason))
+    return pytest.mark.skip(
+        reason="[C124][%s] %s; see c124_ci_portable_allowlist.json"
+               % (category, LABEL_ASCII[category]))

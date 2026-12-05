@@ -16,6 +16,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 import unittest
 
@@ -29,8 +30,8 @@ CONFTEST = "conftest.py"
 WORKFLOW = os.path.join("..", ".github", "workflows", "qa.yml")
 GITATTR = os.path.join("..", ".gitattributes")
 
-EXPECTED_CRITERIA_SHA256 = "61363a2565aafcdf15d3adb5fcf1e3ed894ea1fe21e9eee233c5593a2973c477"
-EXPECTED_CRITERIA_HASH = "5e23b9f2983273d1f491696ecd42068b17dd994ed9cc92284b5d7cb6e77fdf45"
+EXPECTED_CRITERIA_SHA256 = "d2422283e35adf95fe540d92461db890a72b17074f0bdf8c28d6c94a5367f8c8"
+EXPECTED_CRITERIA_HASH = "f4e8cd28e25c75fa064c8021a3945ee5f617f4ced526fa759fac5a6aad48fd69"
 EXPECTED_ALLOWLIST_SHA256 = "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce"
 
 CATEGORIES = {
@@ -48,6 +49,8 @@ BASELINE_DESELECTS = (
     'test_d54_e11_evidence.py::T54E11Evidence::test_06_baseline_unchanged_and_verdict_locked',
     'test_d56_scenes_real.py::T56RealScenes::test_04_baseline_unchanged_and_verdict',
     'test_d57_ban_atomic.py::T57BanAtomic::test_01_artifacts_exist',
+    'test_d61_cpu_control.py::T61CpuControl::test_03_no_empty_is_hard_check',
+    'test_d61_cpu_control.py::T61CpuControl::test_04_verdict_fail_is_explicit',
 )
 
 
@@ -207,7 +210,14 @@ class C124WorkflowTests(unittest.TestCase):
         for node in BASELINE_DESELECTS:
             self.assertIn('--deselect "%s"' % node, text, node)
         self.assertEqual(text.count("--deselect"), len(BASELINE_DESELECTS))
-        self.assertIn("repo-excluded-asset", text)
+        for tag in ("repo-excluded-asset", "author-abs-path"):
+            self.assertIn(tag, text)
+
+    def test_20_pythonutf8_env_present_in_all_jobs(self):
+        """CI 的 cp1252 控制台会让子进程输出中文崩溃；三个 job 都必须统一 UTF-8。"""
+        text = _read(WORKFLOW)
+        self.assertEqual(text.count("PYTHONUTF8: '1'"), 3)
+        self.assertIn("# C124-ITER", text)
 
     def test_12_no_exit_code_swallowing(self):
         for line in _read(WORKFLOW).splitlines():
@@ -243,7 +253,32 @@ class C124NoResidueTests(unittest.TestCase):
                 bad.append("第 %d 行：%s" % (lineno, val[:60]))
         self.assertEqual(bad, [], "run 裸标量含冒号会破坏 YAML：%s" % bad)
 
-    def test_17_honest_boundary_recorded(self):
+    def test_18_hook_is_console_encoding_safe(self):
+        """CI（windows-latest）的 stdout 编码可能是 cp1252，钩子若 print 中文会让
+        pytest 以 INTERNALERROR 崩溃（本轮实测踩到）。故钩子输出必须是纯 ASCII。"""
+        import conftest
+
+        for k, v in conftest.LABEL_ASCII.items():
+            self.assertTrue(all(ord(c) < 128 for c in v), "标签非 ASCII：%s" % k)
+        script = (
+            "import json, conftest\n"
+            "class I(object):\n"
+            "    def __init__(s, n): s.nodeid = n; s.m = []\n"
+            "    def add_marker(s, m): s.m.append(m)\n"
+            "e = json.load(open('c124_ci_portable_allowlist.json', encoding='utf-8'))['entries']\n"
+            "items = [I(x['node_id']) for x in e]\n"
+            "conftest.pytest_collection_modifyitems(None, items)\n"
+            "assert sum(1 for i in items if i.m) == len(e), 'not all skipped'\n"
+        )
+        env = dict(os.environ)
+        env["CI_PORTABLE_SUBSET"] = "1"
+        env["PYTHONIOENCODING"] = "cp1252"
+        p = subprocess.run([sys.executable, "-c", script], cwd=HERE, env=env,
+                           capture_output=True)
+        self.assertEqual(p.returncode, 0,
+                         p.stderr.decode("utf-8", "replace")[-800:])
+
+    def test_19_honest_boundary_recorded(self):
         c = _criteria()
         self.assertTrue(c["not_authorized"]["claim_engine_verified_by_ci"])
         self.assertTrue(c["not_authorized"]["expand_allowlist_to_make_ci_green"])

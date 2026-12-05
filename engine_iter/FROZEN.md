@@ -1998,15 +1998,17 @@ python config_check.py --quiet                          # 配置键有效性（0
 
 1. **CI 脚本缺陷**：`qa.yml` 的 engine_iter pytest step 改用 `shell: bash`，恢复 glob 展开。
 2. **路径绑定**：`smoke`/`full` 注入 `QA_ENGINE=${{ github.workspace }}\engine`；该缺省值本就支持环境变量覆盖，**测试文件零改动**。
-3. **可移植子集**：新增 `engine_iter/conftest.py`（仅当 `CI_PORTABLE_SUBSET=1` 生效，不设变量时立即返回、零行为变化）与 `c124_ci_portable_allowlist.json`（69 条逐条登记 `category` + `reason`，哈希冻结在判据里）；`.workbuddy/qa` 一个字节未改，其 7 项用逐条 `--deselect` 显式排除并打印说明。
+3. **可移植子集**：新增 `engine_iter/conftest.py`（仅当 `CI_PORTABLE_SUBSET=1` 生效，不设变量时立即返回、零行为变化）与 `c124_ci_portable_allowlist.json`（69 条逐条登记 `category` + `reason`，哈希冻结在判据里）；`.workbuddy/qa` 一个字节未改，其 9 项用逐条 `--deselect` 显式排除并打印说明。
 4. **换行兜底**：新增 `.gitattributes` 固定 `* text=auto eol=lf`，让任意机器检出与对象库字节一致，消掉「检出策略」这一变量。
 5. **判据**：运行前冻结 `c124_ci_portable_subset_criteria.json`（`criteria_hash` `a248c634…`，`batch_id` 20261205T155200），明写本轮跳过授权仅限「CI + 清单内 69 项 + 可移植性理由」，且 `not_authorized` 明确禁止为变绿扩充清单、禁止宣称引擎经 CI 验证。
 
-**结果**：本机权威全量 `pytest qa_*.py` = **470 passed / 0 failed / 0 skipped**（C124 前 454 + 新增 16 项自检）；CI 等价态（`CI_PORTABLE_SUBSET=1`，纯净 LF 克隆）= **401 passed / 69 skipped / 0 failed**；基线 `smoke` 3 passed、`full` 606 passed / 7 deselected / 0 failed；`bandit -ll` 0 high/0 medium；`config_check` 160 键 0 死参。新增 `qa_c124.py` 16/16 与 `output/gate_confirmation/c124_ci_portable_subset_state.json`（verdict `C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED`）。
+**结果**：本机权威全量 `pytest qa_*.py` = **472 passed / 0 failed / 0 skipped**（C124 前 454 + 新增 18 项自检）；CI 等价态（`CI_PORTABLE_SUBSET=1`，纯净 LF 克隆）= **403 passed / 69 skipped / 0 failed**；基线 `smoke` 3 passed、`full` 604 passed / 9 deselected / 0 failed；`bandit -ll` 0 high/0 medium；`config_check` 160 键 0 死参。新增 `qa_c124.py` 18/18 与 `output/gate_confirmation/c124_ci_portable_subset_state.json`（verdict `C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED`）。
 
 **踩到的坑（已修正，登记以免重犯）**：`--deselect` 的 nodeid 以 rootdir 为基准——`.workbuddy/qa` 自带 `pytest.ini`，rootdir 即该目录，故须写 `test_xxx.py::Class::test` 短形式；带 `.workbuddy/qa/` 前缀会**静默不生效**（首轮实测 7 项照旧失败）。
 
 **踩到的第二个坑（YAML）**：`run: echo "C124: ..."` 这类裸标量里出现「冒号+空格」会被 YAML 解析成映射，GitHub 直接判 workflow 无效——run 存在但 **0 个 job**，看起来像「还没跑起来」。已改为不带冒号的写法，并在 `qa_c124.py` 第 16 测加本地守卫。
+
+**踩到的第三个坑（控制台编码）**：CI 的 stdout 默认按 locale 走 cp1252，我在 `conftest.py` 里 print 中文直接触发 `UnicodeEncodeError`，pytest 以 `INTERNALERROR` 整轮崩掉（run 47495338608）；同一原因还让 d44/d59 两个用例的子进程崩溃。处置分两层：钩子输出一律改纯 ASCII（`LABEL_ASCII`），三个 job 统一 `PYTHONUTF8=1`。**能靠环境整定解决的问题不用跳过代替**——所以 d44/d59 既不排除也不改断言。
 
 **边界**：不改任何断言、不放宽任何业务门槛、不回改任何历史结论、零冻结常数改动；「哈希归一化 + 全链重冻」的结构性整改属后续独立变更号，本轮不做；CodeQL 两个 Analyze job 失败独立于 QA，本轮未处置；DEF-006 维持 `pending_external_ci`，不因 CI 转绿而关闭；CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证，本机单用户 CLI 仍是唯一权威门禁口径；**作者不得随意重新克隆权威工作区**，重新克隆会使工作区变为纯 LF 并复现同类哈希断言失败。
 

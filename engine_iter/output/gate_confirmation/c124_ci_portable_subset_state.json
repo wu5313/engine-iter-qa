@@ -1,5 +1,6 @@
 {
  "allowlist_sha256": "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce",
+ "baseline_deselect_derivation": "9 项排除清单以 CI 实际日志（run 47495338608）为准推导并冻结；此后 CI 如再现新失败，必须逐条分类登记，不得直接塞进排除清单。",
  "boundaries": {
   "ci_scope": "CI 的可移植子集通过不外推为高并发服务或跨机复现通过。",
   "not_a_defect": "本轮未发现任何可归因于引擎行为的 CI 失败。",
@@ -60,6 +61,12 @@
   "evidence": "job 级 steps API + 三份 job 日志原文 + 纯净 LF 克隆复现 + 逐文件字节比对",
   "fact": "三个 job 无一例由引擎行为导致；全部落在 CI 脚本缺陷、本机绝对路径绑定、换行字节口径、仓库排除资产四类"
  },
+ "python_utf8_env_incident": {
+  "cause": "CI 的 stdout/stderr 按 locale 走 cp1252；conftest 打印中文触发 UnicodeEncodeError；子进程同样受影响",
+  "fix": "钩子输出改为纯 ASCII（LABEL_ASCII）+ 三个 job 统一 PYTHONUTF8=1",
+  "principle": "能靠环境整定解决的问题不用跳过代替：d44/d59 不排除、不改断言",
+  "what": "run 47495338608 的 engine_iter job 以 INTERNALERROR 崩溃，full job 另有 d44/d59 子进程崩溃"
+ },
  "recorded_at": "2026-12-05T16:05:00+08:00",
  "schema_version": "1.0",
  "verdict": "C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED",
@@ -71,10 +78,11 @@
    "medium": 0
   },
   "baseline_full": {
-   "command": "... + 7 项 --deselect",
-   "deselected": 7,
+   "command": "pytest .workbuddy/qa -q + 9 项 --deselect，PYTHONUTF8=1",
+   "deselected": 9,
+   "excluded_classes": "7 项仓库排除资产（方法论/ 报告、c087—c090 玄幻语料产物）+ 2 项本机绝对路径（d61 指向 D:/MoE-AI/原著小说）",
    "failed": 0,
-   "passed": 606,
+   "passed": 604,
    "skipped": 9
   },
   "baseline_smoke": {
@@ -85,8 +93,8 @@
   "ci_equivalent_run": {
    "env": "CI_PORTABLE_SUBSET=1，纯净 LF 克隆（commit ab77967 + 本轮改动）",
    "failed": 0,
-   "hook_output": "[C124] CI 可移植子集：清单 69 项，命中跳过 69 项，分类 eol_byte_repr=63, machine_abs_path=3, runtime_asset_absent=1, upstream_cascade=2",
-   "passed": 401,
+   "hook_output": "[C124] CI portable subset: allowlist=69 skipped=69 categories=eol_byte_repr=63, machine_abs_path=3, runtime_asset_absent=1, upstream_cascade=2",
+   "passed": 403,
    "skipped": 69
   },
   "config_check": {
@@ -97,8 +105,8 @@
   "local_authoritative_run": {
    "command": "python -m pytest qa_*.py -q",
    "failed": 0,
-   "note": "C124 之前为 454 passed；新增 16 项自检后为 470，skip 必须为 0（不设 CI_PORTABLE_SUBSET 时钩子不生效）",
-   "passed": 470,
+   "note": "C124 之前为 454 passed；新增 18 项自检后为 472，skip 必须为 0（不设 CI_PORTABLE_SUBSET 时钩子不生效）",
+   "passed": 472,
    "skipped": 0
   }
  },

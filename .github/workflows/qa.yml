@@ -13,6 +13,10 @@ jobs:
       # ModuleNotFoundError: ledger/gate/llm/report。该缺省值本就支持 QA_ENGINE
       # 环境变量覆盖，故在此注入 checkout 出来的 engine 目录，不改测试文件一个字节。
       QA_ENGINE: ${{ github.workspace }}\engine
+      # C124-ITER：CI 的 stdout 默认按 locale 走 cp1252，子进程输出中文会
+      # UnicodeEncodeError（run 47495338608 实测：pytest 自身 INTERNALERROR，
+      # 另有 d44/d59 两个用例的子进程崩溃）。统一为 UTF-8 后与作者机一致。
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,20 +29,28 @@ jobs:
     runs-on: windows-latest
     env:
       QA_ENGINE: ${{ github.workspace }}\engine
+      # C124-ITER：CI 的 stdout 默认按 locale 走 cp1252，子进程输出中文会
+      # UnicodeEncodeError（run 47495338608 实测：pytest 自身 INTERNALERROR，
+      # 另有 d44/d59 两个用例的子进程崩溃）。统一为 UTF-8 后与作者机一致。
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13.14'
       - run: python -m pip install pytest coverage
-      # C124-ITER：以下 7 项依赖 .gitignore 刻意排除的资产（方法论/ 下的 E11 等报告、
-      # c087—c090 玄幻语料产物），仓库内不存在，属「仓库排除资产」而非代码缺陷。
-      # 逐条显式 deselect，并在下一步打印被排除数，不静默。作者本机仍全量运行。
+      # C124-ITER：以下 9 项在 CI 上不具备成立条件，逐条显式 deselect 并打印说明，不静默。
+      # 类别一（7 项）仓库排除资产：方法论/ 下的 E11 等报告、c087—c090 玄幻语料产物，
+      #                        被 .gitignore 刻意排除，仓库内不存在。
+      # 类别二（2 项）本机绝对路径：d61 的子进程直接指向作者本机 D:/MoE-AI/原著小说。
+      # 说明：run 47495338608 里 d44/d59 也失败，但根因是 cp1252 控制台编码，
+      #      已由 PYTHONUTF8=1 解决，故不排除——能修的环境问题不用跳过代替。
+      # 作者本机（资产齐全、控制台编码不同）仍是全量权威运行，不做任何排除。
       # 注意 nodeid 口径：.workbuddy/qa 自带 pytest.ini，rootdir 即该目录，
       # 故 deselect 必须用「相对 rootdir」的短形式，带上 .workbuddy/qa/ 前缀会静默不生效。
       - name: show excluded baseline nodes (C124)
         shell: bash
-        run: echo "C124 baseline suite excludes 7 repo-excluded-asset nodes (方法论/ + xuanhuan corpus outputs)"
+        run: echo "C124 baseline excludes 9 non-portable nodes (7 repo-excluded-asset, 2 author-abs-path)"
       - run: >-
           python -m pytest .workbuddy/qa -q
           --deselect "test_d47_c043_crosswork.py::TestC043Crosswork::test_01_c041_baseline_reproduced"
@@ -48,6 +60,8 @@ jobs:
           --deselect "test_d54_e11_evidence.py::T54E11Evidence::test_06_baseline_unchanged_and_verdict_locked"
           --deselect "test_d56_scenes_real.py::T56RealScenes::test_04_baseline_unchanged_and_verdict"
           --deselect "test_d57_ban_atomic.py::T57BanAtomic::test_01_artifacts_exist"
+          --deselect "test_d61_cpu_control.py::T61CpuControl::test_03_no_empty_is_hard_check"
+          --deselect "test_d61_cpu_control.py::T61CpuControl::test_04_verdict_fail_is_explicit"
       - run: cd engine && python config_check.py --quiet
 
   # C102-ITER / P0-5：新增独立 job 指向 engine_iter。
@@ -61,6 +75,8 @@ jobs:
       # c124_ci_portable_allowlist.json），异地机器不具备其成立条件。
       # 该开关只影响 CI；作者本机不设此变量时行为与 C124 之前完全一致。
       CI_PORTABLE_SUBSET: '1'
+      # C124-ITER：同上，避免 cp1252 控制台导致子进程编码崩溃。
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
