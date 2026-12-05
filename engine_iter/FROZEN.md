@@ -2221,3 +2221,11 @@ python config_check.py --quiet                          # 配置键有效性（0
 ### 129.7 失败尝试留痕
 
 首次后台运行（`nohup` 方式）第 31 章成功、第 32 章起全部 rc=5 且无输出——诊断为本机 shell 会话回收后子进程创建失败（非引擎行为、非参数问题）。处置：改用工具自带后台机制重跑；首次产物 `output/c130_route_ab/` 全量删除后重跑（不复用、不留半截证据），并顺手修掉 `os.path.relpath` 跨盘崩溃点。最终运行耗时 6 分 21 秒，30 章两臂完整。
+
+### 129.8 两次 CI 失败与根因（留痕，不得写成一次通过）
+
+- **首轮 `qa #22`**（run `47510325647`，commit `3994f86`）：`smoke` success、`full` success、`engine_iter QA` **failure**。逐 step 时序显示 **pytest 步骤 success、config_check success，失败点是 `bandit SAST`**——`c130_route_ab.py:84` 的 `hashlib.sha1` 被判 `B324` 弱哈希。该指纹只用于「同章两臂行级去重」，不承担安全语义，但 bandit 不看用途只看算法。
+- **定位手段**：GitHub job 日志匿名访问仍 403（无 `Location`）；先在纯净 LF 克隆上跑 `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1 pytest qa_*.py` → **480 passed / 70 skipped 全绿**，说明失败与测试无关；再用 REST 的 `jobs[].steps[].conclusion` 逐 step 定位到 bandit，最后本机按 CI 同参 `bandit -r engine_iter -x ... -ll` 精确复现 `B324 c130_route_ab.py:84`。
+- **修正 `58db9eb`**：`hashlib.sha1(..., usedforsecurity=False)` 显式声明用途（已实证 digest 与原来完全一致，故已入库的 `run_log.json` 行指纹不失效）；同时补 `.gitignore` 忽略两臂 `_k8_index`（本机 129MB 运行时检索索引，与 `c100_expert_samples/_k8_index` 同性质，不入库）。
+- **`qa #23`**（run `47511248502`，commit `58db9eb`）：`smoke`、`engine_iter QA (C102-ITER)`、`full` 三 job 全 **success**；`CodeQL Advanced #22`（run `47511248473`）**success**。本机 **557 passed / 0 failed**。
+- **纪律追加**：①新增工具文件须过 bandit 关卡，`hashlib.sha1` 一律写 `usedforsecurity=False` 并注明仅作指纹；②CI 失败先看 `jobs[].steps[].conclusion` 定位到具体 step，再谈复现——本轮若直接怀疑测试，会在纯净克隆全绿的事实上空转。
