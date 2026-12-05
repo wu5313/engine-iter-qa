@@ -81,3 +81,15 @@
 - 零第三方依赖、Python 标准库可跑；`engine/` 与 `engine_PROD1_备份/` 为 PROD-1 冻结基线，所有迭代只在 `D:/MoE-AI/engine_iter`。
 - 任何引擎行为、配置、阈值、路由或门禁判据改动须另起 `-ITER` 变更号，全量回归后同步 `FROZEN.md`、`README.md`、`变更登记表.md`；config 必须 0 死参。
 - 正文定稿前不跑 `run_pipeline.py`，避免重复计费；源文件保留可编辑文本，DOCX 由用户手动转换；破坏性操作由用户执行，AI 仅记录。
+
+## MoE 路由与诊断接线的真实边界（C122—C128 后，强制）
+
+- **MoE 路由的边际能力从未做过 ON/OFF 对照**：`ab_log.csv` 24 条记录无一条是「路由开 vs 关」；按 `AB_口径边界.md` 规则 3，日常运行记录不得当作「某优化有效」的证据。现有证据只有三类：覆盖率/激活审计（C098，`output/c098_expert_audit/`）、逐章 finding 贡献度分布（C099/C100，`output/c100_expert_contribution/expert_contribution_30ch.json`，30 章：E11=0/30、E2=2/30、E5=4/30、E1=10/30、E4=30/30 且 E4 系台账噪音）、以及「计划激活 vs 实际执行」差集闭环（`route_exec_closure.compare`，差集非空即 critical）。
+- **模型层 MoE 是空配置**：`model_tiers` 的 base_url/api_key/model 全为空、`model_router.py` 未接主链；workbuddy 模式下「MoE」选的是**专家任务包**不是模型，`dashboard.py` 第八节已显式标注该热备为死配置。任何「多模型热备已生效」的说法都不成立。
+- **路由规则结构闭合**：17 组规则，E1—E11 + G1—G4 全覆盖，无死专家、无悬空引用；E1 是唯一无路由增益的基线专家（C098 标记），但 C100 实测其 10/30 章有 finding，故保留。规则是**字面关键词匹配**，存在已实证的「词表过宽致规则空转」失效模式（C053/C054）。
+- **基线实况唯一以 config 为准**：`baseline_experts=[E1,E2,E4,E5]`（C100 依 30 章实测把 E11 降为按需路由，保留第 17 组场景规则、非删除）。README 架构图/专家表/FROZEN 第 59 行曾长期写 5 个含 E11，已于 C125 轮次修正，FROZEN 追加 C100 后续注而不回改原文。
+- **「已实现」≠「已接入」的口径**：`wired_to_main_chain` 只在存在主链内**实际调用**时为真；仅 import 而从未以别名做属性调用属**死导入**，不得读作已接入。`qa_c125.py` 把「注册表 == 代码实际调用状态」做成了不变量，`qa_c126.py` 守护死导入归零。
+- **不为无数据的诊断做接线**：`arc_profile`/`economic_feedback` 正式文件全项目 absent，接线只会永久 `not_available`；`sentence_rhythm_profile` 的「只诊断不自动启用」是 C086 冻结裁决；`path_resolver` 切换会破坏 `criteria_hash` 链。接入须新变更号 + 用户显式授权 + 同步注册表与文档。
+- **M14 五关口已契约化**（C127，`c127_five_gate_contract.json` + `qa_c127.py`）：G1 governance 授权对齐 / G2 brief_freeze 章卡冻结 / G3 run_preflight 生成前 / G4 gate+release_gate+report 生成后 / G5 route_exec_closure+draft_state+review_queue。**角色权限 RBAC 明确不实现**（本机单用户 CLI，无第二操作者与越权事故），不得宣称 M14 全部达成。
+- **哈希归一化与全链重冻已被否决（C128）**：63 项 CI 换行绑定断言中 49 项属 C070—C097 已终止链；重冻 20 份含字节哈希常量的历史判据会使 30—40 份报告脱钩且无法重生（报告只能重跑实验再生）。「改常数」与「历史报告不回改」互斥，故**逻辑不可执行，不是工作量问题**。替代：`eol_hash.py`（`sha256_raw` 历史口径 / `sha256_lf` 换行无关口径 / `frozen_match` 双口径比对并显式报命中口径，绝不静默通过）；前瞻规则「自 C128 起新判据冻结文本内容哈希须用 `sha256_lf` 并声明 `eol_policy=lf_normalized`」，历史资产不回改。
+- **禁止把本机实测的数量写成跨环境断言**：C128 首轮 CI 即因把「本机 34 份报告」写成断言而失败（克隆为 33）。数量型断言只能取区间，或取仓库内可复算量。

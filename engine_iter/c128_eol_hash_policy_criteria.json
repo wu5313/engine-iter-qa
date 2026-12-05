@@ -1,6 +1,30 @@
 {
  "change_id": "C128-ITER",
- "criteria_hash": "766ae25c4e92248ff030a1a9318e4026d59aedff802e55145ac785462a3acab5",
+ "ci_verification": {
+  "codeql": {
+   "conclusion": "success",
+   "run_id": 47503111591,
+   "run_number": 15
+  },
+  "commit": "781942e",
+  "failed_attempts": [
+   {
+    "commit": "a0d2cea",
+    "conclusion": "failure",
+    "fixed_in": "43733ae",
+    "qa_run": 14,
+    "reason": "qa_c128::test_06 把本机报告数 34 写成断言，纯净克隆为 33",
+    "run_id": 47502624398
+   }
+  ],
+  "note": "CI 仍只验证可移植子集（70 项本机绑定断言按 C124 清单跳过）。",
+  "qa": {
+   "conclusion": "success",
+   "run_id": 47503111870,
+   "run_number": 16
+  }
+ },
+ "criteria_hash": "be8bb0d80fd209b9ca8ce74a49ab2b7c528e626e537cada5a64780e8a1d7d8fe",
  "criteria_id": "C128-ITER-eol-hash-policy",
  "decision": "REFUSE_LITERAL_REFREEZE_IMPLEMENT_FORWARD_NORMALIZATION",
  "forward_policy": {
