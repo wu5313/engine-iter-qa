@@ -122,6 +122,7 @@
 | 关闭前状态 | pending_external_ci（待 push 实跑，未关闭） |
 | 真实 CI 事实 | commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。 |
 | 口径边界 | CI 转绿只代表「可移植子集」通过——70 项本机绑定断言在 CI 显式跳过并逐条登记于 `c124_ci_portable_allowlist.json`，不代表引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。 |
+| 关闭登记提交复验 | commit `31ddb24` 的 `qa #9` run `47498714517` 与 `CodeQL #8` run `47498714510` 均为 `success` |
 | 签字 | 未代签。本行为用户指令的客观转录；若需本人手填签字行，由作者本人补填 |
 
 > 上表状态汇总与缺陷关闭确认签字表保留关闭前快照（2026-12-05 之前的登记），本登记为**追加**，不回改历史行。

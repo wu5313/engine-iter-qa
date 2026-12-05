@@ -79,6 +79,14 @@
   "closed_at": "2026-12-05T16:16:54+08:00",
   "closed_by": "用户本人指令（原文：DEF-006：关），工程侧仅客观转录，不代签",
   "closure_basis": "commit `5599610` / `318824b` 的 `qa #7` run `47497419394` 与 `qa #8` run `47497802752` 均 `success`，`CodeQL Advanced #6` run `47497419330` 与 `#7` run `47497802656` 均 `success`；三 job 全部 success：engine_iter `402 passed / 70 skipped`（`config_check` 与 `bandit` 首次真正执行并通过）、smoke `3 passed`、full `603 passed / 9 skipped / 10 deselected`。",
+  "closure_commit_run": {
+   "codeql_conclusion": "success",
+   "codeql_run_id": "47498714510",
+   "commit": "31ddb24",
+   "note": "关闭登记提交本身的 CI 复验亦为 success，故「已关闭」这一状态有当轮远端证据。",
+   "qa_conclusion": "success",
+   "qa_run_id": "47498714517"
+  },
   "not_changed": "状态汇总表与缺陷关闭确认签字表中的历史行不回改（含 8 条 `| 吴猛` 签字行），只在文末追加关闭登记",
   "recorded_in": [
    "DEFECT_LOG.md（C124 关闭登记，追加）",
