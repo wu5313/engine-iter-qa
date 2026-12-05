@@ -2451,3 +2451,8 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 
 边界：不得与 C062 直接比较或宣称解封；不得把 A 优于 B 说成「约束增益」（C132 测的是有无跨字段约束，本轮测的是有无 minLength）；不得声称定位坐标正确；不得把 evidence_hit_rate 变化当语义改善（须同列 `no_problem_finding_rate`）；不得外推到其他 7B 模型或量化等级。判据 `c134_7b_minlen_criteria.json`（`325a3968…`），执行器 `c134_l1_probe_7b_minlen.py`，守卫 `qa_c134.py` 14 测（不调用模型），报告 `output/c134_l1_probe_7b_minlen/c134_minlen_report.md`，工件 `run_log.json`／`probe_summary.json`。
 
+### 133.8 CI 真实结果与本机读数（2026-12-05）
+
+`231c2f9` 的 `qa` run **`47533909680`**：`full`、`smoke`、`engine_iter QA (C102-ITER)` 三 job 全 **success**，无失败 step；`CodeQL Advanced` run **`47533909764`** **success**。首轮即绿，原因与前几轮同：提交前按 CI 同参预跑 bandit（`c134_l1_probe_7b_minlen.py` 只走 `safe_url.safe_urlopen`，哈希用 `sha256`；medium 0）。run_id 只回填本节与变更登记表，**不进判据、不进工件断言**。
+
+本机同轮：`engine_iter` 侧 `pytest qa_*.py` **608 passed / 0 failed**；bandit（仓库根同参 `-ll`）medium **0**；`.workbuddy/qa` **612 passed / 9 skipped / 1 failed**——唯一失败仍是 `test_d47_c043_crosswork.py::test_01_c041_baseline_reproduced`（`2500 != 516`），与 C133 轮同因（外部语料 2500 章 vs 测试冻结的 516 基线），**与本变更号零因果**，且 CI 已由 C124 deselect。该失败项仍待另立变更号处理，不得在本变更号内改测试或改基线。
