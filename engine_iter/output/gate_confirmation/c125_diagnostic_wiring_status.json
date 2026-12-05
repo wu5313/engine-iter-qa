@@ -1,6 +1,20 @@
 {
  "audit_method": "AST import 图求 run_pipeline 传递闭包；对每个模块统计生产侧导入方（排除 qa_*、c0NN 实验、run_c0NN、下划线脚本）与 qa_* 覆盖；formal 数据状态取自 init_data.py status 实测。",
  "change_id": "C125-ITER",
+ "ci_run": {
+  "codeql_workflow": {
+   "conclusion": "success",
+   "run_id": 47501235693,
+   "run_number": 11
+  },
+  "commit": "7239761",
+  "note": "CI 只验证可移植子集：engine_iter job 仍按 C124 允许清单跳过 70 项本机绑定断言。不得据此宣称「引擎行为经 CI 验证」。",
+  "qa_workflow": {
+   "conclusion": "success",
+   "run_id": 47501235605,
+   "run_number": 12
+  }
+ },
  "criteria_hash": "535f06e960a31878438da6f840e0e9e5bfdeb587e37e72a01bbe0ccdea19ee63",
  "criteria_id": "C125-ITER-diagnostic-wiring-honesty",
  "generated_at": "2026-12-05T16:47:00+08:00",
