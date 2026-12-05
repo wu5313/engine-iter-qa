@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C135-ITER-chapter-rhythm-probe",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-06T00:20:00+08:00",
+  "change_id": "C135-ITER",
+  "eol_policy": "lf_normalized",
+  "hash_rule": "criteria_hash = sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str)); 文件级冻结另记 sha256_lf（C128 前瞻规则）",
+  "supersedes": "无。本变更为新增只读诊断工具，不 supersede 任何历史判据、报告或裁决。",
+  "user_request": "按建议执行：补充唯一建议引入的最小方案——章级节奏模式探针，覆盖 L2 三处缺口（连续同型句、电报体连续性、句首重复率），不做 L0/L1/L3。",
+  "scope": {
+    "what": "一个零依赖、只读、默认不接主链的章级节奏模式探针；只产出观测工件，不升 R1—R15、不改 config、不改门禁、不改账本。",
+    "why_minimal": "L0 解码软约束与平台主生成铁律冲突且 C094 已终局定调；L1 已有 genre_profile/sentence_rhythm_profile 覆盖；L3 已有 sentence_balance/paragraph_balance/--fix 更严实现。唯一未被现有口径覆盖的是分位数看不到的『顺序与密度』。",
+    "no_model_call": true,
+    "no_network": true,
+    "frozen_baseline_untouched": "engine/ 与 engine_PROD1_备份/ 零改动",
+    "mode": "offline_read_only_probe_then_report"
+  },
+  "signals": {
+    "S1_consecutive_same_tier": {
+      "question": "是否存在连续多句落入同一句长档位（分位数只看边缘分布，看不见顺序）",
+      "sentence_source": "text_metrics.sentence_lengths(body, normalize=True)——与诊断口径单一真相源一致，不自造切句",
+      "tiers": {"short_max": 8, "long_min": 35},
+      "tier_basis": "复用 sentence_rhythm_profile.FRAGMENT_MAX=8 与 LONG_MIN=35 两个已冻结常量，不引入新尺度",
+      "metric": "max_run = 连续落入同一档（短/中/长）的最长句数",
+      "observation_threshold": 4,
+      "threshold_basis": "外部方案『优秀3/推荐4』仅作候选；本判据冻结4为观测阈值，不构成门禁",
+      "emotion_peak_exemption": "仅当调用方显式 --beat 标注为情绪回报/情绪/高潮时豁免；无标注不豁免"
+    },
+    "S2_telegraph_paragraphs": {
+      "question": "是否出现连续多段以碎句为主体且不处于情绪峰值（电报体）",
+      "paragraph_source": "release_gate.paragraphs(body)——与 R3/R4/R7 判定口径同构，不自造分段",
+      "fragment_def": "段内句子（text_metrics.sentence_lengths 同口径）去标点后 <= 8 字",
+      "fragment_dominant": "单段碎句数 / 段内句数 >= 0.5",
+      "metric": "max_consecutive_dominant = 连续满足 fragment_dominant 的最大段数",
+      "observation_threshold": 2,
+      "threshold_basis": "外部方案『优秀连续2段』仅作候选；冻结2为观测阈值",
+      "emotion_peak_exemption": "同 S1，仅 --beat 显式标注时豁免"
+    },
+    "S3_sentence_start_repetition": {
+      "question": "句首二字重复是否超人类基线（不反映在句长 CV 上）",
+      "source": "复用 slop_profile.SENT_SPLIT 与 slop_profile.PUNCT，openers = Counter(s[:2] for s in sents if len(s) >= 4)——与 slop_profile._feature_map 逐字同口径",
+      "metric": "opener_rate = max(openers.values()) / len(sents)",
+      "observation_threshold": 0.12,
+      "excellent_reference": 0.08,
+      "threshold_basis": "外部方案人类0.08/AI初稿0.14为候选；冻结0.12为观测阈值，0.08只作参考不入判定"
+    }
+  },
+  "sample": {
+    "chapter_source": "output/c087_xuanhuan_corpus/chapters/第00NN章.md",
+    "chapter_numbers": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    "chapter_count": 30,
+    "sample_basis": "沿用 C100 的 30 章玄幻正文样本，可复算；本判据不把该样本的命中率写成跨题材结论",
+    "noise_limitation": "单一玄幻语料、无对应题材分档画像；本探针只报观测值，不外推其他题材"
+  },
+  "validity_gates": {
+    "G1": "判据 status=locked_before_running，criteria_hash 与冻结值逐字一致",
+    "G2": "30 章文件全部存在且可读；缺一即 FAIL_CLOSED",
+    "G3": "三信号在每章均可计算（句子数>=4 且段落数>=1）；不可算章数>0 即 FAIL_CLOSED",
+    "G4": "同输入连跑两次，观测工件除 executed_at 外逐字一致（确定性）",
+    "G5": "零行为变化：run_pipeline demo 9发现/4拦截/rc=2 不变；config 键数不变；R1—R15 判据文件与报告零写入",
+    "G6": "bandit -ll 无 High/Medium；compileall exit 0",
+    "G7": "生产主链依赖闭包不含探针模块（未接线可证）"
+  },
+  "decision_tree": {
+    "rule": "decision = G1∧G2∧G3∧G4∧G5∧G6∧G7 的合取",
+    "labels": {
+      "PROBE_READY_FOR_OBSERVATION": "七门全过：探针可稳定产出观测报告",
+      "PROBE_INVALID": "任一门未过：不接入、不升门禁、只留报告"
+    },
+    "hard_rule": "无论 verdict 为何，本变更均不授权把任一信号升为 warning/critical。升级须另起变更号、运行前重新冻结判据、提供本项目语料证据并跑全量回归。"
+  },
+  "cannot_conclude": [
+    "不能据本探针断言三信号能提升正文质量——只有命中率，没有人工或回填的质量对照",
+    "不能外推到其他题材——样本仅为玄幻单语料",
+    "不能把观测阈值 4/2/0.12 当成已验证门禁门槛——它们只是运行前冻结的观测刻度",
+    "不能因探针通过就说 L2 已接入门禁——本工具默认不接主链"
+  ],
+  "not_authorized": [
+    "不改 R1—R15 任何判据或阈值",
+    "不改 config.json 任何键",
+    "不接 run_pipeline 主链、不新增 CLI 开关到生产路径",
+    "不做 L0 解码软约束、不引入 L1 外部语料数值进门禁、不做 L3/LoopWeaver 训练",
+    "不调用模型、不联网、不产生账单"
+  ],
+  "criteria_hash": "20467990749575bfbd3fdca65a1d1809339383842917a36117ed4e40cedaae24"
+}

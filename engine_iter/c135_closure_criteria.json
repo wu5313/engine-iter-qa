@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "criteria_id": "C135-ITER-closure-audit",
+  "status": "locked_before_running",
+  "locked_at": "2026-12-06T00:35:00+08:00",
+  "change_id": "C135-ITER",
+  "user_request": "装置面收口，还无法满足就停止这个本地模型的测试（大模型技术升机或者本机配置升级再作规划）然后做闭环工作，别出现“有键无实现、有实现无键，规则空转、参数无法传递”等缺陷。",
+  "scope": {
+    "decision": "STOP_LOCAL_MODEL_PROBES",
+    "rationale": "C134 已证明 schema 路到头：minLength 被真正强制、V4 首次 33/33、格式 1.0，但可核验证据绝对条数三轮不动（C131 0、C132 0、C133 28、C134 28），证据严格命中 0.3889 远低于 0.80；继续在 schema/参数上调无信息量",
+    "restart_conditions": [
+      "模型技术升级（换更强模型或不同架构），须另立变更号并重新冻结判据",
+      "本机配置升级（独立显卡/更大内存），须在同一基准环境重新实测吞吐与能力",
+      "任务形态改变（模型只判定、位置由规则预筛给出），须另立变更号；不得复用本轮读数背书"
+    ],
+    "no_new_model_probe": true,
+    "engine_changes": "本轮不修改 engine/、config.json、routing_rules、专家逻辑与生产契约；只读审计 + 报告"
+  },
+  "question": "逐项查四类闭环缺陷：有键无实现、有实现无键、规则空转、参数无法传递；每项给出可复算读数、证据位置与分类（真缺陷／已登记边界／设计如此／需人工确认）",
+  "checks": {
+    "A_config_key_without_consumer": {
+      "source": "config_check.audit()：AST 只认键位置（obj['k'] / obj.get('k')），注释与文档字符串不算引用",
+      "unit": "config.json 展开后的键路径",
+      "report": "键总数、已引用数、死参数数与逐项路径"
+    },
+    "B_consumer_key_without_config": {
+      "source": "AST 扫描 run_pipeline 的生产传递闭包（排除 qa_*、c0NN 实验、下划线脚本），只取配置型接收器（cfg/config/base_cfg/…）的键位置字面量",
+      "classification": [
+        "runtime_injected：键由代码写入 cfg（如 _project_rules、_unconsumed_beat_categories），不是配置键",
+        "non_config_object：接收器在同一作用域内没有来自 config.json／merge_config／k8_config.load 的赋值（如 build() 的题材档案、start_run() 的运行清单）",
+        "param_unresolved：接收器是函数形参且无局部赋值，来源无法静态确定 → 需人工确认，不直接判缺陷",
+        "candidate_defect：接收器确有配置来源、键未在 config.json 声明、且非运行时注入"
+      ],
+      "report": "每类逐项列出键名、文件与行号；不得静默丢弃候选"
+    },
+    "C_rules_idle": {
+      "structural": [
+        "routing_rules 每组 when_contains 或 when_category+default_words 必须非空",
+        "activate 必须是 E1—E11 中的一个；gen_expert 必须是 G1—G4 中的一个",
+        "when_category 必须属于 BEAT_CATEGORIES",
+        "BEAT_CATEGORIES 中声明了项目词却无规则消费的类别（rules_loader.unconsumed_beat_categories）"
+      ],
+      "corpus": "以 output/c130_route_ab/on/质检任务/task_*.md 共 33 包为语料，逐规则统计 when_contains/default_words 是否有任一词在任一包中出现；为零者标 corpus_zero_hit",
+      "known_boundaries": [
+        "model_tiers 三项全空、model_router 未接主链（C125 已登记，属死配置而非新缺陷）",
+        "when_category 类别无规则消费（C129 已登记并有 stderr 告警）",
+        "arc_profile／economic_feedback 无正式数据，接线只永久 not_available（C125）"
+      ],
+      "report": "结构读数 + 语料零命中规则清单 + 已登记边界逐项引用来源"
+    },
+    "D_parameter_not_transmitted": {
+      "cli": "run_pipeline.main 中 add_argument 的 dest 集合 vs 实际消费（args.<name> 与 getattr(args, '<name>', …) 两种形式都算）",
+      "k8_keys": "k8_config.load() 返回字典的每个键，是否在 k8_config.py 之外被真实消费",
+      "registry": "C125 注册表 wired_to_main_chain=true 的模块是否仍由 qa_c125 守护（引用既有守卫，不重复实现）",
+      "report": "13 个 CLI 参数逐项、k8 输出键逐项、注册表条目数与守护引用"
+    }
+  },
+  "validity_gates": [
+    {
+      "id": "V1",
+      "rule": "config_check.audit() 可运行，config.json 展开键全部被分类，死参数数如实记录"
+    },
+    {
+      "id": "V2",
+      "rule": "B 类每个候选键恰好落入一种分类，候选总数 = 四类之和（无遗漏、无重复）"
+    },
+    {
+      "id": "V3",
+      "rule": "17 组路由规则结构检查全部执行；可用语料 33 包全部读入"
+    },
+    {
+      "id": "V4",
+      "rule": "13 个 CLI 参数与 k8_config.load() 全部输出键逐项有结论"
+    },
+    {
+      "id": "V5",
+      "rule": "每条发现都带文件与行号（配置键带路径），不得只给结论不给证据"
+    }
+  ],
+  "decision_tree": {
+    "prewritten_before_running": true,
+    "PASS_CLOSED": "五门全过且 candidate_defect=0 且 corpus_zero_hit 全属已登记边界",
+    "OPEN_DEFECT": "五门全过但存在 candidate_defect 或不属已登记边界的 corpus_zero_hit —— 只登记缺陷与位置，不在本轮改生产代码",
+    "AUDIT_INVALID": "任一门不过 —— 审计本身无效，不得据此宣称无缺陷"
+  },
+  "cannot_conclude": [
+    "不能据本轮宣称引擎行为经 CI 验证（CI 只跑可移植子集）",
+    "不能把「已登记边界」当作已实现能力（如 model_tiers 空配置、RBAC 不实现）",
+    "不能把本轮审计当作代码正确性证明——只覆盖四类结构缺陷",
+    "不能因本轮未发现 candidate_defect 就取消后续回归",
+    "不能重启本地模型探针——须满足 restart_conditions 且另立判据"
+  ],
+  "hard_rules": {
+    "no_config_change": true,
+    "no_routing_rule_change": true,
+    "no_expert_logic_change": true,
+    "no_engine_change": true,
+    "no_write_back_to_manuscript": true,
+    "read_only": true,
+    "opt_in_isolated_dir": "output/c135_closure_audit/，不覆盖任何既有工件"
+  },
+  "criteria_hash": "8cbe674a70d5c3d80ed9a78e8daec9f7b5fc67a18723d19a2fc3a9cf8839348f"
+}

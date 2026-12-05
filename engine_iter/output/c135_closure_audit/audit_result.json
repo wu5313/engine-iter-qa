@@ -1,0 +1,894 @@
+{
+  "change_id": "C135-ITER",
+  "criteria_hash": "8cbe674a70d5c3d80ed9a78e8daec9f7b5fc67a18723d19a2fc3a9cf8839348f",
+  "generated_at": "2026-12-06T00:42:07",
+  "scope_decision": "STOP_LOCAL_MODEL_PROBES",
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "config 键 160 个，已引用 160，死参数 0（如实记录）"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "候选 26 = {'runtime_injected': 8, 'non_config_object': 18, 'param_unresolved': 0, 'candidate_defect': 0}"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "规则 17 组，结构问题 0，判据语料 33/33 包（辅助 30 章），零命中 8 组"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "detail": "CLI 13 项，未消费 0；k8 输出键 16，未传递 2（另有 2 个元信息键不计）"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "detail": "B 类 26 项带文件行号；A 类死参数 0 项带路径"
+    }
+  ],
+  "valid": true,
+  "verdict": "OPEN_DEFECT",
+  "A_config_key_without_consumer": {
+    "total": 160,
+    "consumed": 160,
+    "dead": []
+  },
+  "B_consumer_key_without_config": {
+    "rows": [
+      {
+        "key": "_genre_profile",
+        "classification": "runtime_injected",
+        "file": "genre_profile.py",
+        "line": 198,
+        "receiver": "cfg"
+      },
+      {
+        "key": "style_targets",
+        "classification": "non_config_object",
+        "file": "genre_profile.py",
+        "line": 243,
+        "receiver": "cfg"
+      },
+      {
+        "key": "hook_signals",
+        "classification": "non_config_object",
+        "file": "genre_profile.py",
+        "line": 244,
+        "receiver": "cfg"
+      },
+      {
+        "key": "_unconsumed_beat_categories",
+        "classification": "runtime_injected",
+        "file": "rules_loader.py",
+        "line": 145,
+        "receiver": "cfg"
+      },
+      {
+        "key": "_project_rules",
+        "classification": "runtime_injected",
+        "file": "rules_loader.py",
+        "line": 177,
+        "receiver": "cfg"
+      },
+      {
+        "key": "_project_rules",
+        "classification": "runtime_injected",
+        "file": "rules_loader.py",
+        "line": 131,
+        "receiver": "cfg"
+      },
+      {
+        "key": "_genre_profile",
+        "classification": "runtime_injected",
+        "file": "rules_loader.py",
+        "line": 189,
+        "receiver": "cfg"
+      },
+      {
+        "key": "_project_rules",
+        "classification": "runtime_injected",
+        "file": "rules_loader.py",
+        "line": 196,
+        "receiver": "cfg"
+      },
+      {
+        "key": "count_mode",
+        "classification": "runtime_injected",
+        "file": "run_pipeline.py",
+        "line": 409,
+        "receiver": "params"
+      },
+      {
+        "key": "status",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 727,
+        "receiver": "sched"
+      },
+      {
+        "key": "plan",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 705,
+        "receiver": "sched"
+      },
+      {
+        "key": "status",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 712,
+        "receiver": "sched"
+      },
+      {
+        "key": "plan",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 791,
+        "receiver": "sched"
+      },
+      {
+        "key": "status",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 1115,
+        "receiver": "sched"
+      },
+      {
+        "key": "status",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 733,
+        "receiver": "sched"
+      },
+      {
+        "key": "status",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 707,
+        "receiver": "sched"
+      },
+      {
+        "key": "manifest",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 733,
+        "receiver": "sched"
+      },
+      {
+        "key": "paths",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 743,
+        "receiver": "sched"
+      },
+      {
+        "key": "_genre_profile",
+        "classification": "runtime_injected",
+        "file": "run_pipeline.py",
+        "line": 985,
+        "receiver": "cfg"
+      },
+      {
+        "key": "paths",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 729,
+        "receiver": "sched"
+      },
+      {
+        "key": "budget",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 710,
+        "receiver": "sched"
+      },
+      {
+        "key": "plan",
+        "classification": "non_config_object",
+        "file": "run_pipeline.py",
+        "line": 715,
+        "receiver": "sched"
+      },
+      {
+        "key": "decision",
+        "classification": "non_config_object",
+        "file": "session_precision.py",
+        "line": 78,
+        "receiver": "rep"
+      },
+      {
+        "key": "criteria_hash",
+        "classification": "non_config_object",
+        "file": "session_precision.py",
+        "line": 80,
+        "receiver": "rep"
+      },
+      {
+        "key": "eos",
+        "classification": "non_config_object",
+        "file": "token_length_guide.py",
+        "line": 411,
+        "receiver": "sched"
+      },
+      {
+        "key": "punct",
+        "classification": "non_config_object",
+        "file": "token_length_guide.py",
+        "line": 413,
+        "receiver": "sched"
+      }
+    ],
+    "counts": {
+      "runtime_injected": 8,
+      "non_config_object": 18,
+      "param_unresolved": 0,
+      "candidate_defect": 0
+    }
+  },
+  "C_rules_idle": {
+    "rule_count": 17,
+    "effective_rule_count": 17,
+    "structural_problems": [],
+    "corpus_source": "output/c130_route_ab/on/质检任务",
+    "packs_read": 33,
+    "packs_without_body": [],
+    "chapters_read": 30,
+    "zero_hit": [
+      {
+        "index": 3,
+        "words": [
+          "新人物",
+          "新势力",
+          "新增",
+          "首次登场",
+          "新门派",
+          "初到"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:110"
+      },
+      {
+        "index": 6,
+        "words": [
+          "拍卖会",
+          "坊市",
+          "交易",
+          "购得"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:144"
+      },
+      {
+        "index": 9,
+        "words": [
+          "铺垫",
+          "埋下",
+          "伏笔"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:183"
+      },
+      {
+        "index": 11,
+        "words": [
+          "日常",
+          "闲聊",
+          "过渡"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:208"
+      },
+      {
+        "index": 12,
+        "words": [
+          "填过往",
+          "童年",
+          "小时候",
+          "过往",
+          "幼年",
+          "少年时",
+          "回忆起",
+          "旧伤疤"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:224"
+      },
+      {
+        "index": 13,
+        "words": [
+          "人设",
+          "底线",
+          "口头禅",
+          "习惯",
+          "行为逻辑",
+          "标签"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:237"
+      },
+      {
+        "index": 14,
+        "words": [
+          "群像",
+          "主角团",
+          "配角",
+          "支线",
+          "席位",
+          "小徒弟"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:251"
+      },
+      {
+        "index": 17,
+        "words": [
+          "场景转换",
+          "场景切换",
+          "进入秘境",
+          "离开秘境",
+          "初到秘境",
+          "回到秘境",
+          "秘境地图",
+          "新地图",
+          "地图变化",
+          "地点变化",
+          "空间转换",
+          "环顾四周",
+          "四下张望",
+          "此地地形"
+        ],
+        "packs_with_hit": 0,
+        "chapters_with_hit": 0,
+        "category": null,
+        "evidence": "config.json:305"
+      }
+    ],
+    "hit": [
+      {
+        "index": 1,
+        "words": [
+          "闭关",
+          "三年后",
+          "时过境迁",
+          "突破至",
+          "出关",
+          "两月之后",
+          "半年后",
+          "百年之后",
+          "寿元"
+        ],
+        "packs_with_hit": 3,
+        "chapters_with_hit": 2,
+        "category": null,
+        "evidence": "config.json:84"
+      },
+      {
+        "index": 2,
+        "words": [
+          "回忆",
+          "当年",
+          "来历",
+          "旧事重提",
+          "往事",
+          "秘境旧事"
+        ],
+        "packs_with_hit": 4,
+        "chapters_with_hit": 3,
+        "category": null,
+        "evidence": "config.json:97"
+      },
+      {
+        "index": 4,
+        "words": [
+          "破境",
+          "突破",
+          "晋升",
+          "进阶"
+        ],
+        "packs_with_hit": 1,
+        "chapters_with_hit": 1,
+        "category": null,
+        "evidence": "config.json:121"
+      },
+      {
+        "index": 5,
+        "words": [
+          "陨落",
+          "身亡",
+          "重伤",
+          "断臂",
+          "身死"
+        ],
+        "packs_with_hit": 2,
+        "chapters_with_hit": 1,
+        "category": null,
+        "evidence": "config.json:133"
+      },
+      {
+        "index": 7,
+        "words": [
+          "战斗",
+          "对决",
+          "生死斗",
+          "大比",
+          "斩杀"
+        ],
+        "packs_with_hit": 9,
+        "chapters_with_hit": 5,
+        "category": null,
+        "evidence": "config.json:157"
+      },
+      {
+        "index": 8,
+        "words": [
+          "爽",
+          "打脸",
+          "扬眉吐气",
+          "震惊"
+        ],
+        "packs_with_hit": 22,
+        "chapters_with_hit": 14,
+        "category": null,
+        "evidence": "config.json:170"
+      },
+      {
+        "index": 10,
+        "words": [
+          "感情",
+          "情义",
+          "舍不得",
+          "牵挂",
+          "放心不下"
+        ],
+        "packs_with_hit": 5,
+        "chapters_with_hit": 3,
+        "category": null,
+        "evidence": "config.json:197"
+      },
+      {
+        "index": 15,
+        "words": [
+          "CP",
+          "心动",
+          "柔情",
+          "偏爱",
+          "暧昧",
+          "暗恋",
+          "道侣",
+          "情侣"
+        ],
+        "packs_with_hit": 2,
+        "chapters_with_hit": 1,
+        "category": null,
+        "evidence": "config.json:267"
+      },
+      {
+        "index": 16,
+        "words": [
+          "成长",
+          "蜕变",
+          "顿悟",
+          "醒悟",
+          "黑化",
+          "弧光",
+          "反向成长",
+          "心魔"
+        ],
+        "packs_with_hit": 14,
+        "chapters_with_hit": 8,
+        "category": null,
+        "evidence": "config.json:283"
+      }
+    ],
+    "unconsumed_beat_categories": [],
+    "empty_declared_configs": {
+      "model_tiers": {},
+      "model_router_backups": {
+        "light": [
+          "standard",
+          "reasoning"
+        ],
+        "standard": [
+          "reasoning",
+          "light"
+        ],
+        "reasoning": [
+          "standard",
+          "light"
+        ]
+      }
+    }
+  },
+  "C_zero_hit_not_known": [
+    {
+      "index": 3,
+      "words": [
+        "新人物",
+        "新势力",
+        "新增",
+        "首次登场",
+        "新门派",
+        "初到"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:110"
+    },
+    {
+      "index": 6,
+      "words": [
+        "拍卖会",
+        "坊市",
+        "交易",
+        "购得"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:144"
+    },
+    {
+      "index": 9,
+      "words": [
+        "铺垫",
+        "埋下",
+        "伏笔"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:183"
+    },
+    {
+      "index": 11,
+      "words": [
+        "日常",
+        "闲聊",
+        "过渡"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:208"
+    },
+    {
+      "index": 12,
+      "words": [
+        "填过往",
+        "童年",
+        "小时候",
+        "过往",
+        "幼年",
+        "少年时",
+        "回忆起",
+        "旧伤疤"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:224"
+    },
+    {
+      "index": 13,
+      "words": [
+        "人设",
+        "底线",
+        "口头禅",
+        "习惯",
+        "行为逻辑",
+        "标签"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:237"
+    },
+    {
+      "index": 14,
+      "words": [
+        "群像",
+        "主角团",
+        "配角",
+        "支线",
+        "席位",
+        "小徒弟"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:251"
+    },
+    {
+      "index": 17,
+      "words": [
+        "场景转换",
+        "场景切换",
+        "进入秘境",
+        "离开秘境",
+        "初到秘境",
+        "回到秘境",
+        "秘境地图",
+        "新地图",
+        "地图变化",
+        "地点变化",
+        "空间转换",
+        "环顾四周",
+        "四下张望",
+        "此地地形"
+      ],
+      "packs_with_hit": 0,
+      "chapters_with_hit": 0,
+      "category": null,
+      "evidence": "config.json:305"
+    }
+  ],
+  "D_cli": {
+    "declared": [
+      "chapter",
+      "chapter_no",
+      "fix",
+      "ledger_dir",
+      "length_budget",
+      "out",
+      "outline",
+      "pack_out",
+      "route_off",
+      "scenes",
+      "session_precision",
+      "sync_ledger",
+      "uat5_fault_expert"
+    ],
+    "not_consumed": [],
+    "consumed": [
+      "chapter",
+      "chapter_no",
+      "fix",
+      "ledger_dir",
+      "length_budget",
+      "out",
+      "outline",
+      "pack_out",
+      "route_off",
+      "scenes",
+      "session_precision",
+      "sync_ledger",
+      "uat5_fault_expert"
+    ]
+  },
+  "D_k8": {
+    "total": 16,
+    "keys": [
+      {
+        "key": "version",
+        "classification": "meta_only",
+        "consumers": [],
+        "evidence": "k8_config.py:27"
+      },
+      {
+        "key": "product",
+        "classification": "meta_only",
+        "consumers": [],
+        "evidence": "k8_config.py:28"
+      },
+      {
+        "key": "semantic_enabled",
+        "classification": "transmitted",
+        "consumers": [
+          "semantic_vector.py:175"
+        ],
+        "evidence": "k8_config.py:29"
+      },
+      {
+        "key": "semantic_ngram",
+        "classification": "transmitted",
+        "consumers": [
+          "semantic_vector.py:174",
+          "semantic_vector.py:182",
+          "semantic_vector.py:184"
+        ],
+        "evidence": "k8_config.py:30"
+      },
+      {
+        "key": "semantic_top_k",
+        "classification": "transmitted",
+        "consumers": [
+          "semantic_vector.py:178"
+        ],
+        "evidence": "k8_config.py:31"
+      },
+      {
+        "key": "semantic_min_similarity",
+        "classification": "transmitted",
+        "consumers": [
+          "semantic_vector.py:180"
+        ],
+        "evidence": "k8_config.py:32"
+      },
+      {
+        "key": "hybrid_enabled",
+        "classification": "transmitted",
+        "consumers": [
+          "run_pipeline.py:520"
+        ],
+        "evidence": "k8_config.py:33"
+      },
+      {
+        "key": "hybrid_rrf_k",
+        "classification": "transmitted",
+        "consumers": [
+          "hybrid_retrieval.py:294",
+          "run_pipeline.py:571"
+        ],
+        "evidence": "k8_config.py:34"
+      },
+      {
+        "key": "hybrid_top_k",
+        "classification": "transmitted",
+        "consumers": [
+          "hybrid_retrieval.py:290",
+          "run_pipeline.py:571"
+        ],
+        "evidence": "k8_config.py:35"
+      },
+      {
+        "key": "hybrid_route_weights",
+        "classification": "transmitted",
+        "consumers": [
+          "hybrid_retrieval.py:294",
+          "run_pipeline.py:572"
+        ],
+        "evidence": "k8_config.py:36"
+      },
+      {
+        "key": "intent_keywords",
+        "classification": "transmitted",
+        "consumers": [
+          "hybrid_retrieval.py:289"
+        ],
+        "evidence": "k8_config.py:53"
+      },
+      {
+        "key": "temporal_enabled",
+        "classification": "not_transmitted",
+        "consumers": [],
+        "evidence": "k8_config.py:57"
+      },
+      {
+        "key": "temporal_store",
+        "classification": "transmitted",
+        "consumers": [
+          "run_pipeline.py:561"
+        ],
+        "evidence": "k8_config.py:58"
+      },
+      {
+        "key": "temporal_max_hop",
+        "classification": "transmitted",
+        "consumers": [
+          "temporal_kg.py:308"
+        ],
+        "evidence": "k8_config.py:59"
+      },
+      {
+        "key": "transition_enabled",
+        "classification": "not_transmitted",
+        "consumers": [],
+        "evidence": "k8_config.py:60"
+      },
+      {
+        "key": "transition_block_on_forbidden",
+        "classification": "transmitted",
+        "consumers": [
+          "transition.py:124"
+        ],
+        "evidence": "k8_config.py:61"
+      }
+    ],
+    "load_variables": [
+      "k8"
+    ],
+    "not_consumed": [
+      "version",
+      "product",
+      "temporal_enabled",
+      "transition_enabled"
+    ],
+    "not_transmitted": [
+      "temporal_enabled",
+      "transition_enabled"
+    ]
+  },
+  "D_registry": {
+    "status": "ok",
+    "entries": 4,
+    "wired_true": 0,
+    "guard_present": true,
+    "guard_file": "qa_c125.py"
+  },
+  "production_modules": [
+    "ab_log",
+    "ai_flavor_guard",
+    "auto_boundary",
+    "branch_scope",
+    "brief_freeze",
+    "card_v3",
+    "context_budget",
+    "context_pack",
+    "cost_ledger",
+    "cv_criteria",
+    "draft_state",
+    "entity_linker",
+    "experts",
+    "gate",
+    "generation",
+    "genre_profile",
+    "governance",
+    "hybrid_retrieval",
+    "id_registry",
+    "k8_config",
+    "ledger",
+    "ledger_sync",
+    "length_decoder",
+    "llm",
+    "memory_sync",
+    "model_baseline",
+    "moe_scheduler",
+    "narrative_state",
+    "outline_slice",
+    "paragraph_balance",
+    "platform_profile",
+    "quality_profile",
+    "release_gate",
+    "repetition",
+    "report",
+    "retrieval",
+    "review_queue",
+    "route_exec_closure",
+    "rules_loader",
+    "run_manifest",
+    "run_pipeline",
+    "safe_url",
+    "scene_budget",
+    "semantic_vector",
+    "sentence_balance",
+    "session_precision",
+    "slop_profile",
+    "style_guard",
+    "symbolic",
+    "temporal_kg",
+    "tension_proxy",
+    "text_metrics",
+    "timeout_policy",
+    "token_length_guide",
+    "trace_context",
+    "transition",
+    "webnovel_panel",
+    "wordcount"
+  ],
+  "cannot_conclude": [
+    "不能据本轮宣称引擎行为经 CI 验证（CI 只跑可移植子集）",
+    "不能把「已登记边界」当作已实现能力（如 model_tiers 空配置、RBAC 不实现）",
+    "不能把本轮审计当作代码正确性证明——只覆盖四类结构缺陷",
+    "不能因本轮未发现 candidate_defect 就取消后续回归",
+    "不能重启本地模型探针——须满足 restart_conditions 且另立判据"
+  ]
+}

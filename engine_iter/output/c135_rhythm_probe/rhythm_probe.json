@@ -1,0 +1,1046 @@
+{
+  "version": "1.0",
+  "change_id": "C135-ITER",
+  "change": "chapter_rhythm_probe",
+  "criteria": "c135_chapter_rhythm_probe_criteria.json",
+  "criteria_hash": "20467990749575bfbd3fdca65a1d1809339383842917a36117ed4e40cedaae24",
+  "eol_policy": "lf_normalized",
+  "note": "只读观测工件；不进 findings/报告/退出码/台账/账单；观测阈值不是门禁门槛，升级须另起变更号",
+  "summary": {
+    "S1": {
+      "flagged_chapters": 30,
+      "total": 30
+    },
+    "S2": {
+      "flagged_chapters": 0,
+      "total": 30
+    },
+    "S3": {
+      "flagged_chapters": 1,
+      "total": 30
+    }
+  },
+  "chapters": [
+    {
+      "chapter": "第0031章.md",
+      "beat": "",
+      "sentence_count": 119,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 71,
+          "long": 32,
+          "short": 16
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0816,
+        "flagged": false,
+        "sentence_count": 147,
+        "top_opener": "庞博",
+        "top_count": 12,
+        "chars": 3097,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0032章.md",
+      "beat": "",
+      "sentence_count": 100,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 44,
+          "long": 45,
+          "short": 11
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0696,
+        "flagged": false,
+        "sentence_count": 115,
+        "top_opener": "“我",
+        "top_count": 8,
+        "chars": 3265,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0033章.md",
+      "beat": "",
+      "sentence_count": 101,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 47,
+          "long": 46,
+          "short": 8
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0769,
+        "flagged": false,
+        "sentence_count": 117,
+        "top_opener": "叶凡",
+        "top_count": 9,
+        "chars": 3239,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0034章.md",
+      "beat": "",
+      "sentence_count": 91,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 43,
+          "long": 38,
+          "short": 10
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0435,
+        "flagged": false,
+        "sentence_count": 115,
+        "top_opener": "”一",
+        "top_count": 5,
+        "chars": 2971,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0035章.md",
+      "beat": "",
+      "sentence_count": 72,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 37,
+          "long": 25,
+          "short": 10
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.043,
+        "flagged": false,
+        "sentence_count": 93,
+        "top_opener": "几位",
+        "top_count": 4,
+        "chars": 2269,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0036章.md",
+      "beat": "",
+      "sentence_count": 98,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 52,
+          "long": 34,
+          "short": 12
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.042,
+        "flagged": false,
+        "sentence_count": 119,
+        "top_opener": "灵墟",
+        "top_count": 5,
+        "chars": 3067,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0037章.md",
+      "beat": "",
+      "sentence_count": 69,
+      "S1": {
+        "max_run": 8,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 36,
+          "long": 26,
+          "short": 7
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0617,
+        "flagged": false,
+        "sentence_count": 81,
+        "top_opener": "叶凡",
+        "top_count": 5,
+        "chars": 1921,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0038章.md",
+      "beat": "",
+      "sentence_count": 84,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 37,
+          "long": 30,
+          "short": 17
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0442,
+        "flagged": false,
+        "sentence_count": 113,
+        "top_opener": "”庞",
+        "top_count": 5,
+        "chars": 2417,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0039章.md",
+      "beat": "",
+      "sentence_count": 63,
+      "S1": {
+        "max_run": 8,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 28,
+          "long": 28,
+          "short": 7
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0659,
+        "flagged": false,
+        "sentence_count": 91,
+        "top_opener": "叶凡",
+        "top_count": 6,
+        "chars": 2113,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0040章.md",
+      "beat": "",
+      "sentence_count": 69,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 7,
+          "long": 36,
+          "mid": 26
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0602,
+        "flagged": false,
+        "sentence_count": 83,
+        "top_opener": "吴清",
+        "top_count": 5,
+        "chars": 2504,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0041章.md",
+      "beat": "",
+      "sentence_count": 63,
+      "S1": {
+        "max_run": 11,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 25,
+          "long": 35,
+          "short": 3
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0833,
+        "flagged": false,
+        "sentence_count": 72,
+        "top_opener": "叶凡",
+        "top_count": 6,
+        "chars": 2263,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0042章.md",
+      "beat": "",
+      "sentence_count": 119,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 17,
+          "long": 46,
+          "mid": 56
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0506,
+        "flagged": false,
+        "sentence_count": 158,
+        "top_opener": "庞博",
+        "top_count": 8,
+        "chars": 3563,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0043章.md",
+      "beat": "",
+      "sentence_count": 83,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 23,
+          "long": 40,
+          "mid": 20
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0755,
+        "flagged": false,
+        "sentence_count": 106,
+        "top_opener": "叶凡",
+        "top_count": 8,
+        "chars": 2628,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0044章.md",
+      "beat": "",
+      "sentence_count": 112,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 15,
+          "long": 51,
+          "mid": 46
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0672,
+        "flagged": false,
+        "sentence_count": 134,
+        "top_opener": "叶凡",
+        "top_count": 9,
+        "chars": 3534,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0045章.md",
+      "beat": "",
+      "sentence_count": 71,
+      "S1": {
+        "max_run": 4,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 6,
+          "long": 35,
+          "mid": 30
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.1098,
+        "flagged": false,
+        "sentence_count": 82,
+        "top_opener": "叶凡",
+        "top_count": 9,
+        "chars": 2508,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0046章.md",
+      "beat": "",
+      "sentence_count": 61,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 19,
+          "long": 35,
+          "short": 7
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0714,
+        "flagged": false,
+        "sentence_count": 70,
+        "top_opener": "”庞",
+        "top_count": 5,
+        "chars": 2187,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0047章.md",
+      "beat": "",
+      "sentence_count": 64,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 7,
+          "mid": 28,
+          "long": 29
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0759,
+        "flagged": false,
+        "sentence_count": 79,
+        "top_opener": "叶凡",
+        "top_count": 6,
+        "chars": 2208,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0048章.md",
+      "beat": "",
+      "sentence_count": 73,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 30,
+          "long": 38,
+          "short": 5
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.1136,
+        "flagged": false,
+        "sentence_count": 88,
+        "top_opener": "叶凡",
+        "top_count": 10,
+        "chars": 2630,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0049章.md",
+      "beat": "",
+      "sentence_count": 107,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 43,
+          "long": 54,
+          "short": 10
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0448,
+        "flagged": false,
+        "sentence_count": 134,
+        "top_opener": "“我",
+        "top_count": 6,
+        "chars": 3721,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0050章.md",
+      "beat": "",
+      "sentence_count": 110,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 16,
+          "long": 55,
+          "mid": 39
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0725,
+        "flagged": false,
+        "sentence_count": 138,
+        "top_opener": "叶凡",
+        "top_count": 10,
+        "chars": 3740,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0051章.md",
+      "beat": "",
+      "sentence_count": 109,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 42,
+          "long": 47,
+          "short": 20
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0638,
+        "flagged": false,
+        "sentence_count": 141,
+        "top_opener": "”叶",
+        "top_count": 9,
+        "chars": 3410,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0052章.md",
+      "beat": "",
+      "sentence_count": 107,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 39,
+          "long": 52,
+          "short": 16
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0403,
+        "flagged": false,
+        "sentence_count": 124,
+        "top_opener": "老蛇",
+        "top_count": 5,
+        "chars": 3576,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0053章.md",
+      "beat": "",
+      "sentence_count": 67,
+      "S1": {
+        "max_run": 4,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 10,
+          "long": 29,
+          "mid": 28
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0779,
+        "flagged": false,
+        "sentence_count": 77,
+        "top_opener": "叶凡",
+        "top_count": 6,
+        "chars": 2164,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0054章.md",
+      "beat": "",
+      "sentence_count": 105,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 20,
+          "mid": 38,
+          "long": 47
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0508,
+        "flagged": false,
+        "sentence_count": 118,
+        "top_opener": "”庞",
+        "top_count": 6,
+        "chars": 3232,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0055章.md",
+      "beat": "",
+      "sentence_count": 65,
+      "S1": {
+        "max_run": 7,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 23,
+          "long": 35,
+          "short": 7
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0732,
+        "flagged": false,
+        "sentence_count": 82,
+        "top_opener": "灵墟",
+        "top_count": 6,
+        "chars": 2430,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0056章.md",
+      "beat": "",
+      "sentence_count": 60,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "short": 10,
+          "long": 30,
+          "mid": 20
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 1,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 1,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0714,
+        "flagged": false,
+        "sentence_count": 70,
+        "top_opener": "灵墟",
+        "top_count": 5,
+        "chars": 2197,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0057章.md",
+      "beat": "",
+      "sentence_count": 76,
+      "S1": {
+        "max_run": 6,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 16,
+          "long": 49,
+          "short": 11
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0581,
+        "flagged": false,
+        "sentence_count": 86,
+        "top_opener": "叶凡",
+        "top_count": 5,
+        "chars": 2862,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0058章.md",
+      "beat": "",
+      "sentence_count": 74,
+      "S1": {
+        "max_run": 13,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 26,
+          "long": 38,
+          "short": 10
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.1375,
+        "flagged": true,
+        "sentence_count": 80,
+        "top_opener": "叶凡",
+        "top_count": 11,
+        "chars": 2588,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0059章.md",
+      "beat": "",
+      "sentence_count": 104,
+      "S1": {
+        "max_run": 8,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 40,
+          "long": 53,
+          "short": 11
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.0431,
+        "flagged": false,
+        "sentence_count": 116,
+        "top_opener": "”摇",
+        "top_count": 5,
+        "chars": 3869,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    },
+    {
+      "chapter": "第0060章.md",
+      "beat": "",
+      "sentence_count": 68,
+      "S1": {
+        "max_run": 5,
+        "threshold": 4,
+        "flagged": true,
+        "tier_counts": {
+          "mid": 25,
+          "long": 33,
+          "short": 10
+        },
+        "emotion_peak_exempted": false
+      },
+      "S2": {
+        "max_consecutive_dominant": 0,
+        "threshold": 2,
+        "flagged": false,
+        "dominant_paragraphs": 0,
+        "paragraph_count": 2,
+        "emotion_peak_exempted": false
+      },
+      "S3": {
+        "opener_rate": 0.093,
+        "flagged": false,
+        "sentence_count": 86,
+        "top_opener": "摇光",
+        "top_count": 8,
+        "chars": 2319,
+        "threshold": 0.12
+      },
+      "flagged_any": true
+    }
+  ],
+  "executed_at": "2026-12-06T00:20:27"
+}

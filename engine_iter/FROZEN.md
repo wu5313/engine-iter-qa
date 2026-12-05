@@ -2456,3 +2456,35 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 `231c2f9` 的 `qa` run **`47533909680`**：`full`、`smoke`、`engine_iter QA (C102-ITER)` 三 job 全 **success**，无失败 step；`CodeQL Advanced` run **`47533909764`** **success**。首轮即绿，原因与前几轮同：提交前按 CI 同参预跑 bandit（`c134_l1_probe_7b_minlen.py` 只走 `safe_url.safe_urlopen`，哈希用 `sha256`；medium 0）。run_id 只回填本节与变更登记表，**不进判据、不进工件断言**。
 
 本机同轮：`engine_iter` 侧 `pytest qa_*.py` **608 passed / 0 failed**；bandit（仓库根同参 `-ll`）medium **0**；`.workbuddy/qa` **612 passed / 9 skipped / 1 failed**——唯一失败仍是 `test_d47_c043_crosswork.py::test_01_c041_baseline_reproduced`（`2500 != 516`），与 C133 轮同因（外部语料 2500 章 vs 测试冻结的 516 基线），**与本变更号零因果**，且 CI 已由 C124 deselect。该失败项仍待另立变更号处理，不得在本变更号内改测试或改基线。
+
+
+## 第一百三十四节：章级节奏模式探针——分位数盲区的只读观测（C135-ITER，2026-12-06）
+
+**依据**：用户先要求审查外部「强化.md」四层方案（L0 解码软约束 / L1 题材分布基线 / L2 节奏模式门禁 / L3 定向编辑），再指令「按建议执行：补充唯一建议引入的最小方案——章级节奏模式探针，L2 三处缺口」。
+
+**对抗式审查结论（四层方案逐层裁决）**：L0 解码软约束违反「平台模型主生成、本地 3B/7B 仅工具模型」铁律，且 C071—C077 静态 logit_bias 链已由 C094 终局定调 INEFFECTIVE/路线终止、C134 已证「约束只改变说多少不改变说得准不准」，拒绝；L1 题材分布基线已有 `genre_profile.py` 四题材 style_targets 与 `sentence_rhythm_profile.py` 三档正式画像（C086 冻结「只诊断不自动启用」）覆盖，外部 zenstory 数值仅作候选、不得直接进门禁，不接线；L3 定向编辑已有 `sentence_balance.py`(C038)、`paragraph_balance.py`(C037/C041)、`--fix` opt-in(C069，只拆不注、默认关闭不改门禁) 更严实现，LoopWeaver 违反不训练/零依赖铁律，拒绝。仅 L2 的「顺序与密度」是分位数看不到的真实缺口。
+
+**落地**：新增零依赖、只读、默认不接主链的 `chapter_rhythm_probe.py`。三信号口径全部复用既有真源、不自造切句：S1 连续同型句用 `text_metrics.sentence_lengths` + `sentence_rhythm_profile` 的 `FRAGMENT_MAX=8`/`LONG_MIN=35` 档位；S2 电报体连续性用 `release_gate.paragraphs`（与 R3/R4/R7 同口径）判碎句主导段连续数；S3 句首重复率用 `slop_profile.SENT_SPLIT/PUNCT` 的 2 字 Counter（与 `_feature_map` 逐字同构）。判据 `c135_chapter_rhythm_probe_criteria.json`（criteria_hash `20467990…`，按 C128 前瞻规则声明 `eol_policy=lf_normalized`、sha256_lf `93ce5f92…`）在跑任何统计前冻结。情绪峰值豁免只在显式 `--beat` 标注时改标记，**原始观测值照实保留**。
+
+**实测（30 章玄幻语料第 31—60 章，每章 60—119 句）**：裁决 `PROBE_READY_FOR_OBSERVATION`——七门全过（判据冻结、样本齐全、三信号可算、两次运行除 executed_at 外逐字一致、demo 9 发现/4 拦截/rc=2 不变、compileall rc=0+bandit High0/Medium0、主链 60 模块依赖闭包不含探针）。读数：**S1 命中 30/30（max_run 4—13，中位 6）——饱和、无区分度**；S2 命中 0/30（0—1，中位 0）；S3 命中 1/30（0.0403—0.1375，中位 0.0696）。
+
+**对抗式审查发现（首要结论）**：S1 命中 30/30 不是「30 章都有病」，而是档位尺度与语料不匹配——中档 9—34 字覆盖句子数 0.211—0.597（中位 0.411），在 60—119 句章节里连续 4 句落同档统计上近乎必然，与 C053/C054「词表过宽致规则空转」同型。**按 C130 纪律不事后调整分类规则或阈值**：判据已冻结，改阈值即与报告脱钩。S1 饱和只作为观测结论留痕；若要恢复区分度，须另起变更号按本项目分档画像的相对分位重设档位并重新冻结判据。S2 零命中和 S3 仅 1 命中都不能在 30 章单语料下区分「语料确实如此」与「阈值过严」，不得写成有效或无效。
+
+**硬边界**：本裁决不授权任何信号升为 warning/critical；不改 R1—R15、不改 config（17 键不变）、不接主链、不调用模型、不联网、不产生账单。升级须另起变更号、运行前重新冻结判据、提供本项目语料证据并跑全量回归。守卫 `qa_c135.py` 12 测；全量 `python -m pytest qa_*.py -q` **620 passed**。报告 `output/c135_rhythm_probe/probe_report.md`，工件 `rhythm_probe.json`，裁决登记 `output/gate_confirmation/c135_probe_state.json`（观测指纹 `a06ad9c9…`，去 executed_at）。
+
+
+## 第一百三十五节：四类闭环缺陷只读审计与本地探针收口（C135-ITER，2026-12-06）
+
+**依据**：用户指令「装置面收口，还无法满足就停止这个本地模型的测试（大模型技术升机或者本机配置升级再作规划）然后做闭环工作，别出现『有键无实现、有实现无键，规则空转、参数无法传递』等缺陷」。判据 `c135_closure_criteria.json`（`criteria_hash` `8cbe674a…`，运行前冻结，三版产物 hash 一致），`scope.decision = STOP_LOCAL_MODEL_PROBES`，重启须满足模型升级／本机升级／任务形态改变三条之一并另立变更号。
+
+**裁决 `OPEN_DEFECT`：五门全过、审计有效，但存在真缺陷，不满足 `PASS_CLOSED` 的「零命中全属已登记边界」条件。** 四类读数：
+1. **有键无实现**：config 键 160，已引用 160，死参数 **0**；
+2. **有实现无键**：候选 26 = 运行时注入 8 + 非配置对象 18 + 形参未决 0 + 疑似缺陷 **0**；
+3. **规则空转**：17 组结构全过；按判据指定 33 包质检正文（非 30 章正文，只取 `## 正文` 段）测得零命中 8 组。人工判定 **3 组为真缺陷**：第 9 组（铺垫/埋下/伏笔）、第 11 组（日常/闲聊/过渡）、第 13 组（人设/底线/行为逻辑/标签），三者词面全属作者/分析视角元叙述术语，故事正文不会自然使用，E4/E6 实际检出依赖台账而非这些词面；另 5 组（3/6/12/14/17）判为样本未覆盖或词面不足，不计真缺陷。第 17 组兼有 C053/C054 已登记的「词表过宽」失效模式。
+4. **参数无法传递**：CLI 13 项全消费；k8 输出 16 键，`temporal_enabled`（**DEF-C135-04**，对应 `config.temporal_kg.enabled`，生产闭包零读取，设 false 无任何行为变化）与 `transition_enabled`（**DEF-C135-05**，k8 冗余副本无人消费，但原始 `config.transition.enabled` 在 `run_pipeline.py:753` 真实读取，能力已实现）未传递。`product`/`version` 为元信息不计。`temporal_store`（`run_pipeline.py:561`）与 `transition_block_on_forbidden`（`transition.py:124`）均有真实消费点。
+
+**装置修正留痕（判据零改动）**：v1 误把 `start_run(config_path=...)` 返回值当配置对象、漏识别跨模块注入；v2 误用 30 章正文偏离判据 33 包、按「任意同名字符串」判定 k8 消费造成假绿、把 `genre_profile.build()` 返回值误列 `param_unresolved`；最终版恢复 33 包正文、k8 只认 `k8_config.load()` 返回值的真实键读取（含直读 `load()["key"]` 形式）、工厂返回值归 `non_config_object`、取消第 17 组硬编码豁免、补证据行号。三版 `audit_result_v1.json`／`v2.json`／`audit_result.json` 全部留档，判据一字未改。
+
+**本轮只登记不修**：`hard_rules` 明确 `no_engine_change`／`no_config_change`／`no_routing_rule_change`／`read_only`。DEF-C135-01/02/03（改词表会动 `criteria_hash` 链）、DEF-C135-04/05（改 `k8_config.load()` 或生产消费点）均须另立变更号、运行前重新冻结判据并跑全量回归，不得在本轮回填。**本地模型探针线同步收口**：C134 已证 minLength 真被强制、V4 首次 33/33、格式 1.0，但可核验证据绝对条数 28→28 三轮不动，schema 路到头；无模型调用、无联网、无账单。
+
+**边界**：不能据本轮宣称引擎行为经 CI 验证（CI 只跑可移植子集）；不能把「样本未覆盖」写成已验证能力；不能把审计当作代码正确性证明；不能因 `candidate_defect=0` 取消后续回归；不能重启本地模型探针。同变更号已有章级节奏探针线（`qa_c135.py`），闭环审计守卫另用 `qa_c135_closure.py` 13 测，两者互不覆盖。报告 `output/c135_closure_audit/audit_report.md`，产物 `audit_result.json`。

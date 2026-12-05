@@ -1,0 +1,62 @@
+{
+  "change_id": "C135-ITER",
+  "criteria_id": "C135-ITER-chapter-rhythm-probe",
+  "criteria_hash": "20467990749575bfbd3fdca65a1d1809339383842917a36117ed4e40cedaae24",
+  "criteria_sha256_lf": "93ce5f92cf0c93e6b6387add1711060ec6fc45c20ea2d4683dc3615055530d23",
+  "eol_policy": "lf_normalized",
+  "verdict": "PROBE_READY_FOR_OBSERVATION",
+  "recorded_at": "2026-12-06T00:30:00+08:00",
+  "gates": {
+    "G1_criteria_frozen": true,
+    "G2_sample_30_chapters_present": true,
+    "G3_all_signals_computable": true,
+    "G4_deterministic_two_runs": true,
+    "G5_zero_behavior_change": true,
+    "G6_compileall_bandit_clean": true,
+    "G7_not_in_main_chain": true
+  },
+  "observations": {
+    "S1_consecutive_same_tier": {
+      "flagged": "30/30",
+      "range": [4, 13],
+      "median": 6,
+      "finding": "SATURATED_NON_DISCRIMINATIVE",
+      "root_cause": "mid tier 9-34 chars covers 0.211-0.597 of sentences; 4+ runs statistically inevitable in 60-119 sentence chapters",
+      "action": "NOT promoted; threshold NOT changed post-hoc (C130 discipline); redesign requires new change id"
+    },
+    "S2_telegraph_paragraphs": {
+      "flagged": "0/30",
+      "range": [0, 1],
+      "median": 0,
+      "finding": "NOT_TRIGGERED",
+      "action": "cannot distinguish 'no telegraph in corpus' from 'threshold too strict' on 30 chapters"
+    },
+    "S3_sentence_start_repetition": {
+      "flagged": "1/30",
+      "range": [0.0403, 0.1375],
+      "median": 0.0696,
+      "finding": "RARE_BUT_NONZERO",
+      "action": "candidate observation scale only; sample too small for gate threshold"
+    }
+  },
+  "verification": {
+    "observations_sha256_without_executed_at": "a06ad9c9d2c4c1630f9b02598c3085231bbbe56aee1d4201c4095481601400ba",
+    "qa_c135": "12 passed",
+    "full_qa_engine_iter": "620 passed",
+    "demo_baseline": "9 findings / 4 blocks / rc=2 (unchanged)",
+    "config_keys": 17,
+    "config_probe_key": false,
+    "main_chain_closure_size": 60,
+    "probe_in_closure": false,
+    "bandit": "High 0 / Medium 0 / rc=0",
+    "compileall": "rc=0"
+  },
+  "not_authorized": [
+    "no signal promoted to warning/critical in this change",
+    "no R1-R15 criteria or threshold modified",
+    "no config key added",
+    "no main chain wiring",
+    "no model call / network / billing",
+    "no post-hoc threshold adjustment (S1 saturation recorded, not fixed)"
+  ]
+}
