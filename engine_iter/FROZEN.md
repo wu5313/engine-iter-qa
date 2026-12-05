@@ -2157,3 +2157,5 @@ python config_check.py --quiet                          # 配置键有效性（0
 **验证**：本机 **544 passed / 0 failed / 0 skipped**；纯净克隆 **467 passed / 70 skipped / 0 failed**。`qa_c129.py` 由 14 测增至 **15 测**，新增 `test_09b_eol_policy_follows_c128_forward_rule` 锁定「口径声明 + 更正留痕 + 语义未放宽」三件事。
 
 **诚实边界**：本次只改哈希口径，**未放宽任何阈值**，`verdict=EXPERT_MARGINAL_CAPABILITY_NOT_SATISFIED` 与 128.1—128.3 的全部锁定数字不变；「专家边际能力不满足」的结论不受影响。跨环境哈希纪律因此追加一条：**新判据凡比对仓库内文本文件，一律用 `sha256_lf` 并以对象形式声明 `eol_policy`，禁止裸写工作区字节值。**
+
+**真实 CI 结论（回填）**：修正提交 `3550d2d` 的 `qa #19`（run `47506344620`）三个 job 全部 **success**——`smoke`（job `145631371241`）、`engine_iter QA (C102-ITER)`（job `145631371391`）、`full`（job `145631371421`）；`CodeQL Advanced #18`（run `47506344603`）**success**。CI 日志仍然匿名取不到（403 无 `Location`），上述结论来自 REST 的 `jobs[].steps[].conclusion`，非凭猜测；测试条数以纯净 LF 克隆等价态 **467 passed / 70 skipped / 0 failed** 为准。**边界不变**：CI 绿只代表「可移植子集通过」，70 项本机绑定断言在 CI 是 skip，本机 **544 passed** 仍是唯一权威口径。首轮 `qa #18` 的 failure 记录保留不回改。
