@@ -2491,6 +2491,8 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 
 **CI 首轮失败与修正**：首轮提交 `47dd886` 的 `qa` run `47544219499` 中 `engine_iter QA` 的 pytest step 失败，`smoke`／`full` success。日志 API 403（无 admin），按纪律用纯净克隆 + CI 同参复现，定位到 `qa_c135_closure.py::test_12_deterministic_rerun`——纯净克隆不含未入库的 30 章辅助语料，`chapters_read` 为 0 而非本机 30，整份 JSON 逐字比较失配；**33 包门槛字段与 `OPEN_DEFECT` 裁决两环境一致**。定性为守卫装置问题（与 C128 同型），非引擎行为缺陷、非判据放宽：把非门槛辅助字段排除出确定性比较，并在归一化后另断言门槛真值不丢。判据、审计产物、阈值零改动。修正后纯净克隆 CI 同参 **563 passed / 70 skipped**，本机两守卫 **25 passed**，bandit High0/Medium0。首轮 failure 记录保留不回改；green run_id 只回填本节与变更登记表，**不进判据、不进工件断言**。
 
+**CI 真实结果（2026-12-06，commit `9e68893`）**：`qa` run **`47545380456`** **success**——三个 job（engine_iter QA／full／smoke）全 success，无失败 step，其中 engine_iter QA 的 pytest、config_check、bandit SAST 三 step 均 success；`CodeQL Advanced` run **`47545380031`** **success**。首轮 `47dd886`／run `47544219499` 的 failure 事实保留不回改。CI 绿仅代表可移植子集通过（70 项本机断言在 CI 跳过），不等于引擎行为经 CI 验证。
+
 
 ## 第一百三十六节：人类完本《遮天》正文贡献度审计（C136-ITER，2026-12-06）
 
