@@ -1,0 +1,173 @@
+{
+  "change_id": "C132-ITER",
+  "criteria_hash": "12b25cffb1d7dbc0abaac5d39d2f13dae8a508a61623e6a611b79e994175d20e",
+  "pack_count": 33,
+  "validity_gates": [
+    {
+      "id": "V1",
+      "ok": true,
+      "detail": "完成 33/33，两臂齐全=True"
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "detail": "api_error A=0 B=0"
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "detail": "模型：[{'name': 'openbmb/minicpm5:latest', 'size': 688066595, 'digest': '08239e8f70e09fc079ff3b5c4f011fd846d452ae9ba4e4b4c40e526bd4950ded'}]"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "detail": "全量 33/33 一致（status+条数），sha256 29/33"
+    },
+    {
+      "id": "V5",
+      "ok": false,
+      "detail": "A 臂截断率 0.2727"
+    }
+  ],
+  "valid": false,
+  "arm_schema": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 24,
+    "self_consistent": 24,
+    "abstain": 0,
+    "no_finding": 0,
+    "findings": 24,
+    "truncated": 9,
+    "looping": 2,
+    "total_findings": 32,
+    "evidence_hits": 0,
+    "evidence_approx": 0,
+    "elapsed_sum": 311.09999999999997,
+    "eval_sum": 7604,
+    "evidence_source_mix": {
+      "body": 0,
+      "ledger": 0,
+      "instruction": 0,
+      "vacuous": 5,
+      "none": 27
+    },
+    "evidence_kind_mix": {
+      "vacuous": 5,
+      "metadesc": 12,
+      "none": 12,
+      "quoted_but_wrapped": 3
+    },
+    "loop_periods": [
+      118,
+      128
+    ],
+    "format_valid_rate": 0.7273,
+    "self_consistent_rate": 0.7273,
+    "abstain_rate": 0.0,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.2727,
+    "looping_rate": 0.0606,
+    "evidence_hit_rate": 0.0,
+    "evidence_body_rate": 0.0,
+    "evidence_approx_rate": 0.0,
+    "evidence_vacuous_rate": 0.1562,
+    "elapsed_mean_sec": 9.43
+  },
+  "arm_raw": {
+    "n": 33,
+    "api_error": 0,
+    "format_valid": 6,
+    "self_consistent": 0,
+    "abstain": 6,
+    "no_finding": 0,
+    "findings": 0,
+    "truncated": 3,
+    "looping": 1,
+    "total_findings": 7,
+    "evidence_hits": 0,
+    "evidence_approx": 0,
+    "elapsed_sum": 111.66000000000001,
+    "eval_sum": 4987,
+    "evidence_source_mix": {
+      "body": 0,
+      "ledger": 0,
+      "instruction": 0,
+      "vacuous": 6,
+      "none": 1
+    },
+    "evidence_kind_mix": {
+      "placeholder": 5,
+      "none": 1,
+      "vacuous": 1
+    },
+    "loop_periods": [
+      32
+    ],
+    "format_valid_rate": 0.1818,
+    "self_consistent_rate": 0.0,
+    "abstain_rate": 0.1818,
+    "no_finding_rate": 0.0,
+    "truncated_rate": 0.0909,
+    "looping_rate": 0.0303,
+    "evidence_hit_rate": 0.0,
+    "evidence_body_rate": 0.0,
+    "evidence_approx_rate": 0.0,
+    "evidence_vacuous_rate": 0.8571,
+    "elapsed_mean_sec": 3.38
+  },
+  "constraint_enforced": false,
+  "verdict": "INVALID",
+  "verdict_reason_codes": [
+    "format_valid_rate<0.90",
+    "evidence_hit_rate<0.80",
+    "abstain_rate 不在 (0,1)",
+    "A 臂自洽率 0.7273 ≠1.0，跨字段约束未被语法完全强制",
+    "检出周期循环 2 包（A 臂）"
+  ],
+  "format_gain_from_constraint": 0.5455,
+  "verdict_rule": {
+    "format_valid_rate_min": 0.9,
+    "evidence_hit_rate_min": 0.8,
+    "abstain_rate_range": "(0,1)",
+    "truncated_rate_max": 0.2,
+    "require_constraint_gain": true,
+    "require_cross_field_enforced": true
+  },
+  "sample_gaps": {
+    "outline_empty_packs": 33,
+    "ledger_absent_packs": 0,
+    "note": "章纲为空 / 无台账 的包，弃答属正确行为，不计入能力缺陷"
+  },
+  "determinism": {
+    "checked": 33,
+    "matched_status_n": 33,
+    "matched_sha": 29,
+    "sample": [],
+    "all_consistent": true
+  },
+  "cost": {
+    "local_inference": true,
+    "billed_amount": 0,
+    "note": "本地推理无外部计费，不得伪造 usage"
+  },
+  "cannot_conclude": [
+    "不能声称 1B 的判定准确率——本轮无金标准，只测格式/弃答/可定位三项",
+    "不能声称语义层有价值或无价值——价值须由回填后的三臂对照回答",
+    "不能把本轮结果当作 C062 解封——C062 终裁原样保留，解封须另立判据并满足原有四条",
+    "不能外推到 7B 或其他模型——本轮只测 MiniCPM5-1B",
+    "不能因证据命中率高而推断结论正确——命中只证明「引用可定位」，不证明「引用相关」",
+    "不能把消融结果当作主裁决依据——消融只回答「预算还是循环」，样本与主实验不同批"
+  ],
+  "predicted_outcome": {
+    "pre_registered": true,
+    "note": "运行前写死预期，防止事后看数据编故事；与实测不符时必须解释，不得悄悄改口",
+    "expect": [
+      "V4 全量比对大概率通过：repeat_penalty 是确定性变换，greedy 下单次结果应可复现",
+      "V5 大概率通过：循环被抑制后截断应显著下降；若仍 >0.20，说明 1B 在长上下文下的生成控制缺陷无法用参数缓解",
+      "A 臂自洽率 → 1.0：预检已证 const/minItems/maxItems 被语法强制，故应无例外",
+      "证据命中率仍 ≈0：三处装置修正都不触及「逐字引用」这一能力，预期不改善",
+      "因此预期裁决 L1_EVIDENCE_WEAK（格式与自洽被兜住，证据仍不可核验）"
+    ]
+  }
+}

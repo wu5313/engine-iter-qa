@@ -1,0 +1,38 @@
+{
+  "change_id": "C132-ITER",
+  "cells": {
+    "b512_rp10": {
+      "n": 15,
+      "truncated": 15,
+      "truncated_rate": 1.0,
+      "looping": 8,
+      "eval_sum": 7680,
+      "elapsed_sum": 168.7
+    },
+    "b512_rp11": {
+      "n": 15,
+      "truncated": 7,
+      "truncated_rate": 0.4667,
+      "looping": 2,
+      "eval_sum": 5073,
+      "elapsed_sum": 115.5
+    },
+    "b1024_rp10": {
+      "n": 15,
+      "truncated": 11,
+      "truncated_rate": 0.7333,
+      "looping": 7,
+      "eval_sum": 13555,
+      "elapsed_sum": 297.6
+    },
+    "b1024_rp11": {
+      "n": 15,
+      "truncated": 5,
+      "truncated_rate": 0.3333,
+      "looping": 3,
+      "eval_sum": 7761,
+      "elapsed_sum": 178.4
+    }
+  },
+  "reading": "对比 b512_rp10 与 b512_rp11 即「循环抑制」的边际；b1024_rp10 与 b512_rp10 即「预算」的边际（若预算有效，截断率应显著下降；若几乎不变，说明是循环而非预算）"
+}
