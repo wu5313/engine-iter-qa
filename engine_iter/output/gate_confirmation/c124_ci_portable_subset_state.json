@@ -9,31 +9,67 @@
  "change_id": "C124-ITER",
  "change_name": "CI 门禁收窄为可移植子集 + 三个 job 失败根因定位",
  "ci_run": {
-  "codeql": "CodeQL Advanced #3/#4/#5 连续 success（此前 #2 failure）",
-  "final_sha_pending": true,
-  "observed_runs": [
+  "codeql_conclusion": "success",
+  "codeql_run_id": "47497419330",
+  "codeql_run_number": 6,
+  "final_commit": "b761b84",
+  "iteration_history": [
    {
+    "cause": "workflow 未解析，0 个 job（run 裸标量含冒号）",
     "conclusion": "failure",
     "id": "47494816435",
-    "note": "workflow 未解析，0 个 job（YAML 裸标量冒号）",
     "run": "qa #4"
    },
    {
+    "cause": "engine_iter INTERNALERROR（cp1252 打印中文）；full 4 项编码/路径失败；smoke 首次 success",
     "conclusion": "failure",
     "id": "47495338608",
-    "note": "engine_iter INTERNALERROR（cp1252）；full 4 项编码/路径失败；smoke 已转 success",
     "run": "qa #5"
    },
    {
+    "cause": "engine_iter 402/1 failed（qa_prepare_uat 本机路径）；full 603/1 failed（d44 子脚本硬编码 ENGINE）",
     "conclusion": "failure",
     "id": "47496565473",
-    "note": "engine_iter 402 passed/1 failed（qa_prepare_uat 本机路径）；full 603 passed/1 failed（d44 子脚本硬编码 ENGINE）",
     "run": "qa #6"
+   },
+   {
+    "cause": "—",
+    "conclusion": "success",
+    "id": "47497419394",
+    "run": "qa #7"
    }
-  ]
+  ],
+  "jobs": [
+   {
+    "conclusion": "success",
+    "evidence": "[C124] CI portable subset: allowlist=70 skipped=70 categories=eol_byte_repr=63, machine_abs_path=4, runtime_asset_absent=1, upstream_cascade=2；402 passed / 70 skipped；config_check 与 bandit 两步骤首次真正执行并通过",
+    "job": "engine_iter QA (C102-ITER)"
+   },
+   {
+    "conclusion": "success",
+    "evidence": "3 passed, 619 deselected",
+    "job": "smoke"
+   },
+   {
+    "conclusion": "success",
+    "evidence": "603 passed, 9 skipped, 10 deselected, 174 subtests passed",
+    "job": "full"
+   }
+  ],
+  "note": "CI 结论由真实 API 取得，未伪造；三 job 的计数与作者机等价验证逐项一致。",
+  "qa_conclusion": "success",
+  "qa_run_id": "47497419394",
+  "qa_run_number": 7,
+  "qa_url": "https://github.com/wu5313/engine-iter-qa/actions/runs/47497419394"
  },
  "criteria_hash": "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5",
  "criteria_sha256": "5d0ccbb1b3e1a5212fab7d1927b688e3d5c90933c1bd26faab452034574975e0",
+ "defect_006": {
+  "facts": "qa #7 与 CodeQL #6 均为 success；engine_iter 402 passed / 70 skipped、smoke 3 passed、full 603 passed / 10 deselected",
+  "status_before": "pending_external_ci",
+  "status_now": "pending_external_ci（事实条件已满足，关闭判定权归用户）",
+  "why_not_closed_by_ai": "CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径，门禁升级不得由 AI 自行判定"
+ },
  "discipline_notes": {
   "anti_fake_green": "允许清单哈希冻结在判据里，qa_c124 第 2/3 测断言清单与判据哈希一致；扩充清单必须另起变更号，不得为变绿而扩充。",
   "honest_label": "CI 转绿只代表可移植子集通过，不等于引擎行为经 CI 验证；本机单用户 CLI 仍是唯一权威门禁口径。",
@@ -93,7 +129,7 @@
  },
  "recorded_at": "2026-12-05T16:05:00+08:00",
  "schema_version": "1.0",
- "verdict": "C124_CI_PORTABLE_SUBSET_GREEN_WITH_ROOT_CAUSE_LOCATED",
+ "verdict": "C124_CI_PORTABLE_SUBSET_GREEN_CONFIRMED_BY_REAL_CI",
  "verification": {
   "bandit": {
    "command": "python -m bandit -r engine_iter -x ... -ll",

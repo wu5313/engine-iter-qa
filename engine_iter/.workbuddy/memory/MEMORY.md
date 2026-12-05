@@ -71,6 +71,7 @@
 - **冻结哈希建在「工作区字节」上是判据设计缺陷**：仓库 blob 一律 LF，但作者工作区是 **CRLF/LF 混合态**（`reliability_kill_drill.py` CRLF=208 而 `prepare_uat.py` CRLF=0），git 只有单一 eol 策略，**无法同时匹配全部冻结哈希**。实证：C077 历史报告 blob 为 LF/1364 字节/`7ac36a22…`，工作区为 CRLF/1403 字节/`facf2d35…`，冻结常数是后者 → **本机重新克隆也永远不成立**。故：**权威工作区不得随意重新克隆**；结构性整改（哈希归一化 + 全链重冻）须另起变更号，零冻结常数改动。
 - **C124 的处置与结果**：新增 `engine_iter/conftest.py`（仅 `CI_PORTABLE_SUBSET=1` 生效，不设变量时零行为变化）+ `c124_ci_portable_allowlist.json`（70 条逐条登记类别与理由，**哈希冻结进判据**防扩充换绿灯）+ `.gitattributes`（`* text=auto eol=lf` 固定检出）；`.workbuddy/qa` 一字节未改，其 10 项用**短 nodeid** `--deselect`。本机权威 **472 passed / 0 skipped**；CI 等价态 **402 passed / 70 skipped / 0 failed**；基线 smoke 3 passed、full 603 passed / 10 deselected。
 - **`--deselect` 的 nodeid 以 rootdir 为基准**：`.workbuddy/qa` 自带 `pytest.ini` → rootdir 即该目录，必须写 `test_xxx.py::Class::test`；带 `.workbuddy/qa/` 前缀会**静默不生效**（已实测踩到）。
+- **真实 CI 结果（C124 收口）**：commit `b761b84` 的 `qa #7` run `47497419394` 与 `CodeQL #6` run `47497419330` 均 **success**；engine_iter `402 passed / 70 skipped`、smoke `3 passed`、full `603 passed / 10 deselected`；`config_check` 与 `bandit` 首次真正执行并通过。迭代过程：qa #4 YAML 未解析(0 job) → #5 cp1252 打印中文 INTERNALERROR → #6 两项本机路径未登记 → #7 绿。DEF-006 事实条件满足，但关闭判定权归用户（CI 绿 ≠ 引擎经 CI 验证）。
 - **口径诚实**：CI 转绿只代表「可移植子集通过」，**不等于引擎行为经 CI 验证**；本机单用户 CLI 仍是唯一权威门禁；DEF-006 维持 `pending_external_ci`，不因 CI 转绿关闭；CodeQL 两个 Analyze job 失败独立于 QA，未处置。
 
 ## 工程纪律（保持不变）
