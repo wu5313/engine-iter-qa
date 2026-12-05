@@ -7,7 +7,7 @@
   "not_fixed_in_this_change": "「内容哈希建在工作区字节表示上」的结构性整改（哈希归一化 + 全链重冻）属后续独立变更号；本变更不触碰任何冻结常数。"
  },
  "change_id": "C124-ITER",
- "criteria_hash": "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5",
+ "criteria_hash": "5e23b9f2983273d1f491696ecd42068b17dd994ed9cc92284b5d7cb6e77fdf45",
  "criteria_id": "C124-ITER-ci-portable-subset",
  "hard_rules": {
   "allowlist_entries_frozen": "允许清单条目数与分类计数由本判据冻结；增删条目必须另起变更号，不得为了让 CI 变绿而扩充清单。",
@@ -17,7 +17,8 @@
   "local_authoritative_run_unchanged": "不设 CI_PORTABLE_SUBSET 时本钩子立即返回；作者本机 pytest qa_*.py 必须仍为 0 failed 且 skip=0（C124 之前为 454 passed）。",
   "no_silent_skip": "跳过必须打印总数与分类计数；清单未命中项必须打印警告。",
   "skip_only_in_ci_and_only_listed": "跳过仅在 CI_PORTABLE_SUBSET=1 时生效，且只能命中允许清单内的 node_id。",
-  "workflow_fixes_are_infra_only": "workflow 改动只允许两类：①用 shell: bash 让 qa_*.py 正常展开（修 PowerShell 不展开通配符）；②为 smoke/full 注入 QA_ENGINE 指向 checkout 出来的 engine 目录。不改变被测对象。"
+  "workflow_fixes_are_infra_only": "workflow 改动只允许两类：①用 shell: bash 让 qa_*.py 正常展开（修 PowerShell 不展开通配符）；②为 smoke/full 注入 QA_ENGINE 指向 checkout 出来的 engine 目录。不改变被测对象。",
+  "workflow_yaml_guard": "workflow 的 run 裸标量里不得出现「冒号+空格」，否则 YAML 解析成映射，GitHub 直接 startup_failure（run 存在但 0 个 job）——C124 首轮实测踩到，已由 qa_c124 第 16 测守护。"
  },
  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True))",
  "locked_at": "2026-12-05T15:52:00+08:00",
@@ -43,13 +44,13 @@
   "baseline_full_deselected_expected": 7,
   "baseline_full_passed_expected": 606,
   "baseline_smoke_passed_expected": 3,
-  "ci_portable_total_tests": 469,
+  "ci_portable_total_tests": 470,
   "ci_subset_failed_max": 0,
-  "ci_subset_passed_expected": 400,
+  "ci_subset_passed_expected": 401,
   "ci_subset_skipped_expected": 69,
   "local_suite_failed_max": 0,
   "local_suite_skipped_max": 0,
-  "local_suite_total_tests": 469
+  "local_suite_total_tests": 470
  },
  "purpose": "查清 GitHub Actions 三个 job 的真实失败根因，并把 CI 门禁定位收窄为「可移植子集」：CI 只对与换行字节表示、本机绝对路径、运行时资产无关的断言负责；作者本机的全量运行仍是唯一权威验收。",
  "root_cause_evidence_locked_before_running": {

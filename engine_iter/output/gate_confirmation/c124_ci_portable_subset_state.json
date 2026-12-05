@@ -86,7 +86,7 @@
    "env": "CI_PORTABLE_SUBSET=1，纯净 LF 克隆（commit ab77967 + 本轮改动）",
    "failed": 0,
    "hook_output": "[C124] CI 可移植子集：清单 69 项，命中跳过 69 项，分类 eol_byte_repr=63, machine_abs_path=3, runtime_asset_absent=1, upstream_cascade=2",
-   "passed": 400,
+   "passed": 401,
    "skipped": 69
   },
   "config_check": {
@@ -97,8 +97,8 @@
   "local_authoritative_run": {
    "command": "python -m pytest qa_*.py -q",
    "failed": 0,
-   "note": "C124 之前为 454 passed；新增 15 项自检后为 469，skip 必须为 0（不设 CI_PORTABLE_SUBSET 时钩子不生效）",
-   "passed": 469,
+   "note": "C124 之前为 454 passed；新增 16 项自检后为 470，skip 必须为 0（不设 CI_PORTABLE_SUBSET 时钩子不生效）",
+   "passed": 470,
    "skipped": 0
   }
  },
@@ -126,5 +126,11 @@
   "codeql": "CodeQL Advanced 的 Analyze (actions)/Analyze (python) 失败独立于 QA，本轮未处置、未登记为已修。",
   "def_006": "DEF-006 维持 pending_external_ci，本轮不以任何理由关闭；须待真实 CI 结论与口径标注后再评估。",
   "hash_normalization": "『内容哈希建在工作区字节表示上』的结构性整改（哈希归一化 + 全链重冻）未做，属后续独立变更号；本轮零冻结常数改动。"
+ },
+ "yaml_startup_failure_incident": {
+  "cause": "run 的裸标量 `echo \"C124: ...\"` 含「冒号+空格」，YAML 解析为映射",
+  "fix": "去掉冒号；新增 qa_c124 第 16 测做本地守卫（run 裸标量禁止含「冒号+空格」）",
+  "lesson": "job 数 0 与 job 内失败是两类问题，定位时必须先看 jobs 数量",
+  "what": "首次推送 d1b46c1 的 qa run 47494816435 结论 failure 但 total_count=0：workflow 未成功解析，一个 job 都没有"
  }
 }

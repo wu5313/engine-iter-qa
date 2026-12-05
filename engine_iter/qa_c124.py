@@ -29,8 +29,8 @@ CONFTEST = "conftest.py"
 WORKFLOW = os.path.join("..", ".github", "workflows", "qa.yml")
 GITATTR = os.path.join("..", ".gitattributes")
 
-EXPECTED_CRITERIA_SHA256 = "5d0ccbb1b3e1a5212fab7d1927b688e3d5c90933c1bd26faab452034574975e0"
-EXPECTED_CRITERIA_HASH = "a248c63498d8c08bd226aaaf67f357df512be8758be61ca0788b48b59e9d2ff5"
+EXPECTED_CRITERIA_SHA256 = "61363a2565aafcdf15d3adb5fcf1e3ed894ea1fe21e9eee233c5593a2973c477"
+EXPECTED_CRITERIA_HASH = "5e23b9f2983273d1f491696ecd42068b17dd994ed9cc92284b5d7cb6e77fdf45"
 EXPECTED_ALLOWLIST_SHA256 = "cbac3bf9341aeb9e26d1e15ae9ee5b0c8cb2762472ef975ef4b764df180837ce"
 
 CATEGORIES = {
@@ -228,7 +228,22 @@ class C124NoResidueTests(unittest.TestCase):
         leftovers = [n for n in ("_c124_freeze.py",) if os.path.exists(os.path.join(HERE, n))]
         self.assertEqual(leftovers, [])
 
-    def test_15_honest_boundary_recorded(self):
+    def test_16_no_unquoted_colon_in_run_scalars(self):
+        """YAML 守卫：run 的裸标量里出现「: 」会被当成映射，导致整份 workflow
+        startup_failure（无任何 job 运行）。C124 首轮实测踩到此坑，故在此守护。"""
+        bad = []
+        for lineno, line in enumerate(_read(WORKFLOW).splitlines(), 1):
+            s = line.strip()
+            if not s.startswith("run: "):
+                continue
+            val = s[len("run: "):]
+            if val[:1] in ("'", '"', ">", "|"):
+                continue
+            if ": " in val or val.endswith(":"):
+                bad.append("第 %d 行：%s" % (lineno, val[:60]))
+        self.assertEqual(bad, [], "run 裸标量含冒号会破坏 YAML：%s" % bad)
+
+    def test_17_honest_boundary_recorded(self):
         c = _criteria()
         self.assertTrue(c["not_authorized"]["claim_engine_verified_by_ci"])
         self.assertTrue(c["not_authorized"]["expand_allowlist_to_make_ci_green"])

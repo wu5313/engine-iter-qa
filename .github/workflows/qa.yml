@@ -38,7 +38,7 @@ jobs:
       # 故 deselect 必须用「相对 rootdir」的短形式，带上 .workbuddy/qa/ 前缀会静默不生效。
       - name: show excluded baseline nodes (C124)
         shell: bash
-        run: echo "C124: baseline suite excludes 7 repo-excluded-asset nodes (方法论/ + xuanhuan corpus outputs)"
+        run: echo "C124 baseline suite excludes 7 repo-excluded-asset nodes (方法论/ + xuanhuan corpus outputs)"
       - run: >-
           python -m pytest .workbuddy/qa -q
           --deselect "test_d47_c043_crosswork.py::TestC043Crosswork::test_01_c041_baseline_reproduced"
