@@ -77,7 +77,12 @@ class T140(unittest.TestCase):
     def test_05_manifest_artifacts_byte_identical(self):
         man = _json(os.path.join(HERE, "c140_g_namespace_manifest.json"))
         self.assertEqual(man["count"], len(man["files"]))
-        self.assertEqual(man["count"], 36)
+        # C140 CI 修正：manifest 范围只含 git 入库工件；C136 未入库并行产物
+        # 在纯净克隆不存在，另列 excluded_untracked，不参与存在性断言。
+        # 门槛不放宽：入库工件仍逐字节复算 sha256_lf。
+        self.assertEqual(man["count"], 31)
+        self.assertEqual(man["excluded_untracked_count"],
+                         len(man["excluded_untracked"]))
         for item in man["files"]:
             path = os.path.join(HERE, item["path"].replace("/", os.sep))
             self.assertTrue(os.path.exists(path), item["path"])

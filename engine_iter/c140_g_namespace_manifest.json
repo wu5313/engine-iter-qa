@@ -1,9 +1,32 @@
 {
   "change_id": "C140-ITER",
-  "count": 36,
+  "count": 31,
   "excluded": [
     "output/c140_g_namespace/*"
   ],
+  "excluded_untracked": [
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C049_G1.samples.json",
+      "sha256_lf": "f8624463023624d92f4fd225e1d612c03d0a4447c34a88edbe405c46fc7070d1"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C052_G1.samples.json",
+      "sha256_lf": "a1d46c5a19c08c4e3e170679bafbca0ecc4835b089ca95e37212f1bc62ce59cb"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C056_G1.samples.json",
+      "sha256_lf": "96c03233fc7984c0e9928d2a7cf656e0cd5f806e0184f3eceec9bbddcea9177e"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C057_G1.samples.json",
+      "sha256_lf": "a965f1125feb48186561328488222e8581f157af567282bb85c2d464a63af87f"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C059_G1.samples.json",
+      "sha256_lf": "20c742335d200d7fe16f19a5c921cd2bf3f50c835d2efd8bd31925f50f4eb981"
+    }
+  ],
+  "excluded_untracked_count": 5,
   "files": [
     {
       "path": "c127_five_gate_contract.json",
@@ -94,26 +117,6 @@
       "sha256_lf": "18f7363b4a1147767f98b308065d94d4fa53e28c83d7d64fe1d1eeebe83d7f20"
     },
     {
-      "path": "output/c136_xuanhuan_contribution/guide_C049_G1.samples.json",
-      "sha256_lf": "f8624463023624d92f4fd225e1d612c03d0a4447c34a88edbe405c46fc7070d1"
-    },
-    {
-      "path": "output/c136_xuanhuan_contribution/guide_C052_G1.samples.json",
-      "sha256_lf": "a1d46c5a19c08c4e3e170679bafbca0ecc4835b089ca95e37212f1bc62ce59cb"
-    },
-    {
-      "path": "output/c136_xuanhuan_contribution/guide_C056_G1.samples.json",
-      "sha256_lf": "96c03233fc7984c0e9928d2a7cf656e0cd5f806e0184f3eceec9bbddcea9177e"
-    },
-    {
-      "path": "output/c136_xuanhuan_contribution/guide_C057_G1.samples.json",
-      "sha256_lf": "a965f1125feb48186561328488222e8581f157af567282bb85c2d464a63af87f"
-    },
-    {
-      "path": "output/c136_xuanhuan_contribution/guide_C059_G1.samples.json",
-      "sha256_lf": "20c742335d200d7fe16f19a5c921cd2bf3f50c835d2efd8bd31925f50f4eb981"
-    },
-    {
       "path": "output/c137_closure_defect_fix/config_before_C137.json",
       "sha256_lf": "1d6387921f5269da361a65a6d4b7670550520d0f4789b3498ee75fb7a195e227"
     },
@@ -150,5 +153,6 @@
       "sha256_lf": "10ffcc302ea4dad5a37c8e022f5470fee1aeca3381b4f7418962b8f04c507a46"
     }
   ],
-  "purpose": "sha256_lf manifest of artifacts containing G-prefixed literals; recalculated by qa_c140"
+  "purpose": "sha256_lf manifest of artifacts containing G-prefixed literals; recalculated by qa_c140",
+  "scope_rule": "only git-tracked artifacts; untracked parallel-workline outputs (C136) excluded and listed separately"
 }

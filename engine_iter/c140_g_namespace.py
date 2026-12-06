@@ -122,7 +122,8 @@ def main():
          and man["mismatches"] == [],
          "detail": "GUIDES 与路由一致、C127 契约哈希未变、manifest 零差异"},
         {"id": "VG-C140-4", "ok": man["checked"] == man["count"] and not man["mismatches"],
-         "detail": "含 G 字面工件 %d 份逐字节 sha256_lf 一致" % man["count"]},
+         "detail": "含 G 字面的入库工件 %d 份逐字节 sha256_lf 一致；未入库并行产物 %d 份另列排除"
+                   % (man["count"], man.get("excluded_untracked_count", 0))},
         {"id": "VG-C140-5", "ok": demo["rc"] == 2 and not closure_hit
          and len(cfg) > 0,
          "detail": "demo rc=2、主链闭包不含消歧模块、config 可加载"},
