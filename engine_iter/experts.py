@@ -810,3 +810,63 @@ def build_experts(cfg, ledger, llm):
             e.code, e.name = code, meta.get("name", cls.name)
             out[code] = e
     return out
+
+
+# C139-ITER：设计-构造-实现三对一致性的只读契约审计。
+# 语义层产出形态是平台模式约束（workbuddy=任务包占位、api=回填结论），
+# 不是专家能力缺失（C136 铁律）；本函数只输出对照，不接主链、不改行为。
+_DECLARED_CAP = {
+    "rule": (True, False),       # (规则层, 语义层)
+    "rule+llm": (True, True),
+    "llm": (False, True),
+}
+
+
+def _run_source(cls):
+    """取类 run() 的源码；AST 优先，退化到 inspect。"""
+    import inspect
+    try:
+        return inspect.getsource(cls.run)
+    except (OSError, TypeError):
+        return ""
+
+
+def expert_contract_audit(cfg):
+    """逐专家输出 tier 声明 / 实现类 / 规则层 / 语义层 / 运行时产出形态。
+
+    只读：不实例化、不调用模型、不改配置。供 qa 断言三对一致性：
+    - design_construct：tier 声明的能力 vs 实现类 run() 源码中的能力；
+    - design_runtime：workbuddy 模式下 rule+llm / llm 的语义层只产 info 任务包。
+    """
+    import ast
+    rows = []
+    for code, meta in (cfg.get("experts") or {}).items():
+        cls = EXPERT_CLASSES.get(code)
+        declared = (meta.get("tier") or "").strip()
+        want_rule, want_llm = _DECLARED_CAP.get(declared, (None, None))
+        src = _run_source(cls) if cls else ""
+        has_llm = ".enhance(" in src
+        # 规则层：run() 内 append(Finding(...)) 的实质规则产出。
+        # LLMOnlyExpert 只有 return findings or [Finding(占位)]，不算规则层。
+        has_rule = ("append(Finding(" in src)
+        mode = ((cfg.get("meta") or {}).get("mode") or "workbuddy")
+        if mode == "workbuddy" and (want_llm or has_llm):
+            runtime = "info_task_pack"
+        elif want_llm or has_llm:
+            runtime = "verdict_or_task_pack"
+        else:
+            runtime = "rule_findings_only"
+        rows.append({
+            "code": code,
+            "name": meta.get("name", ""),
+            "declared_tier": declared,
+            "impl_class": cls.__name__ if cls else "",
+            "declared_rule": want_rule,
+            "declared_llm": want_llm,
+            "impl_rule": has_rule,
+            "impl_llm": has_llm,
+            "contract_ok": (want_rule == has_rule and want_llm == has_llm),
+            "runtime_semantic": runtime,
+        })
+    return {"total": len(rows), "all_contract_ok": all(r["contract_ok"] for r in rows),
+            "rows": rows}

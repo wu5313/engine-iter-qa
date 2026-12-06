@@ -2536,3 +2536,13 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 **CI 回填（真实 API 结果）**：提交 `050ee17` 的 `qa` run **`47595720015`** success（smoke / full / engine_iter QA 三 job 全绿），CodeQL run **`47595720049`** success。纯净克隆 CI 同参 `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1 pytest qa_*.py` **588 passed / 70 skipped**。run_id 只回填本节与变更登记表，**不进判据与工件断言**；CI 绿仅代表可移植子集通过。
 
 **硬边界**：本轮**不宣称路由边际提升或检出增加**——C130 正文级可核验增量 0，命中是必要非充分条件；单通道零命中不足以证明规则空转，命中也不足以证明功能正确。不改专家逻辑/门禁阈值/历史判据报告/正文，冻结基线 `engine/` 零改动。报告 `output/c138_route_semantics/corrected_report.md`，产物 `corrected_result.json`。
+
+## 第一百三十九节：专家三对一致性与 G1-G4 采样修复（C139-ITER，2026-12-06）
+
+**依据**：用户指令「1. E1-E11 设计-构造、构造-实现、设计-运行时能力达到一致性；2. G1-G4 rubric 改为评候选间可区分项并让 example_source 真接项目层示例池」。判据 `c139_expert_generation_consistency_criteria.json`（`criteria_hash 5c7c2063…`，文件 `sha256_lf 5d8a8eca…` 写守卫常量）改动前冻结，改前 config/experts/generation 三份快照入隔离目录。裁决 **`EXPERT_GEN_CONSISTENCY_CLOSED`**，G1—G6 全过。
+
+**E1-E11 三对一致性**：影响评估确认无历史判据冻结 `experts.tier`、无守卫断言 tier 值、`tier_for()` 对 `rule+llm` 与 `llm` 等价（均返 standard，零行为变化）。①E7 tier `rule+llm` → `llm`，对齐 `LLMOnlyExpert`（无规则层）实现；②新增只读 `experts.expert_contract_audit(cfg)`，以 `append(Finding(...))` 判实质规则层、`.enhance(` 判语义层（排除 LLMOnlyExpert 的占位 Finding），输出 11 专家 tier/实现类/规则层/语义层/运行时语义对照，三对全一致；③运行时语义按平台模式如实标注：`workbuddy` 下 rule+llm/llm 均 `info_task_pack`，**不把任务包写成已判定**（C136 未回填≠无能力）。
+
+**G1-G4 采样修复**：实证 v1 rubric 四组三候选总分恒 5.000、`selection=rubric` 恒选候选 1、换 seed 不改变选定、`example_source` 改值仍取内置池——属空传递。v2 删除同章恒定项（focus_coverage/example_count/strategy_specific/no_placeholder），改为两个可区分项：`example_context_fit`（示例 2 字汉字片段在正文+章纲的命中率）、`strategy_scene_match`（`STRATEGY_SCENE` 常量绑定的场景词命中率）；cast/outline 仅展示不计入 total。实测四组总分不再全等（G2 0.207/0.037/0.040、G3 0.166/0.026/0.190）。`_example_pool()` 使 `example_source=project_rules` 真读 ledger 目录 `project_rules.json` 的 `generation_examples[G*]`，非空即覆盖、空/缺失回退 builtin 并记录 `source_used`；返回 `CandidateList`（list 子类）保持既有调用契约。同分时在采样记录显式标注「非质量择优」。
+
+**回归与边界**：`qa_c139.py` 10 测（判据双哈希、E7 零行为、11 契约全过、rubric 可区分、示例源真接+回退、C135/C137/C138 判据哈希不变、四套历史守卫复跑、160/0 与 demo 9/4/rc=2、裁决门禁、不调模型不写正文）。**不宣称专家能力增强或指导包质量提升**——C130 路由正文增量 0、C136 语义层未回填；不改专家规则逻辑/严重度/门禁阈值/历史判据产物/正文，冻结基线 `engine/` 零改动。报告 `output/c139_expert_generation/report.md`，产物 `result.json`。

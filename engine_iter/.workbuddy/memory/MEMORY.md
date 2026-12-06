@@ -54,6 +54,12 @@
 - **审计口径铁律**：规则命中量在判据指定语料上（C135 是 33 包质检任务包只取 `## 正文`，不是 30 章正文）；k8 消费只认 `k8_config.load()` 返回值真实键读取（含直读 `load()["key"]`），不得按「任意同名字符串」判假绿；`genre_profile.build()` 等工厂返回值归 non_config_object，不是 param_unresolved。装置三版留痕而判据 hash 一字未改。
 - 同变更号两条独立线：`qa_c135.py` 守章级节奏探针、`qa_c135_closure.py` 守闭环审计，互不覆盖。
 
+## C139 专家一致性与 G 采样修复
+- 判据 `c139_expert_generation_consistency_criteria.json`（`5c7c2063…`/`sha256_lf 5d8a8eca…`）冻结，裁决 `EXPERT_GEN_CONSISTENCY_CLOSED`。E7 tier `rule+llm`→`llm` 对齐 LLMOnlyExpert（`tier_for()` 对两者等价 standard，零行为）；新增只读 `expert_contract_audit()`（规则层认 `append(Finding(`，语义层认 `.enhance(`，排除 LLMOnlyExpert 占位 Finding），11 专家三对全一致。
+- **一致性口径**：设计-运行时能力一致 ≠ 把 rule+llm 降级为 rule；workbuddy 模式语义层只产 `info_task_pack`，如实标注，不把任务包写成已判定（C136 未回填≠无能力，禁止据此降级专家）。
+- **G1-G4 rubric v1 空传递**：四组三候选总分恒 5.000、恒选候选1、seed 无效、example_source 空键。v2 只评候选间可区分项（example_context_fit 2字片段命中 + strategy_scene_match 以 STRATEGY_SCENE 常量），cast/outline 仅展示不计 total；example_source 真读 ledger/project_rules.json 的 generation_examples[G*]，非空覆盖、空/缺失回退 builtin 记 source_used；CandidateList(list 子类) 保兼容。同分显式标注「非质量择优」。
+- 回归 engine_iter 668 passed / bandit 0/0 / 内置 QA 612/9/1（已知 2500≠516 漂移）；qa_c139 10 测含四套历史守卫复跑。
+
 ## C138 路由词表语义纠偏（用户质询触发）
 - **词表功能是路由调度触发器**（`gate.py:58-92`），输入章纲+正文开头，命中只决定激活专家与生成专家，**不产生 finding、不评价正文**；命中是必要非充分条件，零命中亦不必然是规则空转。
 - C135 判据只量 `## 正文` 单通道 + C130 章纲为空 → 双重排除词表设计输入通道；C137 用高频字（原来/寻常/从来）提命中 0→7/21/14 是靠词频非语义，属错误归因。C138 已三组逐字回退、保留 k8 两条修复；裁决 `ROUTE_SEMANTICS_CORRECTED`，判据 `2a63a77f…`/`sha256_lf ceab72e3…`。

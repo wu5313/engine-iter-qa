@@ -1,0 +1,253 @@
+{
+  "change_id": "C139-ITER",
+  "criteria_hash": "5c7c20635c5d50997b5e9abffeb521478eebf311ccb98d16273d71aab96517df",
+  "verdict": "EXPERT_GEN_CONSISTENCY_CLOSED",
+  "gates": [
+    {
+      "id": "G1",
+      "ok": true,
+      "detail": "E7 tier=llm 对齐 LLMOnlyExpert 实现"
+    },
+    {
+      "id": "G2",
+      "ok": true,
+      "detail": "11 专家 tier/实现类/规则层/语义层三对一致"
+    },
+    {
+      "id": "G3",
+      "ok": true,
+      "detail": "G1-G4 新 rubric 候选总分不再全等"
+    },
+    {
+      "id": "G4",
+      "ok": true,
+      "detail": "example_source 真接项目池；缺省回退 builtin"
+    },
+    {
+      "id": "G5",
+      "ok": true,
+      "detail": "config_check 160 键/0 死参由 qa_c139 断言"
+    },
+    {
+      "id": "G6",
+      "ok": true,
+      "detail": "C135/C137/C138 判据与产物字节不变由 qa_c139 断言"
+    }
+  ],
+  "contract": {
+    "total": 11,
+    "all_contract_ok": true,
+    "rows": [
+      {
+        "code": "E1",
+        "name": "硬伤专家",
+        "declared_tier": "rule",
+        "impl_class": "E1Hard",
+        "declared_rule": true,
+        "declared_llm": false,
+        "impl_rule": true,
+        "impl_llm": false,
+        "contract_ok": true,
+        "runtime_semantic": "rule_findings_only"
+      },
+      {
+        "code": "E2",
+        "name": "状态专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E2State",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E3",
+        "name": "时间线专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E3Timeline",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E4",
+        "name": "伏笔专家",
+        "declared_tier": "rule",
+        "impl_class": "E4Foreshadow",
+        "declared_rule": true,
+        "declared_llm": false,
+        "impl_rule": true,
+        "impl_llm": false,
+        "contract_ok": true,
+        "runtime_semantic": "rule_findings_only"
+      },
+      {
+        "code": "E5",
+        "name": "名词专家",
+        "declared_tier": "rule",
+        "impl_class": "E5Naming",
+        "declared_rule": true,
+        "declared_llm": false,
+        "impl_rule": true,
+        "impl_llm": false,
+        "contract_ok": true,
+        "runtime_semantic": "rule_findings_only"
+      },
+      {
+        "code": "E6",
+        "name": "人设专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E6Persona",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E7",
+        "name": "节奏质感专家",
+        "declared_tier": "llm",
+        "impl_class": "LLMOnlyExpert",
+        "declared_rule": false,
+        "declared_llm": true,
+        "impl_rule": false,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E8",
+        "name": "群像专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E8Ensemble",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E9",
+        "name": "CP关系专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E9CP",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E10",
+        "name": "成长线专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E10Growth",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      },
+      {
+        "code": "E11",
+        "name": "场景地图专家",
+        "declared_tier": "rule+llm",
+        "impl_class": "E11SceneMap",
+        "declared_rule": true,
+        "declared_llm": true,
+        "impl_rule": true,
+        "impl_llm": true,
+        "contract_ok": true,
+        "runtime_semantic": "info_task_pack"
+      }
+    ]
+  },
+  "rubric": {
+    "G1": {
+      "totals": [
+        0.25,
+        0.274,
+        0.25
+      ],
+      "distinguishable": true,
+      "fit": [
+        0.107,
+        0.107,
+        0.107
+      ],
+      "match": [
+        0.143,
+        0.167,
+        0.143
+      ]
+    },
+    "G2": {
+      "totals": [
+        0.207,
+        0.037,
+        0.04
+      ],
+      "distinguishable": true,
+      "fit": [
+        0.04,
+        0.037,
+        0.04
+      ],
+      "match": [
+        0.167,
+        0.0,
+        0.0
+      ]
+    },
+    "G3": {
+      "totals": [
+        0.166,
+        0.026,
+        0.19
+      ],
+      "distinguishable": true,
+      "fit": [
+        0.023,
+        0.026,
+        0.023
+      ],
+      "match": [
+        0.143,
+        0.0,
+        0.167
+      ]
+    },
+    "G4": {
+      "totals": [
+        0.21,
+        0.382,
+        0.21
+      ],
+      "distinguishable": true,
+      "fit": [
+        0.043,
+        0.049,
+        0.043
+      ],
+      "match": [
+        0.167,
+        0.333,
+        0.167
+      ]
+    }
+  },
+  "source": {
+    "custom_ok": true,
+    "default_ok": true
+  }
+}

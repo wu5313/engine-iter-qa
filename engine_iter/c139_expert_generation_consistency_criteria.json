@@ -1,0 +1,87 @@
+{
+  "change_id": "C139-ITER",
+  "title": "E1-E11 三对一致性 + G1-G4 rubric 可区分与示例源接入",
+  "date": "2026-12-06",
+  "user_request": "1. 专家E1-E11，设计-构造，构造-实现，设计-运行时能力，达到（设计-构造-实现）一致性；2. G1-G4 把 rubric 改为评候选间可区分项（示例与本章语境贴合度、策略与章纲场景匹配度），并让 example_source 真正接项目层示例池",
+  "preceding_audit": {
+    "source": "C138 之后对 15 个组件的只读审查",
+    "findings": [
+      "E7: config tier=rule+llm 但实现 LLMOnlyExpert 无规则层——硬脱节",
+      "E2/E3/E6/E8/E9/E10/E11: tier=rule+llm 声明真实，但 workbuddy 模式语义层只产 info 任务包；C136 已登记为平台边界，不得据此降级专家",
+      "G1-G4: 四组×三候选 rubric 总分恒 5.000，selection=rubric 恒选候选1，seed 改值不改变选定；example_source 改值仍取内置池"
+    ],
+    "principle": "一致性 ≠ 把所有专家缩窄为当前能力；平台约束须如实声明，语义层未回填不等于无能力（C136 铁律）"
+  },
+  "part_a_experts": {
+    "definition_of_consistency": {
+      "design_construct": "config.experts[tier] 与实现类能力（规则层/语义层有无）一致；只读契约审计逐条输出对照",
+      "construct_implementation": "build_experts 注册的类确实实现其 tier 声明的两层；只读审计不接主链、零行为变化",
+      "design_runtime": "设计声明的语义层产出形态按平台模式如实标注：workbuddy=任务包(info 占位)、api=回填结论；不得把任务包写成已判定"
+    },
+    "allowed_changes": [
+      "E7 tier 从 rule+llm 改为 llm（tier_for 对两者等价 standard，零行为变化，已实证）",
+      "experts.py 新增只读 expert_contract_audit(cfg) 输出 11 专家的 tier/实现类/规则层/语义层/运行时产出形态对照，不接入主链",
+      "config.json 中专家 _note 或 FROZEN/README 口径对齐到真实产出形态"
+    ],
+    "forbidden": [
+      "不改任何专家 run() 的规则逻辑与严重度",
+      "不改门禁阈值、baseline_experts、routing_rules",
+      "不把 rule+llm 批量降级为 rule（违反 C136 未回填≠无能力）",
+      "不新增 config 键（保持 160 键 / 0 死参基线）"
+    ]
+  },
+  "part_b_generation": {
+    "rubric_v2": {
+      "principle": "只评候选间可区分项，删除同章内恒定的完整性项作为择优依据",
+      "remove": ["focus_coverage", "example_count", "strategy_specific", "no_placeholder"],
+      "keep_as_context": ["cast_context", "outline_context"],
+      "new_distinguishable": [
+        {
+          "name": "example_context_fit",
+          "definition": "候选中每条示例的 2 字汉字连续片段在 (本章正文 + 章纲) 中的命中数 / 总片段数，对全部示例取均值；不同候选 examples 不同故可分",
+          "deterministic": true
+        },
+        {
+          "name": "strategy_scene_match",
+          "definition": "候选 strategy 绑定的场景关键词在 (正文 + 章纲) 中命中数 / 该策略关键词总数；不同候选 strategy 不同故可分",
+          "mapping_required": "每个 G 的 3 个 strategy 须各有明确场景关键词表，写在 generation.py 常量里，不随判据漂移"
+        }
+      ],
+      "total": "保留项 + 新增项之和；tie 仍用 -candidate 兜底但须在报告中显式标注同分"
+    },
+    "example_source": {
+      "current_defect": "config 读取 example_source 只掺进 seed，_pick 永远取 GUIDES 内置池",
+      "target": "示例源为 builtin 时取内置池；非 builtin 时从 ledger 目录 project_rules.json 的 generation_examples[G*] 读取非空列表，非空即覆盖内置池；空/缺文件回退 builtin 并在采样记录标注 source_used",
+      "zero_behavior_change": "demo/ledger 无 project_rules.json，缺省 builtin，主链产物口径不变",
+      "no_model": "不调用外部模型、不生成正文"
+    },
+    "forbidden": [
+      "不改 G1-G4 的 focus/examples 内置池内容（除新增策略关键词映射常量）",
+      "不改主链 gen_expert 首命中约束（C129 已登记顺序依赖）",
+      "不把指导包接入门禁或 finding"
+    ]
+  },
+  "hard_rules": {
+    "no_historical_criteria_change": true,
+    "no_historical_report_rewrite": true,
+    "no_expert_logic_change": true,
+    "no_gate_threshold_change": true,
+    "no_write_back_to_manuscript": true,
+    "frozen_baseline_untouched": "engine/ 与 engine_PROD1_备份/ 零改动",
+    "snapshot_required": "改前 config.json/experts.py/generation.py 快照入隔离目录，C135/C137/C138 守卫在快照下仍可复现"
+  },
+  "gates": {
+    "G1": "E7 tier=llm，tier_for('E7') 仍 standard，demo 9发现/4拦截/rc=2 不变",
+    "G2": "expert_contract_audit 对 11 专家全输出，tier 与实现类能力逐条一致，规则层专家零 enhance",
+    "G3": "G1-G4 四组三候选在新 rubric 下总分不全等，至少两组出现不同总分",
+    "G4": "example_source=custom 且项目池非空时示例来自 project_rules.json；空/缺失回退 builtin 且 source_used 标注",
+    "G5": "缺省 builtin 主链 demo 产物与改前同口径；config_check 160 键/0 死参",
+    "G6": "C135/C137/C138 判据与产物字节不变，三套历史守卫复跑全绿",
+    "FINAL": "六门全过 → EXPERT_GEN_CONSISTENCY_CLOSED；任一假 → NOT_CLOSED 如实登记"
+  },
+  "regression": {
+    "triple": "engine_iter qa_*.py 全绿 / bandit High Medium 0/0 / 内置 QA 已知 2500≠516 唯一失败",
+    "ci": "只认 GitHub API 真实 run_id 与 conclusion；run_id 不进判据与工件断言"
+  },
+  "criteria_hash": "5c7c20635c5d50997b5e9abffeb521478eebf311ccb98d16273d71aab96517df"
+}

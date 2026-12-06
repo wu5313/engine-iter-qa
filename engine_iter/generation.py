@@ -91,6 +91,39 @@ GUIDES = {
 }
 
 
+class CandidateList(list):
+    """C139：保持 list 契约，同时携带 source_used 元信息。"""
+
+    source_used = "builtin"
+
+
+# C139-ITER：策略 → 场景关键词。用于 rubric 的「策略与章纲场景匹配度」，
+# 必须是候选间可区分项：同章内不同候选选不同 strategy，命中数才会不同。
+# 词表取正文/章纲可自然出现的表意词，不做语义判断，只做确定性子串计数。
+STRATEGY_SCENE = {
+    "G1": {
+        "处境翻转优先": ("退", "劣势", "翻盘", "转机", "挡", "退开", "逼"),
+        "代价结算优先": ("伤", "代价", "消耗", "底牌", "暴露", "血"),
+        "环境反应优先": ("火", "袖", "尘", "风", "地面", "殿", "林"),
+    },
+    "G2": {
+        "围观反应优先": ("众", "围", "人声", "脸色", "静", "倒吸"),
+        "代价回扣优先": ("账", "催", "单", "新问题", "代价", "麻烦"),
+        "低压姿态优先": ("低头", "只说", "不动", "推回", "没看", "袖口"),
+    },
+    "G3": {
+        "物件锚点优先": ("钥匙", "契", "灯油", "牌", "物件", "半张", "玉"),
+        "习惯动作优先": ("每次", "都会", "习惯", "转一圈", "拨", "放下"),
+        "未解释细节优先": ("没说", "只说", "别动", "刮花", "没有添", "旧"),
+    },
+    "G4": {
+        "关系微变优先": ("热汤", "推到", "留了", "没动", "笑", "坐"),
+        "主线小事优先": ("告示", "半页", "驿站", "门外", "敲门", "章"),
+        "章末钩子优先": ("敲门", "夜", "不同", "临睡", "忽然", "异样"),
+    },
+}
+
+
 def _sampling_config(cfg):
     raw = ((cfg or {}).get("generation_sampling") or {})
     out = {
@@ -139,19 +172,49 @@ def _rotate(items, n):
     return items[n:] + items[:n]
 
 
-def _score(candidate, spec, ctx):
-    """rubric 评分：只评指导包是否可执行，不假装评论文学质量。"""
+def _fit_examples(examples, context):
+    """示例与本章语境贴合度：每条示例的 2 字汉字片段在上下文中的命中率。
+
+    不同候选的 examples 组合不同，故同章内本项可区分；纯确定性子串计数，
+    不调用模型、不评文学质量。
+    """
+    if not examples or not context:
+        return 0.0
+    total = hits = 0
+    for ex in examples:
+        grams = [ex[i:i + 2] for i in range(len(ex) - 1)
+                 if "\u4e00" <= ex[i] <= "\u9fff" and "\u4e00" <= ex[i + 1] <= "\u9fff"]
+        for g in grams:
+            total += 1
+            if g in context:
+                hits += 1
+    return round(hits * 1.0 / max(1, total), 3)
+
+
+def _score(candidate, spec, ctx, gen_code=""):
+    """C139 rubric：只评候选间可区分项，不假装评论文学质量。
+
+    v1 的 focus_coverage/example_count/strategy_specific/no_placeholder 同章内
+    恒定（实测四组三候选总分全 5.000），择优退化为恒选候选1——属空传递。
+    v2 删除恒定项，改用「示例与本章语境贴合度」+「策略与章纲场景匹配度」，
+    保留 cast_context/outline_context 作上下文注入标记（同章内不区分，不计入
+    total 以免重新引入恒定分量，只在采样记录中展示）。
+    """
     text = candidate["text"]
-    focus_hits = sum(1 for f in spec["focus"] if f in text)
+    body = ctx.get("body") or ""
+    outline = ctx.get("outline") or ""
+    context = body + "\n" + outline
+    fit = _fit_examples(candidate["examples"], context)
+    words = (STRATEGY_SCENE.get(gen_code) or {}).get(candidate["strategy"]) or ()
+    strategy_hits = sum(1 for w in words if w in context)
+    match = round(strategy_hits * 1.0 / max(1, len(words)), 3) if words else 0.0
     score = {
-        "focus_coverage": round(focus_hits * 1.0 / max(1, len(spec["focus"])), 3),
-        "example_count": min(1.0, len(candidate["examples"]) / 3.0),
-        "strategy_specific": 1.0 if candidate["strategy"] else 0.0,
+        "example_context_fit": fit,
+        "strategy_scene_match": match,
         "cast_context": 1.0 if "[在场人物]" in text else 0.0,
         "outline_context": 1.0 if "本章章纲" in text else 0.0,
-        "no_placeholder": 0.0 if ("待填写" in text or "TODO" in text) else 1.0,
     }
-    score["total"] = round(sum(score.values()), 3)
+    score["total"] = round(fit + match, 3)
     return score
 
 
@@ -186,12 +249,37 @@ def _candidate_text(spec, cand_no, strategy, focus, examples, cast_rows,
     return "\n".join(lines)
 
 
+def _example_pool(gen_code, led, source):
+    """C139：按 example_source 取示例池。
+
+    builtin → GUIDES 内置池；其他值 → ledger 目录 project_rules.json 的
+    generation_examples[gen_code]，非空即覆盖；空/缺失回退 builtin。
+    返回 (池, 实际来源)。不调用模型、不生成正文。
+    """
+    builtin = list((GUIDES.get(gen_code) or {}).get("examples") or [])
+    if source == "builtin" or led is None:
+        return builtin, "builtin"
+    try:
+        fp = os.path.join(str(getattr(led, "base", "") or ""), "project_rules.json")
+        if not os.path.isfile(fp):
+            return builtin, "builtin"
+        with open(fp, encoding="utf-8") as f:
+            data = json.load(f)
+        pool = [x for x in ((data.get("generation_examples") or {}).get(gen_code) or []) if x]
+        if pool:
+            return pool, "project_rules.json"
+    except (OSError, ValueError, TypeError):
+        pass
+    return builtin, "builtin"
+
+
 def sample_candidates(gen_code, led, ctx, out_dir, chapter_no=0, cast=None, cfg=None):
     """产出全部候选与评分；不写文件，便于单测与上层审计。"""
     spec = GUIDES.get(gen_code)
     if not spec:
         return []
     sc = _sampling_config(cfg)
+    pool, source_used = _example_pool(gen_code, led, sc["example_source"])
     rng = random.Random(_stable_seed(cfg, gen_code, chapter_no))
     cast_rows = []
     if cast and led is not None:
@@ -203,18 +291,21 @@ def sample_candidates(gen_code, led, ctx, out_dir, chapter_no=0, cast=None, cfg=
                     r.get("禁忌行为", "") or "（未填）"))
     outline = (ctx or {}).get("outline") or ""
     body = (ctx or {}).get("body") or ""
-    candidates = []
-    k = max(1, min(3, len(spec["examples"])))
+    candidates = CandidateList()
+    k = max(1, min(3, len(pool)))
     for i in range(sc["sample_count"]):
         strategy = spec["strategies"][i % len(spec["strategies"])]
-        examples = _pick(spec["examples"], k, rng)
+        examples = _pick(pool, k, rng)
         focus = _rotate(spec["focus"], i)
         text = _candidate_text(spec, i + 1, strategy, focus, examples,
                                cast_rows, outline, body, chapter_no)
         cand = {"candidate": i + 1, "strategy": strategy, "examples": examples,
                 "focus": focus, "text": text}
-        cand["score"] = _score(cand, spec, ctx or {})
+        cand["score"] = _score(cand, spec, ctx or {}, gen_code)
         candidates.append(cand)
+    # 兼容：仍返回 list（build_guide 与既有守卫按 list 消费），
+    # source_used 以属性附加，便于采样记录标注实际来源。
+    setattr(candidates, "source_used", source_used)
     return candidates
 
 
@@ -240,23 +331,28 @@ def build_guide(gen_code, led, ctx, out_dir, chapter_no=0, cast=None, cfg=None):
     with open(fp, "w", encoding="utf-8") as f:
         f.write(selected["text"])
         f.write("\n\n## 采样记录\n\n")
-        f.write("| 候选 | 策略 | 总分 | 要点覆盖 | 示例数 | 在场人物 | 章纲 | 占位符 |\n")
-        f.write("|---:|---|---:|---:|---:|---:|---:|---:|\n")
+        f.write("| 候选 | 策略 | 总分 | 示例贴合 | 策略匹配 | 在场人物 | 章纲 |\n")
+        f.write("|---:|---|---:|---:|---:|---:|---:|\n")
         for c in candidates:
             s = c["score"]
-            f.write("| %d | %s | %.3f | %.3f | %.3f | %.1f | %.1f | %.1f |\n" % (
-                c["candidate"], c["strategy"], s["total"], s["focus_coverage"],
-                s["example_count"], s["cast_context"], s["outline_context"],
-                s["no_placeholder"]))
+            f.write("| %d | %s | %.3f | %.3f | %.3f | %.1f | %.1f |\n" % (
+                c["candidate"], c["strategy"], s["total"],
+                s["example_context_fit"], s["strategy_scene_match"],
+                s["cast_context"], s["outline_context"]))
+        tie = len({c["score"]["total"] for c in candidates}) == 1
         f.write("\n- 选定：候选 %d（selection=%s）\n" % (
             selected["candidate"], sc["selection"]))
+        if tie:
+            f.write("- 同分提示：全部候选总分相同，选定由候选序号兜底（非质量择优）。\n")
+        f.write("- 示例源：%s\n" % getattr(candidates, "source_used", "builtin"))
         f.write("- 口径：本地示例/策略采样，不调用外部模型，不生成正文。\n")
 
     sample_fp = os.path.join(
         out_dir, "guide_C%03d_%s.samples.json" % (chapter_no, gen_code))
     with open(sample_fp, "w", encoding="utf-8") as f:
         json.dump({"gen": gen_code, "chapter_no": chapter_no,
-                   "sampling": sc, "candidates": candidates,
+                   "sampling": sc, "source_used": getattr(candidates, "source_used", "builtin"),
+                   "candidates": candidates,
                    "selected": selected["candidate"]},
                   f, ensure_ascii=False, indent=2)
     return fp

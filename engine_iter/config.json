@@ -361,7 +361,7 @@
     },
     "E7": {
       "name": "节奏质感专家",
-      "tier": "rule+llm",
+      "tier": "llm",
       "ledger": []
     },
     "E8": {
