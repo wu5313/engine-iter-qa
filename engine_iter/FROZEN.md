@@ -2533,4 +2533,6 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 
 **回归**：engine_iter `qa_*.py` **658 passed**（153.75s）；bandit High/Medium **0/0**；内置 QA **612 passed/9 skipped/1 failed**（`test_d47_c043_crosswork` 的 2500≠516，与本变更零因果、CI 已 deselect）；config_check 160 键/0 死参；demo 9 发现/4 拦截/rc=2。守卫 `qa_c138.py` 12 测、`qa_c137.py` 13 测，联合 50 测绿。
 
+**CI 回填（真实 API 结果）**：提交 `050ee17` 的 `qa` run **`47595720015`** success（smoke / full / engine_iter QA 三 job 全绿），CodeQL run **`47595720049`** success。纯净克隆 CI 同参 `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1 pytest qa_*.py` **588 passed / 70 skipped**。run_id 只回填本节与变更登记表，**不进判据与工件断言**；CI 绿仅代表可移植子集通过。
+
 **硬边界**：本轮**不宣称路由边际提升或检出增加**——C130 正文级可核验增量 0，命中是必要非充分条件；单通道零命中不足以证明规则空转，命中也不足以证明功能正确。不改专家逻辑/门禁阈值/历史判据报告/正文，冻结基线 `engine/` 零改动。报告 `output/c138_route_semantics/corrected_report.md`，产物 `corrected_result.json`。
