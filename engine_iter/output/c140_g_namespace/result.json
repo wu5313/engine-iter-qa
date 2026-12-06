@@ -25,7 +25,7 @@
       "ok": true
     },
     {
-      "detail": "含 G 字面工件 36 份逐字节 sha256_lf 一致",
+      "detail": "含 G 字面的入库工件 31 份逐字节 sha256_lf 一致；未入库并行产物 5 份另列排除",
       "id": "VG-C140-4",
       "ok": true
     },
@@ -41,8 +41,9 @@
     }
   ],
   "manifest_recheck": {
-    "checked": 36,
-    "count": 36,
+    "checked": 31,
+    "count": 31,
+    "excluded_untracked_count": 5,
     "mismatches": []
   },
   "verdict": "NAMESPACE_CLOSED",

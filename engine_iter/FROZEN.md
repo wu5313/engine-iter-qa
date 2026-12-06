@@ -2557,4 +2557,6 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 
 **实施边界**：新增只读 `g_namespace.py`（从 GUIDES∪路由、C127 契约、三套判据动态读成员，不硬编码）与执行器 `c140_g_namespace.py`、守卫 `qa_c140.py` 10 测；产出 `output/c140_g_namespace/namespace_map.json`、`namespace_report.md`、`result.json`，`c140_g_namespace_manifest.json` 冻结 36 份含 G 字面工件的 `sha256_lf` 并复算零差异。**零改名、零历史字节改动**：生产标识符、config、C127 契约、历史判据/报告/工件逐字不变；不接 `run_pipeline` 主链闭包，不调模型、不联网、不进门禁/账单/正文。新命名只用于今后新写文档的引用规范与只读视图；历史原文保留原字面，就近标注所属命名空间。
 
-**硬边界**：不宣称新增 G6/G7/G8 生成专家，不把命名歧义升级为引擎缺陷或门禁失败；不回改 FROZEN 历史章节、变更登记表历史行与任何判据正文。装置修正两处留痕（均为守卫口径错误、判据一字未改）：`_gate_numbers` 兼容 C139 的 `gates` 字段名（原只读 `validity_gates` 致 C139 计 0 门）、VG-C140-2 口径限定 C135/C137/C139 三套（C140 自身已用 `VG-C140-n` 写法，不再有裸 `G\d+`）；`qa_c140` test_08 改从判据顶层读 `not_authorized`。
+**硬边界**：不宣称新增 G6/G7/G8 生成专家，不把命名歧义升级为引擎缺陷或门禁失败；不回改 FROZEN 历史章节、变更登记表历史行与任何判据正文。装置修正三处留痕（均为守卫口径错误、判据一字未改）：`_gate_numbers` 兼容 C139 的 `gates` 字段名（原只读 `validity_gates` 致 C139 计 0 门）、VG-C140-2 口径限定 C135/C137/C139 三套（C140 自身已用 `VG-C140-n` 写法，不再有裸 `G\d+`）；`qa_c140` test_08 改从判据顶层读 `not_authorized`；manifest 取样范围由「本机含 G 字面全部工件 36 份」收窄为「git 入库工件 31 份」，5 份未入库的 C136 并行产物另列 `excluded_untracked`（见下段 CI 首轮失败）。
+
+**CI 首轮失败与同变更号修正**：提交 `dfd2be9` 的 `qa` run `47602651341` 中 `engine_iter QA` pytest step 失败，CodeQL `47602651275` success，full/smoke 两 job success；API 日志因限流返回 403，用纯净克隆 + `CI_PORTABLE_SUBSET=1 PYTHONUTF8=1 pytest qa_*.py` 同参复现定位 `qa_c140::test_05` 断言 5 份未入库 C136 产物不存在。修正：manifest 只保留 31 份 git 入库工件（门槛不放宽，仍逐字节复算 sha256_lf），未入库 5 份另列不参与存在性断言；提交 `ed7277f`。首轮 failure 事实保留不回改。

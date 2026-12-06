@@ -54,7 +54,8 @@ def _manifest_matches():
         got = _sha_lf(_read(path))
         if got != item["sha256_lf"]:
             bad.append({"path": item["path"], "reason": "hash_changed"})
-    return {"count": man["count"], "checked": len(man["files"]), "mismatches": bad}
+    return {"count": man["count"], "checked": len(man["files"]), "mismatches": bad,
+            "excluded_untracked_count": man.get("excluded_untracked_count", 0)}
 
 
 def _demo_baseline():
