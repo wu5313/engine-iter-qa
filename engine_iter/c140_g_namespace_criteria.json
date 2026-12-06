@@ -1,0 +1,112 @@
+{
+  "cannot_conclude": [
+    "不宣称改名前后的功能等价性需重跑全部历史实验——本轮不改生产代码，等价于历史工件原样保留",
+    "不宣称 G8 曾存在，也不得为凑齐序列新增 G6/G7/G8 生成专家",
+    "不把文档命名歧义升级为引擎缺陷或门禁失败"
+  ],
+  "change_id": "C140-ITER",
+  "criteria_hash": "2c380480d9be3123fd84299aa5259907c54738d23d9d0452a14cd39ba3e41d2b",
+  "criteria_id": "C140-ITER-g-namespace-disambiguation",
+  "date": "2026-12-06",
+  "decision_tree": {
+    "NAMESPACE_CLOSED": "VG-C140-1…6 全过且三套边界逐条有可复算证据",
+    "NAMESPACE_INVALID": "任一门不过——只留报告并回退该条新增，不得宣称消歧完成",
+    "NAMESPACE_PARTIAL": "六门全过但某套映射未覆盖全部成员——须如实登记剩余缺口，不得写 CLOSED",
+    "prewritten_before_running": true
+  },
+  "documentation_rule": {
+    "historical_citation": "引用历史工件原文时保留原字面，但须在邻近文字标明所属命名空间，例如「G5（MG，M14 执行闭环）」",
+    "new_writing": "今后新写的文档与报告引用时必须写全前缀：GE1—GE4 / MG1—MG5 / VG-Cxxx-n；不得单写 G1 或 G5",
+    "not_authorized": "不得据此回改 FROZEN.md 历史章节、变更登记表历史行、任何判据或报告正文"
+  },
+  "eol_policy": "lf_normalized",
+  "first_principle": "同一字母 G 被三套互不相干的系统复用（生成专家 / M14 治理关口 / 变更验收门），读者只能靠所在文件反推含义，这是命名歧义而非功能缺陷。消歧的正确做法不是重命名生产标识符——那会让 36 份含 G 字面的历史工件与 C127 冻结契约脱钩——而是给每套编号一个稳定、唯一、引用时必带的前缀，并用只读映射证明三套边界。",
+  "hard_rules": [
+    "不改任何生产标识符：generation.py GUIDES 键、config.routing_rules[].gen_expert、c127 契约 gates[].id 逐字不变",
+    "不改任何历史判据、报告、工件字节；本判据自身亦不回改",
+    "不改专家逻辑、门禁阈值、baseline_experts、routing_rules、config 键集合（160 键 / 0 死参）",
+    "新增映射模块为纯只读工具，不接入 run_pipeline 主链依赖闭包，不参与门禁/账单/正文生成",
+    "不调用模型、不联网、不产生账单",
+    "新命名只作用于新增的命名空间视图与今后新写的文档；历史文档保留原样，不追溯改写"
+  ],
+  "hash_rule": "sha256(json.dumps(fields_excluding_criteria_hash, ensure_ascii=False, sort_keys=True, default=str))；比对仓库文本一律 sha256_lf",
+  "locked_at": "2026-12-06T11:15:00+08:00",
+  "namespaces": {
+    "GE": {
+      "full_name": "Generation Expert",
+      "legacy_form": "G1—G4",
+      "members": {
+        "GE1": "战斗场景",
+        "GE2": "情绪回报",
+        "GE3": "铺垫",
+        "GE4": "过渡章"
+      },
+      "prefix": "GE",
+      "renamed_in_production": false,
+      "scope": "作者向写作指导包采样专家，不调模型、不写正文、不进门禁",
+      "source_of_truth": "generation.py GUIDES 键 ∪ config.routing_rules[].gen_expert 取值",
+      "zh_name": "生成专家"
+    },
+    "MG": {
+      "full_name": "M14 Gate",
+      "legacy_form": "G1—G5（M14 五关口契约内）",
+      "members": {
+        "MG1": "授权与批次对齐",
+        "MG2": "章卡定稿冻结",
+        "MG3": "生成前自检",
+        "MG4": "生成后质量门禁",
+        "MG5": "执行闭环与人工复核"
+      },
+      "prefix": "MG",
+      "renamed_in_production": false,
+      "scope": "流程治理契约，AST 可验证，非专家；RBAC 显式未实现",
+      "source_of_truth": "c127_five_gate_contract.json gates[].id",
+      "zh_name": "M14 治理关口"
+    },
+    "VG": {
+      "full_name": "Validity Gate",
+      "legacy_form": "G1—Gn（每次变更号重置）",
+      "members": {
+        "VG-C135-1": "判据冻结与哈希一致",
+        "VG-C135-7": "生产主链不含探针模块（C135 示例，实际 1—7）",
+        "VG-C137-1": "判据冻结与哈希一致（C137 示例，实际 1—7）",
+        "VG-C139-1": "E7 tier 对齐（C139 示例，实际 1—6）"
+      },
+      "numbering_rule": "VG-<change_id 数字部分>-<序号>，例如 VG-C139-5；引用时必须带变更号",
+      "prefix": "VG",
+      "renamed_in_production": false,
+      "scope": "实验/变更有效性门槛，随变更号重置，跨判据的 G5 含义不同",
+      "source_of_truth": "各变更号判据 validity_gates 键",
+      "zh_name": "变更验收门"
+    }
+  },
+  "not_authorized": {
+    "add_generation_expert": true,
+    "call_model_or_network": true,
+    "edit_historical_artifact": true,
+    "rename_production_identifier": true,
+    "wire_to_main_chain": true
+  },
+  "root_cause": {
+    "classification": "documentation_naming_ambiguity_not_functional_defect",
+    "observed": "用户在 G1-G4 生成专家语境下看到 G5/G6/G7/G8，误以为是同一序列的延续",
+    "verified_facts": [
+      "generation.py GUIDES 键与 config routing_rules.gen_expert 取值集合都只有 G1/G2/G3/G4",
+      "c127_five_gate_contract.json 定义 G1-G5 五道治理关口，criteria_hash eb61c00d8ab846b4… 被 qa_c127 守卫锁定",
+      "各变更号判据 validity_gates 自行从 G1 重新编号，C135/C137 到 G7、C139 到 G6，互不继承",
+      "G8 从未作为编号出现；命中的 i7-1165G7 是 CPU 型号"
+    ]
+  },
+  "schema_version": "1.0",
+  "status": "locked_before_running",
+  "title": "三套 G 编号消歧命名（只读命名空间视图）",
+  "user_request": "做消歧命名",
+  "validity_gates": {
+    "VG-C140-1": "判据 status=locked_before_running，criteria_hash 按 hash_rule 复算一致，eol_policy=lf_normalized",
+    "VG-C140-2": "三套命名空间映射完整且各有 source_of_truth；GE 4 项 / MG 5 项 / VG 覆盖 C135/C137/C139 全部门",
+    "VG-C140-3": "生产标识符零改动：GUIDES 键、gen_expert 取值、c127 gates id 与冻结快照逐字一致",
+    "VG-C140-4": "历史工件零改动：含 G 字面的工件按 manifest 记录 sha256_lf，复算全部一致（排除本变更新增产物）",
+    "VG-C140-5": "零行为变化：demo 9 发现/4 拦截/rc=2 不变；config 160 键/0 死参；主链闭包不含 g_namespace 与 c140_g_namespace",
+    "VG-C140-6": "qa_c140 专项守卫全绿；bandit High/Medium 0；compileall rc=0；三段回归读数如实记录"
+  }
+}

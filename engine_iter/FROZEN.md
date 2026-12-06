@@ -2548,3 +2548,13 @@ V1（两臂 66 响应）✅、V2（`api_error` 0）✅、V3（`qwen2.5:7b`，dig
 **回归与边界**：`qa_c139.py` 10 测（判据双哈希、E7 零行为、11 契约全过、rubric 可区分、示例源真接+回退、C135/C137/C138 判据哈希不变、四套历史守卫复跑、160/0 与 demo 9/4/rc=2、裁决门禁、不调模型不写正文）。**不宣称专家能力增强或指导包质量提升**——C130 路由正文增量 0、C136 语义层未回填；不改专家规则逻辑/严重度/门禁阈值/历史判据产物/正文，冻结基线 `engine/` 零改动。报告 `output/c139_expert_generation/report.md`，产物 `result.json`。
 
 **CI 回填（真实 API 结果）**：提交 `d0462ac` 的 `qa` run **`47600854691`** success（engine_iter QA／smoke／full 三 job 全绿，pytest／config_check／bandit SAST 等全部 step 全 success），CodeQL run **`47600854779`** success（Analyze (actions)／Analyze (python) 两 job 全 success）。纯净克隆 CI 同参专项 `qa_c139.py qa_c138.py qa_c137.py` **35 passed**。run_id 只回填本节与变更登记表，**不进判据与工件断言**；CI 绿仅代表可移植子集通过。
+
+## 第一百四十节：三套 G 编号消歧命名（C140-ITER，2026-12-06）
+
+**依据**：用户指令「做消歧命名」。用户观察到 G1—G4 生成专家语境下出现 G5/G6/G7，误以为同一序列延续。只读核查确认三套编号互不继承：① `generation.py GUIDES` 键与 `config.routing_rules[].gen_expert` 取值集合都只有 G1—G4；② `c127_five_gate_contract.json` 定义 G1—G5 五道 M14 治理关口，契约哈希 `eb61c00d…` 被 `qa_c127` 锁定；③ 各变更号判据从 G1 自行重新编号（C135/C137 到 G7、C139 到 G6），跨判据的 G5 含义不同；G8 从未作为编号出现，命中的 `i7-1165G7` 是 CPU 型号。定性为**文档命名歧义，非功能缺陷**。
+
+**判据**：`c140_g_namespace_criteria.json`（`criteria_hash 2c380480…`，文件 `sha256_lf 2db5c776…` 写守卫常量）改动前冻结。裁决 **`NAMESPACE_CLOSED`**（VG-C140-1…6 全过）。规范前缀：**GE**（Generation Expert，生成专家 GE1—GE4）、**MG**（M14 Gate，治理关口 MG1—MG5）、**VG**（Validity Gate，验收门 `VG-Cxxx-n`，必带变更号）。
+
+**实施边界**：新增只读 `g_namespace.py`（从 GUIDES∪路由、C127 契约、三套判据动态读成员，不硬编码）与执行器 `c140_g_namespace.py`、守卫 `qa_c140.py` 10 测；产出 `output/c140_g_namespace/namespace_map.json`、`namespace_report.md`、`result.json`，`c140_g_namespace_manifest.json` 冻结 36 份含 G 字面工件的 `sha256_lf` 并复算零差异。**零改名、零历史字节改动**：生产标识符、config、C127 契约、历史判据/报告/工件逐字不变；不接 `run_pipeline` 主链闭包，不调模型、不联网、不进门禁/账单/正文。新命名只用于今后新写文档的引用规范与只读视图；历史原文保留原字面，就近标注所属命名空间。
+
+**硬边界**：不宣称新增 G6/G7/G8 生成专家，不把命名歧义升级为引擎缺陷或门禁失败；不回改 FROZEN 历史章节、变更登记表历史行与任何判据正文。装置修正两处留痕（均为守卫口径错误、判据一字未改）：`_gate_numbers` 兼容 C139 的 `gates` 字段名（原只读 `validity_gates` 致 C139 计 0 门）、VG-C140-2 口径限定 C135/C137/C139 三套（C140 自身已用 `VG-C140-n` 写法，不再有裸 `G\d+`）；`qa_c140` test_08 改从判据顶层读 `not_authorized`。

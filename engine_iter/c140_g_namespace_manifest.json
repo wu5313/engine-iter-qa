@@ -1,0 +1,154 @@
+{
+  "change_id": "C140-ITER",
+  "count": 36,
+  "excluded": [
+    "output/c140_g_namespace/*"
+  ],
+  "files": [
+    {
+      "path": "c127_five_gate_contract.json",
+      "sha256_lf": "0a0eff42d5e88a6099b0f1f6c11e5b19539bbe256952cd57361e1df426f5382a"
+    },
+    {
+      "path": "c135_chapter_rhythm_probe_criteria.json",
+      "sha256_lf": "93ce5f92cf0c93e6b6387add1711060ec6fc45c20ea2d4683dc3615055530d23"
+    },
+    {
+      "path": "c137_closure_defect_fix_criteria.json",
+      "sha256_lf": "4ed45d1256f8c394298d99dc89d13eb861fe114f0e676c081687fdce590834fc"
+    },
+    {
+      "path": "c139_expert_generation_consistency_criteria.json",
+      "sha256_lf": "5d8a8eca92f73357e59b4fb15699c9061c0bf9546f6e35f497457958eda1e949"
+    },
+    {
+      "path": "config.json",
+      "sha256_lf": "5af3c1278a9022687768bdbd99c98adc2efc99d1bd854273a180f605e106af25"
+    },
+    {
+      "path": "output/c098_expert_audit/expert_activation_audit.json",
+      "sha256_lf": "3b6dcc058d1222bbc721852751a3fef3b33cc522b0000cd20ce5fab583661cfb"
+    },
+    {
+      "path": "output/c100_expert_samples/guide_C049_G1.samples.json",
+      "sha256_lf": "f8624463023624d92f4fd225e1d612c03d0a4447c34a88edbe405c46fc7070d1"
+    },
+    {
+      "path": "output/c100_expert_samples/guide_C052_G1.samples.json",
+      "sha256_lf": "a1d46c5a19c08c4e3e170679bafbca0ecc4835b089ca95e37212f1bc62ce59cb"
+    },
+    {
+      "path": "output/c100_expert_samples/guide_C056_G1.samples.json",
+      "sha256_lf": "96c03233fc7984c0e9928d2a7cf656e0cd5f806e0184f3eceec9bbddcea9177e"
+    },
+    {
+      "path": "output/c100_expert_samples/guide_C057_G1.samples.json",
+      "sha256_lf": "a965f1125feb48186561328488222e8581f157af567282bb85c2d464a63af87f"
+    },
+    {
+      "path": "output/c100_expert_samples/guide_C059_G1.samples.json",
+      "sha256_lf": "20c742335d200d7fe16f19a5c921cd2bf3f50c835d2efd8bd31925f50f4eb981"
+    },
+    {
+      "path": "output/c130_route_ab/off/route_off_C049.json",
+      "sha256_lf": "2be58fa0ad863a7aa93e9d7d0bfda5ec88768a9a6936435499ad0634f70b4aca"
+    },
+    {
+      "path": "output/c130_route_ab/off/route_off_C052.json",
+      "sha256_lf": "6851faa9e3f3c12d5a5140fe3f8b7f86dcd0113c2918079d7eb3b848e00e86dc"
+    },
+    {
+      "path": "output/c130_route_ab/off/route_off_C056.json",
+      "sha256_lf": "88220bb13823e4eb6c7225274666033b7e676366c91832dfbc3a5c08b46aabab"
+    },
+    {
+      "path": "output/c130_route_ab/off/route_off_C057.json",
+      "sha256_lf": "517ad6e22bfa248060287607bfc212ede0669ef0520e18f22c75f914015424b2"
+    },
+    {
+      "path": "output/c130_route_ab/off/route_off_C059.json",
+      "sha256_lf": "88dd010b9a441dbf9b6731acc92edee6d23284dcc6703c4c8dc835b9d44a9cc9"
+    },
+    {
+      "path": "output/c130_route_ab/on/guide_C049_G1.samples.json",
+      "sha256_lf": "f8624463023624d92f4fd225e1d612c03d0a4447c34a88edbe405c46fc7070d1"
+    },
+    {
+      "path": "output/c130_route_ab/on/guide_C052_G1.samples.json",
+      "sha256_lf": "a1d46c5a19c08c4e3e170679bafbca0ecc4835b089ca95e37212f1bc62ce59cb"
+    },
+    {
+      "path": "output/c130_route_ab/on/guide_C056_G1.samples.json",
+      "sha256_lf": "96c03233fc7984c0e9928d2a7cf656e0cd5f806e0184f3eceec9bbddcea9177e"
+    },
+    {
+      "path": "output/c130_route_ab/on/guide_C057_G1.samples.json",
+      "sha256_lf": "a965f1125feb48186561328488222e8581f157af567282bb85c2d464a63af87f"
+    },
+    {
+      "path": "output/c130_route_ab/on/guide_C059_G1.samples.json",
+      "sha256_lf": "20c742335d200d7fe16f19a5c921cd2bf3f50c835d2efd8bd31925f50f4eb981"
+    },
+    {
+      "path": "output/c130_route_ab/run_log.json",
+      "sha256_lf": "18f7363b4a1147767f98b308065d94d4fa53e28c83d7d64fe1d1eeebe83d7f20"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C049_G1.samples.json",
+      "sha256_lf": "f8624463023624d92f4fd225e1d612c03d0a4447c34a88edbe405c46fc7070d1"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C052_G1.samples.json",
+      "sha256_lf": "a1d46c5a19c08c4e3e170679bafbca0ecc4835b089ca95e37212f1bc62ce59cb"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C056_G1.samples.json",
+      "sha256_lf": "96c03233fc7984c0e9928d2a7cf656e0cd5f806e0184f3eceec9bbddcea9177e"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C057_G1.samples.json",
+      "sha256_lf": "a965f1125feb48186561328488222e8581f157af567282bb85c2d464a63af87f"
+    },
+    {
+      "path": "output/c136_xuanhuan_contribution/guide_C059_G1.samples.json",
+      "sha256_lf": "20c742335d200d7fe16f19a5c921cd2bf3f50c835d2efd8bd31925f50f4eb981"
+    },
+    {
+      "path": "output/c137_closure_defect_fix/config_before_C137.json",
+      "sha256_lf": "1d6387921f5269da361a65a6d4b7670550520d0f4789b3498ee75fb7a195e227"
+    },
+    {
+      "path": "output/c137_closure_defect_fix/fix_result.json",
+      "sha256_lf": "3a2702efc0fa3146fdc3616c4646b3601064e63f4e1cb3b2bb5bdf418f8b66e9"
+    },
+    {
+      "path": "output/c138_route_semantics/config_before_C138.json",
+      "sha256_lf": "ac42c905f59ad2e3e8484c3cef98f73b927d098c00570c3c41ea60b0da713615"
+    },
+    {
+      "path": "output/c138_route_semantics/corrected_result.json",
+      "sha256_lf": "792b1790f5ea973ecec0ec57eb01ba78e0c996407211c40eabda2540722df658"
+    },
+    {
+      "path": "output/c139_expert_generation/config_before_C139.json",
+      "sha256_lf": "26d845d4458ab1caa04c495393f117d91c32d58d1ced2b1ae39fbdb630a25462"
+    },
+    {
+      "path": "output/c139_expert_generation/result.json",
+      "sha256_lf": "d8e5fb0f2f474aa72ff4b2654cd7b6005b4330130dc5a0d5d4101424bc397728"
+    },
+    {
+      "path": "output/diagnose_iter_fix/guide_C008_G1.samples.json",
+      "sha256_lf": "10ffcc302ea4dad5a37c8e022f5470fee1aeca3381b4f7418962b8f04c507a46"
+    },
+    {
+      "path": "output/diagnose_wb_20261203/guide_C008_G1.samples.json",
+      "sha256_lf": "10ffcc302ea4dad5a37c8e022f5470fee1aeca3381b4f7418962b8f04c507a46"
+    },
+    {
+      "path": "output/guide_C008_G1.samples.json",
+      "sha256_lf": "10ffcc302ea4dad5a37c8e022f5470fee1aeca3381b4f7418962b8f04c507a46"
+    }
+  ],
+  "purpose": "sha256_lf manifest of artifacts containing G-prefixed literals; recalculated by qa_c140"
+}

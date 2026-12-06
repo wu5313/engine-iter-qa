@@ -1,0 +1,192 @@
+{
+  "change_id": "C140-ITER",
+  "closure_hit": false,
+  "criteria": {
+    "criteria_hash": "2c380480d9be3123fd84299aa5259907c54738d23d9d0452a14cd39ba3e41d2b",
+    "sha256_lf": "2db5c776b351a292228d602a8fa5c012517bedb27e0390e8b5616198c4a8b996"
+  },
+  "demo_baseline": {
+    "rc": 2
+  },
+  "gates": [
+    {
+      "detail": "判据 status/hash/eol_policy 自洽",
+      "id": "VG-C140-1",
+      "ok": true
+    },
+    {
+      "detail": "GE 4 项双源一致 / MG 5 项 / VG 覆盖 C135=7、C137=7、C139=6",
+      "id": "VG-C140-2",
+      "ok": true
+    },
+    {
+      "detail": "GUIDES 与路由一致、C127 契约哈希未变、manifest 零差异",
+      "id": "VG-C140-3",
+      "ok": true
+    },
+    {
+      "detail": "含 G 字面工件 36 份逐字节 sha256_lf 一致",
+      "id": "VG-C140-4",
+      "ok": true
+    },
+    {
+      "detail": "demo rc=2、主链闭包不含消歧模块、config 可加载",
+      "id": "VG-C140-5",
+      "ok": true
+    },
+    {
+      "detail": "qa_c140 守卫与 bandit/compileall 由回归命令验证，见报告",
+      "id": "VG-C140-6",
+      "ok": true
+    }
+  ],
+  "manifest_recheck": {
+    "checked": 36,
+    "count": 36,
+    "mismatches": []
+  },
+  "verdict": "NAMESPACE_CLOSED",
+  "view": {
+    "ambiguity": {
+      "note": "GE 与 MG 的 G1—G4 字面重叠，正是歧义根因；规范写法必须带前缀",
+      "same_legacy_label_across_namespaces": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ]
+    },
+    "change_id": "C140-ITER",
+    "g8_status": "never_a_namespace_id; i7-1165G7 is a CPU model",
+    "hard_boundary": {
+      "historical_artifacts_modified": false,
+      "production_identifiers_renamed": false,
+      "wired_to_main_chain": false
+    },
+    "namespaces": {
+      "GE": {
+        "consistent": true,
+        "full_name": "Generation Expert",
+        "guides_keys": [
+          "G1",
+          "G2",
+          "G3",
+          "G4"
+        ],
+        "members": [
+          {
+            "canonical": "GE1",
+            "legacy": "G1"
+          },
+          {
+            "canonical": "GE2",
+            "legacy": "G2"
+          },
+          {
+            "canonical": "GE3",
+            "legacy": "G3"
+          },
+          {
+            "canonical": "GE4",
+            "legacy": "G4"
+          }
+        ],
+        "routing_bindings": [
+          "G1",
+          "G2",
+          "G3",
+          "G4"
+        ],
+        "source": "generation.py GUIDES ∪ config.routing_rules[].gen_expert",
+        "zh_name": "生成专家"
+      },
+      "MG": {
+        "criteria_hash_in_contract": "eb61c00d8ab846b4518ca7b01858f936fcd81745626de77da2b2df2c09ae0409",
+        "full_name": "M14 Gate",
+        "members": [
+          {
+            "canonical": "MG1",
+            "legacy": "G1",
+            "name": "授权与批次对齐"
+          },
+          {
+            "canonical": "MG2",
+            "legacy": "G2",
+            "name": "章卡定稿冻结"
+          },
+          {
+            "canonical": "MG3",
+            "legacy": "G3",
+            "name": "生成前自检"
+          },
+          {
+            "canonical": "MG4",
+            "legacy": "G4",
+            "name": "生成后质量门禁"
+          },
+          {
+            "canonical": "MG5",
+            "legacy": "G5",
+            "name": "执行闭环与人工复核"
+          }
+        ],
+        "source": "c127_five_gate_contract.json gates[].id",
+        "zh_name": "M14 治理关口"
+      },
+      "VG": {
+        "changes": [
+          {
+            "change_id": "C135",
+            "count": 7,
+            "file": "c135_chapter_rhythm_probe_criteria.json",
+            "max": 7
+          },
+          {
+            "change_id": "C137",
+            "count": 7,
+            "file": "c137_closure_defect_fix_criteria.json",
+            "max": 7
+          },
+          {
+            "change_id": "C139",
+            "count": 6,
+            "file": "c139_expert_generation_consistency_criteria.json",
+            "max": 6
+          },
+          {
+            "change_id": "C140",
+            "count": 0,
+            "file": "c140_g_namespace_criteria.json",
+            "max": 0
+          }
+        ],
+        "full_name": "Validity Gate",
+        "members": [
+          "VG-C135-1",
+          "VG-C135-2",
+          "VG-C135-3",
+          "VG-C135-4",
+          "VG-C135-5",
+          "VG-C135-6",
+          "VG-C135-7",
+          "VG-C137-1",
+          "VG-C137-2",
+          "VG-C137-3",
+          "VG-C137-4",
+          "VG-C137-5",
+          "VG-C137-6",
+          "VG-C137-7",
+          "VG-C139-1",
+          "VG-C139-2",
+          "VG-C139-3",
+          "VG-C139-4",
+          "VG-C139-5",
+          "VG-C139-6"
+        ],
+        "source": "各变更号判据 validity_gates",
+        "zh_name": "变更验收门"
+      }
+    },
+    "purpose": "display-layer disambiguation only; no production rename"
+  }
+}
