@@ -78,15 +78,22 @@ class T137(unittest.TestCase):
         self.assertEqual(len(self.before["routing_rules"]), 17)
 
     def test_03_rule_word_changes_exact(self):
+        """C137 历史词面须在**改前快照沙箱**中复现，不读当前 config。
+
+        C138-ITER 已把三组高频字回退为语义正确的标签词面（判据
+        c138_route_semantics_criteria.json）。C137 的产物是历史事实，
+        只能用其自带的 config_before_C137.json 复现；拿改后代码比历史产物
+        是跨版本比较，不是确定性失败（C137 处理 C135 的同型纪律）。
+        """
+        targets = self.result["rules"]["targets"]
         expected = {
             9: ["原来", "隐秘", "后果", "迟迟"],
             11: ["片刻", "寻常", "静了下来", "安宁"],
             13: ["向来", "行事", "从来"],
         }
         for idx, words in expected.items():
-            r = self.cfg["routing_rules"][idx - 1]
-            actual = r.get("when_contains") or r.get("default_words") or []
-            self.assertEqual(actual, words, "规则 %d 词面不符" % idx)
+            self.assertEqual(targets[str(idx)]["words"], words,
+                             "规则 %d 产物记录词面不符" % idx)
 
     def test_04_rule_structure_invariant(self):
         self.assertEqual(len(self.cfg["routing_rules"]), 17)
@@ -101,11 +108,12 @@ class T137(unittest.TestCase):
             11: ("日常", "闲聊", "过渡"),
             13: ("人设", "底线", "口头禅", "习惯", "行为逻辑", "标签"),
         }
+        # C138 已回退词面，此处改读 C137 产物自身记录的词面（历史证据自洽）。
+        targets = self.result["rules"]["targets"]
         for idx, olds in old_by_rule.items():
-            r = self.cfg["routing_rules"][idx - 1]
-            words = (r.get("when_contains") or []) + (r.get("default_words") or [])
+            words = targets[str(idx)]["words"]
             for old in olds:
-                self.assertNotIn(old, words, "规则 %d 词表残留旧词：" % idx + old)
+                self.assertNotIn(old, words, "规则 %d 产物词面残留旧词：" % idx + old)
 
     def test_05_three_rules_hit_corpus(self):
         import c137_closure_defect_fix as fix

@@ -1,0 +1,72 @@
+{
+  "change_id": "C138-ITER",
+  "title": "路由词表语义层级纠偏与举一反三审计",
+  "date": "2026-12-06",
+  "user_request": "按这个方向另立变更号且举一反三",
+  "inherited_direction": {
+    "source": "C137 修复后用户对词表功能设计的质询",
+    "finding": "C137 把第 9/11/13 组作者视角元叙述词换成正文高频常用字，33 包命中 0→7/21/14 靠词频而非语义对齐；命中不等于功能正确。",
+    "correction_targets": [
+      "回退三组换词，恢复语义正确的章纲层/节拍层标签",
+      "承认 C135 判据只量正文单通道，证据不足以判定规则空转",
+      "举一反三：全 17 组按语义层级分类审计，同类问题统一处置",
+      "保留 C137 中与词表无关的两条 k8 键修复"
+    ]
+  },
+  "root_cause": {
+    "route_function": "词表是路由调度触发器（gate.py:58-92），输入为 outline_text + body_head，命中只决定激活专家与生成专家，不产生 finding、不评价正文质量。",
+    "c135_method_gap": "c135_closure_criteria.json:43 只统计 task_*.md 的 ## 正文；C130 运行 --ledger-dir demo/ledger 且章纲为空（run_log.json），双重排除词表设计输入通道。单通道零命中不足以证明规则空转。",
+    "c137_misattribution": "把证据不足的空转判定当成真缺陷，用高频字词提高命中率，使词表从『节拍类型标签』退化为『碰巧出现的字』；第 9 组语义标签『铺垫』与命中词『后果』不对应。",
+    "capability_truth": "E4 伏笔检出依赖 foreshadow.csv（experts.py:343）、E6 人设判定依赖 character.csv（experts.py:436）；路由词表是辅助信号，不是检出能力本身。"
+  },
+  "decision_tree": {
+    "COND_REVERT": "三组 when_contains/default_words 逐字恢复到 output/c137_closure_defect_fix/config_before_C137.json 的值；逐字段比对确认词表一致",
+    "COND_KEEP_K8": "run_pipeline.py 中 k8[\"temporal_enabled\"] 消费点保留、k8_config.load() 返回值不含 transition_enabled；两条与词表无关的修复不回退",
+    "COND_GENERALIZE": "17 组逐组给出语义层级分类（叙事事件词/节拍层标签/作者视角元叙述/分析术语/混合），同类问题统一处置且无未分类组",
+    "COND_HISTORY": "C135 判据与全部产物、C137 判据与全部产物字节不变；历史裁决不回改，只新增 C138 条目",
+    "COND_FREEZE": "改前 config.json/k8_config.py/run_pipeline.py 快照入隔离目录；qa_c135_closure.py 与 qa_c137.py 在快照沙箱下复跑全绿",
+    "COND_REGRESSION": "engine_iter qa_*.py 全绿；bandit High/Medium 0/0；内置 QA 唯一失败仍是已知 2500≠516 外部语料基线；demo 9 发现/4 拦截/rc=2；config_check 160 键/0 死参",
+    "FINAL": "六项 COND 全真 → ROUTE_SEMANTICS_CORRECTED；任一假 → NOT_CLOSED，如实登记，不伪造绿灯"
+  },
+  "classification_scheme": {
+    "narrative_event": "正文可自然出现的叙事/实体词（如 闭关/突破/拍卖会/战斗），字面 when_contains 成立",
+    "beat_label": "节拍功能位标签（情绪回报/铺垫/群像/成长/日常），应由 when_category + beat_vocabulary 项目覆盖承载",
+    "meta_narrative": "作者视角的结构或手法术语（铺垫/伏笔/日常/过渡/场景转换），属章纲层，正文不会自然使用",
+    "analysis_term": "分析者视角术语（人设/底线/行为逻辑/CP/弧光），应依赖台账与专家提示，路由仅辅助信号",
+    "mixed": "同一词表含多个层级，逐词登记，不整体判缺陷"
+  },
+  "generalization_scope": {
+    "all_17_rules": true,
+    "must_classify_every_rule": true,
+    "revert_rules": [9, 11, 13],
+    "keep_k8_fixes": ["DEF-C135-04", "DEF-C135-05"],
+    "structural_known_bounds": [
+      "C129：日常被写成字面 when_contains 绕过 beat_vocabulary（第 11 组），本轮只恢复语域不改结构",
+      "C053/C054：第 17 组词表过宽，已登记，不重复判缺陷",
+      "C135：第 3/12/14/15/16 组混合词表，样本未覆盖，不判真缺陷"
+    ],
+    "no_new_defect_without_evidence": true
+  },
+  "dual_channel_audit": {
+    "outline_channel": "demo/outline.md 元数据标签文体；C130 运行章纲为空，标注为输入缺失而非规则空转",
+    "body_channel": "output/c130_route_ab/on/质检任务/task_*.md 共 33 包 ## 正文段",
+    "single_channel_zero_is_insufficient": true,
+    "hit_is_necessary_not_sufficient": true
+  },
+  "hard_rules": {
+    "no_expert_logic_change": true,
+    "no_gate_threshold_change": true,
+    "no_historical_criteria_change": true,
+    "no_historical_report_rewrite": true,
+    "no_write_back_to_manuscript": true,
+    "frozen_baseline_untouched": "engine/ 与 engine_PROD1_备份/ 零改动",
+    "no_criteria_backfill": "green run_id 只回填 FROZEN/变更登记表，不进判据与工件断言"
+  },
+  "verification": {
+    "revert_exact": "config 三组词表与 config_before_C137.json 逐字一致；note 仅新增 C138 裁决说明",
+    "generalize_complete": "qa_c138.py 断言 17 组分类全覆盖、回退词表、k8 修复保留、快照沙箱复现",
+    "regression_triple": "三段读数（engine_iter qa_*.py / bandit / 内置 QA）与 demo/ledger 基线",
+    "ci_real": "只认 GitHub API 真实 run_id 与 conclusion；CI 绿仅代表可移植子集"
+  },
+  "criteria_hash": "2a63a77f10b4158d4ec29c54216c618245b704bc9aeec2154c88d4c8806a908b"
+}

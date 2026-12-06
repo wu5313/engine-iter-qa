@@ -1,0 +1,623 @@
+{
+  "change_id": "C138-ITER",
+  "criteria_hash": "2a63a77f10b4158d4ec29c54216c618245b704bc9aeec2154c88d4c8806a908b",
+  "verdict": "ROUTE_SEMANTICS_CORRECTED",
+  "gates": [
+    {
+      "id": "G1",
+      "ok": true,
+      "detail": "三组回退逐字一致：[True, True, True]"
+    },
+    {
+      "id": "G2",
+      "ok": true,
+      "detail": "k8 修复保留：{'temporal_consumed': True, 'transition_key_removed_from_return': True, 'transition_single_source': True, 'config_transition_enabled': True, 'config_temporal_enabled': True}"
+    },
+    {
+      "id": "G3",
+      "ok": true,
+      "detail": "17 组分类全覆盖：{'narrative_event': 6, 'meta_narrative': 2, 'mixed': 3, 'beat_label': 4, 'analysis_term': 2}"
+    },
+    {
+      "id": "G4",
+      "ok": true,
+      "detail": "组数 17 不变；历史判据哈希不变"
+    },
+    {
+      "id": "G5",
+      "ok": true,
+      "detail": "双通道口径登记；正文 33 包，章纲 199 字"
+    },
+    {
+      "id": "G6",
+      "ok": true,
+      "detail": "C138 判据哈希自洽"
+    }
+  ],
+  "revert": {
+    "exact": true,
+    "rows": [
+      {
+        "index": 9,
+        "before": [
+          "铺垫",
+          "埋下",
+          "伏笔"
+        ],
+        "after": [
+          "铺垫",
+          "埋下",
+          "伏笔"
+        ],
+        "ok": true
+      },
+      {
+        "index": 11,
+        "before": [
+          "日常",
+          "闲聊",
+          "过渡"
+        ],
+        "after": [
+          "日常",
+          "闲聊",
+          "过渡"
+        ],
+        "ok": true
+      },
+      {
+        "index": 13,
+        "before": [
+          "人设",
+          "底线",
+          "口头禅",
+          "习惯",
+          "行为逻辑",
+          "标签"
+        ],
+        "after": [
+          "人设",
+          "底线",
+          "口头禅",
+          "习惯",
+          "行为逻辑",
+          "标签"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "k8_kept": {
+    "temporal_consumed": true,
+    "transition_key_removed_from_return": true,
+    "transition_single_source": true,
+    "config_transition_enabled": true,
+    "config_temporal_enabled": true
+  },
+  "classification": [
+    {
+      "index": 1,
+      "level": "narrative_event",
+      "reason": "闭关/出关/突破至/寿元等时间跳跃与境界事件词，正文自然语域",
+      "words": [
+        "闭关",
+        "三年后",
+        "时过境迁",
+        "突破至",
+        "出关",
+        "两月之后",
+        "半年后",
+        "百年之后",
+        "寿元"
+      ]
+    },
+    {
+      "index": 2,
+      "level": "meta_narrative",
+      "reason": "回忆/当年/来历/旧事重提属作者叙述标记，E4 伏笔真能力在 foreshadow.csv",
+      "words": [
+        "回忆",
+        "当年",
+        "来历",
+        "旧事重提",
+        "往事",
+        "秘境旧事"
+      ]
+    },
+    {
+      "index": 3,
+      "level": "mixed",
+      "reason": "新势力/新门派/初到是叙述词，新增偏元叙述；C135 判样本未覆盖",
+      "words": [
+        "新人物",
+        "新势力",
+        "新增",
+        "首次登场",
+        "新门派",
+        "初到"
+      ]
+    },
+    {
+      "index": 4,
+      "level": "narrative_event",
+      "reason": "破境/突破/晋升/进阶为正文事件词，E2 规则专家",
+      "words": [
+        "破境",
+        "突破",
+        "晋升",
+        "进阶"
+      ]
+    },
+    {
+      "index": 5,
+      "level": "narrative_event",
+      "reason": "陨落/身亡/重伤/断臂/身死为正文事件词，E2 状态追踪",
+      "words": [
+        "陨落",
+        "身亡",
+        "重伤",
+        "断臂",
+        "身死"
+      ]
+    },
+    {
+      "index": 6,
+      "level": "narrative_event",
+      "reason": "拍卖会/坊市/交易/购得为场景实体词",
+      "words": [
+        "拍卖会",
+        "坊市",
+        "交易",
+        "购得"
+      ]
+    },
+    {
+      "index": 7,
+      "level": "narrative_event",
+      "reason": "战斗/对决/生死斗/斩杀为正文事件词，E7 节奏",
+      "words": [
+        "战斗",
+        "对决",
+        "生死斗",
+        "大比",
+        "斩杀"
+      ]
+    },
+    {
+      "index": 8,
+      "level": "beat_label",
+      "reason": "when_category=情绪回报，走 beat_vocabulary 项目覆盖，机制正确",
+      "words": [
+        "爽",
+        "打脸",
+        "扬眉吐气",
+        "震惊"
+      ]
+    },
+    {
+      "index": 9,
+      "level": "beat_label",
+      "reason": "when_category=铺垫，走 beat_vocabulary 项目覆盖；C138 恢复节拍标签",
+      "words": [
+        "铺垫",
+        "埋下",
+        "伏笔"
+      ]
+    },
+    {
+      "index": 10,
+      "level": "narrative_event",
+      "reason": "感情/情义/舍不得/牵挂为正文可出现的情感态度词",
+      "words": [
+        "感情",
+        "情义",
+        "舍不得",
+        "牵挂",
+        "放心不下"
+      ]
+    },
+    {
+      "index": 11,
+      "level": "meta_narrative",
+      "reason": "日常/闲聊/过渡是章节结构标签，属章纲层；C129 已登记写成字面 when_contains 的结构缺陷",
+      "words": [
+        "日常",
+        "闲聊",
+        "过渡"
+      ]
+    },
+    {
+      "index": 12,
+      "level": "mixed",
+      "reason": "童年/小时候/幼年/旧伤疤为叙述词，填过往偏元叙述；E6 依 character.csv",
+      "words": [
+        "填过往",
+        "童年",
+        "小时候",
+        "过往",
+        "幼年",
+        "少年时",
+        "回忆起",
+        "旧伤疤"
+      ]
+    },
+    {
+      "index": 13,
+      "level": "analysis_term",
+      "reason": "人设/底线/行为逻辑/标签是分析术语，E6 真能力在台账与 LLM 提示",
+      "words": [
+        "人设",
+        "底线",
+        "口头禅",
+        "习惯",
+        "行为逻辑",
+        "标签"
+      ]
+    },
+    {
+      "index": 14,
+      "level": "beat_label",
+      "reason": "when_category=群像，走 beat_vocabulary 项目覆盖；词表混有配角/支线等分析词",
+      "words": [
+        "群像",
+        "主角团",
+        "配角",
+        "支线",
+        "席位",
+        "小徒弟"
+      ]
+    },
+    {
+      "index": 15,
+      "level": "analysis_term",
+      "reason": "CP 是分析术语，心动/柔情/偏爱等为叙述词；E9 真能力在 cp.csv",
+      "words": [
+        "CP",
+        "心动",
+        "柔情",
+        "偏爱",
+        "暧昧",
+        "暗恋",
+        "道侣",
+        "情侣"
+      ]
+    },
+    {
+      "index": 16,
+      "level": "beat_label",
+      "reason": "when_category=成长，走 beat_vocabulary 项目覆盖；弧光/反向成长偏分析术语",
+      "words": [
+        "成长",
+        "蜕变",
+        "顿悟",
+        "醒悟",
+        "黑化",
+        "弧光",
+        "反向成长",
+        "心魔"
+      ]
+    },
+    {
+      "index": 17,
+      "level": "mixed",
+      "reason": "场景转换/场景切换偏元叙述，环顾四周/四下张望/此地地形为叙述词；C053/C054 已登记词表过宽",
+      "words": [
+        "场景转换",
+        "场景切换",
+        "进入秘境",
+        "离开秘境",
+        "初到秘境",
+        "回到秘境",
+        "秘境地图",
+        "新地图",
+        "地图变化",
+        "地点变化",
+        "空间转换",
+        "环顾四周",
+        "四下张望",
+        "此地地形"
+      ]
+    }
+  ],
+  "levels": {
+    "narrative_event": 6,
+    "meta_narrative": 2,
+    "mixed": 3,
+    "beat_label": 4,
+    "analysis_term": 2
+  },
+  "dual_channel": {
+    "pack_count": 33,
+    "outline_chars": 199,
+    "single_channel_zero_is_insufficient": true,
+    "rows": [
+      {
+        "index": 1,
+        "words": [
+          "闭关",
+          "三年后",
+          "时过境迁",
+          "突破至",
+          "出关",
+          "两月之后",
+          "半年后",
+          "百年之后",
+          "寿元"
+        ],
+        "packs": 33,
+        "body_channel_hits": 3,
+        "outline_channel_hits": [
+          "闭关",
+          "出关"
+        ],
+        "category": "narrative_event"
+      },
+      {
+        "index": 2,
+        "words": [
+          "回忆",
+          "当年",
+          "来历",
+          "旧事重提",
+          "往事",
+          "秘境旧事"
+        ],
+        "packs": 33,
+        "body_channel_hits": 4,
+        "outline_channel_hits": [
+          "秘境旧事"
+        ],
+        "category": "meta_narrative"
+      },
+      {
+        "index": 3,
+        "words": [
+          "新人物",
+          "新势力",
+          "新增",
+          "首次登场",
+          "新门派",
+          "初到"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [
+          "新增"
+        ],
+        "category": "mixed"
+      },
+      {
+        "index": 4,
+        "words": [
+          "破境",
+          "突破",
+          "晋升",
+          "进阶"
+        ],
+        "packs": 33,
+        "body_channel_hits": 1,
+        "outline_channel_hits": [],
+        "category": "narrative_event"
+      },
+      {
+        "index": 5,
+        "words": [
+          "陨落",
+          "身亡",
+          "重伤",
+          "断臂",
+          "身死"
+        ],
+        "packs": 33,
+        "body_channel_hits": 2,
+        "outline_channel_hits": [],
+        "category": "narrative_event"
+      },
+      {
+        "index": 6,
+        "words": [
+          "拍卖会",
+          "坊市",
+          "交易",
+          "购得"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "narrative_event"
+      },
+      {
+        "index": 7,
+        "words": [
+          "战斗",
+          "对决",
+          "生死斗",
+          "大比",
+          "斩杀"
+        ],
+        "packs": 33,
+        "body_channel_hits": 9,
+        "outline_channel_hits": [
+          "对决",
+          "生死斗"
+        ],
+        "category": "narrative_event"
+      },
+      {
+        "index": 8,
+        "words": [
+          "爽",
+          "打脸",
+          "扬眉吐气",
+          "震惊"
+        ],
+        "packs": 33,
+        "body_channel_hits": 22,
+        "outline_channel_hits": [
+          "爽"
+        ],
+        "category": "beat_label"
+      },
+      {
+        "index": 9,
+        "words": [
+          "铺垫",
+          "埋下",
+          "伏笔"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "beat_label"
+      },
+      {
+        "index": 10,
+        "words": [
+          "感情",
+          "情义",
+          "舍不得",
+          "牵挂",
+          "放心不下"
+        ],
+        "packs": 33,
+        "body_channel_hits": 5,
+        "outline_channel_hits": [],
+        "category": "narrative_event"
+      },
+      {
+        "index": 11,
+        "words": [
+          "日常",
+          "闲聊",
+          "过渡"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "meta_narrative"
+      },
+      {
+        "index": 12,
+        "words": [
+          "填过往",
+          "童年",
+          "小时候",
+          "过往",
+          "幼年",
+          "少年时",
+          "回忆起",
+          "旧伤疤"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "mixed"
+      },
+      {
+        "index": 13,
+        "words": [
+          "人设",
+          "底线",
+          "口头禅",
+          "习惯",
+          "行为逻辑",
+          "标签"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "analysis_term"
+      },
+      {
+        "index": 14,
+        "words": [
+          "群像",
+          "主角团",
+          "配角",
+          "支线",
+          "席位",
+          "小徒弟"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "beat_label"
+      },
+      {
+        "index": 15,
+        "words": [
+          "CP",
+          "心动",
+          "柔情",
+          "偏爱",
+          "暧昧",
+          "暗恋",
+          "道侣",
+          "情侣"
+        ],
+        "packs": 33,
+        "body_channel_hits": 2,
+        "outline_channel_hits": [],
+        "category": "analysis_term"
+      },
+      {
+        "index": 16,
+        "words": [
+          "成长",
+          "蜕变",
+          "顿悟",
+          "醒悟",
+          "黑化",
+          "弧光",
+          "反向成长",
+          "心魔"
+        ],
+        "packs": 33,
+        "body_channel_hits": 14,
+        "outline_channel_hits": [],
+        "category": "beat_label"
+      },
+      {
+        "index": 17,
+        "words": [
+          "场景转换",
+          "场景切换",
+          "进入秘境",
+          "离开秘境",
+          "初到秘境",
+          "回到秘境",
+          "秘境地图",
+          "新地图",
+          "地图变化",
+          "地点变化",
+          "空间转换",
+          "环顾四周",
+          "四下张望",
+          "此地地形"
+        ],
+        "packs": 33,
+        "body_channel_hits": 0,
+        "outline_channel_hits": [],
+        "category": "mixed"
+      }
+    ]
+  },
+  "frozen_chain": {
+    "criteria_unchanged": true,
+    "rows": [
+      {
+        "file": "c135_closure_criteria.json",
+        "expected": "8cbe674a70d5c3d80ed9a78e8daec9f7b5fc67a18723d19a2fc3a9cf8839348f",
+        "actual": "8cbe674a70d5c3d80ed9a78e8daec9f7b5fc67a18723d19a2fc3a9cf8839348f",
+        "ok": true
+      },
+      {
+        "file": "c137_closure_defect_fix_criteria.json",
+        "expected": "94411964321901475f974af5273d44d1cf3e0cd698e476bdc39d652cea528e49",
+        "actual": "94411964321901475f974af5273d44d1cf3e0cd698e476bdc39d652cea528e49",
+        "ok": true
+      }
+    ],
+    "result_unchanged": "3a2702efc0fa3146fdc3616c4646b3601064e63f4e1cb3b2bb5bdf418f8b66e9"
+  }
+}
